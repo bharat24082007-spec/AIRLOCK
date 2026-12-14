@@ -82,6 +82,9 @@ def nonliteral(text, match):
 def interpret(text: str, hits: list[Hit]) -> list[Hit]:
     output = []
     for h in hits:
+        if (h.rule == "entropy-context" and UUID.fullmatch(text[h.start:h.end])
+                and re.search(r"(?i)\bsession_id\s*[:=]\s*$", text[max(0,h.start-50):h.start])):
+            h = replace(h, evidence="ambiguous", confidence=.45, context="uuid-reference")
         if h.detector == "gitleaks" and h.rule == "generic-api-key":
             left = text[max(0,h.start-64):h.start]
             value = text[h.start:h.end]
@@ -96,10 +99,10 @@ def interpret(text: str, hits: list[Hit]) -> list[Hit]:
 
 # A direct attribution differs from a request to reset or describe authentication.
 UTTERANCE = re.compile(
-    r"(?i)(?<!\w)(?P<label>password|passphrase|passcode|pin|access code|recovery code|"
+    r"(?i)(?<!\w)(?P<label>password|passphrase|passcode|pin|access code|access phrase|recovery code|"
     r"backup code|api credential|api[ _-]?key|auth(?:entication)? token|access token|api token|token|"
     r"connection string|database url|पासवर्ड|पिन|एक्सेस कोड|パスワード)"
-    r"(?:[ \t]{1,8}(?:is now|for (?:this |the |my )?(?:login|lab|account|portal|server|demo|site|app|test) is|is|was|hai|है|equals)[ \t:=]{1,8}|[ \t]{0,6}[:=：][ \t]{0,6})"
+    r"(?:[ \t]{1,8}(?:is now|for (?:[\w-]{1,24} ){1,5}is|reads|is|was|hai|है|equals)[ \t:=]{1,8}|[ \t]{0,6}[:=：][ \t]{0,6})"
     r"(?=(?P<value>[^\r\n]{1,1024}))")
 DISCUSSION = re.compile(
     r"(?i)^(?:what\b|how\b|a (?:secret|credential|password)\b|an (?:example|identifier)\b|the (?:same|default)\b|not |never |used |required\b|optional\b|expired\b|invalid\b|"
@@ -118,9 +121,14 @@ REVERSE = re.compile(
 STATUS_PHRASE = re.compile(r"(?i)^(?:invalid|wrong|expired|weak|incorrect)\s+(?:[\w-]+\s+){1,}[\w-]+$")
 
 
+XML_VALUE = re.compile(r"(?i)<(?P<label>password|passphrase|token|api_key)>\s*(?P<value>[^<\r\n]{1,512})</(?P=label)>")
+SECTION_TOKEN = re.compile(r"""(?im)^\[[\w.-]{1,60}\][^\r\n]*\r?\n[ \t]*(?P<label>token)[ \t]*=[ \t]*['"]?(?P<value>[\w.+/@!-]{5,256})""")
+SELECTOR = re.compile(r"""(?:document|form|root)\.querySelector\(['"][\w.# -]{1,60}['"]\);?""")
+
 def disclosures(text: str) -> list[Hit]:
     found = []
-    for pattern, name in ((UTTERANCE, "direct-disclosure"), (ARGUMENT, "literal-argument"),
+    for pattern, name in ((XML_VALUE, "xml-literal"), (SECTION_TOKEN, "section-token"),
+                          (UTTERANCE, "direct-disclosure"), (ARGUMENT, "literal-argument"),
                           (REVERSE, "reverse-disclosure")):
         for m in pattern.finditer(text):
             label = m["label"].lower()
@@ -132,6 +140,8 @@ def disclosures(text: str) -> list[Hit]:
             if not value or value.startswith("[REDACTED]") or SLOT.fullmatch(value) or REFERENCE.fullmatch(value):
                 continue
             if pattern is UTTERANCE:
+                if direct == "=" and SELECTOR.fullmatch(value):
+                    continue
                 if (DISCUSSION.match(value) and not re.search(r"[0-9@#!$%&*]", value)
                         and not (label in ("password", "passphrase") and STATUS_PHRASE.fullmatch(value))):
                     continue

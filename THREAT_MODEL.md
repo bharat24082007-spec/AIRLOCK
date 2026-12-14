@@ -1,5 +1,9 @@
 # Threat model
 
+## Phase 6 transformation boundary
+
+Untrusted file bytes and worker responses can mislead an editor or verifier. Pins, strict envelopes, resource limits and repeat verification reduce exposure. Link races, output substitution, parser flaws, missed targets and partial results can undermine redaction. Use the [publication safeguards](ORIGINAL_INTEGRITY_REPORT.md), independent checks and explicit review. Model the same-user account and installed native libraries as trusted dependencies. A compromised same-user process may still access private information. [Controlled isolation tests](PARSER_ISOLATION.md) demonstrated remaining reads and network access.
+
 ## Phase 5 file boundary
 
 Assets include filenames, locations, content, metadata, activity and originals. Treat selected bytes, suffixes, document relationships, rendered text and archive paths as untrusted. Guard against malformed inputs, decompression, stale originals, accidental content logging and UI interpretation. Fixed worker roles, byte snapshots, Job Objects, bounded parsing, non-executing readers, literal UI strings, digest comparison and fixed ledger labels reduce exposure. [Parser review](PARSER_SECURITY.md) explains why native compromise, path races, same-account access, egress and OS artifacts remain risks. A complete result has no authority over future sharing.

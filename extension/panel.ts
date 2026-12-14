@@ -50,10 +50,12 @@ function eventCard(node:HTMLElement,item:EventView) {
   const row=add(card,"div","","line");
   add(row,"b",item.decision.toUpperCase()+" · "+label(item.enforcement));
   add(row,"small",when(item.timestamp));
-  const app=item.action==="inspect"?"File X-Ray":Object.keys(CONFIG.sites).find(k=>CONFIG.sites[k]===item.origin) || (item.origin.startsWith("http://127.0.0.1:")?"fixture":"unknown");
+  const app=item.action==="purify"?"PURIFY":item.action==="inspect"?"File X-Ray":Object.keys(CONFIG.sites).find(k=>CONFIG.sites[k]===item.origin) || (item.origin.startsWith("http://127.0.0.1:")?"fixture":"unknown");
   add(card,"strong",app+" · "+item.origin+" · "+item.action);
-  add(card,"p",item.category==="none"?"No matches":"[hidden] "+label(item.category.replaceAll(",",", ")));
-  if (item.action==="inspect") {
+  add(card,"p",item.action==="purify"?"Local transformation":item.category==="none"?"No matches":"[hidden] "+label(item.category.replaceAll(",",", ")));
+  if (item.action==="purify") {
+    add(card,"small",label(item.enforcement)+" · "+item.latency_ms.toFixed(1)+" ms");
+  } else if (item.action==="inspect") {
     add(card,"small",item.latency_ms.toFixed(1)+" ms · "+label(item.health)+" · "+label(item.verification || "integrity pending"));
   } else if (!popup) {
     add(card,"p",(item.warned?"Warning shown · ":"")+(item.health==="ok" || item.health==="insertion_error"?"Scan complete":"Unverified")+" · "+(item.enforcement==="released"?"Gesture released, delivery unknown · ":"")+item.detector.replaceAll(",",", "));

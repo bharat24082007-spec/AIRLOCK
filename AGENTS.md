@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.5.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.6.0-dev` for this checkpoint.
 
 ## Development
 
@@ -11,9 +11,13 @@ Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated pr
 * Describe a new adapter's stopping point and failure modes before claiming coverage. Reproduce on a controlled receiver and report any real application test separately.
 * Update the threat model, privacy notes, known limitations and change log when their claims change. Use synthetic samples in issue reports, screenshots and traces.
 
+## PURIFY
+
+Keep transformations opt-in, snapshot-based and separate from verification. Do not expose output paths to workers. Require explicit plan approval, independent checks, original identity revalidation, exclusive publication to a new name and a second user decision. Never release partial, unsupported, failed or cancelled results. Keep receipts private by default. Test disk reopens, races, altered candidates and cancellation before claiming verified removal. Low Integrity and jobs do not guarantee read or network isolation.
+
 ## Acceptance
 
-Prepare tools with `.\scripts\setup.ps1` and `.\scripts\setup-xray.ps1`. For file changes run the parser, UI and generated file checks in [TESTING.md](TESTING.md) and [FILE_BENCHMARK_REPORT.md](FILE_BENCHMARK_REPORT.md). Run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, `npm.cmd test`, `npm.cmd run test:browser`, `npm.cmd run bench`, `npm.cmd audit` and `git diff --check`. See [TESTING.md](TESTING.md) for prerequisites and optional lab checks. Inspect redacted scanner findings. Never suppress a category to obtain a green check.
+Prepare tools with `.\scripts\setup.ps1` and `.\scripts\setup-xray.ps1`. For PURIFY run [the benchmark](SANITIZATION_BENCHMARK.md), verification, isolation and UI checks. For file changes run the parser, UI and generated file checks in [TESTING.md](TESTING.md) and [FILE_BENCHMARK_REPORT.md](FILE_BENCHMARK_REPORT.md). Run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, `npm.cmd test`, `npm.cmd run test:browser`, `npm.cmd run bench`, `npm.cmd audit` and `git diff --check`. See [TESTING.md](TESTING.md) for prerequisites and optional lab checks. Inspect redacted scanner findings. Never suppress a category to obtain a green check.
 
 Pin detector versions, verify hashes and review all build and runtime dependency changes. Preserve the Phase 0 matcher as a baseline. Report the effect of rule changes using the development set. Reserve new held-out cases for independent evaluation and record performance and category misses.
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import uuid
 
-VERSION = "0.5.0-dev"
+VERSION = "0.6.0-dev"
 MAX_BYTES = 16_384
 MAX_HITS = 256
 SECRET = {"api_key", "access_token", "password", "database", "private_key", "configuration"}
@@ -117,8 +117,8 @@ def ambiguous(text, h, cfg):
         return h.confidence < cfg["thresholds"].get(h.category, cfg["confidence"])
     if h.category == "phone":
         prefix = text[max(0, h.start-45):h.start]
-        if re.search(r"(?i)\b(?:order|invoice|tracking|parcel|shipment|build|issue|receipt)"
-                     r"(?: (?:id|number|no\.?))?[ \t:#=-]{1,8}$", prefix) and re.fullmatch(
+        if re.search(r"(?i)\b(?:order|invoice|tracking|parcel|shipment|build|issue|receipt|ticket|batch)"
+                     r"(?: (?:id|number|reference|no\.?))?[ \t:#=-]{1,8}$", prefix) and re.fullmatch(
                          r"\d{9,12}", text[h.start:h.end], re.ASCII):
             return h.confidence < cfg["thresholds"].get("phone", 1.01)
     if h.category in SECRET:

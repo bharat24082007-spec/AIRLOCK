@@ -1,6 +1,13 @@
 # Security posture
 
-Version 0.5.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+Version 0.6.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+
+## Phase 6 audit
+
+* [Semgrep 1.189.0](evidence/phase6/semgrep.txt) executed six local rules against 34 targets, with no matches. [Bandit 1.9.4](evidence/phase6/bandit.txt) reported ten low-severity high-confidence findings. Rechecked the eight B404/B603 warnings in detector, launcher and controller code. Process arguments remain fixed lists with no shell. Worker roles are allowlisted. File bytes stay off command lines. Runtime replacement by a local attacker remains a risk. Two B405 warnings in clean_package concern standard-library Element construction and serialization of an empty property root. Input XML passes through defusedxml with DTD, entity and external access disabled. Subsequent lxml rewrites disable network, DTD loading and entity resolution. No finding was suppressed.
+* [OSV 2.7.1](evidence/phase6/osv.txt) recognized 5 npm, 69 Go, 54 Python detector and 9 file-runtime entries. [npm audit](evidence/phase6/npm.txt), [detector](evidence/phase6/pip.txt), [file](evidence/phase6/pip-files.txt) and [lab](evidence/phase6/pip-eval.txt) pip-audit 2.10.1 checks, [Go module verification, vet and govulncheck](evidence/phase6/go.txt) and [Gitleaks binary review](evidence/phase6/cli.txt) found no known vulnerabilities in their checked scopes. The unhashed pinned benchmark list was scanned with no dependency resolution. Bundled native code and models are not exhaustively covered.
+* [Safety tests](evidence/phase6/safety.txt) include a blocked duplicate target, a wrong OCR region, original changes, manipulated response fields and candidate, worker loss, privacy markers, interruption, junctions, hard links, path traversal, reserved names and destination races. [File guards](evidence/phase6/parser.txt) cover unsafe XML, archive limits and failure recovery. Low Integrity limited writes and jobs limited child creation. Controlled reads and network connections remained possible. [Isolation](PARSER_ISOLATION.md) is a release blocker.
+* The [publication scan](evidence/phase6/gitleaks.txt) covers the candidate index, directory and prior history. Historical private-key hits are deliberately broken test bodies. The extension SPKI and its ignored dist copy are public identity data. Review candidate logs, authors, screenshots and receipts and scan the committed history before publication. No private document or generated binary dependency belongs in Git.
 
 ## Phase 5 review · 15 December 2026
 

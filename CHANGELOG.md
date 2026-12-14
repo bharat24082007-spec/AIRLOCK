@@ -1,5 +1,13 @@
 # Change log
 
+## 0.6.0-dev · 2026-12-15
+
+* Integrated [PURIFY](PURIFY.md) into File X-Ray with explicit plans, rectangle editing, OCR word suggestions, comparison, independent checks, separate exports and local verification receipts.
+* Added lossless PNG reconstruction, flattened PDF redaction, selected source replacements, OOXML properties and Word comments, and conservative ZIP rebuilding.
+* Added Windows Low Integrity for parser and transformation workers, bounded response validation, original rechecks and non-replacing publication. [Residual access](PARSER_ISOLATION.md) blocks release.
+* Added [sanitization fixtures](SANITIZATION_BENCHMARK.md), [fidelity checks](FIDELITY_REPORT.md) and a [400-draft evaluation](ACCURACY_REPORT.md). Fixed the prior five credential misses. New recall, benign blocks and warnings still miss targets.
+* Preserved browser permission scope. Recorded concurrent browser testing and kept authenticated applications, live Send and upload enforcement unqualified.
+
 ## 0.5.0-dev · 2026-12-15
 
 * Added an opt-in Windows [File X-Ray viewer](FILE_XRAY.md) with selection, drop, cancellation, masked reports and shared local activity. File inspection is read-only. Upload interception and file sanitization remain future work.

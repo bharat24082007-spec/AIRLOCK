@@ -1,0 +1,27 @@
+Operation Id    6c472c6f44d94db0a9aefc6ed1bd4ff1
+Started    2026-12-14T21:18:14.721+00:00
+Checked    2026-12-14T21:18:18.374+00:00
+Airlock    0.6.0-dev
+Original Sha256    d87d330eb03daa3f5c611200358204e1fcc1a56a499f9ea3ca2fa446f50b762b
+Output Sha256    25b1add68077cad9b73ba4405d7d959cdb598eac3ebb95bb7b292da10b84afb5
+Original Bytes    1379
+Output Bytes    8580
+Original Integrity    verified
+Format    pdf
+Categories    ['pdf', 'flatten']
+Selections    {'boxes': 1, 'omit': 0, 'edits': 0, 'groups': 1, 'targets': 1}
+Checks    ['pdf_objects', 'streams', 'no_text_layer', 'page_geometry', 'independent_render', 'ocr_targets']
+Ocr Confidence    [96]
+Pages    1
+Input Completeness    complete
+Output Completeness    complete
+Remaining Findings    0
+Remaining Structure    1
+Warnings    Flatten ALL pages at 144 dpi. Discard ALL text, metadata, notes, links, forms, attachments, scripts and accessibility. Size and quality may change. Use only unsigned documents you own.
+Limitations    Selected removals only. Human review required. OCR can miss text.
+Engines    {'pikepdf': '10.18.4', 'pdfium': '5.15.2', 'tesseract': 'tesseract 5.5.4', 'airlock': '0.6.0-dev', 'gitleaks': '8.30.1', 'presidio': '2.2.366', 'purify': '0.6.0-dev'}
+Timings    {'transform_ms': 1076.15, 'verify_ms': 2525.84}
+Exported    True
+Result    VERIFIED_FOR_SELECTED_REMOVALS
+Published    2026-12-14T21:18:19.869+00:00
+Disk Reverified    True

@@ -1,0 +1,4 @@
+go version go1.27.5 windows/amd64
+all modules verified
+vet exit 0
+No vulnerabilities found.

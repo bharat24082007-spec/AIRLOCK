@@ -137,7 +137,7 @@ for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('
         ui('-Paste');
         await warning.waitFor();
         console.log('PASS native Paste invoked, new warning visible');
-      } catch { console.log('PENDING verify native context menu manually'); }
+      } catch { console.log('PENDING verify native context menu manually'); process.exitCode=1; }
       assert.equal(await page.locator('textarea').inputValue(),'local test');
     }
     const warning=page.locator('airlock-warning');

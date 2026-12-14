@@ -1,5 +1,22 @@
 # Verification and reproduction
 
+## Phase 6 acceptance
+
+Run the Phase 5 setup, build, browser, protocol, detector, parser, audit and Git commands below against the current tree. Use the same file runtime in PowerShell 7. The installed-channel commands use disposable profiles. Avoid unrelated clipboard work. Run the following additional commands from the repository root.
+
+```powershell
+$py = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe"
+& $py -I -B tests/purify_checks.py
+& $py -I -B tests/isolation.py
+& $py -I -B tests/purify_ui.py
+python -I -B benchmarks/excerpts.py
+python -I -B benchmarks/held6.py
+```
+
+[Baseline](evidence/phase6/baseline.txt) reproduced 38 tests, 14 parser checks, transport, protocol and the latency microbenchmark. [Original 211 files](evidence/phase6/baselineFiles.json) had no missed expectations. Both native menus were pending on the [first baseline](evidence/phase6/baselineInstalled.txt) and passed on the [repeat](evidence/phase6/baselineRetry.txt). The original [guest evidence](LIVE_QUALIFICATION.md) remains historical. Reproduction did not require signing in or sending content.
+
+Current evidence covers [build](evidence/phase6/build.txt), [39 tests](evidence/phase6/unit.txt), [14 parser checks](evidence/phase6/parser.txt), [14 PURIFY checks](evidence/phase6/safety.txt), [isolation](evidence/phase6/isolation.txt), [X-Ray UI](evidence/phase6/xrayUI.txt), [PURIFY UI](evidence/phase6/ui.txt), [adapters](evidence/phase6/adapters.txt), [transport](evidence/phase6/transport.txt), [protocol](evidence/phase6/protocol.txt) and [211-file recheck](evidence/phase6/recheck.json). The UI harness substitutes only affirmative human confirmation and destination dialogs for generated inputs. Native picker and Explorer drop gestures remain manual checks. See the [browser matrix](INTEGRATION_MATRIX.md), [258-file procedure](SANITIZATION_BENCHMARK.md), [accuracy report](ACCURACY_REPORT.md), [security review](SECURITY.md) and [public checkpoint procedure](GITHUB_WORKFLOW.md).
+
 ## Phase 5 acceptance
 
 Use a standard Windows x64 account, PowerShell 7, Python 3.13+ and Node 24. The recorded workstation used CPython 3.15.1, Node 24.22.1, npm 11.19.1, uv 0.13.15, managed Python 3.12.16 and Go 1.27.5. Browser checks write synthetic text to the system clipboard and open disposable profiles. Finish unrelated clipboard work first. Use a fresh shell with no site or screenshot overrides. Start at the repository root.

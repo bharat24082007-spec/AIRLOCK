@@ -1,5 +1,7 @@
 # File inspection architecture
 
+[PURIFY](SANITIZATION_ARCHITECTURE.md) uses inspection reports, snapshot identity and exact source offsets. Parser, preview, build and verification jobs now drop to [Low Integrity](PARSER_ISOLATION.md).
+
 [Viewer](xray/app.py) → [controller](xray/controller.py) → disposable [parser](xray/extract.py) → local [detector worker](xray/worker.py) → integrity recheck → masked report and activity update.
 
 The viewer processes one item at a time off the Tk thread. The controller validates a path, opens read-only, hashes the snapshot and starts a SQLite event before parsing. It sends bytes and a restricted suffix hint through anonymous pipes. The parser receives no selected path. Failures kill or discard that job. The separate reusable detector job invokes the same `Pipeline.scan` with `local://file` and `inspect`. It does not use a browser port, clipboard or user destination. Its lifetime ends on failure or application close.

@@ -23,6 +23,7 @@ import pywintypes
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"engine"))
+from wire import response
 from adapters import environment
 from host import initialize, history, retention, trim
 from model import VERSION, CATEGORIES
@@ -51,7 +52,7 @@ def checkpoint(cancel:threading.Event,deadline:float):
 class Child:
     """A process tree with a kill-on-close Job handle. Attach before writing data."""
     def __init__(self,role:str):
-        if role not in ("parse","detect"):
+        if role not in ("parse","detect","build","verify","preview"):
             raise ValueError
         self.role=role
         self.job=win32job.CreateJobObject(None,"AIRLOCK."+uuid.uuid4().hex)
@@ -60,11 +61,11 @@ class Child:
         base["LimitFlags"]=(win32job.JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE |
             win32job.JOB_OBJECT_LIMIT_ACTIVE_PROCESS | win32job.JOB_OBJECT_LIMIT_JOB_MEMORY |
             win32job.JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION)
-        base["ActiveProcessLimit"]=1 if role=="parse" else 5
-        if role=="parse":
+        base["ActiveProcessLimit"]=1 if role!="detect" else 5
+        if role!="detect":
             base["LimitFlags"] |= win32job.JOB_OBJECT_LIMIT_PROCESS_TIME
             base["PerProcessUserTimeLimit"]=200_000_000
-        info["JobMemoryLimit"]=(640 if role=="parse" else 1536)*MIB
+        info["JobMemoryLimit"]=(640 if role!="detect" else 1536)*MIB
         win32job.SetInformationJobObject(self.job,win32job.JobObjectExtendedLimitInformation,info)
         self.proc=subprocess.Popen([sys._base_executable,"-I","-B","-S",str(HERE/"worker.py"),role],
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
@@ -82,12 +83,15 @@ class Child:
             raise
 
     def exchange(self,data:bytes) -> dict:
+        nonce=os.urandom(16)
+        sha=hashlib.sha256(data).hexdigest()
+        data=nonce+data
         self.proc.stdin.write(struct.pack("<I",len(data))+data)
         self.proc.stdin.flush()
         n,=struct.unpack("<I",self.proc.stdout.read(4))
         if not 0<n<=6*MIB:
             raise Budget
-        return json.loads(self.proc.stdout.read(n))
+        return response(self.proc.stdout.read(n),self.role,nonce,sha)
 
     def run(self,data:bytes,cancel:threading.Event,deadline:float) -> dict:
         with ThreadPoolExecutor(max_workers=1) as pool:
@@ -217,7 +221,7 @@ class Inspector:
         try:
             progress(5,"Reading and hashing")
             source,data=snapshot(path,cancel,deadline)
-            report.update(size=source[0],sha256=source[1])
+            report.update(size=source[0],sha256=source[1],identity=source[2:])
             for suffix in ("","-shm","-wal","-journal"):
                 internal=Path(str(self.db)+suffix)
                 if path.resolve()==internal.resolve() or (internal.exists() and path.samefile(internal)):
@@ -228,37 +232,7 @@ class Inspector:
                 raise Budget
             ext=path.name.lower().rsplit(".",1)[-1]
             ext=ext if re.fullmatch("[a-z0-9]{1,12}",ext) else ""
-            progress(20,"Isolated file analysis")
-            t=time.perf_counter()
-            with contextlib.closing(Child("parse")) as worker:
-                parsed=worker.run(ext.encode()+b"\n"+data,cancel,min(deadline,t+30))
-            del data
-            if parsed["status"] not in STATES:
-                raise ValueError
-            report.update({k:parsed[k] for k in ("format","status","items","issues","times","versions","ocr")})
-            report["times"]["parse"]=round((time.perf_counter()-t)*1000,2)
-            for n in parsed["notes"]:
-                detector=("tesseract" if n["category"]=="possible_obscured_text" else "xray")
-                report["metadata"].append(n | dict(detector=detector,version=report["versions"].get(detector,VERSION),
-                    rule=n["category"],masked="[hidden]",remedy="Review structure and metadata before sharing"))
-            parts=parsed.pop("parts")
-            if parts:
-                progress(65,"Checking extracted content locally")
-                checkpoint(cancel,deadline)
-                t=time.perf_counter()
-                if not self.detector:
-                    self.detector=Child("detect")
-                try:
-                    found=self.detector.run(json.dumps(parts,ensure_ascii=False).encode(),cancel,deadline)
-                except Exception:
-                    self.close()
-                    raise
-                report["times"]["detection"]=round((time.perf_counter()-t)*1000,2)
-                report.update({k:found[k] for k in ("findings","engines","chunks")})
-                report["issues"].extend(found["issues"])
-                if report["issues"] and report["status"]=="complete":
-                    report["status"]="partial"
-            checkpoint(cancel,deadline)
+            self.analyze(data,ext,cancel,deadline,progress,report)
         except Stop:
             report["status"]="cancelled"
         except Budget:
@@ -291,3 +265,38 @@ class Inspector:
                 report["activity"]="unavailable"
         progress(100,report["status"])
         return report
+
+    def analyze(self,data:bytes,ext:str,cancel,deadline,progress,report:dict):
+        progress(20,"Isolated file analysis")
+        t=time.perf_counter()
+        with contextlib.closing(Child("parse")) as worker:
+            parsed=worker.run(ext.encode()+b"\n"+data,cancel,min(deadline,t+30))
+        if parsed["items"][0]["size"] != len(data):
+            raise ValueError
+        del data
+        if parsed["status"] not in STATES:
+            raise ValueError
+        report.update({k:parsed[k] for k in ("format","status","items","issues","times","versions","ocr")})
+        report["times"]["parse"]=round((time.perf_counter()-t)*1000,2)
+        for n in parsed["notes"]:
+            detector=("tesseract" if n["category"]=="possible_obscured_text" else "xray")
+            report["metadata"].append(n | dict(detector=detector,version=report["versions"].get(detector,VERSION),
+                rule=n["category"],masked="[hidden]",remedy="Review structure and metadata before sharing"))
+        parts=parsed.pop("parts")
+        if parts:
+            progress(65,"Checking extracted content locally")
+            checkpoint(cancel,deadline)
+            t=time.perf_counter()
+            if not self.detector:
+                self.detector=Child("detect")
+            try:
+                found=self.detector.run(json.dumps(parts,ensure_ascii=False).encode(),cancel,deadline)
+            except Exception:
+                self.close()
+                raise
+            report["times"]["detection"]=round((time.perf_counter()-t)*1000,2)
+            report.update({k:found[k] for k in ("findings","engines","chunks")})
+            report["issues"].extend(found["issues"])
+            if report["issues"] and report["status"]=="complete":
+                report["status"]="partial"
+        checkpoint(cancel,deadline)

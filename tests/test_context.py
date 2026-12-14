@@ -38,6 +38,19 @@ class ContextTests(unittest.TestCase):
                      "api_key = " + "af6c"*16, "curl --password 'demo%13'"]:
             self.assertEqual(get_service().scan(text,SITE,SITE).action,"BLOCK",text)
 
+    def test_phase5_missed_drafts(self):
+        for body in ("My password for the new workspace is DemoUnused28",
+                     "export APP_PASSWORD='DemoUnused28'", "Our access phrase reads DemoUnused28",
+                     "<password>DemoUnused28</password>", "[lab]\ntoken=DemoUnused28"):
+            result=get_service().scan(body,SITE,SITE)
+            self.assertEqual(result.action,"BLOCK")
+            self.assertEqual(result.verification,"verified")
+            self.assertNotIn("DemoUnused28",result.replacement)
+        for body in ("const pin = form.querySelector('input');",
+                     "session_id=056446da-68dd-4134-aeef-6d3cf424a56c",
+                     "Ticket reference 8173352817", "Batch number 9420100782"):
+            self.assertIn(get_service().scan(body,SITE,SITE).action,("ALLOW","WARN"))
+
     def test_phase4_missed_drafts(self):
         for text in ("Reply:\nUse OnlyInAFable!28 for your password.",
                      "The password for this lab is N0Site-Bear!37",

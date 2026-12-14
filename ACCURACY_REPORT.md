@@ -1,5 +1,28 @@
 # Accuracy report · 15 December 2026
 
+## Phase 6 · Case and span evaluation
+
+[Detector files](evidence/phase6/freeze.txt) were frozen before constructing the [new evaluation](benchmarks/held6.py). The 400 synthetic drafts use 80 templates with five variations each. Half are benign. The 200 credential cases contain 250 labeled spans. This is a new internally authored test, without outside adjudication. Repeated templates reduce independence. No detector adjustments were made against the results.
+
+| Metric | [Observed](evidence/phase6/held6.json) | Target |
+| --- | ---: | ---: |
+| Credential case precision | 175/180 · 97.22% | ≥95% |
+| Credential case recall | 175/200 · 87.50% | ≥95% |
+| Benign block rate | 15/200 · 7.50% | <2% |
+| Benign warning rate | 20/200 · 10.00% | <5% |
+| Covered gold spans | 214/250 · 85.60% | Reported separately |
+| Predicted spans covering a full value | 214/219 · 97.72% | Reported separately |
+| Exact boundaries | 209/250 · 83.60% | Reported separately |
+| Every value covered | 164/200 · 82.00% | Reported separately |
+
+A credential case hit requires any correlated credential finding. Span coverage requires one such finding to contain the entire labeled range. Extra characters count against exact matching. **Eleven of 50 multi-value drafts had an uncovered or partially covered value**, although all 50 were flagged. Misses include alternate password wording, prefixed PWD, tokens later in configuration sections, fallback factors, a Unicode bearer example and French and Spanish phrasing. Benign blocks include UUID examples, job IDs and help text containing group digits. Warnings include ticket, batch, order and tracking numbers. Release remains blocked.
+
+### Previous challenge and development data
+
+Replayed the unchanged Phase 5 challenge before the edit with identical results. [New regressions](tests/test_context.py) cover longer qualifying phrases, environment prefixes, access phrases, XML, section tokens, DOM selectors, UUIDs and numeric references. The [rerun](evidence/phase6/excerpts.json) detected 40/40 credentials with 40/41 precision, no benign blocks and three warnings. This is regression data. [Development](evidence/phase6/dev.json) and [historical split](evidence/phase6/held.json) retained 96.39% credential precision and 100% recall, with 45 and 27 overall false positives. These scores do not replace the fresh results.
+
+Run `python -I -B benchmarks/held6.py` after setup. The program emits IDs and summary counts without raw values. The Phase 0 and historical scorers and fixtures remain unchanged.
+
 ## Phase 5 · Fresh draft evaluation
 
 **Release remains blocked.** The [new 102-case set](benchmarks/excerpts.py) contains 40 credential-bearing drafts, two email-only drafts and 60 benign drafts. The same case-level scorer ran against the previous checkpoint and this [frozen engine](evidence/phase5/freeze.txt). Examples are distinct from prior draft sets. This is an internally authored synthetic evaluation, without external validation. No rules changed after scoring.

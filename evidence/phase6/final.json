@@ -1,0 +1,174 @@
+{
+  "cases": 258,
+  "elapsed_seconds": 772.14,
+  "groups": {
+    "cancel": {
+      "CANCELLED": 4,
+      "cases": 4,
+      "unchanged": 4
+    },
+    "docx": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 10,
+      "cases": 10,
+      "exports": 10,
+      "unchanged": 10
+    },
+    "image": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 24,
+      "cases": 24,
+      "exports": 24,
+      "unchanged": 24
+    },
+    "metadata": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 16,
+      "cases": 16,
+      "exports": 16,
+      "unchanged": 16
+    },
+    "pdf": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 36,
+      "cases": 36,
+      "exports": 36,
+      "unchanged": 36
+    },
+    "pptx": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 10,
+      "cases": 10,
+      "exports": 10,
+      "unchanged": 10
+    },
+    "refuse": {
+      "UNSUPPORTED": 12,
+      "cases": 12,
+      "unchanged": 12
+    },
+    "text": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 100,
+      "cases": 100,
+      "exports": 100,
+      "unchanged": 100
+    },
+    "xlsx": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 10,
+      "cases": 10,
+      "exports": 10,
+      "unchanged": 10
+    },
+    "zip": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 36,
+      "cases": 36,
+      "exports": 36,
+      "unchanged": 36
+    }
+  },
+  "latency_ms": {
+    "cancel_ms": {
+      "50": 12.29,
+      "95": 40.51,
+      "99": 40.51,
+      "n": 4
+    },
+    "docx_transform_ms": {
+      "50": 339.13,
+      "95": 875.03,
+      "99": 875.03,
+      "n": 10
+    },
+    "docx_verify_ms": {
+      "50": 702.18,
+      "95": 1328.38,
+      "99": 1328.38,
+      "n": 10
+    },
+    "image_transform_ms": {
+      "50": 1291.87,
+      "95": 1575.14,
+      "99": 2145.54,
+      "n": 24
+    },
+    "image_verify_ms": {
+      "50": 2274.14,
+      "95": 2638.63,
+      "99": 2811.58,
+      "n": 24
+    },
+    "metadata_transform_ms": {
+      "50": 1220.63,
+      "95": 1606.52,
+      "99": 1606.52,
+      "n": 16
+    },
+    "metadata_verify_ms": {
+      "50": 2130.5,
+      "95": 2572.45,
+      "99": 2572.45,
+      "n": 16
+    },
+    "pdf_transform_ms": {
+      "50": 905.58,
+      "95": 1265.64,
+      "99": 1290.77,
+      "n": 36
+    },
+    "pdf_verify_ms": {
+      "50": 2515.42,
+      "95": 2933.48,
+      "99": 2948.67,
+      "n": 36
+    },
+    "pptx_transform_ms": {
+      "50": 247.06,
+      "95": 431.55,
+      "99": 431.55,
+      "n": 10
+    },
+    "pptx_verify_ms": {
+      "50": 1099.59,
+      "95": 1823.79,
+      "99": 1823.79,
+      "n": 10
+    },
+    "text_transform_ms": {
+      "50": 287.26,
+      "95": 460.74,
+      "99": 500.4,
+      "n": 100
+    },
+    "text_verify_ms": {
+      "50": 555.17,
+      "95": 890.63,
+      "99": 1041.34,
+      "n": 100
+    },
+    "xlsx_transform_ms": {
+      "50": 208.02,
+      "95": 345.63,
+      "99": 345.63,
+      "n": 10
+    },
+    "xlsx_verify_ms": {
+      "50": 494.66,
+      "95": 785.93,
+      "99": 785.93,
+      "n": 10
+    },
+    "zip_transform_ms": {
+      "50": 426.81,
+      "95": 538.85,
+      "99": 723.71,
+      "n": 36
+    },
+    "zip_verify_ms": {
+      "50": 802.3,
+      "95": 920.52,
+      "99": 999.41,
+      "n": 36
+    }
+  },
+  "sampled": {
+    "cpu_seconds": 573.672,
+    "peak_rss_mib": 389.24,
+    "wall_seconds": 772.844
+  },
+  "unexpected": {}
+}

@@ -43,6 +43,13 @@ playwright-report/
 *.jpeg
 *.png
 !evidence/phase5/xray.png
+!evidence/phase6/purify.png
+*.receipt.json
+*.receipt.txt
+Purified.*
+Verification.json
+Verification.txt
+.airlock-*.tmp
 *.har
 *.trace
 *.heic

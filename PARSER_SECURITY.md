@@ -1,5 +1,7 @@
 # Parser security review · Windows x64
 
+The following describes the Phase 5 baseline. See the [Phase 6 isolation tests](PARSER_ISOLATION.md) for the added integrity-level restriction, worker validation and remaining access.
+
 ## Process boundary
 
 The [controller](xray/controller.py) accepts regular fixed-drive inputs, rejects reparse components, UNC and alternate stream paths and checks for the active ledger and sidecars. The primary process holds the selected path. A fresh Python worker receives an in-memory snapshot through anonymous pipes after successful assignment to a [Windows Job Object](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects). Its role, executable and script are fixed. No shell, editor, file association, user filename or archive name enters a command. Workers use isolated Python flags, explicit import locations and a restricted environment. Standard error is discarded to avoid diagnostic content. The controller limits replies to 6 MiB. The worker limits request frames to 17 MiB. No extraction directory or plaintext report file is created.

@@ -1,6 +1,6 @@
 # Public checkpoint workflow
 
-Every completed phase must be committed, annotated, pushed and independently verified. Use the existing [public AIRLOCK repository](https://github.com/bharat24082007-spec/AIRLOCK) only. Commands below illustrate Phase 5 from the repository root in PowerShell. Stop at unexpected ownership, visibility, history, authentication or scanner results. Treat credential and diagnostic outputs as private.
+Every completed phase must be committed, annotated, pushed and independently verified. Use the existing [public AIRLOCK repository](https://github.com/bharat24082007-spec/AIRLOCK) only. Commands below illustrate Phase 6 from the repository root in PowerShell. Stop at unexpected ownership, visibility, history, authentication or scanner results. Treat credential and diagnostic outputs as private.
 
 ## Preflight
 
@@ -37,24 +37,23 @@ $leaks = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\gitleaks-cli.exe"
 & $leaks git --log-opts=main --redact=100 --no-banner .
 ```
 
-Inspect findings by rule, path and provenance. Record nonfunctional fixtures and public keys without copying secret values. Stop publication on sensitive history, unresolved findings or security-critical failures. Do not suppress rules, override push protection, rewrite commits or force-push. The Phase 5 [scanner record](evidence/phase5/gitleaks.txt) covers the candidate. Repeat history scanning after commit.
+Inspect findings by rule, path and provenance. Record nonfunctional fixtures and public keys without copying secret values. Stop publication on sensitive history, unresolved findings or security-critical failures. Do not suppress rules, override push protection, rewrite commits or force-push. The Phase 6 [scanner record](evidence/phase6/gitleaks.txt) covers the candidate. Repeat history scanning after commit.
 
 ## Checkpoint and verification
 
 Use a privacy-reviewed author identity. Re-fetch before publication. On later phases confirm fast-forward ancestry and existing tag identity first. The initial empty destination also needs the five verified historical annotated tags. Publish only the reviewed refs.
 
 ```powershell
-$tag = "airlock-phase-5"
-git commit -m "airlock-phase-5"
-git tag -a $tag -m "AIRLOCK 0.5.0-dev file inspection checkpoint"
-git diff --check airlock-phase-4 $tag
+$tag = "airlock-phase-6"
+git commit -m "airlock-phase-6"
+git tag -a $tag -m "AIRLOCK 0.6.0-dev verified local copies"
+git diff --check airlock-phase-5 $tag
 & $leaks git --log-opts=main --redact=100 --no-banner .
 git fetch --no-tags origin
 git ls-remote origin
-# Only after reviewing the results above, for the initial empty destination
-$refs = @("refs/heads/main:refs/heads/main")
-foreach ($n in 0..5) { $refs += "refs/tags/airlock-phase-$n" }
-git push --atomic -u origin @refs
+git merge-base --is-ancestor origin/main main
+# Stop if ancestry failed, prior tags changed or unexpected refs appeared.
+git push --atomic -u origin refs/heads/main:refs/heads/main "refs/tags/$tag"
 git ls-remote origin refs/heads/main "refs/tags/airlock-phase-*"
 git rev-parse main $tag "$tag^{}"
 gh api repos/bharat24082007-spec/AIRLOCK/commits/main --jq .sha

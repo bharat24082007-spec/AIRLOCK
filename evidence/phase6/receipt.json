@@ -1,0 +1,58 @@
+{
+  "operation_id": "6c472c6f44d94db0a9aefc6ed1bd4ff1",
+  "started": "2026-12-14T21:18:14.721+00:00",
+  "checked": "2026-12-14T21:18:18.374+00:00",
+  "airlock": "0.6.0-dev",
+  "original_sha256": "d87d330eb03daa3f5c611200358204e1fcc1a56a499f9ea3ca2fa446f50b762b",
+  "output_sha256": "25b1add68077cad9b73ba4405d7d959cdb598eac3ebb95bb7b292da10b84afb5",
+  "original_bytes": 1379,
+  "output_bytes": 8580,
+  "original_integrity": "verified",
+  "format": "pdf",
+  "categories": [
+    "pdf",
+    "flatten"
+  ],
+  "selections": {
+    "boxes": 1,
+    "omit": 0,
+    "edits": 0,
+    "groups": 1,
+    "targets": 1
+  },
+  "checks": [
+    "pdf_objects",
+    "streams",
+    "no_text_layer",
+    "page_geometry",
+    "independent_render",
+    "ocr_targets"
+  ],
+  "ocr_confidence": [
+    96
+  ],
+  "pages": 1,
+  "input_completeness": "complete",
+  "output_completeness": "complete",
+  "remaining_findings": 0,
+  "remaining_structure": 1,
+  "warnings": "Flatten ALL pages at 144 dpi. Discard ALL text, metadata, notes, links, forms, attachments, scripts and accessibility. Size and quality may change. Use only unsigned documents you own.",
+  "limitations": "Selected removals only. Human review required. OCR can miss text.",
+  "engines": {
+    "pikepdf": "10.18.4",
+    "pdfium": "5.15.2",
+    "tesseract": "tesseract 5.5.4",
+    "airlock": "0.6.0-dev",
+    "gitleaks": "8.30.1",
+    "presidio": "2.2.366",
+    "purify": "0.6.0-dev"
+  },
+  "timings": {
+    "transform_ms": 1076.15,
+    "verify_ms": 2525.84
+  },
+  "exported": true,
+  "result": "VERIFIED_FOR_SELECTED_REMOVALS",
+  "published": "2026-12-14T21:18:19.869+00:00",
+  "disk_reverified": true
+}

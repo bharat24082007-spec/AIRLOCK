@@ -32,6 +32,7 @@ class Viewer:
         self.messages=Queue(maxsize=256)
         self.reports={}
         self.active=False
+        self.workspace=None
         self.closing=False
         root.title("AIRLOCK   /   File X-Ray")
         root.geometry("1130x765")
@@ -60,6 +61,8 @@ class Viewer:
         bar.pack(fill="x")
         self.choose=ttk.Button(bar,text="Choose files…",style="Start.TButton",command=self.pick)
         self.choose.pack(side="left")
+        self.purify=ttk.Button(bar,text="PURIFY selected…",command=self.clean,state="disabled")
+        self.purify.pack(side="left",padx=(8,0))
         self.cancel=ttk.Button(bar,text="Cancel scan",command=self.stop.set,state="disabled")
         self.cancel.pack(side="left",padx=8)
         ttk.Button(bar,text="Local activity",command=self.activity).pack(side="right")
@@ -104,7 +107,7 @@ class Viewer:
             area.tag_configure("small",foreground=DIM,spacing3=8)
             scroll.configure(command=area.yview)
             self.panes[name]=area
-        ttk.Label(body,text="Inspection only. No automatic file changes or upload interception. A complete scan can still miss sensitive data.",
+        ttk.Label(body,text="PURIFY creates separate copies after approval. Uploads are unchecked. A complete scan can still miss sensitive data.",
                   foreground=DIM).pack(anchor="w",pady=(10,0))
         self.show()
         root.after(60,self.poll)
@@ -114,6 +117,7 @@ class Viewer:
             return
         self.list.delete(*self.list.get_children())
         self.reports.clear()
+        self.paths=[]
         self.progress["value"]=0
         self.status.configure(text="No files selected.")
         self.show()
@@ -122,7 +126,7 @@ class Viewer:
         self.start(filedialog.askopenfilenames(parent=self.root,title="Inspect local files"))
 
     def start(self,paths):
-        if not paths or self.active:
+        if not paths or self.active or (self.workspace and self.workspace.win.winfo_exists()):
             return
         if len(paths)>20:
             messagebox.showwarning("Limit","Choose at most 20 files.")
@@ -134,6 +138,7 @@ class Viewer:
         self.clear.configure(state="disabled")
         self.cancel.configure(state="normal")
         batch=[Path(p) for p in paths]
+        self.paths=batch
         for i,path in enumerate(batch):
             self.list.insert("","end",iid=str(i),text=path.name,values=["Queued"])
         self.list.selection_set("0")
@@ -185,9 +190,22 @@ class Viewer:
         except Empty:
             self.root.after(60,self.poll)
 
+    def clean(self):
+        chosen=self.list.selection()
+        if not chosen or self.active or chosen[0] not in self.reports:
+            return
+        from purify_ui import Workspace
+        try:
+            self.workspace=Workspace(self.root,self.inspector,self.paths[int(chosen[0])],self.reports[chosen[0]])
+        except Exception as error:
+            from clean_types import Refuse
+            reason=words(error) if isinstance(error,Refuse) else "Could not start a private operation"
+            messagebox.showwarning("Inspection only",reason,parent=self.root)
+
     def show(self,event=None):
         selection=self.list.selection()
         r=self.reports.get(selection[0]) if selection else None
+        self.purify.configure(state="normal" if r and not self.active else "disabled")
         self.title.configure(text="Inspection report" if not r else
             f"{r['format'].upper()}   ·   {words(r['risk']).capitalize()}   ·   {words(r['status'])}")
         self.summary.configure(text="Results appear here when a file has been inspected." if not r else
@@ -260,6 +278,10 @@ class Viewer:
         refresh()
 
     def close(self):
+        if self.workspace and self.workspace.win.winfo_exists():
+            self.workspace.close()
+            if self.workspace.win.winfo_exists():
+                return
         if self.active:
             self.closing=True
             self.stop.set()

@@ -1,5 +1,11 @@
 # Integration matrix · 15 December 2026
 
+## Phase 6
+
+[Ordinary browser](evidence/phase6/browser.txt) and [concurrent qualification](evidence/phase6/concurrent.txt) passed. The [controlled submission shield](evidence/phase6/shield.txt) recorded 240 distinct events and four authorized submission requests. Typed text reached autosave before submission review. [Installed Chrome and Edge](evidence/phase6/installed.txt) each recorded 29 events with native Paste. The [first Chrome dialog miss](evidence/phase6/installed-first.txt) is preserved. A bounded retry checks only the disposable profile's own controls.
+
+Guest ChatGPT clipboard behavior retains the earlier [live evidence](LIVE_QUALIFICATION.md). No new live editor or signed-in session was tested. Authenticated ChatGPT, Gemini, Claude, Gmail, live Send checks and browser upload interception remain unqualified. PURIFY exports local files only.
+
 ## Phase 5
 
 [Chrome for Testing 160](evidence/phase5/browser.txt) passed trusted paste and failure paths. The [controlled shield](evidence/phase5/shield.txt) recorded 240 unique events, 4 approved POSTs and 49 autosaves. In [installed Chrome 158 and Edge 159](evidence/phase5/installed.txt), each completed 29 events with native Paste and 4 approved submission POSTs. Chrome's [first launch](evidence/phase5/installed-first.txt) missed the folder dialog. A [second run](evidence/phase5/installed-second.txt) missed its native menu. The final fresh-profile run exercised both. Autosave observed typed text before submission review.

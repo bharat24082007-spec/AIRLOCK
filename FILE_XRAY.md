@@ -1,4 +1,6 @@
-# File X-Ray · 0.5.0-dev
+# File X-Ray · 0.6.0-dev
+
+Select an inspected row and choose **PURIFY selected** for the separate [approval and verified export workflow](PURIFY.md). X-Ray itself remains read-only. Reopen a source if identity or integrity has changed.
 
 Follow [setup](README.md#start-file-x-ray). Relaunch with `.\scripts\xray.ps1` or `python -I -B scripts/airlock.py xray`. No browser registration or Office installation is needed to inspect files. Setup uses a separate per-user runtime. If imports or the English model check fail, stop and verify the locks and local installation. Never disable hash verification.
 

@@ -66,7 +66,7 @@ def build(cfg):
              r'''[^\s,;'"}]+|["'][^\r\n]*)''')
     rules += [
         rule("password", "password-assignment",
-             r"""(?i)(?<!\w)['"]?(?:password|passwd|pwd|db_password|passphrase)['"]?""" + value,
+             r"""(?i)(?<!\w)['"]?(?:password|passwd|pwd|[a-z][a-z0-9_]{0,40}_password|passphrase)['"]?""" + value,
              .97, "contextual", "assignment", literal),
         rule("configuration", "secret-setting",
              r"""(?i)(?<!\w)['"]?(?:client_secret|api[_-]?key|secret_key|auth_token|access_token)['"]?""" + value,

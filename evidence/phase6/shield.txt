@@ -1,0 +1,31 @@
+Registered org.airlock.paste.test_813e49527a1ae46a for http://127.0.0.1:52973 on chrome
+chrome 160.0.8195.19 2026-12-14T21:15:13.893Z
+Chrome for Testing controlled fixture
+PASS form discovery {"origin":"http://127.0.0.1:52973","paused":false,"version":"0.6.0-dev","app":"Controlled fixture","initialized":true,"editor":true,"count":1,"submit":true,"reason":"Experimental · Send click and plain Enter","initMs":0.4000000059604645,"limit":"Loopback only"}
+PASS blocked paste absent from field, capture listener and autosave. Unicode selection replacement passed.
+EXPOSURE typed draft reached autosave BEFORE shield. Enter did not reach the submit handler.
+PASS double-click deduplicated, redaction stayed local until explicit retry, approved click and Enter each submitted once
+PASS modified draft rescanned, direct requestSubmit held
+PASS five stale checks, Send removal, editor mismatch and reload recovery
+Registered org.airlock.paste.test_813e49527a1ae46a for http://127.0.0.1:52973 on chrome
+PASS scanner absent held, fresh approved retry including 520 ms confirmation delay 5043 ms
+PASS WARN-only override after review and explicit matching gesture
+PASS oversized submission held and recorded as unsupported
+Assistant Application Controlled fixture Adapter Initialized Editor Discovered Scanner + detectors Checks passed Paste Available · plain text Submission Experimental · click / Enter Recorded tests Local fixture only Experimental · Send click and plain Enter · Loopback only
+PASS linked-tab assistant matched exact sample and UUID, export excludes sample and leaves visual check pending
+Submit allow 34 100 ms P50/P95/P99 gesture to notice [ 49, 68, 70 ] native [ 7.6821, 13.8621, 17.0345 ]
+Submit block 29 100 ms P50/P95/P99 gesture to notice [ 43, 113, 130 ] native [ 11.6486, 26.3732, 30.0221 ]
+Submit allow 15600 20 ms P50/P95/P99 gesture to notice [ 321, 341, 344 ] native [ 209.6403, 261.7535, 304.2771 ]
+PASS worker stopped during authorization, no release on next gesture, new worker scanned again
+PASS 240 unique new events, 4 approved POSTs, 49 autosaves, no blocked paste marker at any receiver, no blocked draft in submission POSTs, no checked values in SQLite
+Total events: 240
+decision enforcement health warned count
+allow cancelled ok 0 121
+allow inserted ok 0 3
+allow intercepted ok 0 1
+allow released ok 0 3
+allow stale ok 0 6
+block cancelled ok 1 103
+block sanitized ok 1 1
+error blocked unsupported 1 1
+warn allowed_once ok 1 1

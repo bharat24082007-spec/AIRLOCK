@@ -1,5 +1,11 @@
 # Third-party inventory
 
+## Phase 6
+
+No new runtime or npm dependency was added. The existing [nine-package lock](files.lock) supplies pikepdf, pypdfium2, Pillow, tesserocr, lxml, defusedxml, Tk drag and drop and Windows APIs. Low Integrity and handle-based publication also use standard-library ctypes. The input and output readers do not include PyMuPDF. Its AGPL or commercial licensing remains under review.
+
+Lab-only checks used the existing [evaluation pins](benchmarks/file-requirements.txt) including reportlab 5.1.3, piexif 1.1.3, openpyxl 3.1.5, python-docx 1.2.0, python-pptx 1.0.2, XlsxWriter 3.3.6 and psutil 7.2.2. ExifTool 13.64 and [Poppler](https://poppler.freedesktop.org/) pdftoppm 26.11.0 are separately installed command-line tools. Poppler is GPL software. Neither these tools nor their runtime files, fonts, generated corpora or model data are distributed through this repository. Review their actual licenses and notices before any installer bundling.
+
 ## Phase 5 · Windows file environment
 
 [Hash lock](files.lock) pins nine Windows-compatible packages for managed CPython 3.12.16. [Setup](scripts/setup-xray.ps1) obtains wheels and the model separately. This source tree does not redistribute those binaries. Preserve the exact license texts and attribution for the shipped build, including transitive native libraries, before packaging.

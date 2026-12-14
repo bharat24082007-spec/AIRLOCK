@@ -1,5 +1,9 @@
 # Privacy and removal
 
+## Phase 6 local copies
+
+PURIFY renders selected originals and candidates in memory. Visual previews reveal actual file pixels. Revealed text excerpts can contain private values. Keep screens and recordings private. The optional target is held in local memory. It is excluded from [receipts](VERIFICATION_RECEIPTS.md) and activity. Operation events contain stage labels, opaque IDs, timing and state. The same retention and clear controls apply. A separate output is created at the user-selected destination only after approval. The local receipt contains linkable hashes. No automatic uploading or sharing is performed. See [staging risks](PARSER_ISOLATION.md).
+
 ## Phase 5 file inspection
 
 Only the chosen paths are processed. Names appear in the viewer. Snapshots, extracted content, GPS fields and OCR transcripts may be in memory. Workers use pipes. AIRLOCK creates no extracted member files or automatic report exports. **Clear view** is not secure memory erasure. Windows recent items, clipboard history, syncing, paging, dumps and endpoint software can retain separate data.

@@ -1,5 +1,6 @@
 """Fixed length-prefixed private pipes. Started only by the Windows job controller."""
 import json
+import hashlib
 import os
 import site
 from pathlib import Path
@@ -13,6 +14,7 @@ sys.path[:0]=[str(HERE),str(HERE.parent/"engine")]
 
 
 def read() -> bytes:
+    global identity
     header=sys.stdin.buffer.read(4)
     if not header:
         raise EOFError
@@ -22,11 +24,12 @@ def read() -> bytes:
     data=sys.stdin.buffer.read(n)
     if len(data)!=n:
         raise EOFError
-    return data
+    identity=dict(role=sys.argv[1],id=data[:16].hex(),sha=hashlib.sha256(data[16:]).hexdigest())
+    return data[16:]
 
 
 def send(value):
-    encoded=json.dumps(value,ensure_ascii=False,allow_nan=False).encode("utf8")
+    encoded=json.dumps(identity | {'result':value},ensure_ascii=False,allow_nan=False).encode("utf8")
     sys.stdout.buffer.write(struct.pack("<I",len(encoded))+encoded)
     sys.stdout.buffer.flush()
 
@@ -71,8 +74,21 @@ def detect(service,parts:list) -> dict:
                         continue
                     seen.add(key)
                     line=text.count("\n",0,offset+hit.start)+1
+                    a,b=offset+hit.start,offset+hit.end
+                    if hit.rule in {"password-assignment","secret-setting"} and a==0:
+                        import re
+                        prefix=re.match(r"""[\w'".-]+\s*[:=]\s*""",text[:b])
+                        if prefix and prefix.end()<b:
+                            a=prefix.end()
+                    if hit.rule=="direct-disclosure":
+                        for delimiter in ('"', "'", "<"):
+                            cut=text.find(delimiter,a,b)
+                            if cut>a and ((delimiter=="<" and where.get("field")=="xml-source") or
+                                          (delimiter!="<" and text[:a].count(delimiter)%2 and
+                                           text[cut+1:b].strip() in ("","}",",","]",";"))):
+                                b=cut
                     findings.append(dict(category=hit.category,detector=hit.detector,version=hit.version,
-                        rule=hit.rule,location=where | {"line":line},confidence=f.export()["basis"],
+                        rule=hit.rule,start=a,end=b,location=where | {"line":line},confidence=f.export()["basis"],
                         sensitivity=hit.severity,masked="[hidden]",remedy="Review and remove before sharing",
                         duration_ms=round((time.perf_counter()-started)*1000,2)))
                     if len(findings)>=500:
@@ -84,6 +100,9 @@ def detect(service,parts:list) -> dict:
 
 
 def main():
+    if sys.argv[1] != 'detect':
+        from isolation import lower_integrity
+        lower_integrity()
     if sys.argv[1:]==["parse"]:
         data=read()
         from extract import Extraction
@@ -91,6 +110,9 @@ def main():
         state=Extraction()
         state.inspect(body,ext.decode("ascii"))
         send(state.result())
+    elif sys.argv[1] in ("build","verify","preview"):
+        from clean_worker import run
+        send(run(sys.argv[1],read()))
     elif sys.argv[1:]==["detect"]:
         from pipeline import Pipeline
         scanner=Pipeline()

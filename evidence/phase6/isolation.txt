@@ -1,0 +1,1 @@
+Low integrity test worker in production job {'read': 'allowed', 'write': 'denied', 'child': 'denied', 'loopback': 'allowed'}

@@ -15,6 +15,9 @@ Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 $ae=[Windows.Automation.AutomationElement]
 $desc=[Windows.Automation.TreeScope]::Descendants
 $match=New-Object Windows.Automation.PropertyCondition($ae::ProcessIdProperty,[int]$owned[0].ProcessId)
+# The disposable browser can finish presenting its picker after the first UIA query.
+$until=[DateTime]::UtcNow.AddSeconds(4)
+do {
 $windows=$ae::RootElement.FindAll([Windows.Automation.TreeScope]::Children,$match)
 foreach($win in $windows) {
   if ($Paste) {
@@ -78,5 +81,7 @@ public static class TestFolderPicker {
 
   }
 }
+Start-Sleep -Milliseconds 220
+} while ([DateTime]::UtcNow -lt $until)
 Write-Output 'No matching dialog or menu'
 exit 1

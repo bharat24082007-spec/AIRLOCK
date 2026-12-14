@@ -1,5 +1,29 @@
 # Performance · 15 December 2026
 
+## Phase 6 · Windows 11 x64
+
+The [258-file run](evidence/phase6/final.json) measured the real worker exchange for transformation. Verification includes a separate worker and output reinspection with detection. The timing columns exclude manual review, subsequent disk staging and the additional export-time verification. Nearest-rank tails for small samples often equal the maximum.
+
+| Workload | n | Transform P50 / P95 / P99 ms | Verify P50 / P95 / P99 ms |
+| --- | ---: | ---: | ---: |
+| Text | 100 | 287 / 461 / 500 | 555 / 891 / 1041 |
+| Metadata cleanup | 16 | 1221 / 1607 / 1607 | 2131 / 2572 / 2572 |
+| Pixel replacement | 24 | 1292 / 1575 / 2146 | 2274 / 2639 / 2812 |
+| PDF | 36 | 906 / 1266 / 1291 | 2515 / 2933 / 2949 |
+| DOCX | 10 | 339 / 875 / 875 | 702 / 1328 / 1328 |
+| XLSX | 10 | 208 / 346 / 346 | 495 / 786 / 786 |
+| PPTX | 10 | 247 / 432 / 432 | 1100 / 1824 / 1824 |
+| ZIP | 36 | 427 / 539 / 724 | 802 / 921 / 999 |
+
+Tree sampling every 80 ms recorded 389.24 MiB peak summed RSS and 573.672 CPU seconds over 772.844 seconds, about 74.2% of one logical processor on average. Shared pages can be double-counted and brief peaks can be missed. The 4 pre-cancelled requests returned at median 12.29 ms. [In-flight cancellation](evidence/phase6/safety.txt) took 45.77 ms. The next healthy transformation including fresh inspection took 1,093.45 ms after forced worker loss. These are single recovery trials. [Parser recheck](evidence/phase6/parser.txt) measured 41.1 and 232.1 ms respectively for parser-only tests.
+
+### Browser concurrency
+
+* [Extended concurrent run](evidence/phase6/concurrent.txt) spanned 17 to 121 completed exports in the first workload. For 160 trials per path, allow P50/P95/P99 was 22/28/37 ms and visible block 40/47/99 ms. The receiver saw 214 POSTs and zero blocked canaries. There were 376 unique events.
+* [Repeat concurrent run](evidence/phase6/warm.txt) spanned 191 to 211 completed exports, overlapping Office and ZIP operations. For 100 trials per path, allow was 26/47/54 ms and block 42/55/110 ms. The receiver saw 109 POSTs and zero blocked canaries with 218 unique events.
+
+Both passed the warm P99 objectives of less than 150 ms allow and 200 ms block. These measurements include the extension and host. The jobs used separate fixture databases and shared machine resources. They do not stress simultaneous writes to the same ledger. Cold starts and low-memory scenarios can be slower.
+
 ## Phase 5 · Windows 11 x64 build 26300
 
 [Final file run](evidence/phase5/final.json) measures wall time from inspection start through integrity recheck, excluding final history commit and UI updates. It includes first detector startup. Stage rows are cumulative time within each participating file, including embedded images. Nearest-rank P99 is the maximum for each small group.

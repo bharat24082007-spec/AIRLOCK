@@ -11,7 +11,8 @@ peak=0
 cpu={}
 network={"samples":0,"errors":0,"nonempty":0}
 next_check=0
-with tempfile.TemporaryFile() as out, subprocess.Popen([sys.argv[1],"-I","-B","benchmarks/files.py",sys.argv[2]],stdout=out) as proc:
+script = ["benchmarks/purify_run.py",sys.argv[2],sys.argv[3]] if "--purify" in sys.argv else ["benchmarks/files.py",sys.argv[2]]
+with tempfile.TemporaryFile() as out, subprocess.Popen([sys.argv[1],"-I","-B",*script],stdout=out) as proc:
     parent=psutil.Process(proc.pid)
     while proc.poll() is None:
         rss=0

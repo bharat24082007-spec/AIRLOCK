@@ -1,5 +1,7 @@
 # Secure Composer feasibility · design only
 
+Phase 6 retained the controlled autosave observation. PURIFY demonstrates local comparison, explicit approval and per-operation binding. A composer would still require a separate, destination-bound, one-use browser protocol. File approval and receipt hashes must never authorize browser submission. No implementation or live data transfer was added.
+
 The controlled [submission test](evidence/phase5/shield.txt) observed a typed value at an autosave endpoint before submission review. Once text enters the website, Send interception cannot retract earlier reads. A separate local editor can postpone the first disclosure.
 
 ## Proposed boundary
