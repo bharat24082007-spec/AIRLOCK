@@ -34,6 +34,35 @@ def distinct(pairs):
     return values
 
 
+def invalid_number(_):
+    raise ValueError("non-finite number")
+
+
+class Connection:
+    """Bound per-port replay memory and bursts. A rejected port must reconnect."""
+    def __init__(self):
+        self.recent = {}
+        self.tokens = 96.0
+        self.last = time.monotonic()
+
+    def accept(self, packet):
+        now = time.monotonic()
+        self.tokens = min(96.0, self.tokens + (now-self.last)*64)
+        self.last = now
+        if self.tokens < 1:
+            raise ValueError("connection limit")
+        self.tokens -= 1
+        if not isinstance(packet, dict):
+            return False
+        key = packet.get("request")
+        if type(key) is not str or not ID.fullmatch(key) or key in self.recent:
+            return False
+        self.recent[key] = None
+        if len(self.recent) > 1024:
+            del self.recent[next(iter(self.recent))]
+        return True
+
+
 def read_message(stream):
     size, = struct.unpack("<I", stream.read(4))
     if not 0 < size <= FRAME_LIMIT:
@@ -41,7 +70,7 @@ def read_message(stream):
     data = stream.read(size)
     if len(data) != size:
         raise ValueError("truncated")
-    return json.loads(data.decode("utf-8"), object_pairs_hook=distinct)
+    return json.loads(data.decode("utf-8"), object_pairs_hook=distinct, parse_constant=invalid_number)
 
 
 def write_message(stream, message):
@@ -76,6 +105,7 @@ def record(db, req, started, result):
     if result is not None:
         db.execute("INSERT INTO checks VALUES(?,?)", (req["id"], result.verification))
     response = {"status": decision, "id": req["id"], "health": health,
+                "explanation": result.explanation if result else "The scan could not complete.",
                 "policy": result.action if result is not None else "UNABLE_TO_VERIFY"}
     if decision in ("block", "warn", "sanitize"):
         response.update(categories=list(result.categories), replacement=candidate,
@@ -264,19 +294,28 @@ def dispatch(packet, origin, database):
 def main():
     if sys.argv[1:2] != [CALLER]:
         return 1
-    origin = (ROOT / "origin.txt").read_text(encoding="ascii").strip()
+    try:
+        with (ROOT/"origin.txt").open("rb") as config:
+            origin = config.read(257).decode("ascii")
+        if len(origin) > 256:
+            return 1
+        origin = origin.strip()
+    except (OSError, UnicodeError):
+        return 1
     if origin not in ("https://chatgpt.com", "https://gemini.google.com", "https://claude.ai",
                       "https://mail.google.com") and not (
             re.fullmatch(r"AIRLOCK-test-[0-9a-f]{16}", ROOT.name)
             and re.fullmatch(r"http://127\.0\.0\.1:\d{4,5}", origin)):
         return 1
+    connection = Connection()
     while True:
         try:
             request = read_message(sys.stdin.buffer)
+            accepted = connection.accept(request)
         except (ValueError, struct.error, OSError, RecursionError):
             return 0
         try:
-            response = dispatch(request, origin, ROOT / "events.sqlite")
+            response = dispatch(request, origin, ROOT / "events.sqlite") if accepted else ERROR
         except Exception:
             response = ERROR
         try:

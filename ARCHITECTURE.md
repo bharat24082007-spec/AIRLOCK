@@ -1,6 +1,8 @@
 # Architecture decisions
 
-AIRLOCK 0.2.0-dev checks a single operation, a paste into an eligible top-level field on one selected origin. Enforcement runs in the browser. Detection and SQLite storage run in a per-user Windows native host. The browser never connects to a local HTTP scanner.
+The [context engine](CONTEXTUAL_INTELLIGENCE.md) examines transient input and classifies evidence before correlation. [Origin-specific policy](POLICY_ENGINE.md) uses the browser's pinned sender and a local configuration. [Connection controls](NATIVE_SECURITY.md) bound replay memory and request bursts without changing the protocol version.
+
+AIRLOCK 0.3.0-dev checks a single operation, a paste into an eligible top-level field on one selected origin. Enforcement runs in the browser. Detection and SQLite storage run in a per-user Windows native host. The browser never connects to a local HTTP scanner.
 
 ```mermaid
 sequenceDiagram

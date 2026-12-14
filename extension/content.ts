@@ -228,9 +228,10 @@ async function protect(event: ClipboardEvent, field: Field) {
     const timer = window.setTimeout(cancelPending, 30000);
     const title = reply.status === "warn" ? "Review before pasting" :
       reply.status === "sanitize" ? "Redaction required" : "Paste blocked";
-    notice(title, "Possible " + summary + ". " + help, cancelPending,
+    notice(title, reply.status.toUpperCase()+" · "+location.origin+" · Scan complete. Possible "+summary+
+      ". "+reply.explanation+" "+help, cancelPending,
       redactable ? () => finish(true) : undefined, false,
-      "[hidden] · " + reply.sources.join(", ") + (reply.status === "warn" ?
+      "Recommended action · Cancel or use verified redaction. [hidden] · " + reply.sources.join(", ") + (reply.status === "warn" ?
         ". Allow once shares the original text with this site." : ". Original paste unavailable."),
       reply.status === "warn" ? () => finish(false,true) : undefined);
     void receipt(id, "warned", ticket);

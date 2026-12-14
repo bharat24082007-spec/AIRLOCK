@@ -1,0 +1,15 @@
+# Phase 3 defensive protocol tests
+
+The [pipe harness](tests/protocol.py) copies the real host and its modules into a temporary directory, supplies its own synthetic inputs and launches the isolated interpreter with no registry or website access. It tests AIRLOCK's own stdio boundary. It deliberately supplies the documented caller argument. That is one reason this value cannot authenticate an arbitrary local process. The [worker harness](tests/transport.mjs) executes the built script with injected transport events in a test-only JS environment. Production detection does not use this harness.
+
+| Check | Evidence |
+| --- | --- |
+| Truncated header/body, zero and oversize lengths, invalid UTF-8, malformed and duplicate JSON, NaN | [Eight streams](evidence/phase3/protocol.txt) closed without a decision or diagnostic payload. |
+| Unexpected top-level and nested types, missing fields, wrong version, wrong request ID, invalid retention, excessive text, origin mismatch and extra fields | [Ten complete bad messages](evidence/phase3/protocol.txt) returned errors. No allow. |
+| Request replay, impossible insertion after a block, lone surrogate, UTF-8 byte overflow, successful Unicode recovery, output and SQLite marker search | [Real process](evidence/phase3/protocol.txt) rejected the invalid operations and kept the correct four events. |
+| Burst and recovery | Frozen-clock request 97 exhausted the initial 96-frame allowance. The real 300-frame invalid receipt burst closed early. A new host opened the same history after EOF. The observed response count depends on elapsed time. |
+| Wrong caller, origin/frame, duplicate action, conflicting final receipts, corrupt configuration, invalid replacement and killed detector | [32 tests](evidence/phase3/unit.txt) include real subprocess, second-pass failure, policy and availability checks. |
+| Eight outstanding requests, reversed and duplicate replies, mismatched document or tab, wrong wire version, deliberate deadline invocation, interrupted connection, late reply after reconnect | [Worker harness](evidence/phase3/transport.txt) rejected unauthorized work and preserved correlation. Deadline callback was invoked by the test. The [browser run](evidence/phase3/browser.txt) separately exercised real detector timeouts and dropped stale edits. |
+| Browser restart, worker suspension, locked database, cancellation, idle disconnect and missing registration | [Browser](evidence/phase3/browser.txt) and [worker manager](evidence/phase3/connection.txt) show fail-closed behavior and recovery. [Installed Chrome and Edge](evidence/phase3/extended.txt) also recovered after terminating only the fixture host. |
+
+Reproduce after setup and build with `python -I -B tests/protocol.py`, `node tests/transport.mjs`, `npm.cmd test` and the [browser commands](TESTING.md). Run Python without optimization so the harness assertions execute. Review [limits](NATIVE_SECURITY.md). This is bounded testing of known cases, without a formal proof of parser safety or coverage of all failure timings.

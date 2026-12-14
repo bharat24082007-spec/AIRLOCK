@@ -1,0 +1,21 @@
+miss password/5/chat password ALLOW
+miss password/5/draft password ALLOW
+miss password/5/review password ALLOW
+{'duplicate_hits': 0, 'overlap_groups': 45, 'credential_fp': 42, 'gold_covered': 102, 'extra_labels': 9}
+3 api-doc/0 (('airlock', 'secret-setting', 'configuration', 0.4, 'placeholder'),) WARN
+3 api-doc/4 (('airlock', 'secret-setting', 'configuration', 0.4, 'placeholder'),) WARN
+3 password-doc/0 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/1 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/2 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/3 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/4 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/5 (('airlock', 'password-assignment', 'password', 0.97, 'assignment'),) BLOCK
+3 public-id/0 (('airlock', 'in-mobile', 'phone', 0.86, 'india'), ('presidio', 'PhoneRecognizer', 'phone', 0.4, 'personal')) WARN
+3 public-id/1 (('airlock', 'in-mobile', 'phone', 0.86, 'india'), ('presidio', 'PhoneRecognizer', 'phone', 0.4, 'personal')) WARN
+3 public-id/3 (('airlock', 'in-mobile', 'phone', 0.86, 'india'), ('presidio', 'PhoneRecognizer', 'phone', 0.4, 'personal')) WARN
+3 digest/4 (('gitleaks', 'generic-api-key', 'api_key', 0.91, 'credential'),) BLOCK
+3 source/0 (('airlock', 'password-assignment', 'password', 0.48, 'expression'),) WARN
+3 source/1 (('airlock', 'secret-setting', 'configuration', 0.48, 'expression'),) WARN
+3 source/2 (('airlock', 'password-assignment', 'password', 0.48, 'expression'),) WARN
+3 source/3 (('airlock', 'secret-setting', 'configuration', 0.48, 'expression'),) WARN
+3 source/4 (('airlock', 'password-assignment', 'password', 0.48, 'expression'),) BLOCK

@@ -126,7 +126,7 @@ async function qualify(total) {
   console.log('PASS runtime checks',status.replaceAll('\n',' '));
   assert.equal(await admin.locator('article').count(),total);
   assert(!(await admin.locator('body').innerText()).includes(marker));
-  if(process.env.AIRLOCK_CAPTURE==='1') await admin.screenshot({path:'evidence/phase2/activity.png'});
+  if(process.env.AIRLOCK_CAPTURE==='1') await admin.screenshot({path:'evidence/phase3/activity.png'});
   await page.bringToFront();
   const before=observed.length;
   await field.focus();
@@ -167,7 +167,7 @@ async function qualify(total) {
   assert.equal(await popup.locator('#state').innerText(),'Ready');
   console.log('Popup',await popup.locator('#state').innerText(),await popup.locator('#origin').innerText());
   assert((await popup.locator('#counts').innerText()).includes('Scan attempts'));
-  if(process.env.AIRLOCK_CAPTURE==='1') await popup.locator('body').screenshot({path:'evidence/phase2/popup.png'});
+  if(process.env.AIRLOCK_CAPTURE==='1') await popup.locator('body').screenshot({path:'evidence/phase3/popup.png'});
   await popup.close();
   await page.bringToFront();
   await paste('safe login excluded',page.locator('#login'));
@@ -214,6 +214,20 @@ async function qualify(total) {
   }
   console.log('PASS exact 16 KiB, stale selection, blur, element replacement and same-document navigation');
   await field.fill('');
+  await paste('const apiKey = config.publicKey;');
+  await row(++total,'inserted');
+  assert.equal(await field.inputValue(),'const apiKey = config.publicKey;');
+  await field.selectText();
+  await paste('my password is LabNeverLive!7');
+  await panel.waitFor({state:'visible'});
+  if(process.env.AIRLOCK_CAPTURE==='1') await page.screenshot({path:'evidence/phase3/disclosure.png'});
+  await clickWarning(78);
+  await row(++total,'sanitized');
+  assert.equal(await field.inputValue(),'my password is [REDACTED]');
+  await page.locator('#submit').click();
+  await until(()=>received.some(e=>e.kind==='submit' && e.value==='my password is [REDACTED]'),'verified disclosure submission');
+  await field.fill('');
+  console.log('PASS source reference inserted and natural password sanitized before submission');
   const ambiguous='order #8123456791';
   await paste(ambiguous);
   await panel.waitFor({state:'visible'});
@@ -313,7 +327,7 @@ try {
     Math.round(blockedMs), 'ms to visible warning');
   console.log('First committed event before user choice', JSON.stringify(first));
   if (process.env.AIRLOCK_CAPTURE === '1')
-    await page.screenshot({path:'evidence/phase2/blocked.png'});
+    await page.screenshot({path:'evidence/phase3/blocked.png'});
   await clickWarning(190);
   await row(1, 'cancelled');
   await page.locator('#submit').click();
@@ -543,7 +557,7 @@ try {
     console.log('PASS dashboard reports missing host',await health.locator('#help').textContent());
   }
   await context.close();
-  for (const canary of [marker, 'fixture-only', token, 'deadline check ']) {
+  for (const canary of [marker, 'fixture-only', token, 'deadline check ', 'LabNeverLive']) {
     assert(!JSON.stringify(received).includes(canary));
     assert(!logs.join('').includes(canary));
     assert(!readFileSync(dbPath).includes(canary));

@@ -1,0 +1,67 @@
+[
+  {
+    "python_exit": 37.529,
+    "python_import_host_exit": 124.409,
+    "empty_sqlite": 5.911,
+    "read_validate_config": 0.339,
+    "build_pipeline": 2.68,
+    "first_allow": 2875.286,
+    "gitleaks": 107.14,
+    "presidio_total": 2865.61,
+    "spacy_import": 1861.36,
+    "model": 258.52,
+    "presidio": 562.79
+  },
+  {
+    "python_exit": 42.778,
+    "python_import_host_exit": 137.276,
+    "empty_sqlite": 4.856,
+    "read_validate_config": 0.203,
+    "build_pipeline": 0.177,
+    "first_allow": 2917.485,
+    "gitleaks": 103.69,
+    "presidio_total": 2910.16,
+    "spacy_import": 1927.69,
+    "model": 227.09,
+    "presidio": 561.84
+  },
+  {
+    "python_exit": 37.878,
+    "python_import_host_exit": 126.723,
+    "empty_sqlite": 5.267,
+    "read_validate_config": 0.23,
+    "build_pipeline": 0.171,
+    "first_allow": 2877.351,
+    "gitleaks": 109.69,
+    "presidio_total": 2867.44,
+    "spacy_import": 1846.94,
+    "model": 291.48,
+    "presidio": 535.08
+  },
+  {
+    "python_exit": 40.951,
+    "python_import_host_exit": 164.199,
+    "empty_sqlite": 4.725,
+    "read_validate_config": 0.244,
+    "build_pipeline": 0.174,
+    "first_allow": 2981.13,
+    "gitleaks": 166.8,
+    "presidio_total": 2975.06,
+    "spacy_import": 1886.91,
+    "model": 256.63,
+    "presidio": 587.31
+  },
+  {
+    "python_exit": 62.076,
+    "python_import_host_exit": 155.256,
+    "empty_sqlite": 8.73,
+    "read_validate_config": 0.398,
+    "build_pipeline": 0.321,
+    "first_allow": 2873.019,
+    "gitleaks": 161.47,
+    "presidio_total": 2865.22,
+    "spacy_import": 1806.21,
+    "model": 251.75,
+    "presidio": 554.06
+  }
+]

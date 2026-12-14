@@ -1,5 +1,21 @@
 # Accuracy report · 14 December 2026
 
+## Phase 3 · Release blocked on detection quality
+
+**Two of 55 credential-bearing pastes went through without a finding.** The new independent set contains 154 scenarios. A case-level credential hit is any secret-category finding. False flags count on the 85 benign items. PII-only positives are excluded from this precision calculation. [Method and reproduction](BENCHMARK_METHODOLOGY.md).
+
+| Same independent inputs | Credential precision | Credential recall | Benign BLOCK | Benign WARN | Sensitive ALLOW / WARN / BLOCK / SANITIZE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Phase 1](evidence/phase3/independent-1.json) | 33/47 · 70.21% | 33/55 · 60.00% | 15/85 · 17.65% | 0 | 21 / 4 / 44 / 0 |
+| [Phase 2](evidence/phase3/independent-2.json) | 33/47 · 70.21% | 33/55 · 60.00% | 5/85 · 5.88% | 10/85 · 11.76% | 21 / 4 / 44 / 0 |
+| [Phase 3](evidence/phase3/independent-3.json) | 53/56 · **94.64%** | 53/55 · **96.36%** | 1/85 · **1.18%** | 3/85 · **3.53%** | 2 / 4 / 63 / 0 |
+
+Phase 3 nominal 95% Wilson intervals are 85.39–98.16% precision, 87.68–99.00% recall, 0.21–6.37% benign hard blocks and 1.21–9.87% benign warnings. Precision missed 95%. Recall, false blocks and warnings met their point targets. The intervals cross those thresholds. Overall interruptions fell from 15/85 to 4/85. Of the 69 positives, the 4 warnings were IFSC and bank account examples. The 2 missed password cases were a multiword passphrase and reverse attribution. All 22 remaining password cases and all 31 other credential cases including mixed texts were stopped. No incomplete decision occurred.
+
+With the default policy no forced SANITIZE was requested. A verified candidate was offered on 67 positives and removed every labeled literal on 67. Both predecessors offered 48, of which 47 removed all labeled values. One earlier mixed paste retained the PIN. These are candidate checks, not clicks. The original held set kept [480/480 exact gold edits](evidence/phase3/held.json), and [development](evidence/phase3/dev.json) kept 800/800 gold removals and 790 exact edits. All three previously missed direct disclosures were caught. The [old Phase 2 challenge](evidence/phase3/p2-regression.json), now regression data, reached 82.76% credential precision and 100% recall. Its 21/180 benign warnings remain a usability concern.
+
+The current scores are specific to these synthetic labels. In particular 62.16% from the earlier challenge and 94.64% on this new set use different denominators. The fair comparison is the three rows above. [Remaining errors](FALSE_POSITIVE_ANALYSIS.md).
+
 ## Phase 2 · Challenge and regression
 
 The [new evaluation](evidence/phase2/challenge.json) contains 105 positive and 180 benign pastes. The [same cases on Phase 1](evidence/phase2/challenge-before.json) gave identical detection counts. Policy changed what the user can do after an ambiguous hit. [Hard blocks fell from 28.33% to 5.00%](FALSE_POSITIVE_ANALYSIS.md), with the total benign interruption rate unchanged at 28.33%.

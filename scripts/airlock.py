@@ -25,6 +25,7 @@ def main():
     try:
         result = service.scan(text, "local://stdin", "local://stdin", "inspect")
         output = {"configuration": "validated", "decision": result.action,
+                  "explanation": result.explanation, "contexts": result.contexts, "destination": result.destination,
                   "verification": result.verification, "health": result.health,
                   "tools": service.status(), "findings": [f.export() for f in result.findings]}
         if checking:

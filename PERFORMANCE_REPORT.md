@@ -1,5 +1,25 @@
 # Performance · 14 December 2026
 
+## Phase 3 · Warm targets met, cold target missed
+
+Windows 11 x64 build 26300, Core Ultra 5 225H, 14 logical processors, about 15.5 GiB visible RAM. CPython 3.15.1 host, detector runtime 3.12.16, Node 24.22.1 and Playwright 1.66.0 with sandboxed Chrome for Testing 160.0.8195.19. [Reproduction](TESTING.md). All samples use real detectors. No clock locking or OS cache flush. Other local jobs, including browser checks, overlapped portions of the profiling runs. Do not interpret small changes as a causal speedup.
+
+| Browser observation, ms | Phase 2 fresh baseline | Phase 3 |
+| --- | ---: | ---: |
+| [Allow](evidence/phase3/baseline-browser.txt) P50 / P95 / P99, n=160 | 28 / 42 / 45 | [26 / 39 / 44](evidence/phase3/browser.txt) |
+| Block P50 / P95 / P99, n=160 | 40 / 55 / 109 | 37 / 50 / 117 |
+| Cold connection through verified health, median n=5 | [3,619](evidence/phase3/baseline-connect.txt) | [3,366](evidence/phase3/connection.txt) |
+
+The controlled warm P99s met 150 and 200 ms budgets. The block tail rose by 8 ms versus the fresh baseline. Phase 3 first warning took 3,895 ms. Native readiness ranged 3,292–4,584 ms with P95 and P99 both the maximum on only five trials. Initial connect through history took 248–309 ms, median 261. The three real matching engines and verification rescan ran before Ready. The separate initial paste timing includes UI, scheduling and possible prewarm.
+
+[Five cold stage traces](evidence/phase3/startup.json) give median 41 ms for a blank Python launch and exit, 137 ms with host imports, 5.27 ms for an empty SQLite store, 0.244 ms for configuration, 110 ms for the Go bridge and 2,867 ms for Presidio startup. Within that last measurement spaCy import took 1,861 ms, model loading 257 ms and remaining Presidio setup 562 ms. Timings overlap. Compare the [archived baseline stages](evidence/phase3/baseline-startup.json). The 1.5 s goal is already below every observed spaCy import. Existing staged initialization, parallel workers, bounded reuse, exclusion of unused model components and early site warm-up remain. New structural hints have parse limits. Keeping processes resident indefinitely would extend memory and privacy exposure. We did not remove required checks to reach the target.
+
+[Isolated runtime](evidence/phase3/performance.json) short-text P99 was 12.834 ms on benign scans and 25.034 ms with block and rescan. CPU was 98.02% and 101.51% of one logical core in those tight loops. Near-limit P99 reached 208.076 ms on 20 trials. Maximum sampled tree RSS was 240.49 MiB. See also the [baseline runtime](evidence/phase3/baseline-performance.json) and [warm transaction microbenchmark](evidence/phase3/bench.txt).
+
+In the [browser endurance run](evidence/phase3/browser.txt) over 320 warm operations in 22.97 s, browser, host and detector groups accumulated 18.094, 4.594 and 2.391 CPU seconds respectively. Browser RSS grew from 748.68 to 866.50 MiB, host from 29.34 to 29.58 and detector group from 183.17 to 184.45. The final samples were the largest at the five checkpoints. No matching descendants were sampled after close. This short run with a fixture retaining event observations cannot rule out longer-term leaks.
+
+## Archived Phase 2 analysis
+
 **Warm short paste target met in this run. Cold readiness target missed.** P99 was 51 ms for allowed insertion and 112 ms to a visible block. A real cold native connection including a positive multi-engine probe and clean rescan took a median 3,604 ms. A site visit starts the probe before a paste where possible. This can hide startup time for a later interaction. It does not shorten the required cold work.
 
 ## Browser observations

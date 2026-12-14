@@ -1,0 +1,5 @@
+Gitleaks staged check. Redacted. Exit 1
+6:19PM INF 0 commits scanned.
+6:19PM INF scanned ~194073 bytes (194.07 KB) in 165ms
+6:19PM WRN leaks found: 1
+private-key benchmarks/independent.py line 75

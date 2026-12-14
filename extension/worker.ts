@@ -65,8 +65,9 @@ function acceptable(job:Pending["job"], reply:any) {
   if (job.op !== "scan") return reply.status === "report" && typeof reply.database === "boolean" &&
     reply.version === chrome.runtime.getManifest().version_name;
   if (["error","unable_to_verify"].includes(reply.status)) return true;
+  if (typeof reply.explanation !== "string" || !reply.explanation || reply.explanation.length > 300) return false;
   if (reply.health !== "ok" || reply.policy !== String(reply.status).toUpperCase()) return false;
-  if (reply.status === "allow") return true;
+  if (reply.status === "allow") return Object.keys(reply).length===5;
   return ["block","warn","sanitize"].includes(reply.status) && Array.isArray(reply.categories) &&
     Array.isArray(reply.sources) && reply.sources.every((s:unknown)=>typeof s==="string" && /^[\w./-]{1,128}$/.test(s)) &&
     (reply.verified === false && reply.replacement === null ||
@@ -80,7 +81,7 @@ function connect() {
   });
   connection.onMessage.addListener(packet=>{
     if (connection !== port) return;
-    if (packet?.v !== 2 || typeof packet.request!=="string" || !uuid.test(packet.request))
+    if (packet?.v !== 2 || Object.keys(packet).length!==3 || typeof packet.request!=="string" || !uuid.test(packet.request))
       return reset(connection);
     const item = pending.get(packet.request);
     if (!item) return; // A stale or repeated reply cannot consume another job.

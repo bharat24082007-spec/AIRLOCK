@@ -1,5 +1,9 @@
 # Third-party inventory
 
+## Phase 3 additions
+
+Context analysis uses Python standard-library modules including tokenize, tomllib and json. No new production package or browser permission. The audit used Google OSV-Scanner 2.7.1 under [Apache-2.0](https://raw.githubusercontent.com/google/osv-scanner/v2.7.1/LICENSE) separately. Its executable is outside this repository.
+
 This source checkpoint contains AIRLOCK code, synthetic examples and lockfiles. It does not redistribute browsers, Python, npm packages, downloaded executables, NLP models or document parsers. This inventory records relevant terms for the evaluated components. Review the exact distributions and include their required notices before shipping any binary bundle.
 
 ## Local runtime and build

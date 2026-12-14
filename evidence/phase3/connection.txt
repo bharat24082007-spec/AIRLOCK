@@ -1,0 +1,9 @@
+Registered org.airlock.paste.test_96c5edb5c7f2dbd5 for http://127.0.0.1:47291 on chrome
+{"connectAndHistory":248,"probe":3194,"ready":3442,"passed":true}
+{"connectAndHistory":309,"probe":2989,"ready":3298,"passed":true}
+{"connectAndHistory":298,"probe":2995,"ready":3292,"passed":true}
+{"connectAndHistory":261,"probe":4322,"ready":4584,"passed":true}
+{"connectAndHistory":258,"probe":3109,"ready":3366,"passed":true}
+Total events: 0
+decision enforcement health warned count
+Stop requested from isolated manager. New worker true dashboard ready

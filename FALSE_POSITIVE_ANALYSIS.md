@@ -1,5 +1,15 @@
 # False positives and policy decisions
 
+## Phase 3 · Accuracy and usability
+
+On the [independent set](evidence/phase3/independent-3.json), 81/85 benign pastes were uninterrupted. The generic bearer-header rule read a discussion about bearer authentication as a token. This was the only hard block. A masked example, a required password field in documentation and an issue number produced warnings. Only the first two warnings were credential flags. All 16 benign code/reference examples passed. Total interruption was 4.71%. Changing only the policy of an existing finding would not improve detection precision.
+
+The two misses are significant. A multiword passphrase started with a word used to characterize invalid credentials, so the discussion guard discarded a true statement. A separate sentence placed the value before the password label, which the forward attribution pattern cannot extract. Retain these cases and labels. The test remains evidence on the frozen implementation. Future tuning requires a separate holdout.
+
+On the earlier regression challenge 156 benign pastes now pass, 21 warn and 3 block. The remaining hard blocks are quoted example password assignments. Relaxing the rule for a literal default could silently release a genuine weak password. The matching heuristic still needs work. [Ranked diagnosis](DETECTION_FAILURE_ANALYSIS.md).
+
+## Archived Phase 2 results
+
 **The independent hard-block target was missed.** On 180 difficult synthetic negatives, Phase 2 blocked 9 (5.00%), warned on 42 (23.33%) and left 129 uninterrupted. The nominal 95% Wilson interval for hard blocks is 2.65–9.23%. Treating the 60 repeated base samples as units gives 1.71–13.70%. This is a deliberately enriched challenge, with no estimate of user traffic.
 
 | Same frozen samples | Phase 1 | Phase 2 |

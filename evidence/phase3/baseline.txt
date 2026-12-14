@@ -1,0 +1,244 @@
+
+added 5 packages, and audited 6 packages in 968ms
+
+found 0 vulnerabilities
+
+> airlock@0.2.0-dev build
+> node scripts/build.mjs
+
+
+> airlock@0.2.0-dev test
+> python -I -B -m unittest discover -s tests -v
+
+test_actual_gitleaks_cli (test_advanced.IntegrationTests.test_actual_gitleaks_cli) ... ok
+test_real_partial_and_recovery (test_advanced.IntegrationTests.test_real_partial_and_recovery) ... ok
+test_sanitizer_rejects_new_matches (test_advanced.IntegrationTests.test_sanitizer_rejects_new_matches) ... ok
+test_tool_status_and_storage_no_raw (test_advanced.IntegrationTests.test_tool_status_and_storage_no_raw) ... ok
+test_verification_failure_refuses_candidate (test_advanced.IntegrationTests.test_verification_failure_refuses_candidate) ... ok
+test_warm_workers_unicode_and_model_reuse (test_advanced.IntegrationTests.test_warm_workers_unicode_and_model_reuse) ... ok
+test_context_and_entropy (test_advanced.LocalTests.test_context_and_entropy) ... ok
+test_corpus_partition (test_advanced.LocalTests.test_corpus_partition) ... ok
+test_country_rules (test_advanced.LocalTests.test_country_rules) ... ok
+test_policy_and_overlap (test_advanced.LocalTests.test_policy_and_overlap) ... ok
+test_policy_validation (test_advanced.LocalTests.test_policy_validation) ... ok
+test_resource_bounds (test_advanced.LocalTests.test_resource_bounds) ... ok
+test_selective_masking (test_advanced.LocalTests.test_selective_masking) ... ok
+test_benign_and_false_positives (test_engine.DetectorTests.test_benign_and_false_positives) ... ok
+test_categories (test_engine.DetectorTests.test_categories) ... ok
+test_redaction_merges_and_preserves_benign_context (test_engine.DetectorTests.test_redaction_merges_and_preserves_benign_context) ... ok
+test_refuse_bad_inputs (test_engine.DetectorTests.test_refuse_bad_inputs) ... ok
+test_duplicate_and_conflicting_receipts (test_engine.ProtocolTests.test_duplicate_and_conflicting_receipts) ... ok
+test_failure_is_not_allow (test_engine.ProtocolTests.test_failure_is_not_allow) ... ok
+test_frame_bounds_binary_stdio (test_engine.ProtocolTests.test_frame_bounds_binary_stdio) ... ok
+test_no_content_in_events_or_blocked_response (test_engine.ProtocolTests.test_no_content_in_events_or_blocked_response) ... ok
+test_not_replayable_allow (test_engine.ProtocolTests.test_not_replayable_allow) ... ok
+test_unauthorized_and_extra_fields (test_engine.ProtocolTests.test_unauthorized_and_extra_fields) ... ok
+test_allow_once_and_strong_overlap (test_phase2.Phase2.test_allow_once_and_strong_overlap) ... ok
+test_envelope (test_phase2.Phase2.test_envelope) ... ok
+test_incomplete_never_warns (test_phase2.Phase2.test_incomplete_never_warns) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 7.247s
+
+OK
+PASS isolated worker rejects unauthorized calls, wrong tab/document, queue overflow, wrong version and mismatched ID. Duplicate and reversed replies did not consume unrelated jobs.
+{
+  "configuration": "validated",
+  "decision": "ALLOW",
+  "verification": "not_requested",
+  "health": "ok",
+  "tools": [
+    {
+      "detector": "airlock",
+      "version": "0.2.0-dev",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 0.046,
+      "startup_ms": null,
+      "failures": 0,
+      "model": null,
+      "stages_ms": null
+    },
+    {
+      "detector": "gitleaks",
+      "version": "8.30.1",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 105.792,
+      "startup_ms": 104.7,
+      "failures": 0,
+      "model": null,
+      "stages_ms": null
+    },
+    {
+      "detector": "presidio",
+      "version": "2.2.366",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 2940.231,
+      "startup_ms": 2933.5,
+      "failures": 0,
+      "model": "en_core_web_sm@3.8.0 spacy@3.8.21",
+      "stages_ms": {
+        "spacy_import": 1891.12,
+        "model": 263.97,
+        "presidio": 578.78
+      }
+    }
+  ],
+  "findings": [],
+  "official_cli": {
+    "engine": "gitleaks-cli",
+    "version": "8.30.1",
+    "rules": [],
+    "status": "clean",
+    "duration_ms": 268.13
+  }
+}
+
+> airlock@0.2.0-dev bench
+> python -I -B tests/bench.py
+
+CPython 3.15.1 on Windows-11-10.0.26300-SP0
+scan benign 128 B: n=500, median=0.022 ms, p95=0.045 ms, max=0.074 ms
+scan and redact email: n=500, median=0.036 ms, p95=0.056 ms, max=0.819 ms
+scan benign 16 KiB: n=100, median=1.062 ms, p95=2.677 ms, max=4.380 ms
+many candidates 16 KiB: n=50, median=2.087 ms, p95=2.911 ms, max=4.805 ms
+host.handle incl SQLite commit, warm process: n=100, median=14.895 ms, p95=20.634 ms, max=24.856 ms
+detect-secrets cases 2240 elapsed s 2.13
+dev 250 cases
+dev 500 cases
+dev 750 cases
+dev 1000 cases
+dev 1250 cases
+{
+  "split": "dev",
+  "cases": 1400,
+  "sha256": "3a082c3f1d538aab9e2346f60d2ced3aa6ae18013232a83002ffc1c044a31190",
+  "masking": {
+    "positives": 800,
+    "offered": 800,
+    "all_gold_removed": 800,
+    "exact_gold_edit": 790
+  },
+  "policy": {
+    "positive/BLOCK": 750,
+    "positive/WARN": 50,
+    "negative/ALLOW": 555,
+    "negative/BLOCK": 40,
+    "negative/WARN": 5
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 15,
+    "fp/order-number": 25,
+    "fp/bad-ssn": 5
+  },
+  "gains": {
+    "combined_only_vs_custom": 50,
+    "additional_fp_vs_custom": 5
+  }
+}
+P1 dev identical
+held 250 cases
+held 500 cases
+held 750 cases
+{
+  "split": "held",
+  "cases": 840,
+  "sha256": "649b3bd573ec2f032dda47f5bc9325ef8fef6d0513a90b5c02eee66935022f4c",
+  "masking": {
+    "positives": 480,
+    "offered": 480,
+    "all_gold_removed": 480,
+    "exact_gold_edit": 480
+  },
+  "policy": {
+    "positive/BLOCK": 450,
+    "positive/WARN": 30,
+    "negative/ALLOW": 333,
+    "negative/BLOCK": 24,
+    "negative/WARN": 3
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 9,
+    "fp/order-number": 15,
+    "fp/bad-ssn": 3
+  },
+  "gains": {
+    "combined_only_vs_custom": 30,
+    "additional_fp_vs_custom": 3
+  }
+}
+P1 held identical
+P1 challenge identical
+dev 250 cases
+dev 500 cases
+dev 750 cases
+dev 1000 cases
+dev 1250 cases
+{
+  "split": "dev",
+  "cases": 1400,
+  "sha256": "3a082c3f1d538aab9e2346f60d2ced3aa6ae18013232a83002ffc1c044a31190",
+  "masking": {
+    "positives": 800,
+    "offered": 800,
+    "all_gold_removed": 800,
+    "exact_gold_edit": 790
+  },
+  "policy": {
+    "positive/BLOCK": 750,
+    "positive/WARN": 50,
+    "negative/ALLOW": 555,
+    "negative/WARN": 45
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 15,
+    "fp/order-number": 25,
+    "fp/bad-ssn": 5
+  },
+  "gains": {
+    "combined_only_vs_custom": 50,
+    "additional_fp_vs_custom": 5
+  }
+}
+P2 dev identical
+held 250 cases
+held 500 cases
+held 750 cases
+{
+  "split": "held",
+  "cases": 840,
+  "sha256": "649b3bd573ec2f032dda47f5bc9325ef8fef6d0513a90b5c02eee66935022f4c",
+  "masking": {
+    "positives": 480,
+    "offered": 480,
+    "all_gold_removed": 480,
+    "exact_gold_edit": 480
+  },
+  "policy": {
+    "positive/BLOCK": 450,
+    "positive/WARN": 30,
+    "negative/ALLOW": 333,
+    "negative/WARN": 27
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 9,
+    "fp/order-number": 15,
+    "fp/bad-ssn": 3
+  },
+  "gains": {
+    "combined_only_vs_custom": 30,
+    "additional_fp_vs_custom": 3
+  }
+}
+P2 held identical
+P2 challenge identical
+found 0 vulnerabilities

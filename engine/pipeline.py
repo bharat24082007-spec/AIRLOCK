@@ -1,13 +1,14 @@
 """Serial requests, parallel isolated detectors, no text cache."""
 import atexit
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
+from contextual import classify, explain, interpret, profile
 from pathlib import Path
 import threading
 import time
 
 from adapters import Health, Worker
-from model import Finding, VERSION, correlate, policy_file, policy, redact, validate_text
+from model import SECRET, Finding, VERSION, correlate, policy_file, policy, redact, validate_text
 from rules import build, recognize
 
 DEFAULT = Path(__file__).with_name("policy.json")
@@ -20,6 +21,13 @@ class Decision:
     health: str
     replacement: str | None = None
     verification: str = "not_requested"
+
+    contexts: tuple[str, ...] = ()
+    destination: str = "unknown"
+
+    @property
+    def explanation(self):
+        return explain(self.action, self.contexts, self.findings, self.destination)
 
     @property
     def categories(self):
@@ -64,9 +72,16 @@ class Pipeline:
         return {"airlock": local, **{k: f.result() for k, f in tasks.items()}}
 
     def decide(self, text, parts, origin, authorized, action="paste"):
+        decision = self._evaluate(text, parts, origin, authorized, action)
+        contexts = classify(text)
+        if any(h.category in SECRET for f in decision.findings for h in f.provenance):
+            contexts += ("suspected-credential",)
+        return replace(decision, contexts=contexts, destination=profile(origin, self.cfg)[0])
+
+    def _evaluate(self, text, parts, origin, authorized, action):
         complete = all(parts.get(name) is not None for name in ("airlock", "gitleaks", "presidio"))
         hits = [h for values in parts.values() if values for h in values]
-        findings = tuple(correlate(text, hits, self.cfg, origin, complete))
+        findings = tuple(correlate(text, interpret(text, hits), self.cfg, origin, complete))
         choice = policy(findings, action, origin, authorized, complete)
         if choice == "UNABLE_TO_VERIFY":
             failure = "timeout" if any(s["result"] == "timeout" for s in self.status()) else "incomplete"
@@ -79,7 +94,7 @@ class Pipeline:
         check = self.detect(candidate)
         if any(v is None for v in check.values()):
             return Decision("UNABLE_TO_VERIFY", findings, "verification_failed", verification="incomplete")
-        if any(check.values()):
+        if interpret(candidate, [h for rows in check.values() for h in rows]):
             return Decision("BLOCK", findings, "ok", verification="rejected")
         return Decision(choice, findings, "ok", candidate, "verified")
 

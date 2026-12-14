@@ -1,5 +1,9 @@
 # Threat model
 
+## Phase 3 boundaries
+
+An input can resemble a reference, example or discussion despite containing a literal. A second pass with the same detectors can repeat that error. Context is advisory and the site cannot select a policy. The [native limits](NATIVE_SECURITY.md) constrain one connection only. Multiple profiles, reconnects or same-user process creation can still exhaust resources. A local writer could also change the policy or host. Replay checks are bounded and do not authenticate callers.
+
 ## Additional Phase 2 boundaries
 
 A site can disguise, obscure or remove the in-page warning. Trusted clicks limit script automation but do not defeat clickjacking. A reviewed warning can release the original. The toolbar and activity documents are extension-owned. Verify the exact site first. Pausing intentionally sends future pastes through normal browser behavior. An unauthorized origin cannot request history or change retention through the worker. A same-account attacker can replace an unpacked build, registration, policy or local binaries. Deletion can race with a pending receipt. Session timestamps, site settings and origin metadata remain sensitive.

@@ -114,7 +114,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["dev", "held"])
     parser.add_argument("baseline", type=Path)
-    parser.add_argument("--out", type=Path, default=HERE.parent/"evidence"/"phase2")
+    parser.add_argument("--out", type=Path, default=HERE.parent/"evidence"/"phase3")
     args = parser.parse_args()
     report = evaluate(args.split, json.loads(args.baseline.read_text()))
     args.out.mkdir(parents=True, exist_ok=True)

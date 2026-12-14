@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Callable
 
+from contextual import disclosures, nonliteral
 from detect import PATTERNS
 from model import Hit, MAX_HITS, SECRET, VERSION
 
@@ -106,13 +107,15 @@ def build(cfg):
 
 
 def recognize(text, rules):
-    hits = []
+    hits = disclosures(text)
     for r in rules:
         for match in r.pattern.finditer(text):
             start, end = match.span(match.lastgroup or 0)
             if r.validator and not r.validator(text[start:end]):
                 continue
             if r.name in {"password-assignment", "secret-setting"}:
+                if nonliteral(text, match):
+                    continue
                 if end - start > 1 and text[start] in "'\"" and text[end-1] == text[start]:
                     start, end = start+1, end-1
                 elif match.span() == (0, len(text)):

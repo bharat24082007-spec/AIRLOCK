@@ -8,7 +8,7 @@ Observed 14 December 2026 on Windows 11 Home Single Language x64 build 26300. In
 * Google Chrome 158.0.8127.109 and Microsoft Edge 159.0.4402.55 installed. A Playwright 1255 cache existed. Tests used Playwright 1.66.0 with matching Chrome for Testing 160.0.8195.19, revision 1259.
 * Windows Security Center listed Kaspersky and Windows Defender. Defender reported its own antivirus and real-time flags off. No security setting was changed. ExifTool was available. Gitleaks, Semgrep, Bandit, OSV-Scanner, YARA, ClamAV CLI and Tesseract were absent from PATH at inspection. The lab provisioned isolated tools below.
 
-## Phase 2 reproduction
+## Phase 3 reproduction
 
 Use 64-bit Python 3.13+ for Windows private directory creation, Node 24, PowerShell 7 and a standard Windows account. During Phase 2 initial free RAM was about 2.15 GiB. The system Python was 3.15.1. Detector setup uses managed 3.12.16, spaCy 3.8.21, en_core_web_sm 3.8.0, Presidio Analyzer 2.2.366, Gitleaks 8.30.1 and Go 1.27.5. See [installer](scripts/setup.ps1), [locks](requirements.lock) and [browser evidence](RELIABILITY_REPORT.md). Local measurements were collected throughout 14 December under variable load.
 
@@ -22,24 +22,26 @@ python -I -B scripts/airlock.py status
 .\node_modules\.bin\playwright.cmd install chromium --no-shell
 npm.cmd test
 node tests/transport.mjs
+python -I -B tests/protocol.py
 npm.cmd run test:browser
 npm.cmd run test:browser -- --qualify --measure --idle
 npm.cmd run bench
 python -I -B benchmarks/startup.py
 node tests/connection.mjs
 & "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\runtime\Scripts\python.exe" -I -B benchmarks/performance.py
-node tests/installed.mjs
-node tests/installed.mjs --windows-dialog
-node tests/installed.mjs --edge-only --edge-dialog
-npm.cmd run probe
+node tests/installed.mjs --windows-dialog --edge-dialog
+# Optional public check only
+# npm.cmd run probe
 npm.cmd audit
 git diff --check
 git diff --cached --check
 ```
 
-Use a fresh shell with no AIRLOCK_SITE override for the gate. [Benchmark instructions](BENCHMARK_METHODOLOGY.md) include both original splits, detect-secrets and the additional challenge. Set `$env:AIRLOCK_CAPTURE='1'` only to regenerate the three synthetic UI screenshots in `evidence/phase2`. The ordinary browser test runs the original 18-event sequence. The extended run adds failure, UI, idle and endurance cases. Installed-channel checks print PENDING on blocked capabilities. Read the transcript instead of relying solely on the process exit status. The native folder test uses an English Windows dialog, an exact disposable profile, a matching browser PID and a dedicated extension path. It never operates a personal profile.
+Use a fresh shell with no AIRLOCK_SITE override for the gate. [Benchmark instructions](BENCHMARK_METHODOLOGY.md) include both original splits, detect-secrets and the additional challenge. Set `$env:AIRLOCK_CAPTURE='1'` only to regenerate the four synthetic UI screenshots in `evidence/phase3`. The ordinary browser test runs the original 18-event sequence. The extended run adds failure, UI, idle and endurance cases. Installed-channel checks print PENDING on blocked capabilities. Read the transcript instead of relying solely on the process exit status. The native folder test uses an English Windows dialog, an exact disposable profile, a matching browser PID and a dedicated extension path. It never operates a personal profile.
 
-### Baseline reproduction
+The [fresh export](evidence/phase3/clean.txt) checked the build outputs against the working build, repeated the [three-version comparison](BENCHMARK_METHODOLOGY.md) and both regression splits, ran the transport and real pipe suites, 32 tests and the ordinary browser test. See the [reproduced Phase 2 baseline](BASELINE_REPORT.md), [installed tests](evidence/phase3/extended.txt) and [extended browser checks](evidence/phase3/browser.txt) for separate runs.
+
+### Historical baseline reproduction
 
 Export each older tag to its own new directory and use the original tests from the export. The installed detectors and Playwright browser may be reused.
 
@@ -73,6 +75,18 @@ The [Phase 0 transcript](evidence/phase2/airlock-phase-0.txt) passed ten tests a
 If interrupted, inspect the manifest path for the exact printed test UUID before unregistering with `python -I -B scripts/register.py unregister --fixture <16hex> --port <port> --browser <browser>`. Only remove that matching disposable directory after its browser exits. Do not delete an existing user profile.
 
 ## Security checks
+
+For the optional [OSV scan](evidence/phase3/osv.txt) use the [Windows x64 2.7.1 release](https://github.com/google/osv-scanner/releases/tag/v2.7.1). The executable used here had SHA-256 `7121dcf420aefbbf89a7f0050c4d3094e079ff93afd334dfc96f16b02ec85800`. Put it on the audit shell PATH. Advisory queries use package metadata. Run from the repository root.
+
+```powershell
+$auditDir=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("airlock-osv-"+[guid]::NewGuid()))
+Copy-Item requirements.lock "$auditDir\requirements.txt"
+Copy-Item native\go.mod, native\go.sum, package-lock.json $auditDir
+Push-Location $auditDir
+try {
+  osv-scanner.exe scan source --no-resolve -L package-lock.json -L go.mod -L requirements.txt
+} finally { Pop-Location }
+```
 
 Use separate audit environments to avoid changing the product runtime. The commands below expect the detector setup. Review findings even if a tool exits nonzero. The four reviewed Bandit warnings are intentionally retained.
 

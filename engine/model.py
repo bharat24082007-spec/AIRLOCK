@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import uuid
 
-VERSION = "0.2.0-dev"
+VERSION = "0.3.0-dev"
 MAX_BYTES = 16_384
 MAX_HITS = 256
 SECRET = {"api_key", "access_token", "password", "database", "private_key", "configuration"}
@@ -43,7 +43,10 @@ class Finding:
 
     def export(self):
         primary = self.provenance[0]
-        return {**asdict(self), "detector": primary.detector, "version": primary.version,
+        band = ("ambiguous" if primary.evidence == "ambiguous" else
+                "structural" if primary.evidence in ("checksum", "structure", "vendor-rule")
+                else "contextual")
+        return {**asdict(self), "basis": band, "detector": primary.detector, "version": primary.version,
                 "rule": primary.rule, "evidence": primary.evidence, "context": primary.context}
 
 
@@ -53,8 +56,29 @@ def validate_text(text: str):
 
 
 def policy_file(path: Path):
-    cfg = json.loads(path.read_text(encoding="utf-8"))
-    if set(cfg) != {"confidence", "presidio_min_score", "severity", "thresholds", "mask", "identifiers",
+    def unique(pairs):
+        if len(pairs) != len(dict(pairs)):
+            raise ValueError("duplicate policy key")
+        return dict(pairs)
+
+    with path.open("rb") as stream:
+        data = stream.read(65537)
+    if len(data) > 65536:
+        raise ValueError("policy length")
+    cfg = json.loads(data.decode("utf-8"), object_pairs_hook=unique)
+    if not isinstance(cfg, dict):
+        raise ValueError("policy object")
+    cfg.setdefault("destinations", {})
+    sites = cfg["destinations"]
+    if not isinstance(sites, dict) or len(sites) > 32:
+        raise ValueError("destination count")
+    for origin, settings in sites.items():
+        if (len(origin)>200 or not re.fullmatch(r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)+", origin)
+                or not isinstance(settings, dict) or set(settings) != {"kind","paste"}
+                or settings["kind"] not in ("ai","email","code","private","unknown")
+                or settings["paste"] not in ("standard","strict","sanitize")):
+            raise ValueError("invalid destination")
+    if set(cfg) != {"destinations", "confidence", "presidio_min_score", "severity", "thresholds", "mask", "identifiers",
                     "approved_warnings", "sanitize_origins", "timeout_ms", "regions"}:
         raise ValueError("policy fields")
     for field in ("severity", "mask", "thresholds"):
@@ -124,10 +148,13 @@ def correlate(text: str, hits: list[Hit], cfg: dict, origin: str, complete=True)
                                   -LEVEL[h.severity], h.category, h.detector, h.rule))
         top = group[0]
         severity = max((h.severity for h in group), key=LEVEL.get)
+        mode = cfg.get("destinations", {}).get(origin, {}).get("paste", "standard")
         action = "BLOCK"
         if not complete:
             action = "UNABLE_TO_VERIFY"
-        elif origin in cfg["sanitize_origins"] and not any(h.category in SECRET for h in group):
+        elif mode == "strict":
+            action = "BLOCK"
+        elif (mode == "sanitize" or origin in cfg["sanitize_origins"]) and not any(h.category in SECRET for h in group):
             action = "SANITIZE"
         elif all(ambiguous(text, h, cfg) for h in group):
             action = "WARN"

@@ -1,0 +1,276 @@
+{
+  "actions": {
+    "negative/ALLOW": 156,
+    "negative/BLOCK": 3,
+    "negative/WARN": 21,
+    "positive/BLOCK": 99,
+    "positive/WARN": 6
+  },
+  "block_interval": [
+    0.00568,
+    0.04785
+  ],
+  "cluster_any_block_interval": [
+    0.00295,
+    0.08855
+  ],
+  "dataset_sha256": "da30b847cc710a833dea8be16b6ad48786338fc7cabc3562e7c81386d182575e",
+  "errors": {
+    "hard_block": [
+      "password-doc/5/chat",
+      "password-doc/5/draft",
+      "password-doc/5/review"
+    ],
+    "interruptions": [
+      "password-doc/0/chat",
+      "password-doc/1/chat",
+      "password-doc/2/chat",
+      "password-doc/4/chat",
+      "password-doc/5/chat",
+      "public-id/0/chat",
+      "public-id/1/chat",
+      "public-id/3/chat",
+      "password-doc/0/draft",
+      "password-doc/1/draft",
+      "password-doc/2/draft",
+      "password-doc/4/draft",
+      "password-doc/5/draft",
+      "public-id/0/draft",
+      "public-id/1/draft",
+      "public-id/3/draft",
+      "password-doc/0/review",
+      "password-doc/1/review",
+      "password-doc/2/review",
+      "password-doc/4/review",
+      "password-doc/5/review",
+      "public-id/0/review",
+      "public-id/1/review",
+      "public-id/3/review"
+    ]
+  },
+  "false_block_rate": 0.01667,
+  "n": 285,
+  "negatives": 180,
+  "scores": {
+    "any": {
+      "accuracy": 0.91579,
+      "fp": 24,
+      "precision": 0.81395,
+      "precision_interval": [
+        0.73808,
+        0.87167
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.9647,
+        1.0
+      ],
+      "tn": 156,
+      "tp": 105
+    },
+    "category/access_token": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.79611,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.79611,
+        1.0
+      ],
+      "tn": 270,
+      "tp": 15
+    },
+    "category/api_key": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.7575,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.7575,
+        1.0
+      ],
+      "tn": 273,
+      "tp": 12
+    },
+    "category/bank_account": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.60966,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.60966,
+        1.0
+      ],
+      "tn": 279,
+      "tp": 6
+    },
+    "category/configuration": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.7575,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.7575,
+        1.0
+      ],
+      "tn": 273,
+      "tp": 12
+    },
+    "category/database": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.70085,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.70085,
+        1.0
+      ],
+      "tn": 276,
+      "tp": 9
+    },
+    "category/email": {
+      "accuracy": 0.96842,
+      "fp": 9,
+      "precision": 0.57143,
+      "precision_interval": [
+        0.36546,
+        0.7553
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.7575,
+        1.0
+      ],
+      "tn": 264,
+      "tp": 12
+    },
+    "category/password": {
+      "accuracy": 0.94737,
+      "fp": 15,
+      "precision": 0.54545,
+      "precision_interval": [
+        0.37986,
+        0.70157
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.82412,
+        1.0
+      ],
+      "tn": 252,
+      "tp": 18
+    },
+    "category/phone": {
+      "accuracy": 0.96842,
+      "fp": 9,
+      "precision": 0.5,
+      "precision_interval": [
+        0.29031,
+        0.70969
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.70085,
+        1.0
+      ],
+      "tn": 267,
+      "tp": 9
+    },
+    "category/private_key": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.60966,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.60966,
+        1.0
+      ],
+      "tn": 279,
+      "tp": 6
+    },
+    "category/upi": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.60966,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.60966,
+        1.0
+      ],
+      "tn": 279,
+      "tp": 6
+    },
+    "credentials": {
+      "accuracy": 0.94048,
+      "fp": 15,
+      "precision": 0.82759,
+      "precision_interval": [
+        0.73483,
+        0.89264
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.94935,
+        1.0
+      ],
+      "tn": 165,
+      "tp": 72
+    },
+    "negative/api-doc": {
+      "ALLOW": 18
+    },
+    "negative/configuration": {
+      "ALLOW": 18
+    },
+    "negative/conversation": {
+      "ALLOW": 18
+    },
+    "negative/digest": {
+      "ALLOW": 18
+    },
+    "negative/everyday": {
+      "ALLOW": 18
+    },
+    "negative/multilingual": {
+      "ALLOW": 18
+    },
+    "negative/password-doc": {
+      "ALLOW": 3,
+      "BLOCK": 3,
+      "WARN": 12
+    },
+    "negative/public-id": {
+      "ALLOW": 9,
+      "WARN": 9
+    },
+    "negative/source": {
+      "ALLOW": 18
+    },
+    "negative/uuid": {
+      "ALLOW": 18
+    }
+  },
+  "unique": 285,
+  "version": "0.3.0-dev"
+}

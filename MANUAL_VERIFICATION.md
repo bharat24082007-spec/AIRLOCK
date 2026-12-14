@@ -2,6 +2,12 @@
 
 Use synthetic data only. Work in a new, unsynced browser profile or an isolated Windows test account. Browser registration is per Windows user and the two browsers share one host installation. Do not overwrite an existing active deployment for this test. No administrator access, remote debugging flag or security policy change is required. If managed policy forbids sideloading, stop and record the constraint.
 
+## Quick check after installation
+
+Use a separate authorized test account and a blank composer. Open AIRLOCK, check the exact site and wait for Ready. Paste `const apiKey = config.publicKey;` and verify it appears once. Clear it. Paste `my password is LabNeverLive!7` and verify that the original never appears. Review the masked category, decision, destination and sources. Cancel and repeat with Insert redacted. Expect `my password is [REDACTED]` and a sanitized receipt. Never submit. Use only the synthetic text here. If the editor autosaves, obtain permission to create an artificial draft first.
+
+Record the browser version, app, date and visible results without any personal content. Use the full checklist below for menu Paste, scanner failure and application-specific qualification. A missing listener, login redirect or challenge leaves the row pending. Do not try to defeat an access control.
+
 ## Install
 
 From the repository root in PowerShell 7 with Python and Node 24 installed, choose one entry. The same choice must be used for the distribution build and the host.
@@ -26,7 +32,7 @@ python -I -B scripts/register.py counts --browser $browser
 
 For Edge set `$browser='edge'` before registration. Use a local ASCII Python path and avoid percent signs in paths. Check CLI status for all three detectors and the installed model. Installing over an older AIRLOCK preserves its policy and events. Inspect custom policy before reuse. A fresh database starts empty.
 
-1. In the separate profile open `chrome://extensions/` or `edge://extensions/`. Enable Developer mode. Choose **Load unpacked** and select the generated `dist` directory. Verify ID `nbdhakpclohjibjoenceeobmlnocbhap`, version 0.2.0-dev, native messaging, local storage, active-tab access and exactly the selected site. Do not enable incognito. See [Chrome loading instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) and [Edge sideloading](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading).
+1. In the separate profile open `chrome://extensions/` or `edge://extensions/`. Enable Developer mode. Choose **Load unpacked** and select the generated `dist` directory. Verify ID `nbdhakpclohjibjoenceeobmlnocbhap`, version 0.3.0-dev, native messaging, local storage, active-tab access and exactly the selected site. Do not enable incognito. See [Chrome loading instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) and [Edge sideloading](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading).
 2. Pin AIRLOCK. Open or refresh the selected site. Follow ordinary sign-in only when authorized. Do not paste into login fields. Stop at a challenge or restricted account. Do not try to work around it.
 3. Click the toolbar icon. Check the exact origin, enabled state, **Ready**, the three detector results, registration, policy, database and **Safety probe**. A Ready result confirms the scanner and listener at that instant. Check the [field boundaries](BROWSER_PROTECTION.md). The site still requires this test.
 4. Switching sites requires closing all test browser processes using this host, changing `AIRLOCK_SITE`, rebuilding, repeating registration, reloading the extension and refreshing the site. All registered browsers use the same host origin. Reset the shell choice after building with `Remove-Item Env:AIRLOCK_SITE`.

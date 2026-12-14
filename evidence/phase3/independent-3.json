@@ -1,0 +1,142 @@
+{
+  "by_family": {
+    "access_token": {
+      "BLOCK": 8
+    },
+    "api_key": {
+      "BLOCK": 6
+    },
+    "bank_account": {
+      "WARN": 2
+    },
+    "configuration": {
+      "BLOCK": 8
+    },
+    "configuration-reference": {
+      "ALLOW": 12
+    },
+    "database": {
+      "BLOCK": 4
+    },
+    "discussion": {
+      "ALLOW": 20,
+      "BLOCK": 1
+    },
+    "documentation": {
+      "ALLOW": 10,
+      "WARN": 2
+    },
+    "email": {
+      "BLOCK": 4
+    },
+    "everyday": {
+      "ALLOW": 12
+    },
+    "ifsc": {
+      "WARN": 2
+    },
+    "mixed": {
+      "BLOCK": 3
+    },
+    "pan": {
+      "BLOCK": 2
+    },
+    "password": {
+      "ALLOW": 2,
+      "BLOCK": 22
+    },
+    "phone": {
+      "BLOCK": 2
+    },
+    "private_key": {
+      "BLOCK": 2
+    },
+    "public": {
+      "ALLOW": 11,
+      "WARN": 1
+    },
+    "references": {
+      "ALLOW": 16
+    },
+    "upi": {
+      "BLOCK": 2
+    }
+  },
+  "counts": {
+    "all_values_removed": 67,
+    "benign": 85,
+    "benign/ALLOW": 81,
+    "benign/BLOCK": 1,
+    "benign/WARN": 3,
+    "fp": 3,
+    "gold": 55,
+    "offered": 67,
+    "positive": 69,
+    "positive/ALLOW": 2,
+    "positive/BLOCK": 63,
+    "positive/WARN": 4,
+    "tp": 53
+  },
+  "errors": {
+    "benign/BLOCK": [
+      "discussion/13"
+    ],
+    "benign/WARN": [
+      "documentation/3",
+      "documentation/7",
+      "public/5"
+    ],
+    "credential_fp": [
+      "documentation/3",
+      "documentation/7",
+      "discussion/13"
+    ],
+    "credential_miss": [
+      "password/4",
+      "password/23"
+    ],
+    "positive/ALLOW": [
+      "password/4",
+      "password/23"
+    ]
+  },
+  "false_block": {
+    "count": 1,
+    "n": 85,
+    "rate": 0.01176,
+    "wilson95": [
+      0.00208,
+      0.06367
+    ]
+  },
+  "n": 154,
+  "precision": {
+    "count": 53,
+    "n": 56,
+    "rate": 0.94643,
+    "wilson95": [
+      0.85392,
+      0.98161
+    ]
+  },
+  "recall": {
+    "count": 53,
+    "n": 55,
+    "rate": 0.96364,
+    "wilson95": [
+      0.87676,
+      0.98997
+    ]
+  },
+  "sha256": "dada1ded45a46455a660e6c8d571fe9050d0ba2b656e227a0c00d56e573efe19",
+  "version": "0.3.0-dev",
+  "warning": {
+    "count": 3,
+    "n": 85,
+    "rate": 0.03529,
+    "wilson95": [
+      0.01207,
+      0.0987
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{'duplicate_hits': 0, 'overlap_groups': 45, 'credential_fp': 15, 'gold_covered': 105, 'extra_labels': 9}
+3 password-doc/0 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/1 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/2 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/4 (('airlock', 'password-assignment', 'password', 0.4, 'placeholder'),) WARN
+3 password-doc/5 (('airlock', 'password-assignment', 'password', 0.97, 'assignment'),) BLOCK
+3 public-id/0 (('airlock', 'in-mobile', 'phone', 0.86, 'india'), ('presidio', 'PhoneRecognizer', 'phone', 0.4, 'personal')) WARN
+3 public-id/1 (('airlock', 'in-mobile', 'phone', 0.86, 'india'), ('presidio', 'PhoneRecognizer', 'phone', 0.4, 'personal')) WARN
+3 public-id/3 (('airlock', 'in-mobile', 'phone', 0.86, 'india'), ('presidio', 'PhoneRecognizer', 'phone', 0.4, 'personal')) WARN

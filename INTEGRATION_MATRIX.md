@@ -4,15 +4,17 @@ Open **Activity & settings → Coverage by website** to see the current build's 
 
 | Surface | Clipboard plain text | Editable DIV with plain-text insertion | Formatted paste | Direct typing | File upload | Message submission | Last verification and evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Chrome for Testing 160 loopback | Verified | Experimental | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [receiver](evidence/phase2/browser.txt) |
-| Installed Chrome 158 loopback | Verified for Ctrl+V and menu in textarea | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [headed check](evidence/phase2/private-host.txt) |
-| Installed Edge 159 loopback | Verified for Ctrl+V and menu in textarea | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [installed channel](evidence/phase2/edge-menu.txt) |
+| Chrome for Testing 160 loopback | Verified | Experimental | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [receiver](evidence/phase3/browser.txt) |
+| Installed Chrome 158 loopback | Verified for textarea keyboard and menu, text input keyboard | Experimental | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [Chrome evidence](evidence/phase3/extended.txt) |
+| Installed Edge 159 loopback | Verified for textarea keyboard and menu, text input keyboard | Experimental | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [Edge evidence](evidence/phase3/extended.txt) |
 | ChatGPT | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
 | Google Gemini | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
 | Claude | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
 | Gmail | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
 
 Verified describes the exact fixture and gesture recorded. Experimental indicates a tested DOM strategy that still needs application-level validation. Pending manual verification has no successful end-to-end editor evidence. Unsupported has no enforcement adapter. Unavailable means that a required scope or integration is absent. Disabled by user means a site was expressly paused. The fixture's explicit submit is a measurement control. There is no interception at send time.
+
+The Phase 3 [branded tests](evidence/phase3/extended.txt) exercised safe code insertion, natural-language blocking and verified editable DIV redaction, warnings, cancellation, navigation and scanner restart on loopback. The runtime fixture links to the original qualification reference. The linked transcripts above give the current repeat. No authenticated application tests were performed.
 
 ## Site investigations
 

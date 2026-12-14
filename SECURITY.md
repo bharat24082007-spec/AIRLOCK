@@ -1,6 +1,6 @@
 # Security posture
 
-Version 0.2.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+Version 0.3.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
 
 ## Controls to preserve
 
@@ -9,6 +9,14 @@ Version 0.2.0-dev is an unsigned development build. Use synthetic input in a ded
 * Bound request, message, field and candidate sizes. Restrict outcomes and persist only fixed labels. Never write a raw payload to diagnostic output, SQL, crash reporting, analytics or a temporary file.
 * Register only in HKCU. Keep the native host manifest bound to the expected extension. Protect the interpreter, application files, browser profile, registry and build directory from untrusted writers. The public ID key is not a secret or a signature.
 * Keep the scanner offline. Never add TLS interception, a root certificate, unauthenticated scanner endpoints, password collection or background clipboard access.
+
+## Phase 3 audit · 14 December 2026
+
+[Native review](NATIVE_SECURITY.md) and [protocol evidence](PROTOCOL_TEST_REPORT.md) cover duplicate requests, bursts, schema rejection, caller limitations, scanner failures and delayed responses. No new permissions. The same exact-origin grant and native host allowlist apply. UI explanations are built from fixed categories and origin metadata and assigned through textContent. Context parsing has no eval, execution, remote lookup or provider verification. New code uses only standard-library modules. The earlier private-folder requirement is retained. The [browser runs](RELIABILITY_REPORT.md) checked selected marker absence, including the new free-form disclosure. They do not cover OS clipboard history, memory dumps or backups.
+
+[Semgrep](evidence/phase3/semgrep.txt) ran six project rules on 15 targets, zero findings. [Bandit](evidence/phase3/bandit.txt) reported the same four low-severity subprocess findings. Review of each unchanged call and justification appears below. No finding was suppressed. [npm](evidence/phase3/npm.txt), [pip-audit](evidence/phase3/python-deps.txt), [Go modules, vet and source](evidence/phase3/go.txt) and [Gitleaks CLI binary](evidence/phase3/cli.txt) reported no known vulnerabilities. [OSV-Scanner 2.7.1](https://github.com/google/osv-scanner/releases/tag/v2.7.1) reported [no issues](evidence/phase3/osv.txt) across the recognized five npm, 69 Go and 54 Python package entries. Only dependency manifests and lock metadata were used for advisory checks. The separate model wheel is pinned and outside these manifests.
+
+The [staged secret scan](evidence/phase3/staged.txt) marked the deliberately malformed PEM fixture in [independent.py](benchmarks/independent.py). It contains no usable key. Historical findings and controls remain below. [Two independent misses](FALSE_POSITIVE_ANALYSIS.md) are an explicit release blocker, irrespective of static analysis results.
 
 ## Phase 2 review · 14 December 2026
 

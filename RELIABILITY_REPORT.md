@@ -1,5 +1,17 @@
 # Controlled reliability and endurance
 
+## Phase 3 results · 14 December 2026
+
+[Chrome for Testing 160](evidence/phase3/browser.txt) ran with the native host, actual detector subprocesses and the loopback HTTP fixture. It committed 376 distinct action IDs. The controlled receiver got 214 POSTs and the page recorded 442 event observations. Blocked markers appeared zero times in those requests, page logs and the tested SQLite file. Positive controls included safe code, ordinary insertion and a verified natural-language redaction submitted to the controlled endpoint. The intentionally paused and excluded authentication controls reached the page. The other protected pastes did not reach its paste receiver.
+
+All 320 warm allow/block checks passed. The test exercised Ctrl+V, Shift+Insert, standard, rich and dynamic controls, stale selection, field and history changes, cross-tab reviews, browser restart, 20 repeated sanitizations, 85 s idle, detector timeout, missing host, locked database, active scan cancellation and history deletion. The native host recovered twice in 3,207 and 3,198 ms after a 500 ms delay. The worker remained active over idle. The [separate manager stop](evidence/phase3/connection.txt) started a new worker and returned to Ready.
+
+[Installed Chrome and Edge](evidence/phase3/installed.txt) used clean Windows profiles, real keyboard and native context-menu actions and a separate controlled HTTP listener. Each recorded two allowed edits, two cancelled blocks, one sanitized block and one cancelled warning. The three positive input POSTs included the code reference and the redacted disclosure. No blocked marker was seen. The [expanded branded run](evidence/phase3/extended.txt) repeated these checks and added rapid replacement, stale edit, cross-document navigation and forced host restart with receiver confirmation. Each recorded 12 events including two stale and one intercepted without a final receipt. The new document never received the earlier edit. Recovery including the 200 ms verification delay was 3,862 ms in Chrome and 3,939 ms in Edge. These are single observations.
+
+These endpoints establish the behavior of specific page listeners. There is no network filtering or authenticated website verification. [Earlier browser baseline](BASELINE_REPORT.md) and [manual workflow](MANUAL_VERIFICATION.md).
+
+## Archived Phase 2
+
 14 December 2026 · AIRLOCK 0.2.0-dev. The [primary browser transcript](evidence/phase2/browser.txt) covers an unpacked fixture build in sandboxed Chrome for Testing 160.0.8195.19, a native Windows host and real Gitleaks, Presidio, spaCy and custom recognition. The [prior endurance pass](evidence/phase2/endurance-first.txt) remains separate. Neither is a third-party qualification.
 
 ## Observed enforcement

@@ -1,5 +1,39 @@
 # Synthetic benchmark methodology
 
+## Phase 3 independent evaluation
+
+The previous Phase 2 challenge and both original splits are now development or regression material. The detector files and policy were [hashed](evidence/phase3/freeze.txt) before the new evaluation. The [new generator](benchmarks/independent.py) is separate from both earlier generators. All three tags' engines receive the same texts at https://chatgpt.com with default policy. No remote validity checks. Results are in [the comparison](ACCURACY_REPORT.md). No rule or threshold was changed after seeing these results.
+
+The 154 individually authored pastes have no repeated wrapper expansion. The generator rejects casefolded NFKC/whitespace duplicates. Similar language and format families remain clustered. The positive labels mean that a disclosure of that form should be protected, even for a dummy value. The 55 credential cases comprise 24 password/PIN/code, eight configuration, six API key, eight access token, four connection, two malformed private-key and three mixed texts. Fourteen PII-only cases cover four emails and two each for PAN, UPI, IFSC, bank account and phone. The 85 benign cases comprise 16 references, 12 config examples, 12 documentation snippets, 12 public identifiers, 21 discussions and 12 everyday tasks. Hindi and transliterated examples test narrow phrases. They do not establish general language support.
+
+Labels and expected literal boundaries are inline in the generator. A first validation attempt stopped before scoring because positive and negative family names collided. The negative family was given a distinct dictionary key. No example or sensitivity label was changed. All three reports have the same input and label digest. This is a held exercise by the implementing team, without externally blinded reviewers. Different mixes of discourse, provider shapes and placeholder labels will change scores.
+
+TP means at least one credential finding on a credential-bearing paste. FP means any such finding on a benign paste. This does not prove every secret in a mixed sample was found. Residual checks separately search offered candidates for all labeled literals. BLOCK and WARN use all benign samples as their denominator, independently of the credential flag. Action counts include all positives. Absent keys are zero. Confidence intervals use the Wilson score method at z=1.96 and assume independent cases, an approximation for this sample.
+
+### Reproduce Phase 3 and compare history
+
+From a built checkout after detector setup, use a fresh work directory. Keep existing historical evidence unchanged.
+
+```powershell
+$lab=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("airlock3-"+[guid]::NewGuid()))
+foreach ($n in 1,2,3) {
+  $engine='engine'
+  if ($n -lt 3) {
+    $dir=New-Item -ItemType Directory "$lab\p$n"
+    git archive --format=tar -o "$lab\p$n.tar" "airlock-phase-$n" engine
+    tar -xf "$lab\p$n.tar" -C $dir
+    $engine="$dir\engine"
+  }
+  python -I -B benchmarks/independent.py --engine $engine | Set-Content -Encoding ascii "$lab\p$n.json"
+  Compare-Object (Get-Content "evidence/phase3/independent-$n.json") (Get-Content "$lab\p$n.json")
+}
+python -I -B benchmarks/diagnose.py "$lab\p2\engine"
+python -I -B benchmarks/diagnose.py engine
+python -I -B benchmarks/challenge.py
+```
+
+The original split evaluator now defaults to `evidence/phase3`. Use `--out` for a temporary output directory. The following sections describe earlier benchmark designs, not currently held data.
+
 ## Phase 2 independent challenge
 
 [challenge.py](benchmarks/challenge.py) imports no Phase 1 corpus code. Its 95 hand-authored base cases cross a chat, email draft and Spanish review wrapper. Ten negative families each contain six different base items. Positive base counts are four API keys, six passwords, five access tokens, four secret configurations, three database strings, two private keys, four email addresses, three phones, two UPI handles and two bank accounts. Total 285. Samples use invented strings, reserved domains, unusable key bodies and deliberately nonfunctional credentials. No private or scraped data. These are offline tests.
@@ -23,7 +57,7 @@ python -I -B benchmarks/challenge.py | Set-Content -Encoding ascii "$lab\after.j
 Compare-Object (Get-Content evidence/phase2/challenge.json) (Get-Content "$lab\after.json")
 ```
 
-See [detailed results](ACCURACY_REPORT.md) and [policy failures](FALSE_POSITIVE_ANALYSIS.md). The original evaluator now writes to `evidence/phase2` by default. Pass `--out` for a separate path. Phase 1 evidence is preserved.
+See [detailed results](ACCURACY_REPORT.md) and [policy failures](FALSE_POSITIVE_ANALYSIS.md). The original evaluator in the Phase 2 tag wrote to `evidence/phase2` by default. Pass `--out` for a separate path. Phase 1 evidence is preserved.
 
 ## Phase 1 regression corpus and split
 

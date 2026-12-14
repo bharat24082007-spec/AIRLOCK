@@ -1,5 +1,9 @@
 # Privacy and removal
 
+## Phase 3 contextual processing
+
+Syntax, phrase and destination hints are evaluated locally. No paste is sent to a remote AI, validation service or advisory API. Classification hints and explanations are transient. History still includes origin, category and rule metadata. Dependency audits query package metadata separately. Browser tests overwrite the Windows clipboard with synthetic fixtures. AIRLOCK cannot clear clipboard history, sync services or external crash dumps.
+
 ## What is processed
 
 The extension responds to a trusted paste event on a supported active field in a top-level authorized origin. It reads event-scoped plain text. It does not poll the clipboard, listen for keyboard input, collect passwords from controls, enumerate cookies, read account details or run analytics. A temporary snapshot of the target field and selection stays in the content script for race checks. It is never forwarded to the host.

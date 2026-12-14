@@ -1,0 +1,62 @@
+dev 250 cases
+dev 500 cases
+dev 750 cases
+dev 1000 cases
+dev 1250 cases
+{
+  "split": "dev",
+  "cases": 1400,
+  "sha256": "3a082c3f1d538aab9e2346f60d2ced3aa6ae18013232a83002ffc1c044a31190",
+  "masking": {
+    "positives": 800,
+    "offered": 800,
+    "all_gold_removed": 800,
+    "exact_gold_edit": 790
+  },
+  "policy": {
+    "positive/BLOCK": 750,
+    "positive/WARN": 50,
+    "negative/ALLOW": 555,
+    "negative/WARN": 45
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 15,
+    "fp/order-number": 25,
+    "fp/bad-ssn": 5
+  },
+  "gains": {
+    "combined_only_vs_custom": 50,
+    "additional_fp_vs_custom": 5
+  }
+}
+held 250 cases
+held 500 cases
+held 750 cases
+{
+  "split": "held",
+  "cases": 840,
+  "sha256": "649b3bd573ec2f032dda47f5bc9325ef8fef6d0513a90b5c02eee66935022f4c",
+  "masking": {
+    "positives": 480,
+    "offered": 480,
+    "all_gold_removed": 480,
+    "exact_gold_edit": 480
+  },
+  "policy": {
+    "positive/BLOCK": 450,
+    "positive/WARN": 30,
+    "negative/ALLOW": 333,
+    "negative/WARN": 27
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 9,
+    "fp/order-number": 15,
+    "fp/bad-ssn": 3
+  },
+  "gains": {
+    "combined_only_vs_custom": 30,
+    "additional_fp_vs_custom": 3
+  }
+}

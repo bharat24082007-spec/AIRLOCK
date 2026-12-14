@@ -1,5 +1,9 @@
 # Native Messaging protocol 2
 
+## Phase 3 restrictions
+
+The host rejects nonfinite JSON constants. It remembers the last 1,024 accepted request UUIDs on each connection and rejects repeats. A bucket holds 96 frames and refills at 64 per second. Exhaustion terminates the connection. Reconnection resets both limits. These checks do not grant access or replace the persistent action ID and receipt transition rules. Decisions include a human-readable explanation from fixed labels. [Defensive checks](PROTOCOL_TEST_REPORT.md).
+
 The unpacked MV3 extension ID is `nbdhakpclohjibjoenceeobmlnocbhap`. The per-user host `org.airlock.paste` accepts exactly `chrome-extension://nbdhakpclohjibjoenceeobmlnocbhap/` in its manifest and as the first launcher argument. See the [Chrome](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) and [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/native-messaging) specifications. The tested Windows launcher forwards this identity, never the paste, to an isolated Python interpreter. This is a browser allowlist, not an authentication scheme against a same-account process.
 
 ## Framing and validation

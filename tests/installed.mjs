@@ -13,8 +13,30 @@ for (const browser of (process.argv.includes('--edge-only')?['edge']:['chrome','
   const folder=join(process.env.LOCALAPPDATA,'AIRLOCK-test-'+id);
   assert(!existsSync(folder));
   const extension=join(folder,'extension');
-  const server=createServer((req,res)=>res.writeHead(200,{'Content-Type':'text/html'})
-    .end('<textarea></textarea><script>window.visiblePastes=0;addEventListener("paste",()=>visiblePastes++,true)</script>'));
+  const received=[];
+  const path='/'+randomBytes(20).toString('hex');
+  const server=createServer(async(req,res)=>{
+    if(req.url!==path || req.headers.host!=='127.0.0.1:'+port) return res.writeHead(404).end();
+    if(req.method==='POST' && req.headers.origin===origin){
+      req.setEncoding('utf8');
+      let body='';
+      for await(const part of req) {
+        body+=part;
+        if(body.length>65536) return res.writeHead(413).end();
+      }
+      received.push(body);
+      return res.writeHead(204).end();
+    }
+    res.writeHead(200,{'Content-Type':'text/html'}).end(`<textarea></textarea><input><div contenteditable="true"></div>
+      <script>
+      window.visiblePastes=0;
+      addEventListener("paste",e=>{
+        visiblePastes++;
+        fetch(location.pathname,{method:"POST",body:e.clipboardData.getData("text/plain")});
+      },true);
+      addEventListener("input",e=>fetch(location.pathname,{method:"POST",body:e.target.value??e.target.innerText}));
+      </script>`);
+  });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const port=server.address().port;
   const origin='http://127.0.0.1:'+port;
@@ -56,12 +78,12 @@ for (const browser of (process.argv.includes('--edge-only')?['edge']:['chrome','
     }
     await context.grantPermissions(['clipboard-write'],{origin});
     await page.bringToFront();
-    await page.goto(origin);
+    await page.goto(origin+path);
     await wait(1000);
     if (!loaded()) { console.log('PENDING No running extension in this clean profile.'); continue; }
     console.log('AIRLOCK worker observed');
-    const paste=async text=>{
-      await page.locator('textarea').focus();
+    const paste=async (text,selector='textarea')=>{
+      await page.locator(selector).focus();
       await page.evaluate(v=>navigator.clipboard.writeText(v),text);
       await page.keyboard.press('Control+v');
     };
@@ -86,10 +108,60 @@ for (const browser of (process.argv.includes('--edge-only')?['edge']:['chrome','
       } catch { console.log('PENDING verify native context menu manually'); }
       assert.equal(await page.locator('textarea').inputValue(),'local test');
     }
+    const warning=page.locator('airlock-warning');
+    const click=async x=>{
+      await warning.waitFor();
+      const box=await warning.boundingBox();
+      await page.mouse.click(box.x+x,box.y+box.height-36);
+      await warning.waitFor({state:'detached'});
+    };
+    if(await warning.count()) await click(190);
+    await paste('const apiKey = config.publicKey;', 'input');
+    await page.waitForFunction(()=>document.querySelector('input').value==='const apiKey = config.publicKey;');
+    await paste('my password is LabNeverLive!7','div');
+    await click(78);
+    assert.equal(await page.locator('div').textContent(),'my password is [REDACTED]');
+    await paste('order #8123456791');
+    await click(190);
+    await wait(300);
+    assert.equal(await page.locator('textarea').inputValue(),'local test');
+    assert(received.includes('local test') && received.includes('const apiKey = config.publicKey;'));
+    assert(received.includes('my password is [REDACTED]'));
+    assert(!received.some(s=>/LabNeverLive|browser-marker|8123456791/.test(s)));
+    console.log('PASS input source, editable redaction, cancelled reference and receiver positive controls. POSTs',received.length);
     assert.equal(await page.evaluate(()=>window.visiblePastes),0);
     console.log('PASS zero page capture paste events');
+    if (headed) {
+      const target=page.locator('textarea');
+      const expectValue=value=>page.waitForFunction(v=>document.querySelector('textarea').value===v,value,{timeout:25000});
+      await target.selectText();
+      await paste('earlier-edit '.repeat(1050));
+      await paste('latest edit');
+      await expectValue('latest edit');
+      await paste('stale-edit '.repeat(1200));
+      await target.evaluate(el=>el.value='other');
+      await click(60);
+      assert.equal(await target.inputValue(),'other');
+      await paste('departing-edit '.repeat(900));
+      await page.reload();
+      await paste('new document');
+      await expectValue('new document');
+      await wait(300);
+      assert(!received.some(s=>/earlier-edit|stale-edit|departing-edit/.test(s)));
+      console.log('PASS latest edit won, stale field and navigation rejected');
+      execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
+        ['-I','-B','tests/observe.py',String(process.pid),id,'stop']);
+      await wait(500);
+      await target.selectText();
+      const started=performance.now();
+      await paste('fresh connection');
+      await expectValue('fresh connection');
+      await wait(200);
+      assert(received.includes('fresh connection'));
+      console.log('PASS restart and verified receiver recovery ms',Math.round(performance.now()-started));
+    }
     register('counts');
-  } catch(e) {register('counts');console.log('PENDING',browser,e.name,e.message.split('\n')[0].replaceAll(folder,'<fixture>').slice(0,160));}
+  } catch(e) {process.exitCode=1;register('counts');console.log('PENDING',browser,e.name,e.message.split('\n')[0].replaceAll(folder,'<fixture>').slice(0,160));}
   finally {
     await context?.close().catch(()=>{});
     server.close();

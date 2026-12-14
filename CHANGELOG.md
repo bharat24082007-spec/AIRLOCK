@@ -1,5 +1,11 @@
 # Change log
 
+## 0.3.0-dev · 2026-12-14
+
+* Added local structural classification, direct disclosure and argument recognizers, contextual rule interpretation, destination profiles and explained decisions.
+* Bounded native request bursts and replay memory. Hardened protocol and configuration parsing. Added a controlled process harness and branded-browser HTTP receiver checks.
+* Preserved older datasets and compared three implementations on a new challenge. Precision and cold readiness missed their targets. Live applications remain unqualified.
+
 ## 0.2.0-dev · 2026-12-14
 
 * Added a working toolbar popup, real scanner probe, site pause control, status matrix and SQLite activity view with retention and deletion.

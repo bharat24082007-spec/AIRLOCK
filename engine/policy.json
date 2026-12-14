@@ -1,4 +1,5 @@
 {
+  "destinations": {},
   "confidence": 0.55,
   "presidio_min_score": 0.35,
   "thresholds": {"bank_account": 0.8},
