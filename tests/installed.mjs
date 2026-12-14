@@ -8,11 +8,17 @@ import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { build } from '../scripts/build.mjs';
 import assert from 'node:assert/strict';
+import { liveUpload } from './live-upload.mjs';
+import { receiver } from './upload-receiver.mjs';
+import { exerciseUploads } from './uploads.mjs';
 import { qualify } from './live.mjs';
 import { exercise } from './submission.mjs';
-const controlled=process.argv.includes('--chromium-shield');
-const live=process.argv.includes('--authorized-chatgpt');
-for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('--edge-only')?['edge']:['chrome','edge'])) {
+const controlled=process.argv.includes('--chromium-shield') || process.argv.includes('--chromium-uploads');
+const uploads=process.argv.includes('--uploads') || process.argv.includes('--chromium-uploads');
+const fileLive=process.argv.includes('--authorized-chatgpt-file');
+if (fileLive && process.argv.includes('--uploads')) throw Error('Use a single upload qualification mode');
+const live=fileLive || process.argv.includes('--authorized-chatgpt');
+for (const browser of (live && process.argv.includes('--edge-only') ? ['edge'] : controlled || live ? ['chrome'] : process.argv.includes('--edge-only')?['edge']:process.argv.includes('--chrome-only')?['chrome']:['chrome','edge'])) {
   const id=randomBytes(8).toString('hex');
   const folder=join(process.env.LOCALAPPDATA,'AIRLOCK-test-'+id);
   assert(!existsSync(folder));
@@ -21,7 +27,10 @@ for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('
   const path='/'+randomBytes(20).toString('hex');
   const scenario=path+'-composer';
   const posts=[];
+  const files=[];
+  const filePath=path+'-files';
   const server=createServer(async(req,res)=>{
+    if(uploads && req.url?.startsWith(filePath)) return receiver(filePath,origin,files)(req,res);
     if(req.url===scenario && req.headers.host==='127.0.0.1:'+port) {
       if(req.method==='GET') return res.writeHead(200,{'Content-Type':'text/html'}).end(readFileSync('tests/composer.html'));
       if(req.method==='POST' && req.headers.origin===origin) {
@@ -73,7 +82,7 @@ for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('
     const runShield=()=>exercise({context,page,folder,origin,url:origin+scenario,posts,controlled,register,
       stop:()=>execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
         ['-I','-B','tests/observe.py',String(process.pid),id,'stop'])});
-    if(controlled) {
+    if(controlled && !uploads) {
       console.log('Chrome for Testing controlled fixture');
       await runShield();
       register('counts');
@@ -103,8 +112,22 @@ for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('
     if(live) {
       if(!loaded()) await context.waitForEvent('serviceworker',{timeout:8000}).catch(()=>{});
       if(!headed || !loaded()) throw Error('Load unpacked unavailable');
+      if(fileLive) {
+        await liveUpload(context,page,folder);
+        register('counts');
+        continue;
+      }
       await qualify(context,page,register,()=>execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
         ['-I','-B','tests/observe.py',String(process.pid),id,'stop']));
+      register('counts');
+      continue;
+    }
+    if(uploads) {
+      assert(loaded() || await context.waitForEvent('serviceworker',{timeout:8000}));
+      await exerciseUploads({context,page,path:filePath,origin,records:files,folder,browser:controlled?'chrome-for-testing':browser,
+        selectNative:process.argv.includes("--native-file-picker")?()=>ui("-OpenTestFile"):null,
+        stopScanner:()=>execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
+          ['-I','-B','tests/observe.py',String(process.pid),id,'stop-files'])});
       register('counts');
       continue;
     }
@@ -131,13 +154,19 @@ for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('
       const box=await warning.boundingBox();
       await page.mouse.click(box.x+190,box.y+box.height-36);
       await warning.waitFor({state:'detached'});
-      await page.locator('textarea').click({button:'right'});
-      await wait(600);
-      try {
-        ui('-Paste');
-        await warning.waitFor();
-        console.log('PASS native Paste invoked, new warning visible');
-      } catch { console.log('PENDING verify native context menu manually'); process.exitCode=1; }
+      let nativeInvoked=false;
+      for (let attempt=0; attempt<2 && !nativeInvoked; attempt++) {
+        await page.bringToFront();
+        await page.locator('textarea').click({button:'right'});
+        await wait(600);
+        try {
+          ui('-Paste');
+          await warning.waitFor({timeout:12000});
+          nativeInvoked=true;
+        } catch { await page.keyboard.press('Escape'); }
+      }
+      if(nativeInvoked) console.log('PASS native Paste invoked, new warning visible');
+      else { console.log('PENDING verify native context menu manually'); process.exitCode=1; }
       assert.equal(await page.locator('textarea').inputValue(),'local test');
     }
     const warning=page.locator('airlock-warning');
@@ -194,7 +223,7 @@ for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('
     }
     await runShield();
     register('counts');
-  } catch(e) {process.exitCode=1;register('counts');console.log(e.stack?.split('\n').find(line=>line.includes('submission.mjs'))?.replaceAll(process.cwd().replaceAll('\\','/'),'<repo>'));console.log('PENDING',browser,e.name,e.message.split('\n')[0].replaceAll(folder,'<fixture>').slice(0,160));}
+  } catch(e) {process.exitCode=1;register('counts');console.log(e.stack?.split('\n').find(line=>/submission\.mjs|uploads\.mjs|live-upload\.mjs/.test(line))?.replaceAll(process.cwd().replaceAll('\\','/'),'<repo>'));console.log('PENDING',browser,e.name,e.message.split('\n')[0].replaceAll(folder,'<fixture>').slice(0,160));}
   finally {
     await context?.close().catch(()=>{});
     server.close();

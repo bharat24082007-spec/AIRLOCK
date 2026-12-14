@@ -18,8 +18,9 @@ for proc in nodes:
         if proc == psutil.Process() or proc.pid == os.getpid():
             continue
         args = proc.cmdline()
-        if str(lab/"host.py") in args and proc.name().lower()=="python.exe":
-            if command == "stop":
+        if ((command!="stop-files" and str(lab/"host.py") in args) or
+                (command=="stop-files" and str(lab/"xray"/"gateway_host.py") in args)) and proc.name().lower()=="python.exe":
+            if command in ("stop","stop-files"):
                 proc.kill()
                 proc.wait(4)
                 print(proc.pid)
@@ -36,6 +37,6 @@ for proc in nodes:
         summaries[proc.pid] = [kind, round(mem.rss/1048576,2), round(times.system+times.user,4)]
     except (psutil.NoSuchProcess, psutil.AccessDenied):
         continue
-if command == "stop":
+if command in ("stop","stop-files"):
     sys.exit(2)
 print(json.dumps(summaries))

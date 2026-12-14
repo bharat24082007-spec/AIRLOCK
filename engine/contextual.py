@@ -101,8 +101,8 @@ def interpret(text: str, hits: list[Hit]) -> list[Hit]:
 UTTERANCE = re.compile(
     r"(?i)(?<!\w)(?P<label>password|passphrase|passcode|pin|access code|access phrase|recovery code|"
     r"backup code|api credential|api[ _-]?key|auth(?:entication)? token|access token|api token|token|"
-    r"connection string|database url|पासवर्ड|पिन|एक्सेस कोड|パスワード)"
-    r"(?:[ \t]{1,8}(?:is now|for (?:[\w-]{1,24} ){1,5}is|reads|is|was|hai|है|equals)[ \t:=]{1,8}|[ \t]{0,6}[:=：][ \t]{0,6})"
+    r"connection string|database url|fallback factor|access word|mot de passe|contraseña|पासवर्ड|पिन|एक्सेस कोड|パスワード)"
+    r"(?:[ \t]{1,8}(?:to|is now|for (?:[\w-]{1,24} ){1,5}is|reads|is|was|hai|है|equals|es)[ \t:=]{1,8}|[ \t]{0,6}[:=：][ \t]{0,6})"
     r"(?=(?P<value>[^\r\n]{1,1024}))")
 DISCUSSION = re.compile(
     r"(?i)^(?:what\b|how\b|a (?:secret|credential|password)\b|an (?:example|identifier)\b|the (?:same|default)\b|not |never |used |required\b|optional\b|expired\b|invalid\b|"
@@ -122,16 +122,20 @@ STATUS_PHRASE = re.compile(r"(?i)^(?:invalid|wrong|expired|weak|incorrect)\s+(?:
 
 
 XML_VALUE = re.compile(r"(?i)<(?P<label>password|passphrase|token|api_key)>\s*(?P<value>[^<\r\n]{1,512})</(?P=label)>")
-SECTION_TOKEN = re.compile(r"""(?im)^\[[\w.-]{1,60}\][^\r\n]*\r?\n[ \t]*(?P<label>token)[ \t]*=[ \t]*['"]?(?P<value>[\w.+/@!-]{5,256})""")
+SECTION = re.compile(r"(?m)^\s*\[[\w.-]{1,60}\][ \t]*(?:\#[^\r\n]*)?$")
+SECTION_TOKEN = re.compile(r"""(?im)^[ \t]*(?P<label>token)[ \t]*=[ \t]*['"]?(?P<value>[\w.+/@!-]{5,256})(?=['"\s;#]|$)""")
+BEARER = re.compile(r"(?im)^\s*(?:proxy-)?(?P<label>authorization)[ \t]*:[ \t]*bearer[ \t]+(?P<value>[\w.~+/=-]{12,256})(?=\s|$)")
 SELECTOR = re.compile(r"""(?:document|form|root)\.querySelector\(['"][\w.# -]{1,60}['"]\);?""")
 
 def disclosures(text: str) -> list[Hit]:
     found = []
-    for pattern, name in ((XML_VALUE, "xml-literal"), (SECTION_TOKEN, "section-token"),
+    for pattern, name in ((XML_VALUE, "xml-literal"), (SECTION_TOKEN, "section-token"), (BEARER,"bearer-context"),
                           (UTTERANCE, "direct-disclosure"), (ARGUMENT, "literal-argument"),
                           (REVERSE, "reverse-disclosure")):
         for m in pattern.finditer(text):
             label = m["label"].lower()
+            if pattern is SECTION_TOKEN and not SECTION.search(text,0,m.start()):
+                continue
             direct = text[m.end("label"):m.start("value")].strip()
             if pattern is UTTERANCE and direct in (":", "=") and label in {"password","passphrase","api_key","api-key","apikey","token"}:
                 continue  # The assignment parser owns quoted and bare values.
@@ -150,7 +154,7 @@ def disclosures(text: str) -> list[Hit]:
                     raise ValueError("disclosure too long")
                 end = start+len(value)
             category = ("database" if label in {"connection string","database url"} else
-                        "api_key" if "key" in label or label=="api credential" else "access_token" if "token" in label else "password")
+                        "api_key" if "key" in label or label=="api credential" else "access_token" if "token" in label or pattern is BEARER else "password")
             found.append(Hit(category,"airlock",VERSION,name,start,end,.92,"critical",
                              "direct-attribution","source" if pattern is ARGUMENT else "conversation"))
             if len(found) > MAX_HITS:

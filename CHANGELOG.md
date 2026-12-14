@@ -1,5 +1,13 @@
 # Change log
 
+## 0.7.0-dev · 2026-12-15
+
+* Added GATEKEEPER with a dedicated extension chooser, chunked native transfer, X-Ray policy checks and verified PURIFY candidates. The automatic adapter is limited to the controlled receiver. The regular build offers local export for manual sharing.
+* Added single-use, document-bound approvals, receiver byte checks and per-file decisions for bounded batches.
+* Added standard and strict sharing policies, explicit review overrides, privacy-preserving upload activity and runtime path coverage.
+* Replayed Phase 6 misses and froze before a new 600-case draft evaluation. Generalization and benign action rates remain release blockers.
+* Disabled process token privileges and applied clipboard and UI-handle limits to the four disposable parser roles. Tested residual read and network access remain release blockers.
+
 ## 0.6.0-dev · 2026-12-15
 
 * Integrated [PURIFY](PURIFY.md) into File X-Ray with explicit plans, rectangle editing, OCR word suggestions, comparison, independent checks, separate exports and local verification receipts.

@@ -16,6 +16,7 @@ function authorized(sender: chrome.runtime.MessageSender) {
 
 // Revocation channel for a short-lived submission review. It never carries content.
 chrome.runtime.onConnect.addListener(connection=>{
+  if (connection.name==="gatekeeper") return serveGate(connection);
   if (connection.name!=="review" || !connection.sender || !authorized(connection.sender)) connection.disconnect();
 });
 
@@ -134,6 +135,9 @@ async function isPaused() {
 }
 async function route(msg:any, sender:chrome.runtime.MessageSender) {
   if (sender.id !== chrome.runtime.id || !msg || typeof msg !== "object") return null;
+  if (msg.op==="gate-open") return gateOpen(sender);
+  if (msg.op==="gate-bound") return gateBind(msg,sender);
+  if (msg.op==="gate-commit") return gateCommit(msg,sender);
   if ([chrome.runtime.getURL("popup.html"),chrome.runtime.getURL("activity.html")].includes(sender.url || "")) {
     if (sender.url===chrome.runtime.getURL("activity.html")) {
       if (msg.op==="arm" && Number.isInteger(msg.tab) && msg.tab>=0 &&

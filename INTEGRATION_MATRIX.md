@@ -1,5 +1,21 @@
 # Integration matrix · 15 December 2026
 
+## Phase 7 file sharing
+
+| Destination | Protected selection | Website attachment and upload evidence |
+| --- | --- | --- |
+| Chrome 158 and Edge 159 on loopback | Verified with X-Ray and PURIFY | Scoped attachment plus independently received multipart hashes. Direct picker and form, scripted drop and mixed clipboard positive controls |
+| ChatGPT guest | Local selection and approved download tested | Attachment control prompted sign-in in installed Chrome. No guest file selection occurred. Earlier Phase 4 plain-text paste evidence remains historical. |
+| ChatGPT authenticated | Sign-in confirmation pending | Disposable Edge wait expired before a file was chosen. No live delivery evidence. |
+| Gmail | Available for configured origin, pending live test | Authentication and upload qualification pending |
+| Google Drive | Available for configured origin, pending live test | Direct upload and folder selection unqualified |
+| Gemini and Claude | Available for configured origin, pending live test | Direct attachment unqualified |
+| Outlook Web, WhatsApp Web and GitHub | Unsupported destination | No live file workflow qualified |
+
+Official upload instructions describe user workflows and do not qualify the extension. [ChatGPT file uploads](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt) · [Google Drive uploads](https://support.google.com/drive/answer/2424368) · [Gmail attachments](https://support.google.com/mail/answer/6584)
+
+[Guest transcript](evidence/phase7/live3.txt) · [Authenticated attempt](evidence/phase7/authRetry.txt) · [Installed Chrome paste](evidence/phase7/installed-chrome.txt) · [Installed Edge paste](evidence/phase7/installed-edge.txt) · [Controlled benchmark](UPLOAD_BENCHMARK_REPORT.md) · [Upload boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md)
+
 ## Phase 6
 
 [Ordinary browser](evidence/phase6/browser.txt) and [concurrent qualification](evidence/phase6/concurrent.txt) passed. The [controlled submission shield](evidence/phase6/shield.txt) recorded 240 distinct events and four authorized submission requests. Typed text reached autosave before submission review. [Installed Chrome and Edge](evidence/phase6/installed.txt) each recorded 29 events with native Paste. The [first Chrome dialog miss](evidence/phase6/installed-first.txt) is preserved. A bounded retry checks only the disposable profile's own controls.

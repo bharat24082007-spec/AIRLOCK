@@ -44,12 +44,16 @@ playwright-report/
 *.png
 !evidence/phase5/xray.png
 !evidence/phase6/purify.png
+!evidence/phase7/gatekeeper.png
 *.receipt.json
 *.receipt.txt
 Purified.*
 Verification.json
 Verification.txt
 .airlock-*.tmp
+upload-policy.json
+upload-receipts/
+file-selections/
 *.har
 *.trace
 *.heic

@@ -69,7 +69,8 @@ def log_event(database: Path, operation: str, stage: str, ms: float) -> None:
 
 
 class Operation:
-    def __init__(self,inspector,path: Path,report: dict,progress=lambda s:None):
+    def __init__(self,inspector,path: Path,report: dict,progress=lambda s:None, *, source_bytes:bytes|None=None):
+        self.source_bytes=source_bytes
         self.inspector,self.path,self.report=inspector,path,report
         self.progress=progress
         self.cancel=threading.Event()
@@ -95,6 +96,10 @@ class Operation:
         self.progress(stage)
 
     def read(self):
+        if self.source_bytes is not None:
+            need(len(self.source_bytes)==self.identity[0] and digest(self.source_bytes)==self.identity[1],"original_changed")
+            checkpoint(self.cancel,float("inf"))
+            return self.source_bytes
         identity,data=snapshot(self.path,self.cancel,time.perf_counter()+10)
         need(identity==self.identity,"original_changed")
         return data
@@ -191,6 +196,7 @@ class Operation:
             self.reason="activity_unavailable"
 
     def export(self,destination:Path) -> bool:
+        check(self.source_bytes is None)
         check(self.state==VERIFIED and not self.receipt["exported"])
         self.state="publishing"
         try:

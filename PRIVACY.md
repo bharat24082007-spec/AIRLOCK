@@ -1,5 +1,9 @@
 # Privacy and removal
 
+## Phase 7 browser-selected bytes
+
+The protected picker reads only files selected in the AIRLOCK extension document. It keeps document names and buffers in memory. It sends bytes and a restricted suffix to the companion native host over its private pipe. SQLite records fixed stage labels, coarse policy, the configured origin, timestamps and opaque operation IDs. The receiver benchmark keeps only synthetic summaries. Avoid screenshots during private use. Explicit local export uses the browser download destination and can persist in download history and backups. [Transfer protocol](FILE_TRANSFER_PROTOCOL.md) · [Approval model](FILE_APPROVAL_MODEL.md)
+
 ## Phase 6 local copies
 
 PURIFY renders selected originals and candidates in memory. Visual previews reveal actual file pixels. Revealed text excerpts can contain private values. Keep screens and recordings private. The optional target is held in local memory. It is excluded from [receipts](VERIFICATION_RECEIPTS.md) and activity. Operation events contain stage labels, opaque IDs, timing and state. The same retention and clear controls apply. A separate output is created at the user-selected destination only after approval. The local receipt contains linkable hashes. No automatic uploading or sharing is performed. See [staging risks](PARSER_ISOLATION.md).

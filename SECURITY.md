@@ -1,6 +1,16 @@
 # Security posture
 
-Version 0.6.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+Version 0.7.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+
+## Phase 7 audit
+
+The extension retains its existing permissions. Content scripts can report the configured top-level document, and only the extension-owned picker can connect to the file worker through its authorized port. The controlled build checks the destination input immediately before assignment. The host accepts bounded frames and strict per-command fields. Native and browser copies are checked by SHA-256. The request and transfer identifiers reject reuse. Verified placeholders affect policy only when an approved plan and the independent verifier fix their exact source offsets. Residual credentials and non-verified candidates remain held. Titles, file names and labels are rendered as text. The native ledger stores no content. [Protocol](FILE_TRANSFER_PROTOCOL.md) · [Approval](FILE_APPROVAL_MODEL.md) · [Receiver](UPLOAD_RECEIVER_EVIDENCE.md)
+
+The [gateway checks](evidence/phase7/transfer.txt) cover canonical base64, incorrect lengths and sequence, missing chunks, substituted digests, duplicate membership, wrong callers, truncated frames, cancellation and policy changes. [Windows probes](evidence/phase7/isolation.txt) found continued reads and loopback access. Disposable parser roles denied writes and child creation. The reused detector's wider job remains a release blocker. [Isolation](PARSER_ISOLATION.md)
+
+Semgrep 1.189.0 ran six local rules over 39 targets with zero matches. Bandit 1.9.4 reported ten low-severity, high-confidence process-launch and XML-construction warnings. The launches use fixed arguments, no shell and trusted configured executables. XML construction serializes empty property roots after defused parsing. The dependency checks found no known vulnerabilities in the audited scope. [Semgrep](evidence/phase7/semgrep.txt) · [Bandit](evidence/phase7/bandit.txt) · [OSV 2.7.1](evidence/phase7/osv.txt) · [npm audit](evidence/phase7/npm.txt) · [Python locks](evidence/phase7/pip-files.txt) · [Go verification](evidence/phase7/go.txt) Setup needs network access. Local analysis makes no provider calls. A compromised process in the user account can undermine these assurances.
+
+The staged and historical [Gitleaks scan](evidence/phase7/gitleaks.txt) distinguishes deliberately invalid test private keys from credentials. The manifest match is the public SPKI extension identity. Review all evidence, process logs and source history before publication. [Workflow](GITHUB_WORKFLOW.md)
 
 ## Phase 6 audit
 

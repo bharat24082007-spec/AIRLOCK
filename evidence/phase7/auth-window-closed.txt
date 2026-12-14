@@ -1,0 +1,7 @@
+Registered org.airlock.paste.test_cb639fb75e8e3e62 for https://chatgpt.com on edge
+edge 159.0.4402.55 2026-12-14T21:57:01.358Z
+LIVE waiting for manual sign-in in disposable Chrome
+Total events: 0
+decision enforcement health warned count
+    at liveUpload (<user>\OneDrive\Desktop\AIRLOCK\tests\live-upload.mjs:35:18)
+PENDING edge Error locator.count: Target page, context or browser has been closed

@@ -1,0 +1,26 @@
+Registered org.airlock.paste.test_37ba04936b97ed6e for http://127.0.0.1:55073 on chrome
+chrome 160.0.8195.19 2026-12-14T22:03:40.489Z
+PASS changed disk source could not substitute approved bytes
+PASS controlled receiver {"browser":"chrome-for-testing","counts":{"inspected":7,"blocked":3,"released":3,"cancelled":3,"sanitized":1,"baseline":4},"receiverRequests":7,"protectedRequests":3,"protectedMarkerOccurrences":0,"releaseMs":[176,119],"timings":[{"n":3,"bytes":89,"ms":8587},{"n":1,"bytes":40,"ms":4956},{"n":1,"bytes":40,"ms":3969},{"n":1,"bytes":40,"ms":3921},{"n":1,"bytes":8935,"ms":3991}]}
+Total events: 47
+decision enforcement health warned count
+ALLOW inspection_completed ok 0 5
+ALLOW verification_passed ok 0 1
+SANITIZE_REQUIRED inspection_completed ok 0 2
+SANITIZE_REQUIRED original_held ok 0 2
+UNABLE_TO_VERIFY inspection_completed incomplete 0 1
+UNABLE_TO_VERIFY original_held incomplete 0 1
+cancelled cancelled ok 0 1
+cancelled connection_closed ok 0 2
+ready selection_initiated ok 0 8
+released released_to_page ok 0 3
+review approved ok 0 5
+review candidate_generated ok 0 1
+review connection_closed ok 0 1
+review inspection_started ok 0 8
+review original_verified ok 0 1
+review requested ok 0 1
+review sanitization_requested ok 0 1
+review transformation_started ok 0 1
+review verification_passed ok 0 1
+review verification_started ok 0 1

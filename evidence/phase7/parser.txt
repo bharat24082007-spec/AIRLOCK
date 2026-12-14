@@ -1,0 +1,21 @@
+test_cancel (__main__.Files.test_cancel) ... ok
+test_encrypted_bit (__main__.Files.test_encrypted_bit) ... ok
+test_external_edit (__main__.Files.test_external_edit) ... ok
+test_failure_recovery (__main__.Files.test_failure_recovery) ... ok
+test_job (__main__.Files.test_job) ... ok
+test_limits (__main__.Files.test_limits) ... ok
+test_literal_ui_content (__main__.Files.test_literal_ui_content) ... ok
+test_no_parser_network (__main__.Files.test_no_parser_network) ... ok
+test_no_values (__main__.Files.test_no_values) ... ok
+test_retention (__main__.Files.test_retention) ... ok
+test_timeout (__main__.Files.test_timeout) ... ok
+test_untrusted_names (__main__.Files.test_untrusted_names) ... ok
+test_xml (__main__.Files.test_xml) ... ok
+test_zip_nested_line (__main__.Files.test_zip_nested_line) ... ok
+
+Cancellation ms 35.5
+First healthy retry ms 231.61
+----------------------------------------------------------------------
+Ran 14 tests in 9.870s
+
+OK

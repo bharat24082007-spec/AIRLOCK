@@ -1,0 +1,18 @@
+Registered org.airlock.paste.test_0f9ff9846b362500 for http://127.0.0.1:51121 on edge
+edge 159.0.4402.55 2026-12-14T21:41:09.596Z
+Total events: 0
+decision enforcement health warned count
+undefined
+PENDING edge AssertionError Expected values to be strictly equal:
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserContext.waitForEvent: Target page, context or browser has been closed
+    at open (<user>\OneDrive\Desktop\AIRLOCK\tests\uploads.mjs:27:25)
+    at async exerciseUploads (<user>\OneDrive\Desktop\AIRLOCK\tests\uploads.mjs:83:12)
+    at async file:///<user>/OneDrive/Desktop/AIRLOCK/tests/installed.mjs:119:7 {
+  log: []
+}
+
+Node.js v24.22.1

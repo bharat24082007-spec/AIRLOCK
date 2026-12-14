@@ -1,0 +1,2 @@
+PASS real source and candidate, zoom, edit, undo, OCR boxes, two renders and successful verification
+PASS explicit test approvals, reopened output and privacy-safe JSON and TXT receipts

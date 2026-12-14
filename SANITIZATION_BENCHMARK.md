@@ -1,5 +1,7 @@
 # PURIFY benchmark · Windows 11 x64
 
+Phase 7 replayed the original 258 cases and added a focused fidelity suite for protected sharing. It verifies normalized geometry in a rotated two-page PDF, transparency outside the selected pixels, conservative color-profile refusal and two selected values in a ZIP with an unchanged nested archive. [Replay](evidence/phase7/baseline-purify.json) · [Focused checks](evidence/phase7/fidelity.txt) · [Reproduction](TESTING.md)
+
 The [generator](benchmarks/purify_cases.py) creates a new folder with 258 deliberately synthetic files and ground truth. [Runner](benchmarks/purify_run.py) supplies explicit test selections through the real inspection, operation, worker, verification, publication and receipt code. It compares pre/post source hashes and exported file hashes, requires positive controls and checks selected canaries against the temporary SQLite file. The [external fidelity harness](benchmarks/fidelity.py) opens the actual exported files.
 
 ## Reproduce

@@ -1,0 +1,78 @@
+Using Python 3.12.16 environment at: <user>\AppData\Local\AIRLOCK-Tools-v1\runtime
+Checked 54 packages in 87ms
+Using Python 3.12.16 environment at: <user>\AppData\Local\AIRLOCK-Tools-v1\runtime
+Checked 1 package in 11ms
+Using Python 3.12.16 environment at: <user>\AppData\Local\AIRLOCK-Tools-v1\runtime
+Checked 55 packages in 8ms
+All installed packages are compatible
+all modules verified
+{
+  "configuration": "validated",
+  "decision": "ALLOW",
+  "explanation": "All required checks completed without an actionable match.",
+  "contexts": [
+    "conversation"
+  ],
+  "destination": "unknown",
+  "verification": "not_requested",
+  "health": "ok",
+  "tools": [
+    {
+      "detector": "airlock",
+      "version": "0.7.0-dev",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 0.179,
+      "startup_ms": null,
+      "failures": 0,
+      "model": null,
+      "stages_ms": null
+    },
+    {
+      "detector": "gitleaks",
+      "version": "8.30.1",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 151.114,
+      "startup_ms": 150.16,
+      "failures": 0,
+      "model": null,
+      "stages_ms": null
+    },
+    {
+      "detector": "presidio",
+      "version": "2.2.366",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 4866.682,
+      "startup_ms": 4858.2,
+      "failures": 0,
+      "model": "en_core_web_sm@3.8.0 spacy@3.8.21",
+      "stages_ms": {
+        "spacy_import": 3375.92,
+        "model": 376.73,
+        "presidio": 758.34
+      }
+    }
+  ],
+  "findings": [],
+  "official_cli": {
+    "engine": "gitleaks-cli",
+    "version": "8.30.1",
+    "rules": [],
+    "status": "clean",
+    "duration_ms": 391.28
+  }
+}
+Using Python 3.12.16 environment at: <user>\AppData\Local\AIRLOCK-Tools-v1\xray
+Checked 9 packages in 23ms
+Using Python 3.12.16 environment at: <user>\AppData\Local\AIRLOCK-Tools-v1\xray
+Checked 9 packages in 5ms
+All installed packages are compatible
+tesseract 5.5.4
+ leptonica-1.87.0 (Nov 10 2026, 16:12:59) [MSC v.1944 LIB Release x64]
+  libgif 6.1.3 : libjpeg 8d (libjpeg-turbo 3.2.1) : libpng 1.6.59 : libtiff 4.7.2 : zlib 1.3.2 : libwebp 1.6.0 : libopenjp2 2.5.4
+Ready to launch with .\scripts\xray.ps1

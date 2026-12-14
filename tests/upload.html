@@ -1,0 +1,21 @@
+<!doctype html>
+<title>Controlled immediate upload</title>
+<h1>Controlled file receiver</h1>
+<label>Immediate attachment <input type="file" multiple data-airlock-receiver="v1"></label>
+<form method="post" enctype="multipart/form-data" target="receipt"><label>Standard form <input type="file" name="upload" multiple></label><button>Submit fixture</button></form>
+<iframe title="Fixture receipt" name="receipt" hidden></iframe>
+<div id="drop" tabindex="0">File drop and clipboard laboratory</div>
+<script>
+const immediate=document.querySelector('[data-airlock-receiver]');
+async function receive(files,path) {
+  if(!files.length)return;
+  const form=new FormData();
+  for(const file of files) form.append("upload",file);
+  await fetch(location.pathname+"/"+path,{method:"POST",body:form});
+}
+immediate.addEventListener("change",()=>receive(immediate.files,"immediate"));
+document.querySelector("form").action=location.pathname+"/form";
+window.addEventListener("dragover",e=>e.preventDefault());
+window.addEventListener("drop",e=>{e.preventDefault();void receive(e.dataTransfer.files,"drop");},true);
+window.addEventListener("paste",e=>{void receive(e.clipboardData.files,"clipboard");},true);
+</script>

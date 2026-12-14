@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIRLOCK · GATEKEEPER</title><link rel="stylesheet" href="gatekeeper.css"><script defer src="gate-page.js"></script></head>
+<body><main><header><p>AIRLOCK</p><h1>Protected file selection</h1><p id="destination"></p></header>
+<p id="boundary"></p><p id="gate-state" role="status" aria-live="polite">Connecting to local scanner</p>
+<div class="actions"><label>Choose files <input id="source-files" type="file" multiple disabled></label>
+<button id="gate-cancel" type="button">Cancel session</button></div>
+<section id="gate-files" aria-label="Selected files"></section>
+<fieldset id="approve-box" disabled><legend>Approve selected copies</legend>
+<label><input type="checkbox" id="confirmed"> I reviewed the selected files and approve these exact copies.</label>
+<button id="gate-approve" type="button">Approve selected copies</button></fieldset>
+<a id="gate-save" hidden>Save approved copy</a>
+<p id="delivery"></p></main></body></html>

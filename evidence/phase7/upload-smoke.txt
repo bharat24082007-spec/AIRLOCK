@@ -1,0 +1,22 @@
+Registered org.airlock.paste.test_7ee202fbc8133c8c for http://127.0.0.1:58754 on edge
+edge 159.0.4402.55 2026-12-14T21:43:49.823Z
+PASS controlled receiver {"browser":"edge","counts":{"inspected":7,"blocked":3,"released":2,"cancelled":3,"sanitized":1,"baseline":4},"receiverRequests":6,"protectedRequests":2,"protectedMarkerOccurrences":0,"releaseMs":[145,130],"timings":[{"n":3,"bytes":89,"ms":5996},{"n":1,"bytes":40,"ms":4931},{"n":1,"bytes":40,"ms":4959},{"n":1,"bytes":40,"ms":5983},{"n":1,"bytes":8935,"ms":7002}]}
+Total events: 38
+decision enforcement health warned count
+ALLOW inspection_completed ok 0 4
+ALLOW verification_passed ok 0 1
+SANITIZE_REQUIRED inspection_completed ok 0 2
+SANITIZE_REQUIRED original_held ok 0 2
+UNABLE_TO_VERIFY inspection_completed incomplete 0 1
+UNABLE_TO_VERIFY original_held incomplete 0 1
+ready selection_initiated ok 0 7
+released released_to_page ok 0 2
+review approved ok 0 4
+review candidate_generated ok 0 1
+review inspection_started ok 0 7
+review original_verified ok 0 1
+review requested ok 0 1
+review sanitization_requested ok 0 1
+review transformation_started ok 0 1
+review verification_passed ok 0 1
+review verification_started ok 0 1

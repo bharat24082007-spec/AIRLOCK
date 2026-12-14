@@ -1,0 +1,9 @@
+Registered org.airlock.paste.test_dde314403eabf1af for https://chatgpt.com on chrome
+chrome 158.0.8127.109 2026-12-14T21:56:19.184Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+dialog.ps1: Exception calling "GetCurrentPattern" with "1" argument(s): "Unsupported Pattern."
+Total events: 0
+undefined
+PENDING chrome Error Command failed: pwsh.exe -NoProfile -File tests/dialog.ps1 -Fixture dde314403eabf1af

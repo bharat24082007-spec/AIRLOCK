@@ -1,5 +1,9 @@
 # Third-party inventory
 
+## Phase 7
+
+No dependency or lock change beyond the project version. GATEKEEPER uses Manifest V3, standard browser File and Web Crypto APIs, Windows job and token APIs and the existing pinned X-Ray and detection stacks. No third-party service scans document contents. The controlled tests retain the phase-specific ExifTool and Poppler comparisons where the existing benchmark needs them.
+
 ## Phase 6
 
 No new runtime or npm dependency was added. The existing [nine-package lock](files.lock) supplies pikepdf, pypdfium2, Pillow, tesserocr, lxml, defusedxml, Tk drag and drop and Windows APIs. Low Integrity and handle-based publication also use standard-library ctypes. The input and output readers do not include PyMuPDF. Its AGPL or commercial licensing remains under review.

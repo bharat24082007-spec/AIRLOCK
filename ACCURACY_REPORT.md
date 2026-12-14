@@ -1,5 +1,23 @@
 # Accuracy report · 15 December 2026
 
+## Phase 7 · Fresh 600-case synthetic evaluation
+
+The [results](evidence/phase7/accuracy.json) cover 12 families, 120 templates and five variations per template. The [annotated generator](benchmarks/held7.py) runs exact synthetic spans independently of detected output. It contains 300 positive and 300 benign cases. AIRLOCK, Gitleaks and Presidio remained active. The engine was [frozen](evidence/phase7/freeze.txt) before the first scoring run. The new workload was authored internally. Case-level Wilson intervals describe the sample and can overstate precision under template repetition.
+
+| Metric | Cases or spans | Rate | Wilson 95% |
+| --- | --- | --- | --- |
+| Credential case precision | 223/238 | 93.70% | 89.86–96.14% |
+| Credential case recall | 223/300 | 74.33% | 69.10–78.95% |
+| Sensitive span coverage | 263/350 | 75.14% | 70.36–79.38% |
+| Exact span boundaries | 248/350 | 70.86% | See machine-readable report |
+| Every labeled value covered | 213/300 | 71.00% | 65.63–75.84% |
+| Benign false blocks | 25/300 | 8.33% | 5.71–12.01% |
+| Benign warnings | 40/300 | 13.33% | 9.95–17.65% |
+
+Seven of the 50 multi-value cases missed at least one labeled span. The report includes results and missed IDs by template family. Compare rates across different datasets with care. The new set expands languages, code, settings, logs and challenging legitimate references.
+
+The [Phase 6 replay](evidence/phase7/accuracy-regression.json) reached 200/200 case detection, 250/250 span coverage and 240 exact spans. Benign blocks fell from 15 to 10. Warnings rose from 20 to 25. The changes cover longer natural phrasing, colon-delimited French and copular Spanish labels, fallback language, explicit Unicode bearer syntax, prefixed environment assignments, later section tokens and job identifier context. Other constructions still fail. Release targets remain unmet.
+
 ## Phase 6 · Case and span evaluation
 
 [Detector files](evidence/phase6/freeze.txt) were frozen before constructing the [new evaluation](benchmarks/held6.py). The 400 synthetic drafts use 80 templates with five variations each. Half are benign. The 200 credential cases contain 250 labeled spans. This is a new internally authored test, without outside adjudication. Repeated templates reduce independence. No detector adjustments were made against the results.

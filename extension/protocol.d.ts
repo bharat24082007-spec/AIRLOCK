@@ -1,4 +1,4 @@
-declare const CONFIG: Readonly<{origin: string, host: string, sites: Record<string,string>, test: boolean}>;
+declare const CONFIG: Readonly<{origin: string, host: string, files:string, sites: Record<string,string>, test: boolean}>;
 type Outcome = "released" | "inserted" | "sanitized" | "cancelled" | "stale" | "insert_failed" | "warned" | "allowed_once";
 type RequestBody = {op: "scan" | "submit", text: string} | {op: "reject" | "reject_submit"} | {op: "finish", outcome: Outcome};
 type NativeReply = {status: "allow" | "error" | "ack" | "unable_to_verify", id: string, health?: string} |

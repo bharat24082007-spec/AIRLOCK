@@ -1,5 +1,9 @@
 # Reading protection coverage
 
+## Phase 7 file coverage
+
+The extension's coverage panel lists the protected picker separately from direct website selection, file drops, clipboard files and live delivery. Opening the picker checks the current document, exact origin, installed companion native host and its version. Upload inspection states only appear after a real file scan. The controlled adapter also binds the receiving input. Ordinary builds offer one-file local save for manual sharing. Live application coverage remains specific to the evidence for that site and operation. [GATEKEEPER](GATEKEEPER.md) · [Enforcement boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md)
+
 Open AIRLOCK on the selected tab. The toolbar popup checks the current top-frame listener and independently tests the local scanner. **Activity & settings** checks the scanner and has its own linked-tab inspector for qualification. The activity header alone says nothing about an editor.
 
 | Signal | Source and limit |

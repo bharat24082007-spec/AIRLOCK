@@ -1,0 +1,45 @@
+
+> airlock@0.7.0-dev test:browser
+> node tests/browser.mjs
+
+Registered org.airlock.paste.test_9624d40f74fd4145 for http://127.0.0.1:61275 on chrome
+Browser: 160.0.8195.19 at 2026-12-14T22:02:43.270Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 7015 ms to visible warning
+First committed event before user choice {"id":"f7434c2c-4c71-417f-b40b-b4a636d76494","timestamp":"2026-12-14T22:02:49.873+00:00","origin":"http://127.0.0.1:61275","action":"paste","category":"email","detector":"airlock/ascii-email,presidio/OfflineEmail","decision":"block","latency_ms":62.9906,"enforcement":"blocked","health":"ok","warned":1,"can_sanitize":1}
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 52 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+PASS multi-engine Unicode masking and verified receipt {"id":"fe2788f5-2339-469c-b660-46e952b3712b","timestamp":"2026-12-14T22:03:10.911+00:00","origin":"http://127.0.0.1:61275","action":"paste","category":"access_token,email","detector":"airlock/ascii-email,airlock/github-token,gitleaks/github-pat,presidio/OfflineEmail","decision":"block","latency_ms":15.4238,"enforcement":"sanitized","health":"ok","warned":1,"can_sanitize":1}
+PASS rapid pastes, stale response discarded
+PASS navigation during scan, no cross-document edit
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'scanner_error'
+- 'timeout'
+
+    at file:///<user>/OneDrive/Desktop/AIRLOCK/tests/browser.mjs:530:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'scanner_error',
+  expected: 'timeout',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

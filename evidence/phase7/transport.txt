@@ -1,0 +1,3 @@
+PASS worker transport deadline invalidates delayed job (timer invoked in harness)
+PASS disconnect while awaiting response, late packet ignored after reconnect
+PASS isolated worker rejects unauthorized calls, wrong tab/document, queue overflow, wrong version and mismatched ID. Duplicate and reversed replies did not consume unrelated jobs.

@@ -15,8 +15,9 @@ def lower_integrity() -> None:
         if not ok:
             raise ctypes.WinError(ctypes.get_last_error())
 
-    require(adv.OpenProcessToken(w.HANDLE(-1),0x0080|0x0008,ctypes.byref(token)))
+    require(adv.OpenProcessToken(w.HANDLE(-1),0x0080|0x0008|0x0020,ctypes.byref(token)))
     try:
+        require(adv.AdjustTokenPrivileges(token,True,None,0,None,None))
         require(adv.ConvertStringSidToSidW("S-1-16-4096",ctypes.byref(sid)))
         item=Label(sid,0x20)
         require(adv.SetTokenInformation(token,25,ctypes.byref(item),ctypes.sizeof(item)+adv.GetLengthSid(sid)))

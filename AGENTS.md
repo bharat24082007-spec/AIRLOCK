@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.6.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.7.0-dev` for this checkpoint.
 
 ## Development
 
@@ -14,6 +14,10 @@ Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated pr
 ## PURIFY
 
 Keep transformations opt-in, snapshot-based and separate from verification. Do not expose output paths to workers. Require explicit plan approval, independent checks, original identity revalidation, exclusive publication to a new name and a second user decision. Never release partial, unsupported, failed or cancelled results. Keep receipts private by default. Test disk reopens, races, altered candidates and cancellation before claiming verified removal. Low Integrity and jobs do not guarantee read or network isolation.
+
+## GATEKEEPER
+
+Keep selected originals inside the extension-owned document until the exact approved snapshot is released. Pin the origin, browser tab, document, policy revision, membership, digests and valid operation state. Treat attachment and network delivery as distinct events. Qualify each adapter on a real controlled receiver before claiming coverage. Deploy real-site release only within the independently tested scope. Require specific authorization for live transfer. Keep v3 file traffic separate from the v2 clipboard connection. Persist stage labels and opaque IDs only.
 
 ## Acceptance
 

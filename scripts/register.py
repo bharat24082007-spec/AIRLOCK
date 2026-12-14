@@ -19,7 +19,7 @@ KEYS = {"chrome": r"Software\Google\Chrome", "edge": r"Software\Microsoft\Edge",
 
 
 SITES = {"chatgpt": "https://chatgpt.com", "gemini": "https://gemini.google.com",
-         "claude": "https://claude.ai", "gmail": "https://mail.google.com"}
+         "claude": "https://claude.ai", "gmail": "https://mail.google.com", "drive": "https://drive.google.com"}
 
 
 def configure(args):
@@ -35,6 +35,8 @@ def configure(args):
             raise ValueError("Unsupported qualification site")
     registry_path = KEYS[args.browser] + "\\NativeMessagingHosts\\" + name
     manifest = folder / "manifest.json"
+    upload_host = registry_path.replace("org.airlock.paste","org.airlock.files")
+    upload_manifest = folder / "gatekeeper.json"
     if args.command == "counts":
         db = folder / "events.sqlite"
         if not db.exists():
@@ -53,7 +55,15 @@ def configure(args):
         existing = None
     if existing is not None and existing != str(manifest):
         raise RuntimeError("Refusing to replace a different native host")
+    try:
+        upload_existing = winreg.QueryValue(winreg.HKEY_CURRENT_USER,upload_host)
+    except FileNotFoundError:
+        upload_existing = None
+    if upload_existing not in (None,str(upload_manifest)):
+        raise RuntimeError("Refusing to replace a different file host")
     if args.command == "unregister":
+        if upload_existing:
+            winreg.DeleteKey(winreg.HKEY_CURRENT_USER,upload_host)
         if existing is not None:
             winreg.DeleteKey(winreg.HKEY_CURRENT_USER, registry_path)
         return
@@ -77,6 +87,24 @@ def configure(args):
         "path": str(folder / "start.cmd"), "type": "stdio", "allowed_origins": [CALLER],
     }, indent=2), encoding="utf-8")
     winreg.SetValue(winreg.HKEY_CURRENT_USER, registry_path, winreg.REG_SZ, str(manifest))
+    python = HOME.parent / "AIRLOCK-Tools-v1" / "xray" / "Scripts" / "python.exe"
+    if python.is_file():
+        if any(c in str(python) for c in '%"\r\n'):
+            raise ValueError("Unsupported file runtime path")
+        workers = folder / "xray"
+        workers.mkdir(exist_ok=True)
+        if workers.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("Redirected file runtime")
+        for module in (ENGINE.parent / "xray").glob("*.py"):
+            shutil.copyfile(module,workers / module.name)
+        command = folder / "files.cmd"
+        command.write_bytes(('@echo off\r\nsetlocal DisableDelayedExpansion\r\n'
+             f'"{python}" -I -B "%~dp0xray\\gateway_host.py" "%~1"\r\n').encode("utf-8"))
+        upload_manifest.write_text(json.dumps({
+            "name":name.replace("org.airlock.paste","org.airlock.files"), "description":"AIRLOCK snapshot scanner",
+            "path":str(command), "type":"stdio", "allowed_origins":[CALLER],
+        }),encoding="utf-8")
+        winreg.SetValue(winreg.HKEY_CURRENT_USER,upload_host,winreg.REG_SZ,str(upload_manifest))
     print("Registered", name, "for", origin, "on", args.browser)
 
 

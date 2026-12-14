@@ -1,11 +1,18 @@
 # Invoke only controls owned by a browser running the current disposable AIRLOCK profile.
-param([Parameter(Mandatory)][string]$Fixture, [switch]$Paste, [switch]$Edge)
+param([Parameter(Mandatory)][string]$Fixture, [switch]$Paste, [switch]$Edge, [switch]$OpenTestFile)
 $ErrorActionPreference='Stop'
 if ($Fixture -notmatch '^[a-f0-9]{16}$') { throw "Invalid fixture" }
 $folder=Join-Path $env:LOCALAPPDATA "AIRLOCK-test-$Fixture"
 $profile=Join-Path $folder 'profile'
 $extension=Join-Path $folder 'extension'
 if (-not (Test-Path -LiteralPath "$extension\manifest.json")) { throw 'Missing extension' }
+$selection=$extension
+$confirmName="Select Folder"
+if ($OpenTestFile) {
+  $selection=Join-Path $folder "AIRLOCK generated selection.txt"
+  if (!(Test-Path -LiteralPath $selection -PathType Leaf)) {throw "Missing generated file"}
+  $confirmName="Open"
+}
 $executable=if ($Edge) {'msedge.exe'} else {'chrome.exe'}
 $owned=@(Get-CimInstance Win32_Process -Filter "Name='$executable'" | Where-Object {
   $_.CommandLine -and $_.CommandLine.Contains("--user-data-dir=$profile") -and $_.CommandLine -notmatch ' --type='
@@ -44,7 +51,7 @@ foreach($win in $windows) {
       Where-Object {$_.Current.ClassName -eq 'Edit' -and !$_.Current.IsOffscreen -and $_.Current.NativeWindowHandle -ne 0} |
       Select-Object -First 1
     $ok=$dialog.FindAll($desc,(New-Object Windows.Automation.PropertyCondition($ae::AutomationIdProperty,'1'))) |
-      Where-Object {$_.Current.Name -eq 'Select Folder' -and $_.Current.ClassName -eq 'Button'} |
+      Where-Object {$_.Current.Name -eq $confirmName -and $_.Current.ClassName -eq 'Button'} |
       Select-Object -First 1
     if ($edit -and $ok) {
       # Windows exposes no UIA ValuePattern on this standard folder picker.
@@ -62,8 +69,8 @@ public static class TestFolderPicker {
 }
 '@
       $result=[IntPtr]::Zero
-      $sent=[TestFolderPicker]::SendMessageTimeout($edit.Current.NativeWindowHandle,12,0,$extension,2,2000,[ref]$result)
-      if (!$sent -or !$result) {throw "Could not fill test extension directory"}
+      $sent=[TestFolderPicker]::SendMessageTimeout($edit.Current.NativeWindowHandle,12,0,$selection,2,2000,[ref]$result)
+      if (!$sent -or !$result) {throw "Could not fill disposable picker"}
       $button=[TestFolderPicker]::GetDlgItem($dialog.Current.NativeWindowHandle,1)
       if ($button -eq [IntPtr]::Zero) {
         $picker=[TestFolderPicker]::GetAncestor($edit.Current.NativeWindowHandle,2)
@@ -75,7 +82,8 @@ public static class TestFolderPicker {
         $clicked=[TestFolderPicker]::SendMessageTimeout($button,245,0,$null,2,4000,[ref]$result)
         if (!$clicked) {throw "Picker did not confirm"}
       }
-      Write-Output 'Selected isolated extension in Load unpacked'
+      if ($OpenTestFile) { Write-Output 'Selected generated file through native Windows Open dialog' }
+      else { Write-Output 'Selected isolated extension in Load unpacked' }
       exit 0
     }
 

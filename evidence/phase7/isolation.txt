@@ -1,0 +1,5 @@
+parse probe {"child": "denied", "loopback": "allowed", "model": "allowed", "read": "allowed", "write": "denied"} UI restrictions 7
+preview probe {"child": "denied", "loopback": "allowed", "model": "allowed", "read": "allowed", "write": "denied"} UI restrictions 7
+build probe {"child": "denied", "loopback": "allowed", "model": "allowed", "read": "allowed", "write": "denied"} UI restrictions 7
+verify probe {"child": "denied", "loopback": "allowed", "model": "allowed", "read": "allowed", "write": "denied"} UI restrictions 7
+detect probe {"child": "allowed", "loopback": "allowed", "model": "allowed", "read": "allowed", "write": "allowed"} UI restrictions 0

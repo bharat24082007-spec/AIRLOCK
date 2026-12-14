@@ -1,5 +1,13 @@
 # Performance · 15 December 2026
 
+## Phase 7 · Concurrent browser and file processing
+
+The [qualified Chrome for Testing run](evidence/phase7/concurrent.txt) used version 160.0.8195.19. The Phase 6 replay progressed from 163 to 224 exported files during the test. Across 160 warm trials per path, allow P50/P95/P99 was **24/34/35 ms** and visible block was **37/48/99 ms**. The receiver saw 214 POSTs, zero blocked markers and 376 unique activity events. Both P99 values were below the text targets. This run overlapped file sanitization and shared CPU resources. It used separate activity databases.
+
+[Phase 6 sanitization replay](evidence/phase7/baseline-purify.json) processed all 258 inputs in 748.531 measured wall seconds, with a 387.75 MiB sampled peak and 572.172 CPU seconds. [Phase 6 inspection replay](evidence/phase7/baseline-inspection.json) covered 211 files. Workstation load and initial model startup influence the results. Resource sampling can miss short peaks and count shared pages multiple times.
+
+The upload benchmark measures chooser-to-decision and approval-to-observed-receipt time. Its final nine-file instrumented replay measured median 4 ms for snapshot and digest, 7 ms for chunk transfer and acknowledgement, and 286 ms for parsing. Policy decisions rounded to 0–1 ms. Detection ran on eight files, with a 6,147 ms median including cold starts. These small-file stages include browser work. OS picker interaction time, release under heavy same-ledger writes and isolated upload peak memory remain unmeasured. [Upload benchmark](UPLOAD_BENCHMARK_REPORT.md) · [Instrumented replay](evidence/phase7/finalReceiver.txt)
+
 ## Phase 6 · Windows 11 x64
 
 The [258-file run](evidence/phase6/final.json) measured the real worker exchange for transformation. Verification includes a separate worker and output reinspection with detection. The timing columns exclude manual review, subsequent disk staging and the additional export-time verification. Nearest-rank tails for small samples often equal the maximum.

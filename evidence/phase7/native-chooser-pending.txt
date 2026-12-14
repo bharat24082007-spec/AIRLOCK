@@ -1,0 +1,12 @@
+Registered org.airlock.paste.test_2ef03eb8f5cede98 for http://127.0.0.1:52713 on chrome
+chrome 158.0.8127.109 2026-12-14T21:55:29.250Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Selected isolated extension in Load unpacked
+No matching dialog or menu
+Total events: 1
+decision enforcement health warned count
+ready selection_initiated ok 0 1
+    at exerciseUploads (file:///<repo>/tests/uploads.mjs:68:5)
+PENDING chrome Error Command failed: pwsh.exe -NoProfile -File tests/dialog.ps1 -Fixture 2ef03eb8f5cede98 -OpenTestFile

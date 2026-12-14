@@ -1,0 +1,14 @@
+Registered org.airlock.paste.test_9f6a466c813f0320 for https://chatgpt.com on chrome
+chrome 158.0.8127.109 2026-12-14T21:54:53.163Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Selected isolated extension in Load unpacked
+LIVE PENDING official upload control did not present a file chooser {"signInPrompt":true,"openMenu":0,"fileInputs":3,"matchingControls":2}
+Total events: 5
+decision enforcement health warned count
+ALLOW inspection_completed ok 0 1
+ready selection_initiated ok 0 1
+review approved ok 0 1
+review connection_closed ok 0 1
+review inspection_started ok 0 1

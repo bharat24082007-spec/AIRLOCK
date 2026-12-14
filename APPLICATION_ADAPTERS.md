@@ -1,5 +1,9 @@
 # Application adapters · 0.4.0-dev
 
+## Phase 7 file adapter
+
+The only automatic attachment adapter is enabled by the controlled loopback build. It binds the unique compatible input, top document, exact URL, tab and a single-use operation token. A replaced input or navigation invalidates release. After approved bytes are handed off, page action and actual receiving evidence are separate. Real applications use the detached chooser and local export. [Receiver evidence](UPLOAD_RECEIVER_EVIDENCE.md) · [Live status](INTEGRATION_MATRIX.md)
+
 A build targets one exact HTTPS origin. [Build](scripts/build.mjs), [registration](scripts/register.py), [host](engine/host.py), [worker](extension/worker.ts) and the isolated top-frame listener must agree. No all-sites grant. An adapter identifies a potential operation. Eligibility also requires an active version-matched listener, enabled settings, a valid editor and a complete local scan before release.
 
 [Adapter contracts](extension/adapters.ts) associate origin, editor selectors, container relationship, optional button selectors, limitations and evidence. Discovery combines element type, editability, visibility, accessibility metadata, containment, context exclusions and uniqueness. Ordinary search, password, sign-in and other unrelated inputs are outside scope. A fixture-only branch retains earlier generic field tests on the registered loopback port. The separate controlled composer runs the ChatGPT selector logic labeled as a fixture.

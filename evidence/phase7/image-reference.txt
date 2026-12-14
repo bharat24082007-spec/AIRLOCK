@@ -1,0 +1,4 @@
+ExifTool 13.64
+Source synthetic serial present: True
+Reference private tags present: False
+Reference SHA-256: 81B98E821AB2D299E63A22B088CA02CF3A2E1948C5330AC67D4C0411F6CB7387

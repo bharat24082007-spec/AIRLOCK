@@ -20,6 +20,13 @@ function inspector(info:any,ready:boolean) {
   metric(area,"Editor",live && info.editor?"Discovered":info?.reason||"Unavailable",!info?.editor);
   metric(area,"Scanner + detectors",ready?"Checks passed":"Unverified",!ready);
   metric(area,"Paste",disabledHere?"Disabled":available?"Available · plain text":"Unavailable",!available);
+  metric(area,"Protected file picker",disabledHere?"Disabled":CONFIG.test?"Controlled adapter":"Local export");
+  metric(area,"Website file picker","Unsupported");
+  metric(area,"Website file drop","Unsupported");
+  metric(area,"Clipboard files and images","Unsupported");
+  metric(area,"Sanitization","PURIFY · supported formats");
+  metric(area,"Approved file release",CONFIG.test?"Controlled attachment":"Local save");
+  metric(area,"Live upload delivery","Pending qualification");
   metric(area,"Submission",disabledHere?"Disabled":available && info.submit?"Experimental · click / Enter":"Unavailable",
     !available || !info.submit);
   metric(area,"Recorded tests",CONFIG.test?"Local fixture only":CONFIG.origin===CONFIG.sites.chatgpt?
@@ -50,10 +57,10 @@ function eventCard(node:HTMLElement,item:EventView) {
   const row=add(card,"div","","line");
   add(row,"b",item.decision.toUpperCase()+" · "+label(item.enforcement));
   add(row,"small",when(item.timestamp));
-  const app=item.action==="purify"?"PURIFY":item.action==="inspect"?"File X-Ray":Object.keys(CONFIG.sites).find(k=>CONFIG.sites[k]===item.origin) || (item.origin.startsWith("http://127.0.0.1:")?"fixture":"unknown");
+  const app=item.action==="upload"?"GATEKEEPER":item.action==="purify"?"PURIFY":item.action==="inspect"?"File X-Ray":Object.keys(CONFIG.sites).find(k=>CONFIG.sites[k]===item.origin) || (item.origin.startsWith("http://127.0.0.1:")?"fixture":"unknown");
   add(card,"strong",app+" · "+item.origin+" · "+item.action);
-  add(card,"p",item.action==="purify"?"Local transformation":item.category==="none"?"No matches":"[hidden] "+label(item.category.replaceAll(",",", ")));
-  if (item.action==="purify") {
+  add(card,"p",item.action==="upload"?"File sharing decision":item.action==="purify"?"Local transformation":item.category==="none"?"No matches":"[hidden] "+label(item.category.replaceAll(",",", ")));
+  if (item.action==="purify" || item.action==="upload") {
     add(card,"small",label(item.enforcement)+" · "+item.latency_ms.toFixed(1)+" ms");
   } else if (item.action==="inspect") {
     add(card,"small",item.latency_ms.toFixed(1)+" ms · "+label(item.health)+" · "+label(item.verification || "integrity pending"));
@@ -199,6 +206,11 @@ async function refresh(op="check",extra={}) {
 }
 byId("version").textContent="v"+versionName;
 byId("fixture").hidden=!CONFIG.test;
+byId("gate-open").onclick=async event=>{
+  if(!event.isTrusted)return;
+  const opened=await send("gate-open").catch(()=>null);
+  if(!opened) byId("gate-launch").textContent="Open AIRLOCK from the configured destination tab and check whether protection is enabled.";
+};
 byId("check").onclick=()=>void refresh();
 byId("toggle").onclick=async()=>{
   if (!disabledHere && !confirm("Pause checks on "+CONFIG.origin+"? Pastes will go directly to the website.")) return;

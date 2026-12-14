@@ -49,7 +49,7 @@ export async function exercise({context,page,folder,origin,url,posts,controlled,
   const dispatch=async(mode,n)=>{
     const go=mode==='key'?key:()=>send.click();
     await go();
-    await warn.waitFor();
+    await warn.waitFor({timeout:15000});
     assert.equal(submissions().length,n);
     await wait(520);
     await go();

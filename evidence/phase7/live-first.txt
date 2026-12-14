@@ -1,0 +1,14 @@
+Registered org.airlock.paste.test_c92115aba97dce51 for https://chatgpt.com on chrome
+chrome 158.0.8127.109 2026-12-14T21:51:22.905Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Selected isolated extension in Load unpacked
+Total events: 4
+decision enforcement health warned count
+ALLOW inspection_completed ok 0 1
+cancelled connection_closed ok 0 1
+ready selection_initiated ok 0 1
+review inspection_started ok 0 1
+    at liveUpload (<user>\OneDrive\Desktop\AIRLOCK\tests\live-upload.mjs:37:61)
+PENDING chrome TimeoutError locator.waitFor: Timeout 60000ms exceeded.

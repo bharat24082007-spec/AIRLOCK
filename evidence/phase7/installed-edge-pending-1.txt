@@ -1,0 +1,29 @@
+Registered org.airlock.paste.test_302cc101cf60b0fb for http://127.0.0.1:54639 on edge
+edge 159.0.4402.55 2026-12-14T22:16:22.684Z
+AIRLOCK worker observed
+Test document focus true
+PASS benign insertion and sensitive warning on isolated loopback
+Invoked native Paste
+PASS native Paste invoked, new warning visible
+PASS input source, editable redaction, cancelled reference and receiver positive controls. POSTs 3
+PASS zero page capture paste events
+PASS latest edit won, stale field and navigation rejected
+PASS restart and verified receiver recovery ms 8189
+PASS form discovery {"origin":"http://127.0.0.1:54639","paused":false,"version":"0.7.0-dev","app":"Controlled fixture","initialized":true,"editor":true,"count":1,"submit":true,"reason":"Experimental · Send click and plain Enter","initMs":0.4000000059604645,"limit":"Loopback only"}
+PASS blocked paste absent from field, capture listener and autosave. Unicode selection replacement passed.
+EXPOSURE typed draft reached autosave BEFORE shield. Enter did not reach the submit handler.
+PASS double-click deduplicated, redaction stayed local until explicit retry, approved click and Enter each submitted once
+PASS modified draft rescanned, direct requestSubmit held
+PASS five stale checks, Send removal, editor mismatch and reload recovery
+Registered org.airlock.paste.test_302cc101cf60b0fb for http://127.0.0.1:54639 on edge
+Total events: 27
+decision enforcement health warned count
+allow inserted ok 0 7
+allow intercepted ok 0 2
+allow released ok 0 2
+allow stale ok 0 8
+block cancelled ok 1 5
+block sanitized ok 1 2
+warn cancelled ok 1 1
+    at dispatch (<user>\OneDrive\Desktop\AIRLOCK\tests\submission.mjs:52:16)
+PENDING edge TimeoutError locator.waitFor: Timeout 6000ms exceeded.

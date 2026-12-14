@@ -320,7 +320,7 @@ def main():
     except (OSError, UnicodeError):
         return 1
     if origin not in ("https://chatgpt.com", "https://gemini.google.com", "https://claude.ai",
-                      "https://mail.google.com") and not (
+                      "https://mail.google.com", "https://drive.google.com") and not (
             re.fullmatch(r"AIRLOCK-test-[0-9a-f]{16}", ROOT.name)
             and re.fullmatch(r"http://127\.0\.0\.1:\d{4,5}", origin)):
         return 1

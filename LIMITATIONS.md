@@ -1,10 +1,12 @@
-# Limits of 0.6.0-dev
+# Limits of 0.7.0-dev
+
+The GATEKEEPER picker can stage or export approved immutable copies for manual sharing. Automatic attachment applies to the controlled loopback adapter. Direct website selection, drop, clipboard files, directories and arbitrary network uploads have no preventive qualification. The file host still runs under the current user and its workers retain tested read and loopback access. Fresh detection targets remain unmet. [Upload boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md) · [Accuracy](ACCURACY_REPORT.md) · [Isolation](PARSER_ISOLATION.md)
 
 A verified status applies only to selected transformations. A region is a pixel area. An optional target adds a normalized search. OCR can miss words and redacting the wrong rectangle can leave a disclosure. Structural groups discard more than individual tags. A PDF copy loses search, forms, accessibility and links. Office support is limited to selected properties, thumbnail removal and a narrow Word comments path. Read [fidelity limits](FIDELITY_REPORT.md) before evaluating output.
 
 * [PURIFY](PURIFY.md) creates separate copies for a limited subset of explicitly selected files. No upload blocking, malware verdict or local Secure Composer exists. [Parser limits](PARSER_SECURITY.md) can stop work early. A complete scan can still miss sensitive information.
 * OCR is English-only. Visual discrepancies are heuristic. Thumbnails, hidden layers, prior revisions, attachments, legacy Office formats and encrypted content can remain unread. Low Integrity restricts some writes. Read access and network egress remain possible.
-* [Fresh credential recall was 87.50%](ACCURACY_REPORT.md). Benign blocks and warnings exceeded targets. Only 82% of positive drafts had all labeled values covered. Sample sizes and formats limit generalization.
+* [Historical Phase 6 credential recall was 87.50%](ACCURACY_REPORT.md). Benign blocks and warnings exceeded targets. Only 82% of positive drafts had all labeled values covered. Sample sizes and formats limit generalization.
 
 **Use synthetic inputs in a test profile. No production or third-party readiness claim.**
 

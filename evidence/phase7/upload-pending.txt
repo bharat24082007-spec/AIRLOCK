@@ -1,0 +1,7 @@
+Registered org.airlock.paste.test_0fd70c59e4c2570d for http://127.0.0.1:60398 on edge
+edge 159.0.4402.55 2026-12-14T21:41:44.054Z
+Total events: 1
+decision enforcement health warned count
+ready selection_initiated ok 0 1
+undefined
+PENDING edge TimeoutError locator.waitFor: Timeout 80000ms exceeded.

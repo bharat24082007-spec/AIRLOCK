@@ -10,7 +10,7 @@ import time
 
 site.addsitedir(str(Path(os.environ["LOCALAPPDATA"])/"AIRLOCK-Tools-v1"/"xray"/"Lib"/"site-packages"))
 HERE=Path(__file__).resolve().parent
-sys.path[:0]=[str(HERE),str(HERE.parent/"engine")]
+sys.path[:0]=[str(HERE),str(HERE.parent/"engine"),str(HERE.parent)]
 
 
 def read() -> bytes:

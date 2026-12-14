@@ -1,0 +1,54 @@
+Registered org.airlock.paste.test_6b833a39425e8162 for http://127.0.0.1:64952 on chrome
+chrome 158.0.8127.109 2026-12-14T21:45:33.226Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Selected isolated extension in Load unpacked
+PASS controlled receiver {"browser":"chrome","counts":{"inspected":127,"blocked":63,"released":50,"cancelled":7,"sanitized":1,"baseline":4},"receiverRequests":22,"protectedRequests":18,"protectedMarkerOccurrences":0,"releaseMs":[143,110,4853,2133,127,2117,1276,127,141,130,133,2196,2192,2107,111,144,125,2103],"timings":[{"n":3,"bytes":89,"ms":7025},{"n":1,"bytes":40,"ms":6031},{"n":1,"bytes":40,"ms":6578},{"n":1,"bytes":40,"ms":4981},{"n":1,"bytes":8935,"ms":5983},{"n":6,"bytes":10108,"ms":9100},{"n":6,"bytes":1514,"ms":4957},{"n":6,"bytes":415,"ms":5442},{"n":6,"bytes":36792,"ms":8043},{"n":6,"bytes":2647,"ms":8110},{"n":6,"bytes":713154,"ms":7058},{"n":6,"bytes":10246,"ms":7543},{"n":6,"bytes":1652,"ms":8992},{"n":6,"bytes":553,"ms":8087},{"n":6,"bytes":36723,"ms":9098},{"n":6,"bytes":2579,"ms":9144},{"n":6,"bytes":713086,"ms":10098},{"n":6,"bytes":10178,"ms":9120},{"n":6,"bytes":1584,"ms":10531},{"n":6,"bytes":485,"ms":9007},{"n":6,"bytes":36862,"ms":7033},{"n":6,"bytes":2717,"ms":5454},{"n":6,"bytes":713224,"ms":6587},{"n":6,"bytes":10109,"ms":8016},{"n":6,"bytes":1515,"ms":8029}]}
+Total events: 398
+decision enforcement health warned count
+ALLOW inspection_completed ok 0 64
+ALLOW verification_passed ok 0 1
+SANITIZE_REQUIRED inspection_completed ok 0 16
+SANITIZE_REQUIRED original_held ok 0 16
+UNABLE_TO_VERIFY inspection_completed incomplete 0 47
+UNABLE_TO_VERIFY original_held incomplete 0 47
+cancelled cancelled ok 0 5
+cancelled connection_closed ok 0 2
+ready selection_initiated ok 0 27
+released released_to_page ok 0 18
+review approved ok 0 20
+review candidate_generated ok 0 1
+review connection_closed ok 0 1
+review inspection_started ok 0 127
+review original_verified ok 0 1
+review requested ok 0 1
+review sanitization_requested ok 0 1
+review transformation_started ok 0 1
+review verification_passed ok 0 1
+review verification_started ok 0 1
+Registered org.airlock.paste.test_4151d4eff722598b for http://127.0.0.1:58556 on edge
+edge 159.0.4402.55 2026-12-14T21:50:53.314Z
+PASS controlled receiver {"browser":"edge","counts":{"inspected":127,"blocked":63,"released":50,"cancelled":7,"sanitized":1,"baseline":4},"receiverRequests":22,"protectedRequests":18,"protectedMarkerOccurrences":0,"releaseMs":[128,116,119,137,137,235,158,131,126,209,140,129,129,205,234,223,141,156],"timings":[{"n":3,"bytes":89,"ms":7032},{"n":1,"bytes":40,"ms":8087},{"n":1,"bytes":40,"ms":7036},{"n":1,"bytes":40,"ms":6527},{"n":1,"bytes":8935,"ms":5965},{"n":6,"bytes":10108,"ms":12647},{"n":6,"bytes":1514,"ms":8018},{"n":6,"bytes":415,"ms":7980},{"n":6,"bytes":36792,"ms":8018},{"n":6,"bytes":2647,"ms":8556},{"n":6,"bytes":713154,"ms":7621},{"n":6,"bytes":10246,"ms":8056},{"n":6,"bytes":1652,"ms":9597},{"n":6,"bytes":553,"ms":10130},{"n":6,"bytes":36723,"ms":9565},{"n":6,"bytes":2579,"ms":9602},{"n":6,"bytes":713086,"ms":8099},{"n":6,"bytes":10178,"ms":10168},{"n":6,"bytes":1584,"ms":12164},{"n":6,"bytes":485,"ms":11206},{"n":6,"bytes":36862,"ms":11116},{"n":6,"bytes":2717,"ms":10644},{"n":6,"bytes":713224,"ms":9654},{"n":6,"bytes":10109,"ms":9095},{"n":6,"bytes":1515,"ms":10604}]}
+Total events: 398
+decision enforcement health warned count
+ALLOW inspection_completed ok 0 64
+ALLOW verification_passed ok 0 1
+SANITIZE_REQUIRED inspection_completed ok 0 16
+SANITIZE_REQUIRED original_held ok 0 16
+UNABLE_TO_VERIFY inspection_completed incomplete 0 47
+UNABLE_TO_VERIFY original_held incomplete 0 47
+cancelled cancelled ok 0 5
+cancelled connection_closed ok 0 2
+ready selection_initiated ok 0 27
+released released_to_page ok 0 18
+review approved ok 0 20
+review candidate_generated ok 0 1
+review connection_closed ok 0 1
+review inspection_started ok 0 127
+review original_verified ok 0 1
+review requested ok 0 1
+review sanitization_requested ok 0 1
+review transformation_started ok 0 1
+review verification_passed ok 0 1
+review verification_started ok 0 1

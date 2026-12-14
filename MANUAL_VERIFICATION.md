@@ -1,5 +1,11 @@
 # Chrome, Edge and live-site verification
 
+## Phase 7 protected file selection
+
+Run `.\scripts\setup-xray.ps1` before registering the native hosts. Re-register with the same appropriate site and browser choices after an upgrade. The script installs the separate file protocol host when the X-Ray runtime is present. Reload the extension and tab in the disposable browser profile. To configure Drive, set `$env:AIRLOCK_SITE = "drive"` before the build and pass `--site drive` when registering. No Drive upload adapter is qualified.
+
+Open AIRLOCK from the configured destination tab and choose **Protected file selection**. Confirm the displayed destination and check each file's result. The production build offers **Save approved copy** for one eligible file at a time. Inspect the saved copy before choosing it in an official website picker. Verify authorization first because selecting a file may transmit it immediately. Follow the [user workflow](GATEKEEPER.md) and [lab procedure](UPLOAD_BENCHMARK_REPORT.md).
+
 Use synthetic data only. Work in a new, unsynced browser profile or an isolated Windows test account. Browser registration is per Windows user and the two browsers share one host installation. Do not overwrite an existing active deployment for this test. No administrator access, remote debugging flag or security policy change is required. If managed policy forbids sideloading, stop and record the constraint.
 
 ## Getting started

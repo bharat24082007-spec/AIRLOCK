@@ -1,0 +1,33 @@
+Registered org.airlock.paste.test_51c6698b99cabbf9 for http://127.0.0.1:60026 on chrome
+chrome 158.0.8127.109 2026-12-14T22:18:22.445Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+No matching dialog or menu
+Total events: 0
+undefined
+PENDING chrome Error Command failed: pwsh.exe -NoProfile -File tests/dialog.ps1 -Fixture 51c6698b99cabbf9
+Registered org.airlock.paste.test_ed5f872faa796e7a for http://127.0.0.1:58762 on edge
+edge 159.0.4402.55 2026-12-14T22:18:38.129Z
+AIRLOCK worker observed
+Test document focus true
+PASS benign insertion and sensitive warning on isolated loopback
+PASS input source, editable redaction, cancelled reference and receiver positive controls. POSTs 3
+PASS zero page capture paste events
+PASS form discovery {"origin":"http://127.0.0.1:58762","paused":false,"version":"0.6.0-dev","app":"Controlled fixture","initialized":true,"editor":true,"count":1,"submit":true,"reason":"Experimental · Send click and plain Enter","initMs":0.4000000059604645,"limit":"Loopback only"}
+PASS blocked paste absent from field, capture listener and autosave. Unicode selection replacement passed.
+EXPOSURE typed draft reached autosave BEFORE shield. Enter did not reach the submit handler.
+PASS double-click deduplicated, redaction stayed local until explicit retry, approved click and Enter each submitted once
+PASS modified draft rescanned, direct requestSubmit held
+PASS five stale checks, Send removal, editor mismatch and reload recovery
+Registered org.airlock.paste.test_ed5f872faa796e7a for http://127.0.0.1:58762 on edge
+Total events: 19
+decision enforcement health warned count
+allow inserted ok 0 4
+allow released ok 0 2
+allow stale ok 0 6
+block cancelled ok 1 4
+block sanitized ok 1 2
+warn cancelled ok 1 1
+    at dispatch (<user>\AppData\Local\AIRLOCK-Phase7-lab\baseline\tests\submission.mjs:52:16)
+PENDING edge TimeoutError locator.waitFor: Timeout 6000ms exceeded.

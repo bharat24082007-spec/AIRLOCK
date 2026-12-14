@@ -1,0 +1,6 @@
+Registered org.airlock.paste.test_a52e83ddc8f25b3f for https://chatgpt.com on edge
+edge 159.0.4402.55 2026-12-14T22:02:34.192Z
+LIVE waiting for manual sign-in in the disposable browser
+LIVE PENDING disposable sign-in wait expired
+Total events: 0
+decision enforcement health warned count

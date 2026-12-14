@@ -1,0 +1,21 @@
+test_cancelled_or_partial_cannot_publish (__main__.Safety.test_cancelled_or_partial_cannot_publish) ... ok
+test_change_and_tampering (__main__.Safety.test_change_and_tampering) ... ok
+test_complete (__main__.Safety.test_complete) ... ok
+test_inflight_cancel (__main__.Safety.test_inflight_cancel) ... ok
+test_interrupted_stage (__main__.Safety.test_interrupted_stage) ... ok
+test_junction (__main__.Safety.test_junction) ... ok
+test_partial_and_signed (__main__.Safety.test_partial_and_signed) ... ok
+test_paths (__main__.Safety.test_paths) ... ok
+test_race_and_cleanup (__main__.Safety.test_race_and_cleanup) ... ok
+test_residual (__main__.Safety.test_residual) ... ok
+test_skip_flagged_member (__main__.Safety.test_skip_flagged_member) ... ok
+test_transparency_and_ocr (__main__.Safety.test_transparency_and_ocr) ... ok
+test_wire (__main__.Safety.test_wire) ... ok
+test_worker_loss (__main__.Safety.test_worker_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 26.996s
+
+OK
+In-flight cancellation ms 47.59
+Transform recovery including reinspection ms 1083.33

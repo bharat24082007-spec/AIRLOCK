@@ -1,5 +1,15 @@
 # Windows isolation · release blocked
 
+## Phase 7 observations
+
+The disposable parse, preview, build and verify workers disable token privileges before reading an input frame, retain Windows Low Integrity and run inside a Job Object with clipboard and external UI-handle restrictions. Windows Job Objects also constrain committed memory, process count and CPU. The detector role retains the privileges and process tree needed to launch its pinned Gitleaks and Presidio adapters.
+
+The [five-role probe](evidence/phase7/isolation.txt) ran on Windows 11 x64 build 26300 with managed CPython 3.12.16. It used generated inputs and a loopback receiver. All four disposable roles read the explicitly installed model and an unrelated generated file. They could connect to loopback. Writes to the test directory and an extra child process were denied. The detector role could read, write, connect and create a child within its job. No non-loopback endpoint test ran. AppContainer and restricted-token designs require verified wheel and model access plus appropriate IPC and network capability configuration. [Windows AppContainer](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation) · [Restricted tokens](https://learn.microsoft.com/en-us/windows/win32/secauthz/restricted-tokens)
+
+The added Windows controls reduce interference with desktop objects and disable enabled privileges in disposable roles. Full read and network isolation remain release blockers. Do not infer containment from the configured flags alone.
+
+## Phase 6 evidence
+
 A freshly started Python process enters a resource-limited [Job Object](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) before the controller writes input. The [worker](xray/worker.py) lowers and verifies its token integrity level before reading untrusted data. Failure exits the job. This applies to parse, preview, build and verify roles. The separate reused detector job still runs with current-user rights to start the required local detectors. See [resource limits](SANITIZATION_ARCHITECTURE.md).
 
 [Mandatory integrity controls](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control) help restrict writes to higher-integrity objects. The [implementation](xray/isolation.py) lowers the integrity SID. It does not remove every privilege or convert the account to an AppContainer. Trusted Python startup, imports and runtime directories must remain protected. [Restricted tokens](https://learn.microsoft.com/en-us/windows/win32/secauthz/restricted-tokens) could also restrict group SIDs and privileges, but do not alone provide a network capability boundary. [AppContainer](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation) would require a tested packaged runtime, read grants to the exact DLLs and models, appropriate IPC handles and a no-network capability profile. It is a future hardening step.

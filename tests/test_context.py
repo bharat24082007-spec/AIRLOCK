@@ -38,6 +38,18 @@ class ContextTests(unittest.TestCase):
                      "api_key = " + "af6c"*16, "curl --password 'demo%13'"]:
             self.assertEqual(get_service().scan(text,SITE,SITE).action,"BLOCK",text)
 
+    def test_phase6_disclosure_forms(self):
+        cases=("Mot de passe : LabEmpty62!", "Mi contraseña es LabEmpty62!",
+               "export PILOT_PWD='LabEmpty62!'", "[sandbox]\nmode=lab\nTOKEN=LabEmpty62!",
+               "Authorization: Bearer SérieDemoLabEmpty62",
+               "Set password to LabEmpty62!\nFallback factor: SecondUnused82")
+        for body in cases:
+            result=get_service().scan(body,SITE,SITE)
+            self.assertEqual(result.action,"BLOCK",body.split()[0])
+            self.assertEqual(result.verification,"verified")
+            self.assertNotIn("LabEmpty62",result.replacement)
+            self.assertNotIn("SecondUnused82",result.replacement)
+
     def test_phase5_missed_drafts(self):
         for body in ("My password for the new workspace is DemoUnused28",
                      "export APP_PASSWORD='DemoUnused28'", "Our access phrase reads DemoUnused28",

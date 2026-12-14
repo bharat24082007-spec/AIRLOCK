@@ -67,6 +67,10 @@ class Child:
             base["PerProcessUserTimeLimit"]=200_000_000
         info["JobMemoryLimit"]=(640 if role!="detect" else 1536)*MIB
         win32job.SetInformationJobObject(self.job,win32job.JobObjectExtendedLimitInformation,info)
+        if role!="detect":
+            # The parsing roles have no UI contract or clipboard access.
+            ui=win32job.JOB_OBJECT_UILIMIT_HANDLES | win32job.JOB_OBJECT_UILIMIT_READCLIPBOARD | win32job.JOB_OBJECT_UILIMIT_WRITECLIPBOARD
+            win32job.SetInformationJobObject(self.job,win32job.JobObjectBasicUIRestrictions,{"UIRestrictionsClass":ui})
         self.proc=subprocess.Popen([sys._base_executable,"-I","-B","-S",str(HERE/"worker.py"),role],
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
             env=environment(),cwd=HERE,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)

@@ -1,5 +1,11 @@
 # Synthetic benchmark methodology
 
+## Phase 7
+
+Run `python -I -B benchmarks/held7.py` after setup. The generator labels complete synthetic values, including two values per multi-value draft. Any correlated credential hit qualifies for the case count. A gold span requires one finding to contain the entire labeled value. Exact matches also require matching endpoints. All-value coverage scores a positive case only when every span is covered. Results include family counts, draft IDs and Wilson 95% intervals. Estimates assume independent observations. Repeated templates are a known limitation.
+
+Use the [native and browser acceptance commands](TESTING.md) and [upload benchmark](UPLOAD_BENCHMARK_REPORT.md) for end-to-end receiver testing. Keep generated samples outside Git. Run the original Phase 6 harness from a clean checkout for historical measurements.
+
 ## Phase 5
 
 [File reproduction](FILE_BENCHMARK_REPORT.md) uses a separate generated directory and runtime. For [draft scoring](ACCURACY_REPORT.md), the development and historical splits use the comparison commands below with `--out` pointing to a new results directory. Preserve historical JSON. To compare the previous and current engines from the repository root after setup, use the following commands.

@@ -13,7 +13,7 @@ export function build(out = 'dist', test = null) {
   if (!der.equals(publicKey.export({type:'spki', format:'der'})) ||
       id !== 'nbdhakpclohjibjoenceeobmlnocbhap') throw Error('Unexpected extension public key');
   const sites = {chatgpt:'https://chatgpt.com', gemini:'https://gemini.google.com',
-    claude:'https://claude.ai', gmail:'https://mail.google.com'};
+    claude:'https://claude.ai', gmail:'https://mail.google.com', drive:'https://drive.google.com'};
   const site = test ? 'chatgpt' : process.env.AIRLOCK_SITE || 'chatgpt';
   if (!Object.hasOwn(sites, site)) throw Error('Unknown AIRLOCK_SITE');
   let origin = sites[site];
@@ -33,13 +33,14 @@ export function build(out = 'dist', test = null) {
   }
   execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--outDir', out],
     { stdio: 'inherit' });
-  for (const asset of ['popup.html','activity.html','panel.css']) {
+  for (const asset of ['popup.html','activity.html','panel.css','gatekeeper.html','gatekeeper.css']) {
     writeFileSync(resolve(out, asset), readFileSync(resolve('extension', asset)));
   }
-  for (const name of ['content', 'worker','panel']) {
+  for (const name of ['content', 'worker','panel','gate-page']) {
     const file = resolve(out, name + '.js');
-    const config = JSON.stringify({origin, host, sites, test:!!test && !test.qualification});
-    writeFileSync(file, '"use strict";\nconst CONFIG = ' + config + ';\n' + readFileSync(file, 'utf8'));
+    const config = JSON.stringify({origin, host, files:host.replace('org.airlock.paste','org.airlock.files'), sites, test:!!test && !test.qualification});
+    const support = name==='worker' ? readFileSync(resolve(out,'gate-worker.js'),'utf8') : '';
+    writeFileSync(file, '"use strict";\nconst CONFIG = ' + config + ';\n' + support + '\n' + readFileSync(file, 'utf8'));
   }
   writeFileSync(resolve(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
 }

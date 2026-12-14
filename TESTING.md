@@ -1,5 +1,27 @@
 # Verification and reproduction
 
+## Phase 7 acceptance
+
+Use the Phase 6 and Phase 5 setup and test commands below. The file and clipboard hosts have separate registrations. Reinstall both after building. Start from the repository root in PowerShell.
+
+```powershell
+$py = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe"
+& $py -I -B tests/gateway_checks.py
+& $py -I -B tests/isolation.py
+& $py -I -B benchmarks/upload_fidelity.py
+npm.cmd run test:browser -- --qualify --measure --idle
+node tests/installed.mjs --windows-dialog --edge-dialog
+python -I -B benchmarks/held7.py
+```
+
+The Phase 6 archive replay passed 39 unit, 14 parser and 14 PURIFY checks and preserved all 211 inspection and 258 sanitization outcomes. Canonical JSON for the 400-case score matched after parsing. The initial shell comparison tested raw formatting, which differed. The current build passed 40 unit checks and the [eight file protocol checks](evidence/phase7/transfer.txt). The [211-file current run](evidence/phase7/inspection.json) found no missed benchmark expectations.
+
+The ordinary browser suite passed on rerun after one timeout scenario produced a generic scanner error. Both runs kept the payload out of the field. The retry reproduced the expected timeout receipt. [Initial browser run](evidence/phase7/browser-first.txt) · [Rerun](evidence/phase7/browser.txt)
+
+The installed Chrome and Edge replays each recorded 29 events on both phases with native Paste, approved receiver actions and autosave exposure documented. The archived Chrome replay used the Phase 7 test wait and context-menu retry with the Phase 6 product. [Phase 6 Chrome](evidence/phase7/baseline-installed-chrome.txt) · [Phase 6 Edge](evidence/phase7/baseline-installed-edge.txt) · [Phase 7 Chrome](evidence/phase7/installed-chrome.txt) · [Phase 7 Edge](evidence/phase7/installed-edge.txt) Initial installed test attempts are retained. The recovery notice test now allows up to 15 seconds and the disposable context-menu check retries once. The installed-browser file receiver has independent passing Chrome and Edge runs.
+
+The [upload benchmark](UPLOAD_BENCHMARK_REPORT.md) adds the loopback fixture and separate browser mode. The authorized real-site test has a distinct command and requires current explicit permission before any file selection. A disposable profile does not confer authorization by itself.
+
 ## Phase 6 acceptance
 
 Run the Phase 5 setup, build, browser, protocol, detector, parser, audit and Git commands below against the current tree. Use the same file runtime in PowerShell 7. The installed-channel commands use disposable profiles. Avoid unrelated clipboard work. Run the following additional commands from the repository root.
@@ -8,6 +30,7 @@ Run the Phase 5 setup, build, browser, protocol, detector, parser, audit and Git
 $py = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe"
 & $py -I -B tests/purify_checks.py
 & $py -I -B tests/isolation.py
+& $py -I -B benchmarks/upload_fidelity.py
 & $py -I -B tests/purify_ui.py
 python -I -B benchmarks/excerpts.py
 python -I -B benchmarks/held6.py
