@@ -1,0 +1,192 @@
+const LIMIT = 16384;
+const DEADLINE = 4000;
+const labels: Record<string, string> = {
+  api_key: "API key", access_token: "access token", private_key: "private key",
+  database: "database URI", password: "password", email: "email address",
+  phone: "phone number", personal_id: "personal ID",
+};
+
+async function request(id: string, body: RequestBody): Promise<NativeReply | null> {
+  let timer = 0;
+  try {
+    const reply = await Promise.race([
+      chrome.runtime.sendMessage({...body, id}),
+      new Promise<null>(resolve => { timer = window.setTimeout(() => resolve(null), DEADLINE); }),
+    ]);
+    return reply?.id === id ? reply as NativeReply : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+type Field = HTMLInputElement | HTMLTextAreaElement | HTMLDivElement;
+function supported(element: Element | null): element is Field {
+  if (!(element instanceof HTMLElement) || element.matches(":disabled,[readonly],[aria-disabled=true]") ||
+      element.closest('[autocomplete*="password" i],[autocomplete*="one-time-code" i],[autocomplete*="cc-" i],[autocomplete*="username" i]') ||
+      /password|passcode|passphrase|pin\b|otp\b|card.?number|cvv|security.?code|one.?time.?code/i.test(
+        [element.id, element.getAttribute("name"), element.getAttribute("aria-label"),
+          element.getAttribute("placeholder")].join(" "))) return false;
+  return (element instanceof HTMLInputElement && ["text","search"].includes(element.type)) ||
+    element instanceof HTMLTextAreaElement ||
+    (element instanceof HTMLDivElement && element.id === "prompt-textarea" && element.isContentEditable);
+}
+
+// Hold selection coordinates only for this operation. Never re-target the current focus.
+function snapshot(field: Field) {
+  const active = () => field.isConnected && document.hasFocus() && document.activeElement === field && supported(field);
+  if (field instanceof HTMLDivElement) {
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount !== 1) return null;
+    const {startContainer: a, endContainer: b, startOffset: i, endOffset: j} = selection.getRangeAt(0);
+    if (!field.contains(a) || !field.contains(b)) return null;
+    const original = field.textContent;
+    return (text: string): Outcome => {
+      if (!active() || selection.rangeCount !== 1 || field.textContent !== original) return "stale";
+      const range = selection.getRangeAt(0);
+      if (range.startContainer !== a || range.endContainer !== b ||
+          range.startOffset !== i || range.endOffset !== j || !field.contains(a) || !field.contains(b)) return "stale";
+      const node = document.createTextNode(text);
+      range.deleteContents();
+      range.insertNode(node);
+      selection.collapse(node, text.length);
+      field.dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertText", data: text}));
+      return field.contains(node) && node.data === text ? "inserted" : "insert_failed";
+    };
+  }
+  const {selectionStart: start, selectionEnd: end, value} = field;
+  if (start === null || end === null) return null;
+  return (text: string): Outcome => {
+    if (!active() || field.value !== value || field.selectionStart !== start || field.selectionEnd !== end)
+      return "stale";
+    const expected = value.slice(0, start) + text + value.slice(end);
+    if (field.maxLength >= 0 && expected.length > field.maxLength) return "insert_failed";
+    field.setRangeText(text, start, end, "end");
+    field.dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertText", data: text}));
+    return field.value === expected ? "inserted" : "insert_failed";
+  };
+}
+
+let panel: HTMLElement | null = null;
+let current = 0;
+let cancelPending: (() => void) | null = null;
+
+function dismiss() {
+  panel?.remove();
+  panel = null;
+}
+
+function notice(title: string, detail: string, cancel = dismiss, sanitize?: () => void) {
+  dismiss();
+  const box = document.createElement("airlock-warning");
+  panel = box;
+  const root = box.attachShadow({mode: "closed"});
+  const style = document.createElement("style");
+  style.textContent = [
+    ":host{all:initial!important;position:fixed!important;right:20px!important;bottom:22px!important;",
+    "z-index:2147483647!important;width:min(360px,90vw)!important;color-scheme:dark}",
+    "section{background:#10242a;color:#f5faf9;border:1px solid #507074;border-radius:16px;",
+    "box-shadow:0 10px 32px #00131755;font:14px/1.45 system-ui;padding:18px 20px}",
+    "strong{font-size:11px;letter-spacing:1.8px;color:#83dfca}h2{font-size:18px;margin:6px 0}",
+    "p{color:#d1dede;margin:0 0 14px}button{font:600 13px system-ui;border:0;border-radius:8px;",
+    "padding:9px 13px;margin:3px 8px 0 0;background:#28434a;color:white;cursor:pointer}",
+    "button:first-of-type{background:#96e7d6;color:#0d3033}button:hover{filter:brightness(1.1)}",
+  ].join("");
+  const card = document.createElement("section");
+  card.setAttribute("role", "alert");
+  for (const [tag, text] of [["strong", "AIRLOCK"], ["h2", title], ["p", detail]]) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    card.append(el);
+  }
+  function button(label: string, act: () => void) {
+    const btn = document.createElement("button");
+    btn.textContent = label;
+    btn.addEventListener("mousedown", event => event.preventDefault());
+    btn.addEventListener("click", event => { if (event.isTrusted && panel === box) act(); });
+    card.append(btn);
+  }
+  if (sanitize) button("Insert redacted", sanitize);
+  button(cancel === dismiss ? "Dismiss" : "Cancel", cancel);
+  root.append(style, card);
+  document.documentElement.append(box);
+}
+
+async function receipt(id: string, outcome: Outcome, ticket: number) {
+  const result = await request(id, {op: "finish", outcome});
+  if (result?.status !== "ack" && ticket === current && !panel)
+    notice("Event update failed", "Check the target field. AIRLOCK could not save the final result.");
+}
+
+async function protect(event: ClipboardEvent, field: Field) {
+  cancelPending?.();
+  dismiss();
+  const ticket = ++current;
+  const id = crypto.randomUUID();
+  const size = field instanceof HTMLDivElement ? field.textContent.length : field.value.length;
+  const insert = size <= 65536 ? snapshot(field) : null;
+  const data = event.clipboardData;
+  let text = insert && data && data.files.length === 0 ? data.getData("text/plain") : "";
+  if (text.length > LIMIT) text = "";
+  // Scan the representation the control can actually store.
+  text = field instanceof HTMLInputElement ? text.replace(/[\r\n]/g, "") : text.replace(/\r\n?/g, "\n");
+  const valid = !!insert && text.length > 0 && text.length <= LIMIT;
+  const reply = await request(id, valid ? {op: "scan", text} : {op: "reject"});
+  if (ticket !== current) {
+    if (reply?.status === "allow" || reply?.status === "block") void receipt(id, "stale", ticket);
+    return;
+  }
+  function commit(value: string, redacted: boolean) {
+    let outcome: Outcome = "insert_failed";
+    try {
+      if (insert) outcome = insert(value);
+    } catch { /* No fallback to a browser paste. */ }
+    if (outcome !== "inserted")
+      notice("Paste stopped", "The field, selection or page changed, or the edit could not be confirmed. Check the field before retrying.");
+    void receipt(id, redacted && outcome === "inserted" ? "sanitized" : outcome, ticket);
+  }
+  if (valid && reply?.status === "allow") {
+    commit(text, false);
+    return;
+  }
+  text = "";
+  if (valid && reply?.status === "block" && Array.isArray(reply.categories) &&
+      reply.categories.length && reply.categories.every(key => Object.hasOwn(labels, key))) {
+    const replacement = reply.replacement;
+    const redactable = typeof replacement === "string" && replacement.length > 0 && replacement.length <= LIMIT;
+    const summary = reply.categories.map(key => labels[key]).join(", ");
+    const help = !redactable ? "Edit the source and try again." :
+      replacement === "[REDACTED]" ? "Redaction replaces the entire paste with [REDACTED]." :
+        "Redaction masks matching personal data. Review before sending.";
+    const finish = (use: boolean) => {
+      if (ticket !== current || !cancelPending) return;
+      clearTimeout(timer);
+      cancelPending = null;
+      dismiss();
+      if (use && redactable) commit(replacement, true);
+      else void receipt(id, "cancelled", ticket);
+    };
+    cancelPending = () => finish(false);
+    const timer = window.setTimeout(cancelPending, 30000);
+    notice("Paste blocked", "Possible " + summary + ". " + help, cancelPending,
+      redactable ? () => finish(true) : undefined);
+    void receipt(id, "warned", ticket);
+    return;
+  }
+  notice("Paste stopped", !valid ? "Unsupported paste. Use plain text up to 16 KiB and try again." :
+    "Protection could not complete. Check the local scanner and the 16 KiB limit, then retry.");
+  if (reply?.status === "error") void receipt(id, "warned", ticket);
+}
+
+if (location.origin === CONFIG.origin && self === top) {
+  window.addEventListener("paste", event => {
+    if (!event.isTrusted || !event.cancelable || event.defaultPrevented) return;
+    const field = document.activeElement;
+    if (!supported(field) || !event.composedPath().includes(field)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    void protect(event, field).catch(() => notice("Paste stopped", "Protection could not complete. Check the extension."));
+  }, {capture: true, passive: false});
+  window.addEventListener("pagehide", () => { cancelPending?.(); current++; dismiss(); });
+}

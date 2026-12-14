@@ -1,0 +1,29 @@
+
+> airlock@0.0.1-dev test:browser
+> node tests/browser.mjs --measure
+
+Registered org.airlock.paste.test_ba814d08df5777d7 for http://127.0.0.1:64388 on chrome
+Browser: 160.0.8195.19 at 2026-12-14T06:49:27.801Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 346 ms to visible warning
+First committed event before user choice {"id":"7182b0af-2237-4a3d-bc22-8f8dc6b23163","timestamp":"2026-12-14T06:49:28.078+00:00","origin":"http://127.0.0.1:64388","action":"paste","category":"email","detector":"ascii-email","decision":"block","latency_ms":0.9878,"enforcement":"blocked","health":"ok","warned":1,"can_sanitize":1}
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 249 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+allow to input ms samples [171,259,183,280,246,276,283,287,148,196,163,182,190,205,183]
+allow to input n=15 median ms 196 max ms 287
+block to visible panel ms samples [323,200,324,341,339,311,318,313,219,215,207,217,183,222,196]
+block to visible panel n=15 median ms 222 max ms 341
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS receiver POSTs: 21 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 41 unique IDs: 41

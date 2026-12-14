@@ -1,0 +1,15 @@
+Gitleaks Windows x64 v8.30.1 archive SHA-256 verified d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e
+Gitleaks 8.30.1
+Gitleaks-stdin benign []
+Gitleaks-stdin synthetic-github-shape ['github-pat']
+Gitleaks-stdin reserved-phone []
+Gitleaks-stdin reserved-email []
+Gitleaks-stdin pattern-ssn []
+Gitleaks-stdin median ms over five inputs 415.636
+presidio-analyzer 2.2.366 import + init ms 2924.651
+Presidio-phone-ssn benign []
+Presidio-phone-ssn synthetic-github-shape []
+Presidio-phone-ssn reserved-phone ['PHONE_NUMBER']
+Presidio-phone-ssn reserved-email []
+Presidio-phone-ssn pattern-ssn []
+Presidio-phone-ssn median ms over five inputs 2.947

@@ -1,0 +1,76 @@
+"""Install/remove the per-user AIRLOCK native host. No elevation or listener."""
+import argparse
+import json
+import os
+import re
+import shutil
+import sqlite3
+import sys
+import winreg
+from pathlib import Path
+
+ENGINE = Path(__file__).resolve().parents[1] / "engine"
+HOST = "org.airlock.paste"
+CALLER = "chrome-extension://nbdhakpclohjibjoenceeobmlnocbhap/"
+HOME = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK"
+KEYS = {"chrome": r"Software\Google\Chrome", "edge": r"Software\Microsoft\Edge",
+        "chromium": r"Software\Chromium"}
+
+
+def configure(args):
+    name, folder, origin = HOST, HOME, "https://chatgpt.com"
+    if args.fixture:
+        if not re.fullmatch("[0-9a-f]{16}", args.fixture) or not 1024 <= args.port <= 65535:
+            raise ValueError("invalid fixture")
+        name += ".test_" + args.fixture
+        folder = HOME.parent / ("AIRLOCK-test-" + args.fixture)
+        origin = "http://127.0.0.1:" + str(args.port)
+    registry_path = KEYS[args.browser] + "\\NativeMessagingHosts\\" + name
+    manifest = folder / "manifest.json"
+    if args.command == "counts":
+        db = folder / "events.sqlite"
+        if not db.exists():
+            print("Total events: 0")
+            return
+        with sqlite3.connect(db.as_uri() + "?mode=ro", uri=True) as connection:
+            print("Total events:", connection.execute("SELECT COUNT(*) FROM events").fetchone()[0])
+            print("decision enforcement health warned count")
+            for row in connection.execute("SELECT decision,enforcement,health,warned,count(*) "
+                                          "FROM events GROUP BY 1,2,3,4 ORDER BY 1,2,3,4"):
+                print(*row)
+        return
+    try:
+        existing = winreg.QueryValue(winreg.HKEY_CURRENT_USER, registry_path)
+    except FileNotFoundError:
+        existing = None
+    if existing is not None and existing != str(manifest):
+        raise RuntimeError("Refusing to replace a different native host")
+    if args.command == "unregister":
+        if existing is not None:
+            winreg.DeleteKey(winreg.HKEY_CURRENT_USER, registry_path)
+        return
+    if any(x in sys.executable for x in '%"\r\n') or any(x in str(folder) for x in '%"\r\n'):
+        raise ValueError("Unsupported Windows path")
+    # Chrome starts .cmd hosts through cmd.exe. Only the browser origin is forwarded.
+    launcher = ('@echo off\r\nsetlocal DisableDelayedExpansion\r\n'
+                f'"{sys.executable}" -I -B -S "%~dp0host.py" "%~1"\r\n').encode("ascii")
+    folder.mkdir(parents=True, exist_ok=True)
+    for filename in ["host.py", "detect.py"]:
+        shutil.copyfile(ENGINE / filename, folder / filename)
+    (folder / "origin.txt").write_text(origin, encoding="ascii")
+    (folder / "start.cmd").write_bytes(launcher)
+    manifest.write_text(json.dumps({
+        "name": name, "description": "AIRLOCK local paste scanner",
+        "path": str(folder / "start.cmd"), "type": "stdio", "allowed_origins": [CALLER],
+    }, indent=2), encoding="utf-8")
+    winreg.SetValue(winreg.HKEY_CURRENT_USER, registry_path, winreg.REG_SZ, str(manifest))
+    print("Registered", name, "for", origin, "on", args.browser)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("install", "unregister", "counts"))
+    parser.add_argument("--browser", choices=KEYS, default="chrome")
+    parser.add_argument("--fixture")
+    parser.add_argument("--port", type=int, default=0)
+    configure(parser.parse_args())

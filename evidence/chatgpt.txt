@@ -1,0 +1,5 @@
+
+> airlock@0.0.1-dev probe
+> node tests/probe.mjs
+
+{"version":"160.0.8195.19","origin":"https://chatgpt.com","title":"Just a moment...","composerVisible":false,"promptDivVisible":false}

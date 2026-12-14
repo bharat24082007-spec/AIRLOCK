@@ -1,0 +1,17 @@
+{
+  "name": "airlock",
+  "version": "0.0.1-dev",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "python -I -B -m unittest discover -s tests -v",
+    "test:browser": "node tests/browser.mjs",
+    "probe": "node tests/probe.mjs",
+    "bench": "python -I -B tests/bench.py"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "playwright": "1.66.0",
+    "typescript": "6.0.3"
+  }
+}

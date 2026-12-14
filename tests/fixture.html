@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AIRLOCK local test receiver</title>
+<style>
+  body {background:#f3f6f6; color:#18383b; font:16px/1.5 system-ui; margin:8vh auto; max-width:720px}
+  h1 {font-size:30px; margin:0} p {margin:6px 0 24px; color:#40585d}
+  label {display:block; font-size:14px; font-weight:600; margin-top:12px}
+  textarea, input, div {padding:10px; width:90%; border:1px solid #9aafaf; border-radius:8px; background:white; font:16px system-ui}
+  :focus {outline:2px solid #22766e}
+  button {background:#143739; color:white; border:0; border-radius:9px; padding:11px 18px; margin-top:18px}
+</style>
+<h1>Local paste test</h1>
+<p>This fixture sends edits and submitted text to a loopback receiver. Use synthetic data only.</p>
+<label for="field">Message</label>
+<textarea id="field" rows="3"></textarea>
+<label for="line">Single line</label>
+<input id="line" type="text">
+<label for="prompt-textarea">Editable region</label>
+<div id="prompt-textarea" contenteditable="true"></div>
+<label for="excluded">Excluded field</label>
+<input id="excluded" type="password">
+<button id="submit">Submit message</button>
+<script>
+  const send = (kind, value) => fetch(location.pathname, {
+    method: "POST", body: JSON.stringify({kind, value})
+  });
+  window.addEventListener("paste", e => {
+    if (e.target.id !== "excluded") send("paste", e.clipboardData.getData("text/plain"));
+  }, true);
+  window.addEventListener("input", e => {
+    if (e.target.id !== "excluded") send("input", e.target.value ?? e.target.textContent);
+  });
+  document.querySelector("#submit").onclick = () => send("submit", document.querySelector("#field").value);
+</script>
+</html>

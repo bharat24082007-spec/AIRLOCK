@@ -1,0 +1,27 @@
+# Threat model
+
+## Security objective
+
+Help a consenting person avoid an accidental exposure on their own Windows device. Protect the **pending supported paste** before its default insertion. Preserve evidence of what was decided and minimize new sensitive records. AIRLOCK cannot recall material already copied, previously inserted or shared.
+
+Assets include clipboard text, drafts, credentials, personal data, event metadata, extension authority, host integrity and the user's ability to detect failure. Trust the device owner, browser implementation, installed extension, selected Python interpreter, local account and native host files. Assume ordinary application failures, untrusted inputs and potentially intrusive site behavior. Treat site DOM, page events, filenames and future document parsers as untrusted.
+
+| Boundary or failure | Implemented response | Residual risk or verification |
+| --- | --- | --- |
+| API key, access token, database credentials or private key pasted accidentally | Check known shapes and contextual indicators offline. Stop matches and replace the whole paste if requested. | Novel formats, isolated key bodies, split credentials and encoded data may pass. No liveness tests. |
+| Password leakage | Match password assignments in ordinary text. Exclude password controls and common sign-in, payment and one-time-code hints. | Standalone passwords need not match. Excluded controls receive normal browser behavior. |
+| Personal data exposure | Match selected email, phone, SSN and PAN forms. Mask spans and rescan before offering insertion. | False positives and missed characters or identifiers are possible. Redaction can retain identifying context. |
+| Confidential file sharing or uploads | No current prevention. A file-bearing paste into a supported text field is refused. | File pickers, drop, attachment buttons, programmatic uploads and other apps remain outside coverage. |
+| Embedded metadata and faulty PDF redaction | No parser or sanitization claim. Preserve originals in future work. | EXIF, XMP, attachments, layers, earlier revisions, invisible text and layout clues require separate analysis. |
+| Accidental Git commit | No hook installed. Future staged-snapshot analysis proposed. | Existing repositories and clients are unchanged. Browser checks have no effect on a commit. |
+| Hostile input and parsers | Text-only schema, frame and text bounds, no shell interpretation of scan text, no file parsing. | The browser allocates event data before the length check. Future native decoders require separate isolation. |
+| AIRLOCK logs and history | Store enumerated findings and minimal metadata only. Bind SQL parameters, avoid exception content and test raw database bytes with canaries. | Timestamps and category names can reveal activity. Same-user reads, backups and crash dumps are possible. |
+| Unauthorized website or local IPC | Exact origin and sender checks, top frame only, sole extension ID in the native manifest, host argument validation, no HTTP scanner. | The unpacked ID is public. A same-user process can invoke, replace or imitate the host or rewrite registration. No OS attestation is claimed. |
+| Extension disabled, crashed or stale after reload | Cold start and browser/extension restart tests. Refresh already-open tabs after changes. | Without an active listener, normal paste can proceed without a warning. No continuous health attestation. |
+| Engine failure, storage failure or corrupt reply | Cancel first. Missing, late or malformed authorization cannot insert text. Scanner errors can be recorded when SQLite works. | Unreachable or locked storage means the warning may be the only evidence. Lost outcome receipts can leave provisional records. |
+| Race, duplicate or focus change | UUID per operation, serialized database writes, guarded outcomes, operation generation and selection/value checks. | A page can change after a check, or mutate and restore state. The database and page do not share a transaction. |
+| Unsupported editor, site or competing listener | Limit scope to tested controls and one configured production candidate. Require independent compatibility tests. | Earlier handlers, untrusted page UI, shadow editors, frames, custom widgets and other transfer paths may operate outside the listener. |
+
+## Explicit exclusions
+
+Deliberate bypass, hostile device administrators, compromised operating systems or browsers, malicious extensions, same-account malware, a malicious destination actively acquiring clipboard data, physical access and surveillance-resistant logging are outside the guarantee. AIRLOCK provides neither malware containment nor a network boundary. Treat the [integration matrix](INTEGRATION_MATRIX.md) as the authority for demonstrated coverage.

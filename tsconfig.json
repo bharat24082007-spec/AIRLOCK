@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleDetection": "legacy",
+    "strict": true,
+    "noEmitOnError": true,
+    "types": ["chrome"],
+    "rootDir": "extension"
+  },
+  "include": ["extension/*.ts"]
+}

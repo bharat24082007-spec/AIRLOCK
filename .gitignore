@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db*
+*.log
+.env*
+*.pem
+*.key
+.coverage
+test-results/
+playwright-report/
+.local/
