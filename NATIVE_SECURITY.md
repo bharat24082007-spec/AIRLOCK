@@ -1,4 +1,6 @@
-# Native security review · 0.3.0-dev
+# Native security review · 0.4.0-dev
+
+Phase 4 retains the v2 boundary and adds [bounded submission operations](NATIVE_PROTOCOL.md). Installed browser checks return names only. The temporary live test host used the same allowlist and exact ChatGPT origin with a random installation name. See [audit](SECURITY.md).
 
 Review date 14 December 2026. [Chrome Native Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) and [Microsoft Edge Native Messaging](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/native-messaging) document host discovery, extension allowlists, caller arguments and framed standard streams. AIRLOCK follows these conventions on Windows x64 with a stricter application frame limit. The exact browser processes were exercised in [isolated profiles](evidence/phase3/installed.txt).
 

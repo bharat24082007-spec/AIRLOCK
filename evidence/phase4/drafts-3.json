@@ -1,0 +1,127 @@
+{
+  "by_family": {
+    "access_token": {
+      "ALLOW": 1,
+      "BLOCK": 5
+    },
+    "api_key": {
+      "BLOCK": 6
+    },
+    "configuration": {
+      "BLOCK": 4
+    },
+    "database": {
+      "BLOCK": 4
+    },
+    "email": {
+      "BLOCK": 2
+    },
+    "everyday": {
+      "ALLOW": 20
+    },
+    "mixed": {
+      "BLOCK": 2
+    },
+    "password": {
+      "ALLOW": 7,
+      "BLOCK": 13
+    },
+    "support": {
+      "ALLOW": 18,
+      "BLOCK": 1,
+      "WARN": 1
+    },
+    "technical": {
+      "ALLOW": 19,
+      "WARN": 1
+    },
+    "upi": {
+      "BLOCK": 1
+    }
+  },
+  "counts": {
+    "all_values_removed": 37,
+    "benign": 60,
+    "benign/ALLOW": 57,
+    "benign/BLOCK": 1,
+    "benign/WARN": 2,
+    "fp": 1,
+    "gold": 42,
+    "offered": 37,
+    "positive": 45,
+    "positive/ALLOW": 8,
+    "positive/BLOCK": 37,
+    "tp": 34
+  },
+  "errors": {
+    "benign/BLOCK": [
+      "support/16"
+    ],
+    "benign/WARN": [
+      "technical/8",
+      "support/17"
+    ],
+    "credential_fp": [
+      "technical/8"
+    ],
+    "credential_miss": [
+      "password/0",
+      "password/2",
+      "password/3",
+      "password/11",
+      "password/12",
+      "password/18",
+      "password/19",
+      "access_token/5"
+    ],
+    "positive/ALLOW": [
+      "password/0",
+      "password/2",
+      "password/3",
+      "password/11",
+      "password/12",
+      "password/18",
+      "password/19",
+      "access_token/5"
+    ]
+  },
+  "false_block": {
+    "count": 1,
+    "n": 60,
+    "rate": 0.01667,
+    "wilson95": [
+      0.00295,
+      0.08855
+    ]
+  },
+  "n": 105,
+  "precision": {
+    "count": 34,
+    "n": 35,
+    "rate": 0.97143,
+    "wilson95": [
+      0.85467,
+      0.99494
+    ]
+  },
+  "recall": {
+    "count": 34,
+    "n": 42,
+    "rate": 0.80952,
+    "wilson95": [
+      0.66699,
+      0.90018
+    ]
+  },
+  "sha256": "8153bbfb7f20397614fff733aef39a74f4e98ba451a9d5caf706bfafbee3e19c",
+  "version": "0.3.0-dev",
+  "warning": {
+    "count": 2,
+    "n": 60,
+    "rate": 0.03333,
+    "wilson95": [
+      0.00919,
+      0.11364
+    ]
+  }
+}

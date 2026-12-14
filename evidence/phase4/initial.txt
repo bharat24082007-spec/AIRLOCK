@@ -1,0 +1,47 @@
+
+> airlock@0.4.0-dev test
+> python -I -B -m unittest discover -s tests -v
+
+test_actual_gitleaks_cli (test_advanced.IntegrationTests.test_actual_gitleaks_cli) ... ok
+test_real_partial_and_recovery (test_advanced.IntegrationTests.test_real_partial_and_recovery) ... ok
+test_sanitizer_rejects_new_matches (test_advanced.IntegrationTests.test_sanitizer_rejects_new_matches) ... ok
+test_tool_status_and_storage_no_raw (test_advanced.IntegrationTests.test_tool_status_and_storage_no_raw) ... ok
+test_verification_failure_refuses_candidate (test_advanced.IntegrationTests.test_verification_failure_refuses_candidate) ... ok
+test_warm_workers_unicode_and_model_reuse (test_advanced.IntegrationTests.test_warm_workers_unicode_and_model_reuse) ... ok
+test_context_and_entropy (test_advanced.LocalTests.test_context_and_entropy) ... ok
+test_corpus_partition (test_advanced.LocalTests.test_corpus_partition) ... ok
+test_country_rules (test_advanced.LocalTests.test_country_rules) ... ok
+test_policy_and_overlap (test_advanced.LocalTests.test_policy_and_overlap) ... ok
+test_policy_validation (test_advanced.LocalTests.test_policy_validation) ... ok
+test_resource_bounds (test_advanced.LocalTests.test_resource_bounds) ... ok
+test_selective_masking (test_advanced.LocalTests.test_selective_masking) ... ok
+test_destination_integrity (test_context.ContextTests.test_destination_integrity) ... ok
+test_disclosures (test_context.ContextTests.test_disclosures) ... ok
+test_formats (test_context.ContextTests.test_formats) ... ok
+test_generic_exception_narrow (test_context.ContextTests.test_generic_exception_narrow) ... ok
+test_policy_corruption (test_context.ContextTests.test_policy_corruption) ... ok
+test_syntax_and_discussion (test_context.ContextTests.test_syntax_and_discussion) ... ok
+test_benign_and_false_positives (test_engine.DetectorTests.test_benign_and_false_positives) ... ok
+test_categories (test_engine.DetectorTests.test_categories) ... ok
+test_redaction_merges_and_preserves_benign_context (test_engine.DetectorTests.test_redaction_merges_and_preserves_benign_context) ... ok
+test_refuse_bad_inputs (test_engine.DetectorTests.test_refuse_bad_inputs) ... ok
+test_duplicate_and_conflicting_receipts (test_engine.ProtocolTests.test_duplicate_and_conflicting_receipts) ... ok
+test_failure_is_not_allow (test_engine.ProtocolTests.test_failure_is_not_allow) ... ok
+test_frame_bounds_binary_stdio (test_engine.ProtocolTests.test_frame_bounds_binary_stdio) ... ok
+test_no_content_in_events_or_blocked_response (test_engine.ProtocolTests.test_no_content_in_events_or_blocked_response) ... ok
+test_not_replayable_allow (test_engine.ProtocolTests.test_not_replayable_allow) ... ok
+test_unauthorized_and_extra_fields (test_engine.ProtocolTests.test_unauthorized_and_extra_fields) ... ok
+test_allow_once_and_strong_overlap (test_phase2.Phase2.test_allow_once_and_strong_overlap) ... ok
+test_envelope (test_phase2.Phase2.test_envelope) ... ok
+test_incomplete_never_warns (test_phase2.Phase2.test_incomplete_never_warns) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 7.646s
+
+OK
+PASS deterministic rate rejection at frame 97
+PASS invalid frame lengths, truncated header/body, JSON, duplicates, nonfinite and encoding 8
+PASS bad schemas, versions, origins, sizes and types 10
+PASS request replay, illegal transition, lone surrogate, UTF-8 cap, Unicode recovery and storage
+PASS bounded burst 300 invalid receipts, responses 98
+PASS new connection after EOF

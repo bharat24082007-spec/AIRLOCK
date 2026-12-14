@@ -1,0 +1,21 @@
+# Phase 4 compatibility and acceptance · 14 December 2026
+
+**Gate A passed** for controlled engineering. **Gate B passed for live guest ChatGPT paste in installed Chrome.** Real submission is pending. No authenticated site, native application, system-wide or production coverage is inferred.
+
+| Run | Direct observations |
+| --- | --- |
+| [Phase 3 verification](evidence/phase4/baseline.txt) | Started at 8d9b4b2 on main, identical to airlock-phase-3. Build, setup, real engines, 32 unit tests, transport and pipes passed. Essential browser regression produced 18 events and nine requests, no blocked marker. |
+| [Unit](evidence/phase4/unit.txt), [transport](evidence/phase4/transport.txt), [protocol](evidence/phase4/protocol.txt) | 37 Python tests including the 32 inherited. Worker schema, correlation, interrupted port and late deadline checks. Real native framing, Unicode, invalid inputs, replay and bounded burst checks. |
+| [Controlled discovery](evidence/phase4/adapters.txt) | Four selector groups with positive, auth exclusion, lookalike origin and duplicate checks. Each document also contained unrelated input. No live claim. |
+| [Chrome for Testing 160.0.8195.19](evidence/phase4/browser.txt) | 376 distinct action IDs, 214 loopback POSTs and 442 page observations. No blocked marker in the receiver, checked page console or SQLite. Excluded and deliberately disabled controls were visible. History pruning and removal passed. The expanded inspector added more than one Disabled label. The original test selector was scoped to the status heading and the full run repeated. |
+| [Separate controlled submission run](evidence/phase4/shield-final.txt) | 240 distinct events including related paste checks and repeated latency trials, four approved submission POSTs, 49 autosaves. No blocked clipboard marker at any tested endpoint or blocked draft in the submission requests. The typed marker was visible to autosave. Short and long latency trials were cancelled. A worker stop during authorization left one initial intercepted row, revoked the permit and required a new scan. |
+| [Chrome 158.0.8127.109 and Edge 159.0.4402.55](evidence/phase4/installed.txt) | Each installed browser ran in a new profile and recorded 29 events. Each passed keyboard and native menu paste, text input, editable DIV, safe code, stale edits, navigation, cancellation and host recovery. The 17 additional records per browser cover the form exercise with four approved POSTs and 44 autosaves each. One intercepted paste per browser lost its receipt at navigation. |
+| [Real Chrome guest composer](evidence/phase4/live-final.txt) | Exact editor, positive probe, safe paste, blocked original, cancellation, redacted insertion, three matching activity receipts, unavailable scanner refusal and recovery. No live submission. [Qualification](LIVE_QUALIFICATION.md). |
+
+The form receiver uses a random path, ephemeral loopback port, origin and Host checks and bounded requests. Page capture listeners, input autosave and submission handling are independent observations. Safe click, safe Enter, redacted retry and reviewed WARN release reached the receiver only after the additional matching gesture. The tests exercised changed content, rapid actions, focus, document and button replacement, same-document navigation, direct requestSubmit, unsupported size, detector outage and restart. These checks cover the observed handlers and cannot establish absence from arbitrary network paths.
+
+[Early assistant run](evidence/phase4/shield.txt) timed out waiting for the linked tab check after a scanner restart. The harness now rechecks health before arming and the assistant schedules a refresh after opening the tab. [Interim](evidence/phase4/shield2.txt) and final runs matched the exact sample and exported a report without its value. The visual attestation remained pending, as intended.
+
+The [clean build](evidence/phase4/clean.txt) matched the extension assets in the working directory, repeated both challenge reports identically, passed 37 tests and recorded 18 distinct events in the ordinary browser run. The [development](evidence/phase4/dev.json) and [older held](evidence/phase4/held.json) results also match the historical JSON.
+
+See [reproduction](TESTING.md), [latency](PERFORMANCE_REPORT.md), [security](SECURITY.md) and [release blockers](LIMITATIONS.md).

@@ -1,5 +1,5 @@
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const outcomes = ["inserted","sanitized","cancelled","stale","insert_failed","warned","allowed_once"];
+const outcomes = ["released","inserted","sanitized","cancelled","stale","insert_failed","warned","allowed_once"];
 const bindings = new Map<string, {context:string, expires:number}>();
 type Job = {op:string, id:string, [key:string]:unknown};
 type Pending = {job:Pick<Job,"id"|"op">, done:(data:any)=>void, deadline:number};
@@ -14,6 +14,11 @@ function authorized(sender: chrome.runtime.MessageSender) {
     !!sender.url && new URL(sender.url).origin === CONFIG.origin;
 }
 
+// Revocation channel for a short-lived submission review. It never carries content.
+chrome.runtime.onConnect.addListener(connection=>{
+  if (connection.name!=="review" || !connection.sender || !authorized(connection.sender)) connection.disconnect();
+});
+
 function valid(msg: Job, sender:chrome.runtime.MessageSender) {
   if (typeof msg?.id !== "string" || !uuid.test(msg.id)) return false;
   const size = Object.keys(msg).length;
@@ -25,8 +30,9 @@ function valid(msg: Job, sender:chrome.runtime.MessageSender) {
     if (msg.outcome !== "warned") bindings.delete(msg.id);
     return true;
   }
+  if (["submit","reject_submit"].includes(msg.op) && !CONFIG.test && CONFIG.origin!==CONFIG.sites.chatgpt) return false;
   if (bindings.has(msg.id) || bindings.size >= 128) return false;
-  if (!(msg.op === "reject" && size === 2) && !(msg.op === "scan" && size === 3 &&
+  if (!(["reject","reject_submit"].includes(msg.op) && size === 2) && !(["scan","submit"].includes(msg.op) && size === 3 &&
     typeof msg.text === "string" && msg.text.length > 0 && msg.text.length <= 16384)) return false;
   bindings.set(msg.id,{context, expires:Date.now()+65000});
   return true;
@@ -59,17 +65,18 @@ function reset(connection:chrome.runtime.Port, failed=true) {
 }
 
 function acceptable(job:Pending["job"], reply:any) {
-  if (reply?.id !== job.id) return false;
+  if (!reply || typeof reply!=="object" || Array.isArray(reply) || reply.id !== job.id) return false;
   if (job.op === "finish") return reply.status === "ack";
-  if (job.op === "reject") return reply.status === "error";
-  if (job.op !== "scan") return reply.status === "report" && typeof reply.database === "boolean" &&
+  if (["reject","reject_submit"].includes(job.op)) return reply.status === "error";
+  if (!["scan","submit"].includes(job.op)) return reply.status === "report" && typeof reply.database === "boolean" &&
     reply.version === chrome.runtime.getManifest().version_name;
   if (["error","unable_to_verify"].includes(reply.status)) return true;
   if (typeof reply.explanation !== "string" || !reply.explanation || reply.explanation.length > 300) return false;
   if (reply.health !== "ok" || reply.policy !== String(reply.status).toUpperCase()) return false;
   if (reply.status === "allow") return Object.keys(reply).length===5;
-  return ["block","warn","sanitize"].includes(reply.status) && Array.isArray(reply.categories) &&
-    Array.isArray(reply.sources) && reply.sources.every((s:unknown)=>typeof s==="string" && /^[\w./-]{1,128}$/.test(s)) &&
+  return ["block","warn","sanitize"].includes(reply.status) && Array.isArray(reply.categories) && reply.categories.length>0 && reply.categories.length<=64 &&
+    reply.categories.every((c:unknown)=>typeof c==="string" && /^[a-z_]{1,48}$/.test(c)) &&
+    Array.isArray(reply.sources) && reply.sources.length>0 && reply.sources.length<=12 && reply.sources.every((s:unknown)=>typeof s==="string" && /^[\w./-]{1,128}$/.test(s)) &&
     (reply.verified === false && reply.replacement === null ||
      reply.verified === true && typeof reply.replacement === "string" && reply.replacement.length <= 16384);
 }
@@ -105,6 +112,10 @@ function exchange(job:Job):Promise<any> {
   }).catch(()=>null);
 }
 
+// Armed by the extension's activity page. Never persist editor text, even for a mismatch.
+let trial:{tab:number; step:string; expires:number; id?:string}|undefined;
+const samples:Record<string,string>={safe:"AIRLOCK local draft check",block:"my password is LabNeverLive!7",
+  redact:"my password is LabNeverLive!7",manual:"my password is LabNeverLive!7"};
 let checking:Promise<ReportView|null>|undefined;
 async function check() {
   if (checking) return checking;
@@ -124,11 +135,21 @@ async function isPaused() {
 async function route(msg:any, sender:chrome.runtime.MessageSender) {
   if (sender.id !== chrome.runtime.id || !msg || typeof msg !== "object") return null;
   if ([chrome.runtime.getURL("popup.html"),chrome.runtime.getURL("activity.html")].includes(sender.url || "")) {
-    if (msg.op==="pause" && typeof msg.value==="boolean") {
+    if (sender.url===chrome.runtime.getURL("activity.html")) {
+      if (msg.op==="arm" && Number.isInteger(msg.tab) && msg.tab>=0 &&
+          typeof msg.step==="string" && Object.hasOwn(samples,msg.step)) {
+        trial={tab:msg.tab,step:msg.step,expires:Date.now()+120000};
+        return true;
+      }
+      if (msg.op==="trial") return trial && trial.expires>Date.now()?trial:null;
+      if (msg.op==="clear" || msg.op==="forget") trial=undefined;
+      if (msg.op==="forget") return true;
+    }
+    if (msg.op==="pause" && Object.keys(msg).length===2 && typeof msg.value==="boolean") {
       await chrome.storage.local.set({[pauseKey]:msg.value});
       return true;
     }
-    if (!["check","history","clear","retain","session"].includes(msg.op)) return null;
+    if (!["check","history","clear","retain","session"].includes(msg.op) || Object.keys(msg).length!==(msg.op==="retain"?2:1)) return null;
     const job:Job={op:msg.op,id:crypto.randomUUID()};
     if (msg.op==="retain") {
       if (![100,1000,10000].includes(msg.limit)) return null;
@@ -145,8 +166,10 @@ async function route(msg:any, sender:chrome.runtime.MessageSender) {
   }
   if (!valid(msg,sender)) return null;
   if (msg.op!=="finish" && await isPaused()) return null;
+  if (trial && !trial.id && trial.expires>Date.now() && trial.tab===sender.tab?.id &&
+      msg.op===(trial.step==="manual"?"submit":"scan") && msg.text===samples[trial.step]) trial.id=msg.id;
   const reply = await exchange(msg);
-  if (msg.op==="scan") {
+  if (["scan","submit"].includes(msg.op)) {
     const now = Date.now();
     update(s=>{
       s.scans++;

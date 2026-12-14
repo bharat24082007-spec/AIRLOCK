@@ -1,0 +1,20 @@
+Registered org.airlock.paste.test_16f0222533992bbd for https://chatgpt.com on chrome
+chrome 158.0.8127.109 2026-12-14T13:23:19.237Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Selected isolated extension in Load unpacked
+Adapter {"origin":"https://chatgpt.com","paused":false,"version":"0.4.0-dev","app":"ChatGPT","initialized":true,"editor":true,"count":1,"submit":false,"reason":"Send unavailable or ambiguous","initMs":0.8999999910593033,"limit":"Single text composer only. Enter and Send require a matching form."}
+PASS real scanner probe and registration
+PASS safe paste in website composer {"origin":"https://chatgpt.com","paused":false,"version":"0.4.0-dev","app":"ChatGPT","initialized":true,"editor":true,"count":1,"submit":true,"reason":"Experimental · Send click and plain Enter","initMs":0.8999999910593033,"limit":"Single text composer only. Enter and Send require a matching form."}
+PASS sensitive paste held and cancelled
+PASS verified replacement visible in composer
+Activity ["BLOCK · sanitized","BLOCK · cancelled","ALLOW · inserted"]
+PASS real event receipts. No submission actions attempted.
+Registered org.airlock.paste.test_16f0222533992bbd for https://chatgpt.com on chrome
+PASS missing scanner held paste, recovered ms 4070
+Total events: 4
+decision enforcement health warned count
+allow inserted ok 0 2
+block cancelled ok 1 1
+block sanitized ok 1 1

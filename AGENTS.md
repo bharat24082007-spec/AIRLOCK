@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.3.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.4.0-dev` for this checkpoint.
 
 ## Development
 

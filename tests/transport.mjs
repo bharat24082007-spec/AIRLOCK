@@ -9,7 +9,7 @@ let listener,receive,drop;
 const data={};
 const channel={postMessage:m=>packets.push(m),disconnect(){},
   onMessage:{addListener(fn){receive=fn;}},onDisconnect:{addListener(fn){drop=fn;}}};
-const chrome={runtime:{id:'fixture',getURL:s=>ext+s,connectNative:()=>channel,onMessage:{addListener(fn){listener=fn;}}},
+const chrome={runtime:{id:'fixture',getURL:s=>ext+s,connectNative:()=>channel,onConnect:{addListener(){}},onMessage:{addListener(fn){listener=fn;}}},
   storage:{local:{get:async()=>({})},session:{get:async()=>data,set:async obj=>Object.assign(data,obj)}}};
 const deadlines=[];
 const env={chrome,crypto,URL,clearTimeout,self:{setTimeout(fn,ms){
@@ -24,6 +24,10 @@ for (const changed of [{id:'other'},{frameId:1},{origin:'null'},{url:'https://ot
   assert.equal(await send(request(),changed),null);
 assert.equal(await send({op:'clear'}),null);
 assert.equal(await send({...request(),extra:'no'}),null);
+assert.equal(await send({...request(),op:'submit',text:42}),null);
+assert.equal(await send({...request(),op:'submit',origin:'https://chatgpt.com'}),null);
+assert.equal(await send({...request(),op:'submit'},{frameId:1}),null);
+assert.equal(await send({op:'arm',tab:1,step:'safe'}),null);
 assert.equal(packets.length,0);
 const a=request(),b=request();
 const result=send(a),second=send(b);

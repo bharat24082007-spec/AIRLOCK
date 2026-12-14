@@ -1,4 +1,6 @@
-# Local detection engine · 0.3.0-dev
+# Local detection engine · 0.4.0-dev
+
+The [submission shield](PRE_SUBMISSION_SHIELD.md) supplies the current supported draft to this same pipeline with action `submit`. The steps below describe paste.
 
 [Contextual interpretation](CONTEXTUAL_INTELLIGENCE.md) applies to each scan, including the verification pass. The [confidence model](CONFIDENCE_MODEL.md) explains overlapping evidence. [Destination policy](POLICY_ENGINE.md) can make an exact origin stricter. An incomplete mandatory scan always prevents an edit.
 

@@ -1,3 +1,7 @@
+#sample{display:block;padding:10px;background:#edf7f3;user-select:all;border-radius:6px;margin:10px 0}
+#qualification button,#qualification select{margin:5px 4px 5px 0}
+#qualification .metric{padding:4px 0}
+#inspector{margin:8px 0}
 *{box-sizing:border-box}body{--ink:#102f33;--dim:#506b70;--line:#d5e1df;--accent:#00695c;color:var(--ink);background:#f2f6f5;font:14px/1.5 system-ui;margin:0}
 main{max-width:1160px;margin:auto;padding:24px}.popup{width:398px;padding:12px;font-size:13px}
 header,.line,footer,.metric{display:flex;align-items:center;justify-content:space-between;gap:10px}

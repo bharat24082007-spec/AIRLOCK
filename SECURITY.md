@@ -1,6 +1,16 @@
 # Security posture
 
-Version 0.3.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+Version 0.4.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+
+## Phase 4 review
+
+The selected site remains the only HTTPS content-script grant. No additional permission, third-party package, remote runtime code, administrator privilege, TLS interception, screenshot capture of private pages or credential verification. The isolated registration for live Chrome uses a temporary host name, the same caller allowlist and exact ChatGPT origin. Browser detection checks executable paths only. As in [Chrome messaging guidance](https://developer.chrome.com/docs/extensions/develop/concepts/messaging), treat content-script data as untrusted. The worker validates the top frame, sender, origin, action, lengths and document-bound ID before exchanging native messages. Only the extension-owned activity page may arm an assistant check. The separate review connection carries no draft. [Protocol](NATIVE_PROTOCOL.md) and [adversarial transport tests](evidence/phase4/transport.txt) describe the controls. An unpacked extension cannot provide authentication against an arbitrary same-account local process.
+
+Display code uses text nodes and fixed labels. The in-page warning remains vulnerable to a hostile overlay. Submission reads a bounded draft only on an eligible gesture. Selected field metadata and structural changes drive compatibility checks. Revalidation and a one-use gesture reduce races. Content in a page can already reach autosave, as observed. Unsupported paths have no general network protection. [Privacy](PRIVACY.md) and [results](COMPATIBILITY_REPORT.md) document the tested canaries and user-exported metadata. A lost worker can leave the last action without a final receipt.
+
+[Semgrep 1.189.0](evidence/phase4/semgrep.txt) ran six local rules on 17 targets, zero findings. [Bandit 1.9.4](evidence/phase4/bandit.txt) returned four low-severity, high-confidence process-launch warnings. The unchanged fixed-command exceptions are documented below. [npm](evidence/phase4/npm.txt), [pip-audit 2.10.1](evidence/phase4/python-deps.txt), [Go module verification, vet and govulncheck](evidence/phase4/go.txt), [CLI binary](evidence/phase4/cli.txt) and [OSV 2.7.1](evidence/phase4/osv.txt) reported no known vulnerabilities in the checked inputs. OSV recognized 5 npm, 69 Go and 54 Python entries. No change to pinned detector or model versions. See [commands](TESTING.md). This scope excludes unlisted software and separate model data.
+
+The redacted [staged Gitleaks scan](evidence/phase4/staged.txt) reported no leaks. Synthetic values in explicitly labeled tests are intentional. Browser, receiver and database canary searches assess persistence separately.
 
 ## Controls to preserve
 

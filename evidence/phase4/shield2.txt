@@ -1,0 +1,25 @@
+Registered org.airlock.paste.test_8cc68e6a1046eb9a for http://127.0.0.1:49929 on chrome
+chrome 160.0.8195.19 2026-12-14T13:04:45.816Z
+Chrome for Testing controlled fixture
+PASS form discovery {"origin":"http://127.0.0.1:49929","paused":false,"version":"0.4.0-dev","app":"Controlled fixture","initialized":true,"editor":true,"count":1,"submit":true,"reason":"Experimental · Send click and plain Enter","initMs":0.4000000059604645,"limit":"Loopback only"}
+PASS blocked paste absent from field, capture listener and autosave. Unicode selection replacement passed.
+EXPOSURE typed draft reached autosave BEFORE shield. Enter did not reach the submit handler.
+PASS double-click deduplicated, redaction stayed local until explicit retry, approved click and Enter each submitted once
+PASS modified draft rescanned, direct requestSubmit held
+PASS five stale checks, Send removal, editor mismatch and reload recovery
+Registered org.airlock.paste.test_8cc68e6a1046eb9a for http://127.0.0.1:49929 on chrome
+PASS scanner absent held, fresh approved retry including 520 ms confirmation delay 3972 ms
+Assistant Application Controlled fixture Adapter Initialized Editor Discovered Scanner + detectors Checks passed Paste Available · plain text Submission Experimental · click / Enter Qualification Local fixture only Experimental · Send click and plain Enter · Loopback only
+PASS linked-tab assistant matched exact sample and UUID, export excludes sample and leaves visual check pending
+Submit allow 34 100 ms P50/P95/P99 gesture to notice [ 48, 62, 69 ] native [ 8.3475, 13.1366, 13.9803 ]
+Submit block 29 100 ms P50/P95/P99 gesture to notice [ 47, 107, 115 ] native [ 14.5755, 20.5206, 21.2881 ]
+Submit allow 15600 20 ms P50/P95/P99 gesture to notice [ 321, 344, 348 ] native [ 221.2526, 252.9192, 270.5919 ]
+PASS 236 unique new events, 3 approved POSTs, 46 autosaves, no blocked paste marker at any receiver, no blocked draft in submission POSTs, no checked values in SQLite
+Total events: 236
+decision enforcement health warned count
+allow cancelled ok 0 120
+allow inserted ok 0 3
+allow released ok 0 3
+allow stale ok 0 6
+block cancelled ok 1 103
+block sanitized ok 1 1

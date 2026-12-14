@@ -1,0 +1,8 @@
+Registered org.airlock.paste.test_c8dda8ece7d85142 for https://chatgpt.com on chrome
+chrome 158.0.8127.109 2026-12-14T12:59:26.281Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Selected isolated extension in Load unpacked
+Total events: 0
+PENDING chrome Error Load unpacked unavailable

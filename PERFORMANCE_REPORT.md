@@ -1,5 +1,23 @@
 # Performance · 14 December 2026
 
+## Phase 4 · Windows 11 x64 build 26300
+
+Same workstation and versions described below. Real detectors stayed mandatory. [Browser run](evidence/phase4/browser.txt) measures gesture to field or visible stop. [Submission run](evidence/phase4/shield-final.txt) measures Enter through the decision notice, including automation overhead and excluding human confirmation. Unit is milliseconds.
+
+| Workflow | n | P50 | P95 | P99 |
+| --- | ---: | ---: | ---: | ---: |
+| Warm paste allow | 160 | 36 | 49 | 53 |
+| Warm paste block | 160 | 44 | 108 | 114 |
+| Short submission allow | 100 | 49 | 61 | 64 |
+| Short submission block | 100 | 47 | 111 | 122 |
+| 15,600-character submission allow | 20 | 333 | 855 | 871 |
+
+Both short paths met the 150/200 ms targets. Long prompt native P99 was 324.18 ms. The 871 ms browser value is the maximum of twenty. [Five fresh connections](evidence/phase4/connection.txt) reached verified readiness in 3,228–3,470 ms, median 3,362. The previous 1.5 s goal remains missed. The earlier stage breakdown identifies spaCy imports as the largest component. Retain parallel startup, early warm-up and idle release. Skipping the model or trusting an unscanned cold draft would invalidate the gate.
+
+Across 320 warm clipboard operations in 29.46 s, sampled browser RSS peaked at 846.35 MiB, host at 29.71 and detector group at 184.14. CPU time was 23.125, 6.156 and 2.938 seconds respectively (78.5%, 20.9%, 10.0% of one logical core). No sampled descendants remained after close. Real host restart took 3,431 and 3,231 ms. The 85 s idle retry took 3,387 ms. [Installed tests](evidence/phase4/installed.txt) recovered in Chrome and Edge in 4,596 and 4,321 ms for paste and 4,526 and 4,530 ms for submission including 520 ms confirmation wait. No sustained capacity claim.
+
+[Live Chrome](evidence/phase4/live-final.txt) recorded 0.9 ms for adapter setup at document start, before editor readiness. Loopback setup measured 0.4 ms in Chrome and 0.3 in Edge. Mean [controlled selector discovery](evidence/phase4/adapters.txt) over 100 calls was 0.026 ms ChatGPT, 0.011 Gemini, 0.009 Claude and 0.008 Gmail. These tiny static documents exclude page loading and third-party rendering. Uncontrolled background load, concurrent verification work and OS scheduling affect timings.
+
 ## Phase 3 · Warm targets met, cold target missed
 
 Windows 11 x64 build 26300, Core Ultra 5 225H, 14 logical processors, about 15.5 GiB visible RAM. CPython 3.15.1 host, detector runtime 3.12.16, Node 24.22.1 and Playwright 1.66.0 with sandboxed Chrome for Testing 160.0.8195.19. [Reproduction](TESTING.md). All samples use real detectors. No clock locking or OS cache flush. Other local jobs, including browser checks, overlapped portions of the profiling runs. Do not interpret small changes as a causal speedup.

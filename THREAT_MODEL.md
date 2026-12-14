@@ -1,5 +1,9 @@
 # Threat model
 
+## Phase 4 draft boundary
+
+An approved site already controls typed text. Autosave received the typed test draft before submission in the [receiver exercise](COMPATIBILITY_REPORT.md). The application can use hidden state, earlier handlers, direct network calls or a different editor. A matching form or button is a capability hint only. A permit is short-lived, tied to the original document, field, form, Send control, focus, text and gesture. Check again after a change. Trusted second gestures and worker-disconnect revocation reduce stale release risk. They cannot defeat a hostile site, UI overlays, browser compromise or same-account malware. Qualification reports contain activity metadata. Keep exports private.
+
 ## Phase 3 boundaries
 
 An input can resemble a reference, example or discussion despite containing a literal. A second pass with the same detectors can repeat that error. Context is advisory and the site cannot select a policy. The [native limits](NATIVE_SECURITY.md) constrain one connection only. Multiple profiles, reconnects or same-user process creation can still exhaust resources. A local writer could also change the policy or host. Replay checks are bounded and do not authenticate callers.

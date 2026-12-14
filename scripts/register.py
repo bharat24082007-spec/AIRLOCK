@@ -29,7 +29,10 @@ def configure(args):
             raise ValueError("invalid fixture")
         name += ".test_" + args.fixture
         folder = HOME.parent / ("AIRLOCK-test-" + args.fixture)
-        origin = "http://127.0.0.1:" + str(args.port)
+        if not args.qualification:
+            origin = "http://127.0.0.1:" + str(args.port)
+        elif args.site != "chatgpt":
+            raise ValueError("Unsupported qualification site")
     registry_path = KEYS[args.browser] + "\\NativeMessagingHosts\\" + name
     manifest = folder / "manifest.json"
     if args.command == "counts":
@@ -83,6 +86,7 @@ if __name__ == "__main__":
     parser.add_argument("--browser", choices=KEYS, default="chrome")
     parser.add_argument("--site", choices=SITES, default="chatgpt")
     parser.add_argument("--fixture")
+    parser.add_argument("--qualification", action="store_true")
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--port", type=int, default=0)
     configure(parser.parse_args())

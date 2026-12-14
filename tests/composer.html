@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Controlled form, not a website</title>
+<style>body{font:18px system-ui;padding:40px}textarea,button,input{font:inherit;padding:12px}textarea{width:420px;height:80px}</style>
+<h1>Controlled composer</h1>
+<form data-airlock-lab><textarea id="mobile-composer-prompt"></textarea>
+<button type="submit" data-testid="send-button">Send</button></form>
+<input id="unrelated" placeholder="Outside form">
+<script>
+const post=(kind,value)=>fetch(location.pathname,{method:"POST",body:JSON.stringify({kind,value})});
+const current=()=>document.querySelector("#mobile-composer-prompt");
+window.state={pastes:0,submitted:0,entered:0,clicks:0};
+addEventListener("paste",e=>{
+  state.pastes++;
+  post("paste",e.clipboardData.getData("text/plain"));
+},true);
+addEventListener("input",e=>{
+  if(e.target===current())post("autosave",e.target.value??e.target.innerText);
+},true);
+addEventListener("keydown",e=>{
+  if(e.target===current() && e.key==="Enter" && !e.shiftKey) {
+    state.entered++;e.preventDefault();current().closest("form").requestSubmit();
+  }
+});
+addEventListener("click",e=>{if(e.target.closest("button")) state.clicks++},true);
+addEventListener("submit",e=>{
+  e.preventDefault();state.submitted++;
+  post("submit",current().value??current().innerText);
+});
+</script>

@@ -1,5 +1,9 @@
 # Native Messaging protocol 2
 
+## Phase 4 extension to v2
+
+`submit` carries the same required text field and UUID constraints as scan. `reject_submit` has no text. The worker and host allow these only on the selected ChatGPT origin or the isolated fixture. `released` is valid on an intercepted submission and never on paste. The SQLite action column distinguishes them. Only WARN permits `allowed_once`. History now includes the action UUID for linked-tab matching. Diagnostics include browser names found at standard install paths. Use matching extension and host versions.
+
 ## Phase 3 restrictions
 
 The host rejects nonfinite JSON constants. It remembers the last 1,024 accepted request UUIDs on each connection and rejects repeats. A bucket holds 96 frames and refills at 64 per second. Exhaustion terminates the connection. Reconnection resets both limits. These checks do not grant access or replace the persistent action ID and receipt transition rules. Decisions include a human-readable explanation from fixed labels. [Defensive checks](PROTOCOL_TEST_REPORT.md).

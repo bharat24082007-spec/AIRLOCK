@@ -1,6 +1,6 @@
 # Tool integration
 
-## Runtime checks in 0.3.0-dev
+## Runtime checks in 0.4.0-dev
 
 The popup and activity view check the native manifest and per-user registration, detect a fixed synthetic probe with all three engines and verify a clean replacement. No probe enters history. Health includes engine, model and policy details. The local CLI runs separately and cannot verify a browser listener. The NLP worker reports stage durations and loads the English pipeline with unused parser and NER components excluded. See [startup results](PERFORMANCE_REPORT.md) and [wire protocol](NATIVE_PROTOCOL.md).
 

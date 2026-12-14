@@ -1,5 +1,32 @@
 # Synthetic benchmark methodology
 
+## Phase 4 draft evaluation
+
+Both earlier missed disclosures informed changes to [contextual rules](engine/contextual.py). The original 154 cases are now regression material. The [frozen engine files](evidence/phase4/freeze.txt) precede the new [draft set](benchmarks/drafts.py). Reuse the Phase 3 scorer in a separate process with new cases. A preflight assertion caught one repeated Hindi transliteration before scoring. It was replaced with a different benign question. No scored item was relabeled. Both historical and current engines received the same final texts, origin and labels. No post-evaluation detector tuning.
+
+There are 20 passwords or codes, six API keys, six tokens, four database strings, four configurations, two mixed disclosures, two emails and one UPI case. The 60 negatives divide equally among technical, support and everyday messages. A credential finding on a credential draft counts as a hit. Benign credential flags count against precision. PII-only drafts are excluded from that ratio. Candidate removal is checked separately. No live credentials or third-party validity checks. This is a small, internally authored challenge with related phrases, not a population estimate. It measures detection using default paste policy. Browser action behavior is measured separately.
+
+After [setup](TESTING.md), run from the repository root in PowerShell 7. Use a separate output directory to preserve historical evidence.
+
+```powershell
+$lab=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("airlock4-"+[guid]::NewGuid()))
+git archive --format=tar -o "$lab\phase3.tar" airlock-phase-3 engine
+tar -xf "$lab\phase3.tar" -C $lab
+python -I -B benchmarks/drafts.py --engine "$lab\engine" | Set-Content -Encoding ascii "$lab\drafts-3.json"
+python -I -B benchmarks/drafts.py | Set-Content -Encoding ascii "$lab\drafts-4.json"
+python -I -B benchmarks/independent.py | Set-Content -Encoding ascii "$lab\regression.json"
+foreach ($name in 'drafts-3','drafts-4','regression') {
+  Compare-Object (Get-Content "evidence/phase4/$name.json") (Get-Content "$lab\$name.json")
+}
+# With the comparison environment described below
+& "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\comparison\Scripts\python.exe" -I -B benchmarks/baseline_ds.py "$lab\ds.json"
+foreach ($split in 'dev','held') {
+  python -I -B benchmarks/evaluate.py $split "$lab\ds.json" --out $lab
+}
+```
+
+The older recipes below describe the named tags. Use the corresponding archive when reproducing them.
+
 ## Phase 3 independent evaluation
 
 The previous Phase 2 challenge and both original splits are now development or regression material. The detector files and policy were [hashed](evidence/phase3/freeze.txt) before the new evaluation. The [new generator](benchmarks/independent.py) is separate from both earlier generators. All three tags' engines receive the same texts at https://chatgpt.com with default policy. No remote validity checks. Results are in [the comparison](ACCURACY_REPORT.md). No rule or threshold was changed after seeing these results.

@@ -3,19 +3,34 @@ import { chromium } from 'playwright';
 import { randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { rmSync, existsSync } from 'node:fs';
+import { rmSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { build } from '../scripts/build.mjs';
 import assert from 'node:assert/strict';
-for (const browser of (process.argv.includes('--edge-only')?['edge']:['chrome','edge'])) {
+import { qualify } from './live.mjs';
+import { exercise } from './submission.mjs';
+const controlled=process.argv.includes('--chromium-shield');
+const live=process.argv.includes('--authorized-chatgpt');
+for (const browser of (controlled || live ? ['chrome'] : process.argv.includes('--edge-only')?['edge']:['chrome','edge'])) {
   const id=randomBytes(8).toString('hex');
   const folder=join(process.env.LOCALAPPDATA,'AIRLOCK-test-'+id);
   assert(!existsSync(folder));
   const extension=join(folder,'extension');
   const received=[];
   const path='/'+randomBytes(20).toString('hex');
+  const scenario=path+'-composer';
+  const posts=[];
   const server=createServer(async(req,res)=>{
+    if(req.url===scenario && req.headers.host==='127.0.0.1:'+port) {
+      if(req.method==='GET') return res.writeHead(200,{'Content-Type':'text/html'}).end(readFileSync('tests/composer.html'));
+      if(req.method==='POST' && req.headers.origin===origin) {
+        let text='';req.setEncoding('utf8');
+        for await(const chunk of req) {text+=chunk;if(text.length>65536)return res.writeHead(413).end();}
+        try { posts.push(JSON.parse(text)); } catch {return res.writeHead(400).end();}
+        return res.writeHead(204).end();
+      }
+    }
     if(req.url!==path || req.headers.host!=='127.0.0.1:'+port) return res.writeHead(404).end();
     if(req.method==='POST' && req.headers.origin===origin){
       req.setEncoding('utf8');
@@ -40,21 +55,30 @@ for (const browser of (process.argv.includes('--edge-only')?['edge']:['chrome','
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const port=server.address().port;
   const origin='http://127.0.0.1:'+port;
-  const register=op=>execFileSync('python',['-I','-B','scripts/register.py',op,'--browser',browser,'--fixture',id,'--port',String(port)],{stdio:'inherit'});
+  const register=op=>execFileSync('python',['-I','-B','scripts/register.py',op,'--browser',browser,'--fixture',id,'--port',String(port),...(live?['--qualification']:[])],{stdio:'inherit'});
   const headed=browser==='chrome'?process.argv.includes('--windows-dialog'):process.argv.includes('--edge-dialog');
   const ui=(...args)=>execFileSync('pwsh.exe',['-NoProfile','-File','tests/dialog.ps1','-Fixture',id,...(browser==='edge'?['-Edge']:[]),...args],
     {stdio:'inherit',timeout:15000,windowsHide:true});
   let context;
   try {
     register('install');
-    build(extension,{id,port});
+    build(extension,{id,port,qualification:live});
     context=await chromium.launchPersistentContext(join(folder,'profile'),{
-      channel:browser==='edge'?'msedge':'chrome',headless:!headed,chromiumSandbox:true,
+      channel:controlled?'chromium':browser==='edge'?'msedge':'chrome',headless:!headed,chromiumSandbox:true,
       ignoreDefaultArgs:['--disable-extensions'], args:headed && browser==='chrome'?[]:['--load-extension='+extension]
     });
     const page=context.pages()[0];
     console.log(browser,context.browser().version(),new Date().toISOString());
     page.setDefaultTimeout(6000);
+    const runShield=()=>exercise({context,page,folder,origin,url:origin+scenario,posts,controlled,register,
+      stop:()=>execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
+        ['-I','-B','tests/observe.py',String(process.pid),id,'stop'])});
+    if(controlled) {
+      console.log('Chrome for Testing controlled fixture');
+      await runShield();
+      register('counts');
+      continue;
+    }
     await page.goto(browser+'://extensions/');
     await wait(1600);
     const loaded=()=>context.serviceWorkers().some(w=>w.url().includes('nbdhakpclohjibjoenceeobmlnocbhap'));
@@ -75,6 +99,14 @@ for (const browser of (process.argv.includes('--edge-only')?['edge']:['chrome','
         }
         else console.log('Manager did not present an automatable file chooser.');
       }
+    }
+    if(live) {
+      if(!loaded()) await context.waitForEvent('serviceworker',{timeout:8000}).catch(()=>{});
+      if(!headed || !loaded()) throw Error('Load unpacked unavailable');
+      await qualify(context,page,register,()=>execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
+        ['-I','-B','tests/observe.py',String(process.pid),id,'stop']));
+      register('counts');
+      continue;
     }
     await context.grantPermissions(['clipboard-write'],{origin});
     await page.bringToFront();
@@ -160,8 +192,9 @@ for (const browser of (process.argv.includes('--edge-only')?['edge']:['chrome','
       assert(received.includes('fresh connection'));
       console.log('PASS restart and verified receiver recovery ms',Math.round(performance.now()-started));
     }
+    await runShield();
     register('counts');
-  } catch(e) {process.exitCode=1;register('counts');console.log('PENDING',browser,e.name,e.message.split('\n')[0].replaceAll(folder,'<fixture>').slice(0,160));}
+  } catch(e) {process.exitCode=1;register('counts');console.log(e.stack?.split('\n').find(line=>line.includes('submission.mjs'))?.replaceAll(process.cwd().replaceAll('\\','/'),'<repo>'));console.log('PENDING',browser,e.name,e.message.split('\n')[0].replaceAll(folder,'<fixture>').slice(0,160));}
   finally {
     await context?.close().catch(()=>{});
     server.close();

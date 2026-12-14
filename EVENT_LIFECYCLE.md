@@ -1,5 +1,9 @@
 # Paste and audit lifecycle
 
+## Submission receipts
+
+A submit action owns one UUID. After ALLOW the row remains intercepted until the user repeats the checked gesture (released), cancels, or invalidates the content. WARN can end in allowed_once after explicit review and confirmation. Sanitized means a verified replacement was inserted into the editor. No state proves transmission. A worker stop may leave an intercepted row. A later user attempt always gets a new scan. See [controlled evidence](COMPATIBILITY_REPORT.md).
+
 1. Capture a qualifying user paste and cancel browser insertion. Bind a random action UUID to the current script generation, origin, URL, navigation entry, original element, selection endpoints and prior value. The worker associates the UUID with the browser-assigned tab, frame and document. No arbitrary destination comes from page script.
 2. Ask the local host to scan, or send a metadata-only reject if the field or clipboard cannot be represented. After 300 ms a progress card allows cancellation. The port queues at most eight outstanding messages. Work already accepted can still complete after cancellation. A revoked generation cannot edit the page.
 3. Run custom, Gitleaks and Presidio checks in parallel. Redact joined spans, reject literal survival and scan the candidate with the same required engines. Timeout, missing evidence or failed verification gives no unchecked insertion. SQLite commits the decision before a positive reply.

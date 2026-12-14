@@ -1,5 +1,7 @@
 # Controlled reliability and endurance
 
+For Phase 4, use the [controlled and live acceptance report](COMPATIBILITY_REPORT.md), [submission traces](evidence/phase4/shield-final.txt) and [application matrix](INTEGRATION_MATRIX.md). Earlier observations below are historical.
+
 ## Phase 3 results · 14 December 2026
 
 [Chrome for Testing 160](evidence/phase3/browser.txt) ran with the native host, actual detector subprocesses and the loopback HTTP fixture. It committed 376 distinct action IDs. The controlled receiver got 214 POSTs and the page recorded 442 event observations. Blocked markers appeared zero times in those requests, page logs and the tested SQLite file. Positive controls included safe code, ordinary insertion and a verified natural-language redaction submitted to the controlled endpoint. The intentionally paused and excluded authentication controls reached the page. The other protected pastes did not reach its paste receiver.

@@ -126,7 +126,7 @@ async function qualify(total) {
   console.log('PASS runtime checks',status.replaceAll('\n',' '));
   assert.equal(await admin.locator('article').count(),total);
   assert(!(await admin.locator('body').innerText()).includes(marker));
-  if(process.env.AIRLOCK_CAPTURE==='1') await admin.screenshot({path:'evidence/phase3/activity.png'});
+  if(process.env.AIRLOCK_CAPTURE==='1') await admin.screenshot({path:'evidence/phase4/activity.png'});
   await page.bringToFront();
   const before=observed.length;
   await field.focus();
@@ -142,7 +142,7 @@ async function qualify(total) {
   console.log('PASS Shift+Insert stopped before capture/bubble listeners, live monitor refreshed');
   admin.on('dialog',d=>d.accept());
   await admin.locator('#toggle').click();
-  await admin.getByText('Disabled',{exact:true}).waitFor();
+  await admin.locator('#state').getByText('Disabled',{exact:true}).waitFor();
   await page.bringToFront();
   await paste('unprotected control');
   assert.equal(await field.inputValue(),'unprotected control');
@@ -167,7 +167,7 @@ async function qualify(total) {
   assert.equal(await popup.locator('#state').innerText(),'Ready');
   console.log('Popup',await popup.locator('#state').innerText(),await popup.locator('#origin').innerText());
   assert((await popup.locator('#counts').innerText()).includes('Scan attempts'));
-  if(process.env.AIRLOCK_CAPTURE==='1') await popup.locator('body').screenshot({path:'evidence/phase3/popup.png'});
+  if(process.env.AIRLOCK_CAPTURE==='1') await popup.locator('body').screenshot({path:'evidence/phase4/popup.png'});
   await popup.close();
   await page.bringToFront();
   await paste('safe login excluded',page.locator('#login'));
@@ -220,7 +220,7 @@ async function qualify(total) {
   await field.selectText();
   await paste('my password is LabNeverLive!7');
   await panel.waitFor({state:'visible'});
-  if(process.env.AIRLOCK_CAPTURE==='1') await page.screenshot({path:'evidence/phase3/disclosure.png'});
+  if(process.env.AIRLOCK_CAPTURE==='1') await page.screenshot({path:'evidence/phase4/disclosure.png'});
   await clickWarning(78);
   await row(++total,'sanitized');
   assert.equal(await field.inputValue(),'my password is [REDACTED]');
@@ -327,7 +327,7 @@ try {
     Math.round(blockedMs), 'ms to visible warning');
   console.log('First committed event before user choice', JSON.stringify(first));
   if (process.env.AIRLOCK_CAPTURE === '1')
-    await page.screenshot({path:'evidence/phase3/blocked.png'});
+    await page.screenshot({path:'evidence/phase4/blocked.png'});
   await clickWarning(190);
   await row(1, 'cancelled');
   await page.locator('#submit').click();

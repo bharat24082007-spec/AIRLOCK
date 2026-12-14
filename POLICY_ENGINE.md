@@ -1,5 +1,7 @@
 # Policy and destination handling
 
+Phase 4 evaluates the explicit submit action on a supported ChatGPT composer using the same destination strength and mandatory verification as paste. A site entry cannot grant new submission support. A second user gesture is required before release. [Workflow](PRE_SUBMISSION_SHIELD.md).
+
 The browser worker derives the destination from a validated top-frame sender matching the selected origin. The host independently validates its one configured origin. A display name, text in a paste, similarity to an allowed domain or a profile entry cannot authorize a new origin. A local CLI inspection has no website grant.
 
 The optional `destinations` object inside the local `policy.json` supports exact lowercase HTTPS sites. Example fragment for an operator to merge into the complete policy:

@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import uuid
 
-VERSION = "0.3.0-dev"
+VERSION = "0.4.0-dev"
 MAX_BYTES = 16_384
 MAX_HITS = 256
 SECRET = {"api_key", "access_token", "password", "database", "private_key", "configuration"}
@@ -164,7 +164,7 @@ def correlate(text: str, hits: list[Hit], cfg: dict, origin: str, complete=True)
 
 
 def policy(findings, action, origin, authorized, complete):
-    if not complete or origin != authorized or action not in ("paste", "inspect"):
+    if not complete or origin != authorized or action not in ("paste", "inspect", "submit"):
         return "UNABLE_TO_VERIFY"
     choices = {f.recommended_action for f in findings}
     for choice in ("UNABLE_TO_VERIFY", "BLOCK", "SANITIZE", "WARN"):

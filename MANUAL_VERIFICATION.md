@@ -2,6 +2,19 @@
 
 Use synthetic data only. Work in a new, unsynced browser profile or an isolated Windows test account. Browser registration is per Windows user and the two browsers share one host installation. Do not overwrite an existing active deployment for this test. No administrator access, remote debugging flag or security policy change is required. If managed policy forbids sideloading, stop and record the constraint.
 
+## Getting started
+
+Set up the host and extension together using **Install** below. Select one website in PowerShell. Keep the default ChatGPT choice for the first run. Use an unsynced test profile and leave other browser profiles closed. No account details are needed by AIRLOCK.
+
+After installation open the toolbar shield, then **Activity & settings → Qualification assistant**. Choose **Open selected site**. Return to the assistant, check readiness, choose **Safe paste** and press **Start check**. Copy the displayed sample and paste once into the blank linked editor. Return to see its local receipt. Use the [step-by-step workflow](LIVE_QUALIFICATION.md) to test cancellation and redaction and export the report. Leave submission pending without separate send permission.
+
+## Troubleshooting
+
+* No registration or scanner. Check the selected browser, run the status command, close only the test browser and repeat the host registration for the same website. Restart the browser and use **Check again**.
+* Editor unavailable. Check the exact site, reload the tab, open one blank composer and close other draft windows. A challenge, changed editor or ambiguous match leaves the capability unavailable.
+* Scanner connected but no Send match. An empty composer may hide Send. Other editors may have no supported action. Check [coverage](PROTECTION_COVERAGE.md) and never rely on an unverified action.
+* No matched sample. Use the tab opened by the assistant, exact text and selected action within two minutes. After a worker restart, recheck health and arm a new trial.
+
 ## Quick check after installation
 
 Use a separate authorized test account and a blank composer. Open AIRLOCK, check the exact site and wait for Ready. Paste `const apiKey = config.publicKey;` and verify it appears once. Clear it. Paste `my password is LabNeverLive!7` and verify that the original never appears. Review the masked category, decision, destination and sources. Cancel and repeat with Insert redacted. Expect `my password is [REDACTED]` and a sanitized receipt. Never submit. Use only the synthetic text here. If the editor autosaves, obtain permission to create an artificial draft first.
@@ -32,7 +45,7 @@ python -I -B scripts/register.py counts --browser $browser
 
 For Edge set `$browser='edge'` before registration. Use a local ASCII Python path and avoid percent signs in paths. Check CLI status for all three detectors and the installed model. Installing over an older AIRLOCK preserves its policy and events. Inspect custom policy before reuse. A fresh database starts empty.
 
-1. In the separate profile open `chrome://extensions/` or `edge://extensions/`. Enable Developer mode. Choose **Load unpacked** and select the generated `dist` directory. Verify ID `nbdhakpclohjibjoenceeobmlnocbhap`, version 0.3.0-dev, native messaging, local storage, active-tab access and exactly the selected site. Do not enable incognito. See [Chrome loading instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) and [Edge sideloading](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading).
+1. In the separate profile open `chrome://extensions/` or `edge://extensions/`. Enable Developer mode. Choose **Load unpacked** and select the generated `dist` directory. Verify ID `nbdhakpclohjibjoenceeobmlnocbhap`, version 0.4.0-dev, native messaging, local storage, active-tab access and exactly the selected site. Do not enable incognito. See [Chrome loading instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) and [Edge sideloading](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading).
 2. Pin AIRLOCK. Open or refresh the selected site. Follow ordinary sign-in only when authorized. Do not paste into login fields. Stop at a challenge or restricted account. Do not try to work around it.
 3. Click the toolbar icon. Check the exact origin, enabled state, **Ready**, the three detector results, registration, policy, database and **Safety probe**. A Ready result confirms the scanner and listener at that instant. Check the [field boundaries](BROWSER_PROTECTION.md). The site still requires this test.
 4. Switching sites requires closing all test browser processes using this host, changing `AIRLOCK_SITE`, rebuilding, repeating registration, reloading the extension and refreshing the site. All registered browsers use the same host origin. Reset the shell choice after building with `Remove-Item Env:AIRLOCK_SITE`.

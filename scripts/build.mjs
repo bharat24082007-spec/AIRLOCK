@@ -18,15 +18,18 @@ export function build(out = 'dist', test = null) {
   if (!Object.hasOwn(sites, site)) throw Error('Unknown AIRLOCK_SITE');
   let origin = sites[site];
   manifest.content_scripts[0].matches = [origin + '/*'];
-  manifest.description = 'Local plain text paste checks for ' + origin + '. Live site qualification pending.';
+  manifest.description = 'Local editor checks for ' + origin + '. Live site qualification pending.';
   let host = 'org.airlock.paste';
   if (test) {
     if (!/^[a-f0-9]{16}$/.test(test.id) || !Number.isInteger(test.port) ||
         test.port < 1024 || test.port > 65535) throw Error('Invalid fixture');
-    origin = 'http://127.0.0.1:' + test.port;
+    if (!test.qualification) origin = 'http://127.0.0.1:' + test.port;
     host += '.test_' + test.id;
+    if (test.qualification) manifest.name = 'AIRLOCK isolated ChatGPT qualification';
+    else {
     manifest.name = 'AIRLOCK isolated fixture';
     manifest.content_scripts[0].matches = ['http://127.0.0.1/*'];
+    }
   }
   execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--outDir', out],
     { stdio: 'inherit' });
@@ -35,7 +38,7 @@ export function build(out = 'dist', test = null) {
   }
   for (const name of ['content', 'worker','panel']) {
     const file = resolve(out, name + '.js');
-    const config = JSON.stringify({origin, host, sites, test:!!test});
+    const config = JSON.stringify({origin, host, sites, test:!!test && !test.qualification});
     writeFileSync(file, '"use strict";\nconst CONFIG = ' + config + ';\n' + readFileSync(file, 'utf8'));
   }
   writeFileSync(resolve(out, 'manifest.json'), JSON.stringify(manifest, null, 2));

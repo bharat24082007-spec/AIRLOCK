@@ -1,5 +1,12 @@
 # Change log
 
+## 0.4.0-dev · 2026-12-15
+
+* Added scoped composer discovery, explicit submission checks, review, redaction and per-action receipts. A safe result requires another trusted gesture. Earlier autosave remains outside the boundary.
+* Added runtime coverage, installed-browser and host checks, linked-tab qualification and metadata-only report export.
+* Reproduced guest ChatGPT clipboard handling in installed Chrome. Real Send and authenticated editors remain unqualified.
+* Addressed the two Phase 3 misses. The new draft challenge missed four credentials. Release remains blocked.
+
 ## 0.3.0-dev · 2026-12-14
 
 * Added local structural classification, direct disclosure and argument recognizers, contextual rule interpretation, destination profiles and explained decisions.

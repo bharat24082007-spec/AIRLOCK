@@ -1,14 +1,20 @@
 # Privacy and removal
 
+## Phase 4 submission and qualification
+
+On a recognized Send click or plain Enter in a matched form, the extension checks only that editor's current body locally. It does not record key sequences or read surrounding history. Structural discovery observes editor metadata. A transient snapshot supports a bounded review. A typed draft can already be on the site or its servers. The extension does not intercept that traffic.
+
+The assistant links a tab ID to a chosen synthetic check for two minutes. Only a matching operation ID is correlated with recent history. The worker keeps this association in memory. The user may export a local JSON file with origin, time, version, action, decision, enforcement, verification and visual attestation. Reset clears assistant observations, not downloaded copies. Do not publish reports containing sensitive activity metadata.
+
 ## Phase 3 contextual processing
 
 Syntax, phrase and destination hints are evaluated locally. No paste is sent to a remote AI, validation service or advisory API. Classification hints and explanations are transient. History still includes origin, category and rule metadata. Dependency audits query package metadata separately. Browser tests overwrite the Windows clipboard with synthetic fixtures. AIRLOCK cannot clear clipboard history, sync services or external crash dumps.
 
 ## What is processed
 
-The extension responds to a trusted paste event on a supported active field in a top-level authorized origin. It reads event-scoped plain text. It does not poll the clipboard, listen for keyboard input, collect passwords from controls, enumerate cookies, read account details or run analytics. A temporary snapshot of the target field and selection stays in the content script for race checks. It is never forwarded to the host.
+The extension responds to a trusted paste event on a supported active field in a top-level authorized origin. It reads event-scoped plain text. It does not poll the clipboard, record keystrokes, collect passwords from controls, enumerate cookies, read account details or run analytics. A temporary snapshot of the target field and selection stays in the content script for race checks. It is never forwarded to the host.
 
-Only the paste text, two generated UUIDs, the action and the configured origin are needed to scan. Refused browser inputs use a metadata-only request. A blocked response may contain a redacted candidate. A WARN can retain the original in the isolated script for up to 30 seconds. A reviewed Allow once shares it with the site. The extension does not persist the draft or candidate. The Python host passes only the current input or candidate to the Gitleaks and Presidio worker processes over private local pipes. Workers are reused while active. The port closes after 45 seconds idle. The status and stdin CLI print metadata including transient offsets for manual scans. Do not redirect those reports into public logs. Pending choices expire after 30 seconds. Garbage collection, browser memory, paging and crash dumps are outside our secure-erasure guarantees. The original remains on the user's clipboard.
+For paste, only the paste text, two generated UUIDs, the action and the configured origin are needed to scan. Refused browser inputs use a metadata-only request. A blocked response may contain a redacted candidate. A WARN can retain the original in the isolated script for up to 30 seconds. A reviewed Allow once shares it with the site. The extension does not persist the draft or candidate. The Python host passes only the current input or candidate to the Gitleaks and Presidio worker processes over private local pipes. Workers are reused while active. The port closes after 45 seconds idle. The status and stdin CLI print metadata including transient offsets for manual scans. Do not redirect those reports into public logs. Pending choices expire after 30 seconds. Garbage collection, browser memory, paging and crash dumps are outside our secure-erasure guarantees. The original remains on the user's clipboard.
 
 There is no remote validation, training, telemetry or inference in the scanning path. Once allowed or redacted text enters the page, that website can read and transmit it. The optional research downloads, advisory queries and public site probe are separate developer actions.
 
@@ -16,7 +22,7 @@ There is no remote validation, training, telemetry or inference in the scanning 
 
 | Location | Contents |
 | --- | --- |
-| `%LOCALAPPDATA%\AIRLOCK\events.sqlite` | UUID, UTC timestamp, destination origin, paste action, fixed category and detector labels, policy decision, processing milliseconds, enforcement, health, warning flag and whether a candidate was available and the corresponding verification result |
+| `%LOCALAPPDATA%\AIRLOCK\events.sqlite` | UUID, UTC timestamp, destination origin, paste or submit action, fixed category and detector labels, policy decision, processing milliseconds, enforcement, health, warning flag and whether a candidate was available and the corresponding verification result |
 | `%LOCALAPPDATA%\AIRLOCK` | Python host modules, launcher, native manifest, origin configuration, policy and local database when created |
 | `HKCU\Software\Google\Chrome\NativeMessagingHosts\org.airlock.paste` or `HKCU\Software\Microsoft\Edge\NativeMessagingHosts\org.airlock.paste` | Path to the native manifest |
 | Browser profile | Browser-managed extension and site access settings. Local extension storage holds only a pause flag per configured origin. Session storage holds counters, timestamps and connectivity flags. The popup uses activeTab to display the current website origin and checks the top-frame listener. It discards the complete URL. |

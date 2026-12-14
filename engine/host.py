@@ -86,7 +86,7 @@ def record(db, req, started, result):
     if result is None:
         decision, health, enforcement = "error", "scanner_error", "blocked"
         category, detector = "unknown", "engine"
-        if name == "reject":
+        if name in ("reject", "reject_submit"):
             health, detector = "unsupported", "input-guard"
     else:
         decision = result.action.lower()
@@ -99,8 +99,9 @@ def record(db, req, started, result):
     candidate = result.replacement if result else None
     db.execute("""INSERT INTO events
         (id,timestamp,origin,action,category,detector,decision,latency_ms,enforcement,health,can_sanitize)
-        VALUES (?,?,?,'paste',?,?,?,?,?,?,?)""",
-        (req["id"], stamp, req["origin"], category, detector, decision,
+        VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+        (req["id"], stamp, req["origin"], "submit" if name in ("submit","reject_submit") else "paste",
+         category, detector, decision,
          round(elapsed, 4), enforcement, health, int(candidate is not None)))
     if result is not None:
         db.execute("INSERT INTO checks VALUES(?,?)", (req["id"], result.verification))
@@ -114,17 +115,19 @@ def record(db, req, started, result):
 
 
 def finish(db, req):
-    row = db.execute("SELECT decision,enforcement,can_sanitize FROM events WHERE id=? AND origin=?",
+    row = db.execute("SELECT decision,enforcement,can_sanitize,action FROM events WHERE id=? AND origin=?",
                      (req["id"], req["origin"])).fetchone()
     if not row:
         return ERROR
-    decision, state, can_sanitize = row
+    decision, state, can_sanitize, action = row
     outcome = req["outcome"]
+    if (outcome == "released" and action != "submit") or (outcome == "inserted" and action != "paste"):
+        return ERROR
     if outcome == "warned" and decision in ("block", "error", "warn", "sanitize", "unable_to_verify"):
         db.execute("UPDATE events SET warned=1 WHERE id=?", (req["id"],))
     elif outcome == state:
         pass  # idempotent acknowledgement
-    elif ((state == "intercepted" and outcome in ("inserted", "stale", "insert_failed", "cancelled"))
+    elif ((state == "intercepted" and outcome in ("inserted", "released", "stale", "insert_failed", "cancelled"))
           or (state == "blocked" and decision in ("block", "warn", "sanitize") and
               (outcome in ("cancelled", "stale", "insert_failed") or
                (decision == "warn" and outcome == "allowed_once") or
@@ -144,18 +147,21 @@ def handle(req, origin, database):
     op = req.get("op")
     if not isinstance(op, str):
         return ERROR
-    fields = {"scan": {"text"}, "reject": set(), "finish": {"outcome"}}.get(op)
+    fields = {"scan": {"text"}, "submit": {"text"}, "reject": set(), "reject_submit": set(), "finish": {"outcome"}}.get(op)
     if fields is None or set(req) != fields | {"op", "id", "origin"}:
         return ERROR
-    if op == "scan" and (not isinstance(req["text"], str) or len(req["text"]) > MAX_BYTES):
+    if op in ("submit","reject_submit") and origin != "https://chatgpt.com" and not re.fullmatch(
+            r"http://127\.0\.0\.1:\d{4,5}", origin):
+        return ERROR
+    if op in ("scan","submit") and (not isinstance(req["text"], str) or not req["text"] or len(req["text"]) > MAX_BYTES):
         return ERROR
     if op == "finish" and req["outcome"] not in (
-            "warned", "inserted", "allowed_once", "cancelled", "stale", "sanitized", "insert_failed"):
+            "warned", "inserted", "released", "allowed_once", "cancelled", "stale", "sanitized", "insert_failed"):
         return ERROR
     result = None
-    if op == "scan":
+    if op in ("scan","submit"):
         try:
-            result = scan(req["text"], req["origin"], origin)
+            result = scan(req["text"], req["origin"], origin, "submit" if op == "submit" else "paste")
         except Exception:
             # No exception text or unmatched payload can enter the audit record.
             result = None
@@ -208,7 +214,7 @@ def history(database, op, limit=None):
             db.execute("INSERT OR REPLACE INTO settings VALUES('retention',?)", (limit,))
             trim(db, limit)
         rows = db.execute("""
-            SELECT timestamp,origin,action,category,substr(detector,1,512) AS detector,
+            SELECT events.id,timestamp,origin,action,category,substr(detector,1,512) AS detector,
                    decision,latency_ms,enforcement,health,verification,warned
             FROM events LEFT JOIN checks USING(id) ORDER BY events.rowid DESC LIMIT 25""")
         return {"events": [dict(row) for row in rows], "retention": retention(db),
@@ -233,6 +239,17 @@ def registrations():
     return found
 
 
+def installed_browsers():
+    import os
+    found = []
+    for name, path in (("Chrome", r"Google\Chrome\Application\chrome.exe"),
+                       ("Edge", r"Microsoft\Edge\Application\msedge.exe")):
+        if any((Path(os.environ[root])/path).is_file()
+               for root in ("LOCALAPPDATA", "ProgramFiles", "ProgramFiles(x86)") if root in os.environ):
+            found.append(name)
+    return found
+
+
 def dashboard(req, origin, database):
     op = req["op"]
     info = dict(status="report", id=req["id"], version=VERSION, database=False)
@@ -243,7 +260,7 @@ def dashboard(req, origin, database):
         pass  # Expose store failure independently of scanner diagnostics.
     if op != "check":
         return info
-    info.update(policy=False, registrations=[], engines=[], passed=False)
+    info.update(installed=installed_browsers(), policy=False, registrations=[], engines=[], passed=False)
     try:
         info["registrations"] = registrations()
         service = get_service()
@@ -283,7 +300,7 @@ def dispatch(packet, origin, database):
                 return ERROR
             answer = dashboard(req, origin, database)
         else:
-            if req["op"] == "scan" and get_service().cfg != policy_file(DEFAULT):
+            if req["op"] in ("scan","submit") and get_service().cfg != policy_file(DEFAULT):
                 raise ValueError("restart required after policy changes")
             answer = handle(req, origin, database)
     except Exception:

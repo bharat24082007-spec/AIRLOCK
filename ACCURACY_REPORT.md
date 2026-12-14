@@ -1,5 +1,20 @@
 # Accuracy report · 14 December 2026
 
+## Phase 4 · Fresh draft challenge
+
+**Release blocked on recall.** The new [105 synthetic drafts](benchmarks/drafts.py) comprise 42 credential, three PII-only and 60 benign texts. All runs used default local policy. No detector was tuned after scoring. [Method](BENCHMARK_METHODOLOGY.md).
+
+| Implementation | Credential precision | Recall | Benign block | Benign warning | Positive ALLOW / WARN / BLOCK / SANITIZE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Phase 3](evidence/phase4/drafts-3.json) | 34/35 · 97.14% | 34/42 · 80.95% | 1/60 · 1.67% | 2/60 · 3.33% | 8 / 0 / 37 / 0 |
+| [Phase 4](evidence/phase4/drafts-4.json) | 38/39 · 97.44% | 38/42 · 90.48% | 1/60 · 1.67% | 2/60 · 3.33% | 4 / 0 / 41 / 0 |
+
+Phase 4 nominal Wilson 95% intervals respectively span 86.82–99.55%, 77.94–96.23%, 0.30–8.86% and 0.92–11.36%. Precision and benign interruption rates met point targets. Recall missed 95%. The four misses were password cases 0, 11, 12 and 19. The reverse pattern omitted a line-start after a newline, an intervening lab qualifier interrupted direct attribution, an assignment verb fell outside the recognized phrases and a Japanese label was unsupported. A property read was a false credential warning. Two reference numbers generated a block and a warning. All 41 offered candidates removed the labeled literals. There were no incomplete results. This does not prove there were no missed spans in other drafts.
+
+The [154-case regression](evidence/phase4/regression.json) kept the original digest. Both earlier missed phrases now trigger verified redaction. Credential recall was 55/55 and precision 55/58 (94.83%). One benign block and three warnings remained. All 69 candidates removed their labeled values. These results reflect tuning, so they do not substitute for fresh evaluation.
+
+The [1,400 development cases](evidence/phase4/dev.json) and [840 older held cases](evidence/phase4/held.json) produced the same reports as Phase 3. All 800 and 480 labeled values were removed. Exact gold edits remained 790 and 480. The development set retained 45 benign warnings. No incomplete decisions occurred. The same offline detect-secrets baseline was used.
+
 ## Phase 3 · Release blocked on detection quality
 
 **Two of 55 credential-bearing pastes went through without a finding.** The new independent set contains 154 scenarios. A case-level credential hit is any secret-category finding. False flags count on the 85 benign items. PII-only positives are excluded from this precision calculation. [Method and reproduction](BENCHMARK_METHODOLOGY.md).

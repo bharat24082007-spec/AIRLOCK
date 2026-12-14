@@ -25,6 +25,9 @@ async function request(id: string, body: RequestBody): Promise<NativeReply | nul
 }
 
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLDivElement;
+function isRich(field:Field):field is HTMLDivElement {
+  return !(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement);
+}
 let paused = false;
 const setting = "paused@" + CONFIG.origin;
 function supported(element: Element | null): element is Field {
@@ -58,8 +61,8 @@ function snapshot(field: Field) {
   const release = () => { monitor.disconnect(); controls.abort(); };
   releaseSnapshot = release;
   const active = () => !paused && !changed && location.href === url &&
-    window.navigation?.currentEntry?.id === revision && field.isConnected && document.hasFocus() && document.activeElement === field && supported(field);
-  if (field instanceof HTMLDivElement) {
+    window.navigation?.currentEntry?.id === revision && field.isConnected && document.hasFocus() && document.activeElement === field && supported(field) && acceptsPaste(field);
+  if (isRich(field)) {
     const selection = window.getSelection();
     if (!selection || selection.rangeCount !== 1) return null;
     const {startContainer: a, endContainer: b, startOffset: i, endOffset: j} = selection.getRangeAt(0);
@@ -102,7 +105,7 @@ function dismiss() {
 }
 
 function notice(title: string, detail: string, cancel = dismiss, sanitize?: () => void, progress = false,
-                review?:string, once?:()=>void) {
+                review?:string, once?:()=>void, sharing=false) {
   dismiss();
   const box = document.createElement(progress ? "airlock-progress" : "airlock-warning");
   panel = box;
@@ -111,7 +114,7 @@ function notice(title: string, detail: string, cancel = dismiss, sanitize?: () =
   style.textContent = [
     ":host{all:initial!important;position:fixed!important;right:20px!important;bottom:22px!important;",
     "z-index:2147483647!important;width:min(360px,90vw)!important;color-scheme:dark}",
-    "section{background:#10242a;color:#f5faf9;border:1px solid #507074;border-radius:16px;",
+    "section{max-height:75vh;overflow:auto;background:#10242a;color:#f5faf9;border:1px solid #507074;border-radius:16px;",
     "box-shadow:0 10px 32px #00131755;font:14px/1.45 system-ui;padding:18px 20px}",
     "strong{font-size:11px;letter-spacing:1.8px;color:#83dfca}h2{font-size:18px;margin:6px 0}",
     "p{color:#d1dede;margin:0 0 14px}button{font:600 13px system-ui;border:0;border-radius:8px;",
@@ -148,7 +151,7 @@ function notice(title: string, detail: string, cancel = dismiss, sanitize?: () =
     card.append(document.createElement("br"));
   }
   if (sanitize) button("Insert redacted", sanitize);
-  button(cancel === dismiss ? "Dismiss" : "Cancel", cancel);
+  button(cancel === dismiss ? "Dismiss" : sharing ? "Cancel sharing" : "Cancel", cancel);
   root.append(style, card);
   document.documentElement.append(box);
 }
@@ -165,7 +168,7 @@ async function protect(event: ClipboardEvent, field: Field) {
   dismiss();
   const ticket = ++current;
   const id = crypto.randomUUID();
-  const size = field instanceof HTMLDivElement ? field.textContent.length : field.value.length;
+  const size = isRich(field) ? field.textContent.length : field.value.length;
   const insert = size <= 65536 ? snapshot(field) : null;
   const data = event.clipboardData;
   let text = insert && data && data.files.length === 0 ? data.getData("text/plain") : "";
@@ -247,6 +250,7 @@ async function protect(event: ClipboardEvent, field: Field) {
 
 if (location.origin === CONFIG.origin && self === top) {
   function invalidate() {
+    stopSharing("stale");
     cancelPending?.();
     releaseSnapshot?.();
     current++;
@@ -263,15 +267,17 @@ if (location.origin === CONFIG.origin && self === top) {
   });
   chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
     if (sender.id===chrome.runtime.id && msg?.op==="coverage")
-      respond({origin:location.origin, paused, version:chrome.runtime.getManifest().version_name});
+      respond({origin:location.origin, paused, version:chrome.runtime.getManifest().version_name, ...inspectAdapter()});
   });
   window.addEventListener("paste", event => {
     if (paused || !event.isTrusted || !event.cancelable || event.defaultPrevented) return;
     const field = document.activeElement;
-    if (!supported(field) || !event.composedPath().includes(field)) return;
+    if (!supported(field) || !acceptsPaste(field) || !event.composedPath().includes(field)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    stopSharing("stale");
     void protect(event, field).catch(() => notice("Paste stopped", "Protection could not complete. Check the extension."));
   }, {capture: true, passive: false});
   window.addEventListener("pagehide", invalidate);
+
 }

@@ -1,5 +1,7 @@
 # Contextual intelligence
 
+Phase 4 adds bounded reverse attribution after selected verbs and a separate check for multiword password or passphrase text starting with a status word. These changes close both earlier disclosure misses. [New evaluation errors](ACCURACY_REPORT.md) include line breaks, intervening qualifiers, unrecognized verbs and language limits.
+
 [AIRLOCK's local module](engine/contextual.py) separates format hints, literal extraction and interpretation of evidence. No source is executed. No external model, DNS lookup or provider request is needed.
 
 * **Format hints** can overlap. JSON and TOML use Python's standard parsers on documents up to 4,096 characters with at most 24 opening square or curly brackets. Python's [tokenizer](https://docs.python.org/3/library/tokenize.html) supplies comment and string hints on small source-like snippets, capped at 1,024 tokens. Parsing errors leave the underlying scan active. A TOML-compatible assignment may also be shell or Python. These are hints for explanation, never permission to bypass detection.

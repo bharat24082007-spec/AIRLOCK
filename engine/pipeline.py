@@ -102,7 +102,7 @@ class Pipeline:
         if not self.lock.acquire(blocking=False):
             return Decision("UNABLE_TO_VERIFY", (), "busy")
         try:
-            if origin != authorized or action not in ("paste", "inspect"):
+            if origin != authorized or action not in ("paste", "inspect", "submit"):
                 return Decision("UNABLE_TO_VERIFY", (), "unsupported")
             return self.decide(text, self.detect(text), origin, authorized, action)
         finally:
@@ -120,5 +120,5 @@ def get_service():
     return _service
 
 
-def scan(text, origin, authorized):
-    return get_service().scan(text, origin, authorized)
+def scan(text, origin, authorized, action="paste"):
+    return get_service().scan(text, origin, authorized, action)

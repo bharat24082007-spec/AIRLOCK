@@ -1,0 +1,4 @@
+Gitleaks staged check. Redacted. Exit 0
+12:57AM INF 0 commits scanned.
+12:57AM INF scanned ~202662 bytes (202.66 KB) in 188ms
+12:57AM INF no leaks found

@@ -111,9 +111,17 @@ ARGUMENT = re.compile(
     r"""[ \t(=]{1,8}(?P<q>['"])(?P<value>[^'"\r\n]{1,512})(?P=q)""")
 
 
+REVERSE = re.compile(
+    r"(?i)(?:^|[ \t])(?:with|use|enter|type|try)[ \t]+"
+    r"(?P<value>[^\s]{4,256})[ \t]+(?:as|for)[ \t]+(?:(?:my|the|your)[ \t]+)?"
+    r"(?P<label>password|passcode|pin|passphrase|access token|api key)\b")
+STATUS_PHRASE = re.compile(r"(?i)^(?:invalid|wrong|expired|weak|incorrect)\s+(?:[\w-]+\s+){1,}[\w-]+$")
+
+
 def disclosures(text: str) -> list[Hit]:
     found = []
-    for pattern, name in ((UTTERANCE, "direct-disclosure"), (ARGUMENT, "literal-argument")):
+    for pattern, name in ((UTTERANCE, "direct-disclosure"), (ARGUMENT, "literal-argument"),
+                          (REVERSE, "reverse-disclosure")):
         for m in pattern.finditer(text):
             label = m["label"].lower()
             direct = text[m.end("label"):m.start("value")].strip()
@@ -124,7 +132,8 @@ def disclosures(text: str) -> list[Hit]:
             if not value or value.startswith("[REDACTED]") or SLOT.fullmatch(value) or REFERENCE.fullmatch(value):
                 continue
             if pattern is UTTERANCE:
-                if DISCUSSION.match(value) and not re.search(r"[0-9@#!$%&*]", value):
+                if (DISCUSSION.match(value) and not re.search(r"[0-9@#!$%&*]", value)
+                        and not (label in ("password", "passphrase") and STATUS_PHRASE.fullmatch(value))):
                     continue
                 # Keep the entire rest of a line for unquoted passphrases.
                 if end-start == 1024:
@@ -133,7 +142,7 @@ def disclosures(text: str) -> list[Hit]:
             category = ("database" if label in {"connection string","database url"} else
                         "api_key" if "key" in label or label=="api credential" else "access_token" if "token" in label else "password")
             found.append(Hit(category,"airlock",VERSION,name,start,end,.92,"critical",
-                             "direct-attribution","conversation" if pattern is UTTERANCE else "source"))
+                             "direct-attribution","source" if pattern is ARGUMENT else "conversation"))
             if len(found) > MAX_HITS:
                 raise ValueError("disclosure count")
     return found
@@ -162,7 +171,7 @@ def explain(decision, kinds, findings, destination):
             why = "This number may be a reference or a personal phone number."
         else:
             why = "The context is ambiguous. A sensitive value may be present."
-    elif any(h.rule == "direct-disclosure" for h in hits):
+    elif any(h.rule in ("direct-disclosure", "reverse-disclosure") for h in hits):
         why = "The message appears to state a credential directly."
     elif any(h.context == "assignment" or h.rule == "literal-argument" for h in hits):
         why = "A credential field contains a possible literal value."

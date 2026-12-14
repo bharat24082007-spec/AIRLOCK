@@ -1,5 +1,7 @@
 # Detector registry
 
+Phase 4 adds `reverse-disclosure` for selected literal-before-label constructions and revises the direct disclosure discussion filter for status-like phrases. These are 0.92 contextual heuristics. [Evaluation](ACCURACY_REPORT.md).
+
 ## Phase 3 contextual rules
 
 [Context module](engine/contextual.py) adds `direct-disclosure` for selected password, code, token and connection phrases and `literal-argument` for selected quoted setters and switches. These use 0.92 heuristic confidence. The assignment rules examine references separately. The adapter checks only Gitleaks `generic-api-key` against reference and slot syntax and against digest or UUID shape in a public context. Retained generic hits use 0.78. Vendor-specific rules remain active. [Calibration limits](CONFIDENCE_MODEL.md).
