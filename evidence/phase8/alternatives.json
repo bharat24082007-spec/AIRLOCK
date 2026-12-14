@@ -1,0 +1,102 @@
+{
+  "aegis": {
+    "benign_flag": 0,
+    "exact_case": 235,
+    "exact_value": 255,
+    "ms": [
+      0.0149,
+      0.0325,
+      0.0413
+    ],
+    "predicted": 235
+  },
+  "ast": {
+    "benign_flag": 0,
+    "exact_case": 5,
+    "exact_value": 5,
+    "ms": [
+      0.0448,
+      0.0785,
+      0.1935
+    ],
+    "parse_failure": 530,
+    "predicted": 5
+  },
+  "family_cv": {
+    "brier": 0.2429,
+    "fn": 70,
+    "fp": 165,
+    "tp": 230
+  },
+  "first_pass_detector_ms": {
+    "airlock": [
+      0.142,
+      0.351,
+      0.521
+    ],
+    "gitleaks": [
+      2.159,
+      6.453,
+      10.009
+    ],
+    "presidio": [
+      4.743,
+      9.724,
+      13.626
+    ]
+  },
+  "json": {
+    "benign_flag": 0,
+    "exact_case": 5,
+    "exact_value": 5,
+    "ms": [
+      0.0024,
+      0.0027,
+      0.0062
+    ],
+    "parse_failure": 595,
+    "predicted": 5
+  },
+  "loaded_mib": 202.91,
+  "onnx_import": {
+    "ms": 1023.23,
+    "rss_delta_mib": 31.71,
+    "version": "1.32.0"
+  },
+  "profile": {
+    "benign_flag": 0,
+    "exact_case": 0,
+    "exact_value": 0,
+    "ms": [
+      0.016,
+      0.0267,
+      0.047
+    ],
+    "predicted": 0
+  },
+  "startup_ms": 4553.04,
+  "tokenize": {
+    "benign_flag": 0,
+    "exact_case": 20,
+    "exact_value": 20,
+    "ms": [
+      0.0211,
+      0.0383,
+      0.0982
+    ],
+    "parse_failure": 10,
+    "predicted": 20
+  },
+  "toml": {
+    "benign_flag": 0,
+    "exact_case": 10,
+    "exact_value": 10,
+    "ms": [
+      0.0027,
+      0.0061,
+      0.0157
+    ],
+    "parse_failure": 590,
+    "predicted": 10
+  }
+}

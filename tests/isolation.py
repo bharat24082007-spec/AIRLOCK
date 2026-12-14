@@ -46,7 +46,7 @@ def probe(binary: Path, folder: Path, data: bytes, role: str) -> dict:
 
     start = time.monotonic()
     with ExitStack() as stack:
-        if role in ("gitleaks", "presidio"):
+        if role in ("gitleaks", "presidio", "cli"):
             proc = stack.enter_context(closing(Process(folder, [str(binary)])))
         else:
             with patch.object(controller, "Process", launch):
@@ -66,14 +66,24 @@ def protocol() -> None:
     from types import SimpleNamespace
     import struct
     from clean_types import check, Residual
-    for frame in [b"\x00", struct.pack("<I", 7<<20), struct.pack("<I", 5)+b"{}",
-                  struct.pack("<I", 2)+b"{}", struct.pack("<I", 1)+b"!"]:
-        stub = SimpleNamespace(role="parse", proc=SimpleNamespace(stdin=BytesIO(),stdout=BytesIO(frame)))
+    from adapters import Worker
+    for role in ("parse", "preview", "build", "verify"):
+        for frame in [b"\x00", struct.pack("<I", 7<<20), struct.pack("<I", 5)+b"{}",
+                      struct.pack("<I", 2)+b"{}", struct.pack("<I", 1)+b"!"]:
+            stub = SimpleNamespace(role=role, proc=SimpleNamespace(stdin=BytesIO(),stdout=BytesIO(frame)))
+            try:
+                controller.Child.exchange(stub, b"generated")
+            except (ValueError, Residual, controller.Budget, struct.error, RuntimeError):
+                continue
+            raise AssertionError("invalid response accepted")
+    for frame in (b'{"ID":0,"ID":1}\n', b"!\n", b"{}", b"x"*131072+b"\n"):
+        stub = SimpleNamespace(child=SimpleNamespace(stdin=BytesIO(), stdout=BytesIO(frame)))
         try:
-            controller.Child.exchange(stub, b"generated")
-        except (ValueError, Residual, controller.Budget, struct.error, RuntimeError):
+            Worker.exchange(stub, None, 1)
+        except ValueError:
             continue
-        raise AssertionError("invalid response accepted")
+        raise AssertionError("invalid detector frame accepted")
+    print("PASS four file role decoders and common detector transport reject invalid frames")
     cancel = threading.Event()
     with closing(controller.Child("parse")) as child:
         try:
@@ -88,7 +98,56 @@ def protocol() -> None:
     print("PASS malformed, oversized, deadline, termination and recovery ms", round(1000*(time.perf_counter()-start),2))
 
 
+def memory_control() -> None:
+    # Charge private commit without touching data pages. Mapped sections can
+    # exceed a private memory limit, so test these two allocations separately.
+    snippet = """
+import ctypes as c
+import mmap
+k = c.WinDLL("kernel32", use_last_error=True)
+k.VirtualAlloc.restype = c.c_void_p
+def charge(size):
+    p = k.VirtualAlloc(None, c.c_size_t(size), 0x3000, 4)
+    if not p:
+        return c.get_last_error()
+    assert k.VirtualFree(c.c_void_p(p), 0, 0x8000)
+    return 0
+assert charge(65536) == 0
+print(charge(1537 << 20))
+try:
+    with mmap.mmap(-1, 1537 << 20):
+        print("mapped")
+except OSError:
+    print("refused")
+"""
+    args = ["-I", "-B", "-S", "-c", snippet]
+    assert int(subprocess.check_output([sys.executable, *args], timeout=12).split()[0]) == 0
+    print("PASS unrestricted small and over-budget private commit")
+    for role in ("parse", "preview", "build", "verify", "presidio"):
+        folder = installation("nlp" if role == "presidio" else "parsers")
+        command = [str(folder/"python.exe"), *args]
+        with ExitStack() as stack:
+            if role == "presidio":
+                proc = stack.enter_context(closing(Process(folder, command)))
+            else:
+                def launch(root, args, *, job, role):
+                    return Process(root, command, job=job, role=role)
+                with patch.object(controller, "Process", launch):
+                    child = stack.enter_context(closing(controller.Child(role)))
+                proc = child.proc
+            proc.wait(12)
+            # ERROR_NOT_ENOUGH_MEMORY, ERROR_OUTOFMEMORY or ERROR_COMMITMENT_LIMIT
+            reply, mapped = proc.stdout.read(64).split()
+            code = int(reply)
+            assert proc.poll() == 0 and code in (8, 14, 1455), code
+            print("PASS private commit refused above budget", role, code, "shared section", mapped.decode())
+
+
 def main() -> None:
+    import win32api
+    if win32api.GlobalMemoryStatusEx()["AvailPageFile"] < (4 << 30):
+        raise RuntimeError("insufficient spare commit for the memory control")
+    memory_control()
     protocol()
     failed = []
     with ExitStack() as stack:
@@ -106,12 +165,12 @@ def main() -> None:
             assert not addr.is_loopback and addr.is_private and not addr.is_unspecified
             # bind must succeed on this same computer. No remote listener or data.
             interface = endpoint(stack, str(addr))
-        resources = {"bridge":"bridge.exe", "nlp":"pii.py", "parsers":"eng.traineddata"}
+        resources = {"bridge":"bridge.exe", "nlp":"pii.py", "parsers":"eng.traineddata", "cli":"gitleaks-cli.exe"}
         for kind in resources:
             for suffix in (("-parse","-preview","-build","-verify") if kind=="parsers" else ("",)):
                 grant(binary, installation(kind).name + suffix)
-        for role in ("parse","preview","build","verify","gitleaks","presidio"):
-            kind = {"gitleaks":"bridge","presidio":"nlp"}.get(role,"parsers")
+        for role in ("parse","preview","build","verify","gitleaks","presidio","cli"):
+            kind = {"gitleaks":"bridge","presidio":"nlp","cli":"cli"}.get(role,"parsers")
             image = installation(kind)
             data = json.dumps(dict(Dir=str(folder), Resource=str(image/resources[kind]),
                                    Local=local, Interface=interface)).encode()

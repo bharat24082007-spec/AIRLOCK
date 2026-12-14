@@ -1,4 +1,23 @@
-# Integration matrix · 15 December 2026
+# Integration matrix
+
+## Phase 8 · controlled results
+
+|Surface|Observed scope|Stopping point or exclusion|
+|---|---|---|
+|Chrome 158.0.8127.109 and Edge 159.0.4402.55|[P7 replay](evidence/phase8/installed7.txt) and [P8 run](evidence/phase8/installedFinal.txt), 29 events per browser, native Paste, positive insertion, cancellation, redaction and restart|Loopback and disposable profiles. Each Send test recorded 4 approved POSTs and 44 autosaves. Typed drafts reached autosave before intervention|
+|Chrome for Testing 160.0.8195.19|[Extended run](evidence/phase8/qualifiedLast.txt), 376 unique events and 214 receiver requests. [Ordinary run](evidence/phase8/pasteLast.txt), 18 events and 9 requests|Zero blocked canaries at checked receiver, console or SQLite paths. Stale operations, changed fields, navigation, locked DB, absent host, timeout, cold cancellation, retention and deletion exercised|
+|Submission shield|[Controlled tests](evidence/phase8/shield.txt), click, Enter, stale rejection and explicit retry|240 new events, four approved submissions, 49 autosaves. No blocked draft in submission POSTs. Website scripts still see manual typing|
+|GATEKEEPER|[Protected batches](UPLOAD_BENCHMARK_REPORT.md) and [host checks](evidence/phase8/gateLast.txt)|Test receiver verifies approved bytes. Ordinary product supports manual approved-copy export. Direct pickers and drops remain exposed|
+|ChatGPT|[Historical Chrome guest paste](LIVE_QUALIFICATION.md) only|No current live qualification, authenticated attachment, Send or independent live receiver proof. Prior sign-in wait expired|
+|Other editors|[Synthetic discovery only](evidence/phase8/adapters.txt)|No Gmail, Gemini, Claude or other live expansion|
+
+Early attempts included a stale oversize expectation, a closed Edge session, delayed unpacked-extension dialogs and a picker failure caused by shadowing the policy loader. Updated expectations require an explicit unsupported receipt and no insertion. Corrected policy resolution and allowed a longer manager click. Dialog discovery remained intermittent. The [later Edge run](evidence/phase8/installedLast.txt) passed. Chrome failed before registration produced any test events on that run and two repeats. The harness now waits for focus and the developer toolbar animation before opening the folder chooser. The [Chrome retest](evidence/phase8/chromeFocus.txt) passed. This does not guarantee reliable UI automation on every desktop. [Enforcement](UPLOAD_ENFORCEMENT_BOUNDARIES.md) and [limitations](LIMITATIONS.md).
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Integration matrix · 15 December 2026
 
 ## Phase 7 file sharing
 

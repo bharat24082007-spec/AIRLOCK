@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
+from contextlib import closing
 import threading
 import time
 from dataclasses import dataclass
@@ -28,13 +28,6 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def environment():
-    # Do not inherit proxy configuration, Gitleaks config, secrets or user startup flags.
-    keep = {"SYSTEMROOT", "WINDIR", "TEMP", "TMP", "USERPROFILE", "LOCALAPPDATA", "APPDATA"}
-    return {k: v for k, v in os.environ.items() if k.upper() in keep} | {
-        "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "GOMAXPROCS": "2"}
-
-
 def category(rule):
     if "private-key" in rule:
         return "private_key"
@@ -53,6 +46,33 @@ def rule_id(value):
     return value
 
 
+def cli_process(folder: Path, args: list[str], data: bytes, timeout: float) -> tuple[int, bytes]:
+    """One-shot CLI diagnostics use their own token, wall time and report budget."""
+    with closing(Process(folder, [str(folder / "gitleaks-cli.exe"), *args])) as child:
+        expired = threading.Event()
+        def stop() -> None:
+            expired.set()
+            child.kill()
+        timer = threading.Timer(timeout, stop)
+        timer.start()
+        try:
+            child.stdin.write(data)
+            child.stdin.close()
+            raw = child.stdout.read(2_000_001)
+            if len(raw) > 2_000_000:
+                raise ValueError("report limit")
+            child.wait(timeout)
+            code = child.poll()
+        finally:
+            timer.cancel()
+            timer.join()
+            if expired.is_set():
+                raise TimeoutError("CLI stopped")
+        if code is None:
+            raise ValueError("unexpected process state")
+        return code, raw
+
+
 def cli(text, timeout=5.0, executable=TOOLS / "gitleaks-cli.exe"):
     """Pinned upstream CLI rebuilt with patched dependencies. Keep only rule IDs."""
     started = time.perf_counter()
@@ -61,27 +81,30 @@ def cli(text, timeout=5.0, executable=TOOLS / "gitleaks-cli.exe"):
         validate_text(text)
         if digest(executable) != CLI_HASH:
             raise ValueError("integrity")
-        options = dict(timeout=timeout, env=environment(), cwd=TOOLS, stdout=subprocess.PIPE,
-                       stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
-        version = subprocess.run([str(executable), "version"], input=b"", check=True, **options)
-        if version.stdout.decode().strip() != GITLEAKS:
+        folder = installation("cli")
+        if digest(folder / "gitleaks-cli.exe") != CLI_HASH:
+            raise ValueError("staged CLI integrity")
+        code, version = cli_process(folder, ["version"], b"", timeout)
+        if code or version.decode().strip() != GITLEAKS:
             raise ValueError("version")
         result["version"] = GITLEAKS
-        run = subprocess.run([str(executable), "stdin", "--no-banner", "--no-color",
+        code, raw = cli_process(folder, ["stdin", "--no-banner", "--no-color",
                               "--ignore-gitleaks-allow", "--max-decode-depth=0", "--redact=100",
                               "--report-format=json", "--report-path=-", "--exit-code=23"],
-                             input=text.encode(), **options)
-        if run.returncode not in (0, 23) or len(run.stdout) > 2_000_000:
+                              text.encode(), timeout)
+        if code not in (0, 23):
             raise ValueError("execution")
-        report = json.loads(run.stdout)
-        if not isinstance(report, list) or bool(report) != (run.returncode == 23):
+        report = json.loads(raw)
+        if not isinstance(report, list) or bool(report) != (code == 23):
             raise ValueError("report")
         ids = sorted({rule_id(entry["RuleID"]) for entry in report})
+        if not RULES.issuperset(ids):
+            raise ValueError("unknown CLI rule")
         result.update(status="findings" if ids else "clean",
                       rules=[{"rule": r, "category": category(r)} for r in ids])
-    except subprocess.TimeoutExpired:
+    except TimeoutError:
         result["status"] = "timeout"
-    except (OSError, ValueError, subprocess.SubprocessError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError):
         result["status"] = "error"
     result["duration_ms"] = round((time.perf_counter()-started)*1000, 2)
     return result

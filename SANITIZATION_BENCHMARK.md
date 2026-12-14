@@ -1,4 +1,18 @@
-# PURIFY benchmark · Windows 11 x64
+# PURIFY benchmark · Windows x64
+
+## Phase 8
+
+[Archived baseline](evidence/phase8/purify7.json) and [current run](evidence/phase8/purify8.json) each preserved 258/258 originals, published 242 verified copies, refused 12 unsupported plans and cancelled four. Zero unexpected outcomes on these runs. [P7](evidence/phase8/fidelity7.json) and [P8](evidence/phase8/fidelity8.json) independent readers reopened all 242 copies with matching receipts, including 100 text files, 36 PDFs, 36 ZIPs and 30 Office documents. [Focused checks](evidence/phase8/focusFreeze.txt), [UI](evidence/phase8/purifyUI.txt) and [14 safety tests](evidence/phase8/safetyBound.txt) also passed.
+
+An [interrupted earlier run](evidence/phase8/interrupted.json) had 90 unexpected outcomes when dependency images changed during the run. Case 156 failed and 89 later cases reported unsupported. No failed candidate was released. Stop workers before setup and rerun with a fresh output directory. In separate safety runs a verification precondition failed once and a temporary cleanup assertion was intermittent. Four of 80 interrupted trials briefly exposed a temporary directory entry that disappeared within 6 ms. None remained at 300 ms. The test now waits up to 500 ms for temporary cleanup while checking absence of the final destination immediately. It does not permit a temporary result to be published.
+
+Verification applies to the chosen operations. This benchmark cannot establish recall on arbitrary text, images or nested content.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### PURIFY benchmark · Windows 11 x64
 
 Phase 7 replayed the original 258 cases and added a focused fidelity suite for protected sharing. It verifies normalized geometry in a rotated two-page PDF, transparency outside the selected pixels, conservative color-profile refusal and two selected values in a ZIP with an unchanged nested archive. [Replay](evidence/phase7/baseline-purify.json) · [Focused checks](evidence/phase7/fidelity.txt) · [Reproduction](TESTING.md)
 

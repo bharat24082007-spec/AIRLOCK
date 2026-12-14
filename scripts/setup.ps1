@@ -67,7 +67,7 @@ try {
     $env:GOTOOLCHAIN = $oldToolchain
     Pop-Location
 }
-foreach ($kind in 'bridge','nlp') {
+foreach ($kind in 'bridge','nlp','cli') {
     Invoke-AirlockTool $py @('-I','-B',"$repo\scripts\stage.py",$kind)
 }
 Invoke-AirlockTool 'python' @('-I','-B',"$repo\scripts\airlock.py",'status')

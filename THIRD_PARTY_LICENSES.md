@@ -1,5 +1,15 @@
 # Third-party inventory
 
+## Phase 8
+
+No change to shipped third-party package versions. [Rule names](engine/vendor_ids.py) derive from the pinned Gitleaks 8.30.1 configuration. Preserve the [MIT notice](GITLEAKS_LICENSE.txt). Go builds use verified modules, with the existing license copied at setup. Windows system APIs come from the host. [ONNX Runtime](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) 1.32.0 was imported only in a disposable benchmark environment. No model weights, additional grammars, binaries or third-party screenshots are distributed in this checkpoint. Redistributing assembled Python images would require an additional dependency and notice review.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Third-party inventory
+
 ## Phase 7
 
 No dependency or lock change beyond the project version. GATEKEEPER uses Manifest V3, standard browser File and Web Crypto APIs, Windows job and token APIs and the existing pinned X-Ray and detection stacks. No third-party service scans document contents. The controlled tests retain the phase-specific ExifTool and Poppler comparisons where the existing benchmark needs them.

@@ -1,4 +1,31 @@
-# Root causes of the Phase 2 errors
+# Root causes of missed credentials
+
+## Phase 7 replay and Phase 8 failure analysis
+
+The [600-case result](evidence/phase8/held7.json) reproduces the original digest and counts. We traced detections before correlation and compared gold intervals with final unions. ID shorthand below uses the family and one-based template in [held7](benchmarks/held7.py). Each template has five substitutions unless specified.
+
+|Rank|Cases without a credential finding|Count|Earliest failure|
+|---|---|---:|---|
+|1|languages 1, 4, 7, 8, 9, 10|30|Missing label, connector or association in the source language|
+|2|conversation 5, 7, 10|15|No candidate across altered word order or intervening words|
+|2|log 4, 5, 7|15|Missing field or value association in mixed syntax|
+|4|settings 6, 10|10|Structured scalar or composite key missed|
+|5|application 9|5|Method receiver and credential setter relationship missed|
+|6|log 2/4 and 3/4|2|Non-ASCII start outside the supported header alphabet|
+
+The 77 case misses omit 77 ranges. Five more have no overlap in otherwise detected multi 7 cases, where the second disclosure is missed. Five have clipped matches at punctuation in log 2/5, 3/5, multi 5/5, settings 4/5 and multi 8/5. These 82 absent and five partial matches account for all **87 uncovered values**. Another 15 covered ranges were too wide, five each for settings 2, application 3 and multi 10. Whole assignment capture, URI and email union, and quote consumption damage edit fidelity. Thus 350 − 87 − 15 = 248 exact.
+
+Raw evidence did not support blaming policy or later deduplication for those 77 misses. Correlation can amplify boundary errors. There was no reason to relabel a disclosed value as benign because its characters look unusual. Numeric variation in explanations 2, 4 and 7 defeated discussion handling for 15 false blocks. Phone heuristics on identifiers 6 and 10 added 10 blocks. Another 40 benign items triggered phone warnings. Some business references are genuinely indistinguishable from phone numbers without context.
+
+### Fresh failures
+
+See [the new comparison](ACCURACY_REPORT.md). The biggest remaining gap is natural language with only 29/300 overlaps. The regression vocabulary and nearby field relationships failed to transfer. Twelve positive cases had a credential finding in the wrong place, and 22/26 multi-value cases lacked full coverage. The [failure ledger](evidence/phase8/blind8.json) indexes rows without repeating values. It records 11 residual cases. No post-score exception was introduced. A second trained annotator should review boundaries and counterfactual labels before the next evaluation.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Root causes of the Phase 2 errors
 
 [Replay with per-rule evidence](evidence/phase3/diagnose.txt) on the archived engine shows 69 credential hits among 72 credential-bearing pastes, with 42 false positives on 180 benign pastes. Precision was 69 / 111 = 62.16%. A finding counts even when policy warns. The 42 errors represent 14 base snippets, each in three contexts.
 

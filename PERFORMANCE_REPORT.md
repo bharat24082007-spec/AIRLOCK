@@ -1,4 +1,29 @@
-# Performance · 15 December 2026
+# Performance and recovery
+
+## Phase 8 · Windows 11, 14 logical CPUs
+
+These are workstation observations. Short paste latency starts at the trusted gesture and ends at input or visible intervention. Each warm row has 160 allow and 160 block samples in Chrome for Testing 160.0.8195.19.
+
+|Run|Allow P50 / P95 / P99 ms|Block P50 / P95 / P99 ms|
+|---|---|---|
+|[P7 archive](evidence/phase8/browser7.txt)|23 / 41 / 48|41 / 97 / 114|
+|[P8 during file work](evidence/phase8/browserFinal.txt)|22 / 33 / 37|39 / 49 / 99|
+|[P8 final repeat](evidence/phase8/qualifiedLast.txt)|24 / 39 / 44|39 / 55 / 107|
+
+All meet the 150/200 ms warm targets. Phase 7's published P99 was 35/99 ms. Scheduling, simultaneous file work and small tail samples varied between runs. These observations do not isolate a causal speedup. P8 restart to insertion took 6,137 and 5,735 ms under load, then 3,769 and 3,611 ms on repeat. After 85 seconds idle, recovery took 6,260 and 4,859 ms. The service worker was not observed restarting during either idle probe.
+
+* [Pipeline](evidence/phase8/perfLatest.json) P99 over 150 short inputs was 29.135 ms benign and 58.297 ms blocked with verification. CPU was 90.86% and 90.57% of one core. Long input P99 was 306.954 ms over 20 trials. Sampled process-tree RSS peaked at 227.11 MiB. The [earlier run](evidence/phase8/perf8.json) measured 21.041/42.739 ms and 228.28 MiB before the diagnostic CLI change. The newly isolated CLI including version check took 459.43 ms median over five trials.
+* [Initialization](evidence/phase8/startup8.json) took 4,676–5,282 ms to first allow over five launches. Bridge startup was 130–206 ms. spaCy import alone cost 2,900–3,307 ms. The three fresh pipeline trials on repeat ranged from 5,046 to 7,076 ms. Five browser connection-to-ready measurements ranged from 3,381 to 4,726 ms. Creating the connection alone is insufficient. Keep workers warm where possible and require a complete probe before claiming readiness.
+* [First pass](evidence/phase8/alternatives.json) on 600 regression inputs gave P99 local 0.521 ms, Gitleaks 10.009 ms and Presidio 13.626 ms. Context tagging alone took 0.047 ms P99. Worker timings include transport, validation and computation. They do not isolate pure inference. The [fresh set](evidence/phase8/blind8.json) had 26 multi-value first passes at P50/P95/P99 4.933/14.414/18.435 ms. Job and token launch sampled 0–47 ms on the [substitute](evidence/phase8/budget.txt). A zero is below timer resolution.
+* A separate [IPC measurement](evidence/phase8/transport8.json) used the actual Python AppContainer launcher, detector exchange method, deadline timer and an ID-only acknowledgement in a [lab child](benchmarks/transport8.py). Over 100 warm samples at each size, 64-byte payloads took 1.318/4.904/5.480 ms and 16 KiB took 1.215/5.623/8.151 ms at P50/P95/P99. This includes serialization, scheduling and pipe overhead. No model ran in this measurement. Do not subtract independently sampled percentiles to estimate inference costs.
+* [File inspection](evidence/phase8/inspection8.json) took 190.656 s wall and 153.25 CPU seconds for 211 files, 326.33 MiB sampled peak. [PURIFY](evidence/phase8/purify8.json) took 1,087.906 s wall, 875.812 CPU seconds and 335.58 MiB versus 728.25 s wall for the earlier architecture. The added cost is material. [Warm host including SQLite](evidence/phase8/benchLast.txt) median/P95 was 9.389/10.338 ms versus 11.100/13.866 ms on P7.
+* File processing, detector launches, protected selection and browser runs overlapped on the same workstation with distinct test profiles and databases. Multiple tabs, a closed window, late replies, queue overflow, cancellation, restarts and locked storage were also tested. This is neither a synchronized stress test of all failure modes nor continuous same-database saturation. [Transport](evidence/phase8/transportLast.txt) and [native framing](evidence/phase8/protocolLast.txt).
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Performance · 15 December 2026
 
 ## Phase 7 · Concurrent browser and file processing
 

@@ -1,4 +1,16 @@
-# Live qualification · 14 December 2026
+# Live qualification record
+
+## Phase 8 · pending
+
+No live transfer was authorized or attempted during this checkpoint. A previous guest attachment attempt required authentication and the disposable sign-in wait expired. The prior guest clipboard result below remains historical.
+
+For a later, specifically authorized single synthetic attachment, the [test harness](tests/live-upload.mjs) supports `node tests/installed.mjs --authorized-chatgpt-file --windows-dialog --manual-sign-in`. This is outside normal acceptance. Use only the disposable browser it opens and the official ChatGPT origin. Sign in personally if needed, keep one blank tab and stop on any challenge. The console now supplies a fixture-specific PowerShell command. Creating that empty ready marker within twelve minutes signals consent to continue with the one generated attachment. Do not run it until authorized. Closing or letting the wait expire leaves the check pending. No password or cookie is requested. The fixture never clicks Send. A selection, preview or response status cannot establish the remote bytes independently.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Live qualification · 14 December 2026
 
 **Gate B passed for ChatGPT guest textarea clipboard behavior in Chrome on this workstation. Live submission remains unqualified.** No sign-in or external send was attempted. No other application received a test draft. The user authorized synthetic text in a disposable Chrome profile. Only the ChatGPT form in that profile was evaluated. The presence of a Send button after typing does not establish interception.
 

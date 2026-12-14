@@ -1,5 +1,15 @@
 # Security posture
 
+## Phase 8 · incomplete experimental checkpoint
+
+Use synthetic inputs only. See the [security review](SECURITY_REVIEW.md), [actual isolation controls](WINDOWS_SECURITY_ARCHITECTURE.md), [failed detection gate](ACCURACY_REPORT.md), [privacy notes](PRIVACY.md) and [limitations](LIMITATIONS.md). No real-site attachment adapter has been qualified. Older Low Integrity findings below apply to previous versions.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Security posture
+
 Version 0.7.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
 
 ## Phase 7 audit

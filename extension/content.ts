@@ -216,7 +216,7 @@ async function protect(event: ClipboardEvent, field: Field) {
     const summary = reply.categories.map(key => labels[key]).join(", ");
     const help = !redactable ? "Edit the source and try again." :
       replacement === "[REDACTED]" ? "Redaction replaces the entire paste with [REDACTED]." :
-        "Redaction masks matching values. Review before sending.";
+        "Redaction can leave secrets behind. The site sees inserted text immediately.";
     const finish = (use: boolean, once=false) => {
       if (ticket !== current || !cancelPending) return;
       clearTimeout(timer);
@@ -234,7 +234,7 @@ async function protect(event: ClipboardEvent, field: Field) {
     notice(title, reply.status.toUpperCase()+" · "+location.origin+" · Scan complete. Possible "+summary+
       ". "+reply.explanation+" "+help, cancelPending,
       redactable ? () => finish(true) : undefined, false,
-      "Recommended action · Cancel or use verified redaction. [hidden] · " + reply.sources.join(", ") + (reply.status === "warn" ?
+      "Cancel if unsure. Only detected values were checked. [hidden] · " + reply.sources.join(", ") + (reply.status === "warn" ?
         ". Allow once shares the original text with this site." : ". Original paste unavailable."),
       reply.status === "warn" ? () => finish(false,true) : undefined);
     void receipt(id, "warned", ticket);

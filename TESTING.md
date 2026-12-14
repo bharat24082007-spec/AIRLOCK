@@ -1,5 +1,55 @@
 # Verification and reproduction
 
+## Phase 8 acceptance
+
+Use synthetic content only. These tests change the clipboard and launch disposable browser profiles. Run browser UI suites serially. Hardware environment was Windows 11 Home Single Language x64 build 26300, 14 logical CPUs, approximately 15.5 GiB usable RAM. PowerShell 7.7.0, Node 24.22.1, npm 11.19.1, Playwright 1.66.0, system CPython 3.15.1, managed CPython 3.12.16, uv 0.13.15, Go 1.27.5, Tesseract 5.5.4, Leptonica 1.87.0. See [browser versions](INTEGRATION_MATRIX.md), [detectors](evidence/phase8/statusLast.json) and [locks](THIRD_PARTY_LICENSES.md).
+
+Follow [installation](README.md#install-and-launch) including both setup scripts. Install Playwright Chromium as shown in Phase 5. Use the following after setup. The address must be an authorized private IPv4 assigned to this same computer. The test binds only two ephemeral ports and passes no sensitive content. An omitted address leaves the check incomplete. The commit probe requires four GiB of spare commit.
+
+```powershell
+$root = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1"
+$py = "$root\xray\Scripts\python.exe"
+$addr = Get-NetIPAddress -AddressFamily IPv4 | Where-Object {
+    $_.AddressState -eq 'Preferred' -and $_.IPAddress -match '^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)'
+} | Select-Object -First 1 -ExpandProperty IPAddress
+if (!$addr) { throw 'Missing controlled interface' }
+npm.cmd test
+node tests/transport.mjs
+node tests/adapters.mjs
+python -I -B tests/protocol.py
+& $py -I -B tests/isolation.py $addr
+& $py -I -B tests/xray_checks.py
+& $py -I -B tests/xray_ui.py
+& $py -I -B tests/purify_checks.py
+& $py -I -B tests/purify_ui.py
+& $py -I -B benchmarks/upload_fidelity.py
+& $py -I -B tests/gateway_checks.py
+npm.cmd run test:browser
+npm.cmd run test:browser -- --qualify --measure --idle
+node tests/installed.mjs --windows-dialog --edge-dialog
+node tests/installed.mjs --chromium-shield
+node tests/connection.mjs
+npm.cmd run bench
+python -I -B benchmarks/startup.py
+& "$root\runtime\Scripts\python.exe" -I -B benchmarks/performance.py
+& "$root\runtime\Scripts\python.exe" -I -B benchmarks/transport8.py
+python -I -B benchmarks/held7.py
+npm.cmd audit
+git diff --check
+```
+
+Run the separate [211-file](FILE_BENCHMARK_REPORT.md), [258-case](SANITIZATION_BENCHMARK.md) and [254-inspection](UPLOAD_BENCHMARK_REPORT.md) procedures below their Phase 8 results. Inspect the outcome dictionaries even after exit zero. Run `& $bench -I -B benchmarks/alternatives8.py` using the separate locked lab environment from the file procedures. Use `--out` with a fresh directory when running `benchmarks/evaluate.py dev` with the Phase 0 baseline to preserve historical evidence. The older isolation command without an address is obsolete for Phase 8.
+
+To reproduce the original baseline, export `airlock-phase-7` with `git archive`, expand into a new private lab directory, set `$p7` to its absolute path and run its setup and tests from there first. Its setup creates the legacy bridge. Export `fc346841b63db55a0c14a371cfa3793ae8856b94` likewise into `$p8`. Return to the current checkpoint for setup and [fresh scoring](BENCHMARK_METHODOLOGY.md). The new bridge has a separate name. Never run setup during tests. Use a fresh Windows test account for legacy workers because the old design allows more access.
+
+See [evidence](evidence/phase8/README.md), [audit](SECURITY_REVIEW.md) and [publication](GITHUB_WORKFLOW.md). Earlier version numbers, one-argument isolation commands and historical performance results below describe the corresponding earlier trees.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Verification and reproduction
+
 ## Phase 7 acceptance
 
 Use the Phase 6 and Phase 5 setup and test commands below. The file and clipboard hosts have separate registrations. Reinstall both after building. Start from the repository root in PowerShell.

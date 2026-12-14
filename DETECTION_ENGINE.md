@@ -1,4 +1,14 @@
-# Local detection engine · 0.4.0-dev
+# Local detection engine
+
+## Phase 8
+
+[AEGIS](AEGIS.md) introduces [candidate extraction](engine/aegis.py) ahead of classification, retaining contextual rules and the Phase 0 benchmark. The synchronous pipeline starts the isolated Gitleaks and English Presidio workers in parallel with trusted local analysis. It checks health for every required part, then interprets evidence, correlates source intervals and applies policy. A failed launch, malformed result, busy service or failed verification cannot authorize insertion. Diagnostic CLI runs in a separate profile on demand. See [worker boundaries](DETECTOR_ISOLATION.md), [measurement](ABLATION_REPORT.md) and [failures](ACCURACY_REPORT.md).
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Local detection engine · 0.4.0-dev
 
 The [submission shield](PRE_SUBMISSION_SHIELD.md) supplies the current supported draft to this same pipeline with action `submit`. The steps below describe paste.
 

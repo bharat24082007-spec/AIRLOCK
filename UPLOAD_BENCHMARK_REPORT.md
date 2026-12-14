@@ -1,4 +1,25 @@
-# Controlled upload benchmark · Phase 7
+# Controlled sharing benchmark
+
+## Phase 8
+
+[Phase 7 replay](evidence/phase8/uploads7.json) and [Phase 8 reruns](evidence/phase8/uploads8.json) each cover 254 inspections, 100 approved files in 36 protected requests, two verified PNGs and zero cleartext blocked-marker occurrences in those requests. Per browser the receiver recorded 50 approved files in 18 protected requests plus four direct-path positive controls. Each suite also counted 63 held and seven cancellation or invalidation scenarios per browser. These overlap different units. Original and approved PNG digests differed and each received digest equalled the approved digest. Earlier Chrome dialog failures are excluded from successful-run denominators. [Post-audit smoke](evidence/phase8/smoke.json) exercised the updated candidate state on Chrome for Testing.
+
+A [full repeat after audit fixes](evidence/phase8/uploadLast.json) confirmed all 254 inspections, 100 approved files, 36 protected requests, two verified PNGs, eight direct controls and zero protected marker occurrences on the updated code. Repeats are separate cohorts and are not pooled.
+
+|Final repeat, milliseconds|Chooser to decision P50 / P95 / P99 (25 batches)|Release to receiver P50 / P95 / P99 (18 requests)|
+|---|---:|---:|
+|Chrome|8,131 / 15,372 / 15,829|205 / 2,135 / 2,135|
+|Edge|13,265 / 14,940 / 15,258|204 / 252 / 252|
+
+These tails are nearest-rank observations with small samples. Do not infer an upper bound for all files.
+
+[Ten v3 checks](evidence/phase8/gateLast.txt) exercise invalid membership, snapshot changes, expiry, effective policy revocation, caller identity, duplicate attempts, invalid encodings, repeated values, cancellation, missing output and audit failure. The host makes a verified candidate readable only after the public report and successful audit transition. A controlled attachment and a server receipt remain different observations. Use the reproduction procedure below in disposable profiles only.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Controlled upload benchmark · Phase 7
 
 The installed Chrome and Edge suite uses disposable profiles, real extension-owned file selection, the registered native scanner, PURIFY and an independent loopback receiver. The test exercises the native HTML chooser through Playwright's file chooser interception with generated files. It also uses direct website attachment and multipart controls. No controlled test sends to another machine.
 

@@ -1,0 +1,6 @@
+PASS deterministic rate rejection at frame 97
+PASS invalid frame lengths, truncated header/body, JSON, duplicates, nonfinite and encoding 8
+PASS bad schemas, versions, origins, sizes and types 10
+PASS request replay, illegal transition, lone surrogate, UTF-8 cap, Unicode recovery and storage
+PASS bounded burst 300 invalid receipts, responses 100
+PASS new connection after EOF

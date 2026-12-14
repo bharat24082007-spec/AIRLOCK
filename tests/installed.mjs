@@ -96,6 +96,15 @@ for (const browser of (live && process.argv.includes('--edge-only') ? ['edge'] :
       const toggle=page.getByRole('switch',{name:/Developer mode/i});
       if (await toggle.count() && await toggle.first().getAttribute('aria-checked')!=='true') await toggle.first().click();
       const button=page.getByRole('button',{name:/Load unpacked/i});
+      if (headed) {
+        // The manager animates the developer toolbar into view. Wait for
+        // focus and the end of that transition in this disposable tab.
+        await page.bringToFront();
+        await button.first().waitFor({state:'visible',timeout:9000});
+        await page.waitForFunction(()=>document.hasFocus());
+        await page.evaluate(()=>Promise.allSettled(document.getAnimations()
+          .filter(a=>a.effect?.getTiming().iterations===1).map(a=>a.finished)));
+      }
       console.log('Manager switches',await toggle.count(),'load buttons',await button.count());
       if (await button.count()) {
         const chooser=page.waitForEvent('filechooser',{timeout:9500}).catch(()=>null);

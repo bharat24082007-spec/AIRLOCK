@@ -28,7 +28,7 @@ def copy(source: Path, dest: Path) -> None:
 
 
 def stage(kind: str) -> None:
-    if kind not in {"parsers", "nlp", "bridge"} or sys.version_info[:3] != (3, 12, 16):
+    if kind not in {"parsers", "nlp", "bridge", "cli"} or sys.version_info[:3] != (3, 12, 16):
         raise ValueError("runtime")
     folder = ROOT / (kind + "-" + uuid.uuid4().hex)
     folder.mkdir()
@@ -57,7 +57,9 @@ def create_profile(folder: Path, profile: str, kind: str) -> None:
 
 
 def populate(folder: Path, kind: str) -> None:
-    if kind == "bridge":
+    if kind == "cli":
+        copy(ROOT / "gitleaks-cli.exe", folder / "gitleaks-cli.exe")
+    elif kind == "bridge":
         copy(ROOT / "bridge8.exe", folder / "bridge.exe")
     else:
         runtime = Path(sys.base_prefix)

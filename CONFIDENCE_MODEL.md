@@ -1,4 +1,14 @@
-# How to interpret confidence
+# Interpreting evidence
+
+## Phase 8
+
+Candidate origin records the relationship and source interval. Value classification distinguishes literal, ambiguous, example, placeholder, reference, discussion, public, technical, empty and incomplete evidence. Several classes collapse into one warning basis in the output. A literal score of 0.95 and ambiguous score of 0.4 are rule weights. They have no calibrated probability interpretation. Preserve each detector and rule in the union. Credential evidence takes priority over unrelated overlapping PII, with deterministic confidence and severity ordering. No vote multiplication or independence assumption. Sensitivity, destination profile, engine completeness, candidate verification and policy outcome remain separate. A complete engine response gives no recall guarantee.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### How to interpret confidence
 
 No score here is a probability of validity or a reason to try a credential. [Hit and finding definitions](engine/model.py) retain the source, rule, code-point range, evidence class and heuristic score. Exported basis is structural, contextual or ambiguous. Sensitivity is severity, destination handling is a separate policy input and completeness is a mandatory gate.
 

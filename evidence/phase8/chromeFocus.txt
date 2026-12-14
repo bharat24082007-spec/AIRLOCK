@@ -1,0 +1,19 @@
+chrome 158.0.8127.109 2026-12-14T23:27:46.048Z
+Selected isolated extension in Load unpacked
+PASS benign insertion and sensitive warning on isolated loopback
+PASS native Paste invoked, new warning visible
+PASS input source, editable redaction, cancelled reference and receiver positive controls. POSTs 3
+PASS zero page capture paste events
+PASS latest edit won, stale field and navigation rejected
+PASS restart and verified receiver recovery ms 3716
+PASS form discovery
+PASS blocked paste absent from field, capture listener and autosave. Unicode selection replacement passed.
+EXPOSURE typed draft reached autosave BEFORE shield. Enter did not reach the submit handler.
+PASS double-click deduplicated, redaction stayed local until explicit retry, approved click and Enter each submitted once
+PASS modified draft rescanned, direct requestSubmit held
+PASS five stale checks, Send removal, editor mismatch and reload recovery
+PASS scanner absent held, fresh approved retry including 520 ms confirmation delay 4458 ms
+PASS WARN-only override after review and explicit matching gesture
+PASS oversized submission held and recorded as unsupported
+PASS 17 unique new events, 4 approved POSTs, 44 autosaves, no blocked paste marker at any receiver, no blocked draft in submission POSTs, no checked values in SQLite
+Total events: 29

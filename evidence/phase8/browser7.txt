@@ -1,0 +1,43 @@
+Browser: 160.0.8195.19 at 2026-12-14T22:46:31.327Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 6518 ms to visible warning
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 59 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+PASS multi-engine Unicode masking and verified receipt
+PASS rapid pastes, stale response discarded
+PASS navigation during scan, no cross-document edit
+PASS runtime checks
+PASS Shift+Insert stopped before capture/bubble listeners, live monitor refreshed
+PASS authentication form exclusion, dynamic textarea, SPA, Unicode multiline and rich selection
+PASS exact 16 KiB, stale selection, blur, element replacement and same-document navigation
+PASS source reference inserted and natural password sanitized before submission
+PASS explicit masked review then WARN-only allow once
+PASS overlapping tab reviews [ 'sanitized', 'sanitized' ]
+PASS separate window closed during review, no cross-window insertion
+PASS 20 repeated verified sanitizations
+PASS real native host restart to inserted receipt ms 4797
+PASS real native host restart to inserted receipt ms 4399
+PASS idle recovery ms 5849 worker restarted false
+allow to input ms samples [35,24,24,24,25,24,24,27,24,22,22,23,20,22,23,24,22,22,22,22,20,20,19,18,25,21,34,45,30,26,30,24,37,19,21,35,32,21,25,21,32,26,25,41,25,63,25,23,47,44,44,24,22,23,33,37,48,20,42,17,29,17,16,21,34,20,18,21,20,25,18,38,18,24,17,35,21,18,19,16,29,17,19,19,37,23,20,19,16,18,19,21,20,22,27,31,26,25,22,26,23,20,28,20,31,17,17,20,22,29,24,30,28,24,20,26,20,17,27,22,38,22,28,23,26,37,22,20,20,31,22,22,33,20,26,27,20,25,21,27,21,25,28,39,34,26,27,23,20,23,25,40,25,21,24,37,19,23,22,41]
+allow to input n 160 p50/p95/p99 ms 23 41 48 max ms 63
+block to visible panel ms samples [91,43,35,40,34,33,37,37,33,42,45,39,38,37,40,36,41,46,44,32,35,32,37,37,43,44,48,40,42,108,42,34,39,42,31,40,48,114,97,47,34,40,33,40,52,57,56,34,41,44,49,110,52,46,47,44,47,114,44,40,38,42,44,34,45,41,28,38,45,44,41,34,33,38,37,32,30,34,39,39,38,34,37,45,41,94,30,31,46,33,100,32,42,43,38,36,51,53,40,45,41,44,45,31,38,42,31,32,38,34,31,34,39,95,32,47,48,30,35,38,50,47,41,43,44,45,102,47,35,39,46,44,39,30,39,47,102,40,37,48,101,44,44,40,48,41,46,36,57,44,39,35,48,40,44,37,51,39,40,44]
+block to visible panel n 160 p50/p95/p99 ms 41 97 114 max ms 114
+PASS actual detector timeout, unable to verify, no insertion
+PASS explicit cancellation during cold startup, late allow ignored
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS dashboard reports missing host No valid native response. Check installation.
+PASS only expected disabled and excluded paste controls 2
+PASS receiver POSTs: 214 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 376 unique IDs: 376
+PASS confirmed history retention and deletion, no orphaned checks

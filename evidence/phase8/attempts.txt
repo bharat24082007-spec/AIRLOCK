@@ -1,0 +1,11 @@
+Selected observations from earlier attempts, with disposable IDs and paths omitted
+Phase 7 Low Integrity replay matched the existing evidence/phase7/isolation.txt table. No new raw baseline probe log retained. Phase 7 v2 protocol, transport bounds, restart and replay checks passed.
+Initial extended browser test expected old oversize behavior. Fixed assertion for explicit unsupported outcome.
+Initial installed session ended early on Edge. Chrome manager did not expose a usable folder dialog on several attempts. Clean reruns used disposable profiles.
+Earlier picker attempt failed while resolving policy due to a shadowed loader. Corrected and repeated gateway and receiver checks.
+Additional installed test after notices had a Chrome load dialog failure before any event. The Edge run passed. See installedLast.txt. Two additional Chrome retries could not locate a folder dialog. After a focus and animation wait in the test harness, chromeFocus.txt passed.
+One PURIFY verification precondition failed in an earlier attempt. Temporary cleanup was intermittent. Two later complete 14-test trials passed.
+Interrupted PURIFY report is preserved in interrupted.json. Worker image change during active tests, 90 unexpected statuses. Rerun without restaging passed.
+First additional Go budget test build failed with access denied. A separate Python test observed a successful shared mapping and refused over-limit private commitment. See budget.txt.
+Detection quality failed. No final labels or thresholds were changed. See blind8.json for missed ranges, false interventions and residual row numbers.
+Live ChatGPT attachment remains pending from a prior expired sign-in wait. No live action in Phase 8.

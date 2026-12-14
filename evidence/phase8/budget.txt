@@ -1,0 +1,22 @@
+PASS unrestricted small and over-budget private commit
+PASS private commit refused above budget parse 1455 shared section mapped
+PASS private commit refused above budget preview 1455 shared section mapped
+PASS private commit refused above budget build 1455 shared section mapped
+PASS private commit refused above budget verify 1455 shared section mapped
+PASS private commit refused above budget presidio 1455 shared section mapped
+PASS four file role decoders and common detector transport reject invalid frames
+PASS malformed, oversized, deadline, termination and recovery ms 521.67
+parse unrestricted control {"child": true, "create": true, "dependency": true, "interface": true, "list": true, "loopback": true, "modify": true, "read": true}
+parse init_ms 31.0 {"child": false, "create": false, "dependency": true, "interface": false, "list": false, "loopback": false, "modify": false, "read": false}
+preview unrestricted control {"child": true, "create": true, "dependency": true, "interface": true, "list": true, "loopback": true, "modify": true, "read": true}
+preview init_ms 31.0 {"child": false, "create": false, "dependency": true, "interface": false, "list": false, "loopback": false, "modify": false, "read": false}
+build unrestricted control {"child": true, "create": true, "dependency": true, "interface": true, "list": true, "loopback": true, "modify": true, "read": true}
+build init_ms 15.0 {"child": false, "create": false, "dependency": true, "interface": false, "list": false, "loopback": false, "modify": false, "read": false}
+verify unrestricted control {"child": true, "create": true, "dependency": true, "interface": true, "list": true, "loopback": true, "modify": true, "read": true}
+verify init_ms 47.0 {"child": false, "create": false, "dependency": true, "interface": false, "list": false, "loopback": false, "modify": false, "read": false}
+gitleaks unrestricted control {"child": true, "create": true, "dependency": true, "interface": true, "list": true, "loopback": true, "modify": true, "read": true}
+gitleaks init_ms 16.0 {"child": false, "create": false, "dependency": true, "interface": false, "list": false, "loopback": false, "modify": false, "read": false}
+presidio unrestricted control {"child": true, "create": true, "dependency": true, "interface": true, "list": true, "loopback": true, "modify": true, "read": true}
+presidio init_ms 16.0 {"child": false, "create": false, "dependency": true, "interface": false, "list": false, "loopback": false, "modify": false, "read": false}
+cli unrestricted control {"child": true, "create": true, "dependency": true, "interface": true, "list": true, "loopback": true, "modify": true, "read": true}
+cli init_ms 0.0 {"child": false, "create": false, "dependency": true, "interface": false, "list": false, "loopback": false, "modify": false, "read": false}

@@ -1,5 +1,15 @@
 # Privacy and removal
 
+## Phase 8
+
+Use only synthetic input. Detection has no provider validation or remote inference. The test listener is restricted to generated controls. Text and snapshots pass in memory to the controller and designated workers. A persistent process, Windows paging, crash capture or package storage may retain data. There is no guaranteed secure erasure. The event store keeps approved metadata and fixed rule identifiers. Candidate creation must commit its audit transition before a protected read or approval. No profile, database or raw runtime trace belongs in public evidence. Phase 8 publishes synthetic challenges, aggregates, row IDs and selected test summaries. For residual images and profiles see [lifecycle](WINDOWS_SECURITY_ARCHITECTURE.md#lifecycle).
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Privacy and removal
+
 ## Phase 7 browser-selected bytes
 
 The protected picker reads only files selected in the AIRLOCK extension document. It keeps document names and buffers in memory. It sends bytes and a restricted suffix to the companion native host over its private pipe. SQLite records fixed stage labels, coarse policy, the configured origin, timestamps and opaque operation IDs. The receiver benchmark keeps only synthetic summaries. Avoid screenshots during private use. Explicit local export uses the browser download destination and can persist in download history and backups. [Transfer protocol](FILE_TRANSFER_PROTOCOL.md) · [Approval model](FILE_APPROVAL_MODEL.md)

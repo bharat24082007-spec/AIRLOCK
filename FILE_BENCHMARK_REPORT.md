@@ -1,4 +1,14 @@
-# Synthetic file evaluation · Phase 5
+# File X-Ray evaluation
+
+## Phase 8
+
+The [211-file run](evidence/phase8/inspection8.json) recorded no missed fixture expectations. All original hashes were preserved. Sampling saw zero open connections in 3,530 observations. Sampling can miss short-lived connections. [Parser checks](evidence/phase8/parserFreeze.txt) and [viewer tests](evidence/phase8/viewer.txt) passed. See [Windows launch probes](WINDOWS_SECURITY_ARCHITECTURE.md) for explicit network controls. The historical fixture generator and reproduction commands below remain applicable with current setup.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Synthetic file evaluation · Phase 5
 
 The [generator](benchmarks/file_cases.py) creates 211 files and a sidecar manifest in a new local directory. [Scoring](benchmarks/files.py) measures expected category presence, one selected feature where labeled, explicit status guards and integrity. The [resource wrapper](benchmarks/file_resources.py) runs the actual application controller with a temporary activity database. Each case is counted once per applicable column. Benign means no text detector hits expected. Metadata review signals are allowed.
 

@@ -1,5 +1,15 @@
 # Policy and destination handling
 
+## Phase 8
+
+A standard HTTPS paste can retain phone evidence but allow a whole ten-digit business reference with one of the explicit labels in [model.py](engine/model.py). The exception requires complete processing, phone evidence alone, no phone threshold or severity customization and no sanitize origin. It cannot relax strict, submit or inspect decisions. A real phone number under such a label remains a risk. Public labels and status language also carry ambiguity. Preserve explicit reviewed WARN overrides, refuse incomplete dependencies and withhold candidates on recognized truncation or failed rescan. Files require separate policy and snapshot review. The [decision table](ACCURACY_REPORT.md) records worse benign blocking on the new set despite the historical improvement.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Policy and destination handling
+
 Phase 4 evaluates the explicit submit action on a supported ChatGPT composer using the same destination strength and mandatory verification as paste. A site entry cannot grant new submission support. A second user gesture is required before release. [Workflow](PRE_SUBMISSION_SHIELD.md).
 
 The browser worker derives the destination from a validated top-frame sender matching the selected origin. The host independently validates its one configured origin. A display name, text in a paste, similarity to an allowed domain or a profile entry cannot authorize a new origin. A local CLI inspection has no website grant.

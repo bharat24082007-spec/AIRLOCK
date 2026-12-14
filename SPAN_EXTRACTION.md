@@ -1,0 +1,7 @@
+# Source boundaries and edit fidelity
+
+Keep half-open Unicode code-point offsets into the original Python string. Normalize key tokens with NFKC for lookup. Do not index the source with normalized positions. Token line starts map back to source characters. The bridge translates byte positions, and Presidio returns character offsets. Reject invalid, inverted or out-of-bound evidence. Browser selection offsets belong to the saved DOM snapshot. Recheck selection, focus, document and operation before insertion and compare the resulting field.
+
+Quote-aware, block-scalar, header and element candidates retain value positions. Repeated occurrences at different positions need distinct edits. Merge overlapping intervals with their provenance, edit against the original coordinates, retain unaffected slices and run a fresh scan. Oversized input and interrupted engines cannot authorize an edit. Recognized incomplete relationships withhold replacement. File dispatch uses bounded overlapping chunks and cumulative offsets into each extraction, with a 256-character overlap, 400 chunks and 500 findings as limits. Neither chunking nor merging guarantees coverage across arbitrary boundaries.
+
+Unrecognized syntax, embedded delimiters, comma or semicolon splits, malformed quoting, long multiline values, URI unions and lost associations can leave fragments or consume extra text. Rescanning can lose the context needed to recognize an unedited value. See [measured residuals and complete coverage](ACCURACY_REPORT.md). Use synthetic data only.

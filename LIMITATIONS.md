@@ -1,4 +1,14 @@
-# Limits of 0.7.0-dev
+# Limits of 0.8.0-dev
+
+## Incomplete experimental checkpoint
+
+Do not use with real secrets. [New cases](ACCURACY_REPORT.md) showed 340 sensitive allows, incomplete multi-value coverage, 11 residual candidates and increased false blocks. A successful rescan or receipt proves only the specific checks recorded. Files may contain unsupported structures. Site typing can reach autosave. Native file pickers, drops and direct site uploads bypass protected selection. Authenticated ChatGPT upload remains pending. Earlier guest evidence is historical. Cold initialization takes seconds. [Windows restrictions](WINDOWS_SECURITY_ARCHITECTURE.md) have limited test scope, persistent state, incomplete dependency attestation and shared-memory exposure. No production release or broader integration is recommended.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Limits of 0.7.0-dev
 
 The GATEKEEPER picker can stage or export approved immutable copies for manual sharing. Automatic attachment applies to the controlled loopback adapter. Direct website selection, drop, clipboard files, directories and arbitrary network uploads have no preventive qualification. The file host still runs under the current user and its workers retain tested read and loopback access. Fresh detection targets remain unmet. [Upload boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md) · [Accuracy](ACCURACY_REPORT.md) · [Isolation](PARSER_ISOLATION.md)
 

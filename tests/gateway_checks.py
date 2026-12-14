@@ -140,12 +140,27 @@ class Wire(unittest.TestCase):
             self.message("released")
 
     def test_verified_text_copy_and_repeated_secret(self):
+        from unittest.mock import patch
         secret=b"GatekeeperNeverIssued93!"
         body=b"APP_PASSWORD="+secret+b"\nMODE=lab"
         self.begin(body,"env")
         self.piece(body)
         result=self.message("inspect",file=self.transfer)
         self.assertEqual(result["policy"],"SANITIZE_REQUIRED")
+        emit=self.session.event
+        def broken_audit(stage, state):
+            if stage=="verification_passed":
+                raise OSError("generated audit failure")
+            emit(stage, state)
+        with patch.object(self.session,"event",broken_audit):
+            bad=self.message("sanitize",file=self.transfer,edits=[0],boxes=[],omit=[],comments=False)
+            self.assertFalse(bad["verified"])
+        with self.assertRaises(Rejected):
+            self.message("read",file=self.transfer,seq=0)
+        with self.assertRaises(Rejected):
+            self.message("approve",action="attach",policy=self.session.policy_id,
+                selection=[{"file":self.transfer,"sha":sha(b"APP_PASSWORD=AIRLOCK_REMOVED\nMODE=lab"),
+                            "output":True,"override":False}])
         copy=self.message("sanitize",file=self.transfer,edits=[0],boxes=[],omit=[],comments=False)
         self.assertTrue(copy["verified"])
         encoded=self.message("read",file=self.transfer,seq=0)["data"]

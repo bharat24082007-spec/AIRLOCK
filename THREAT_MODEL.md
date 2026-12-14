@@ -1,5 +1,15 @@
 # Threat model
 
+## Phase 8
+
+Treat page messages, documents, parsed text and worker output as untrusted. The host, build roots, policy store, runtime install owner and deployed extension remain trusted. [AppContainer](WINDOWS_SECURITY_ARCHITECTURE.md) reduces observed worker access. Shared mappings, permissive package ACLs, controller-side matching and persistent package storage remain exposed. Adversarial worker output can pass schema checks. No resistance to a compromised host account or browser. A paste can evade recognition even on a qualified field. Eleven synthetic candidates retained an entire labelled value. Website autosave can expose typing before submission checks.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Threat model
+
 ## Phase 6 transformation boundary
 
 Untrusted file bytes and worker responses can mislead an editor or verifier. Pins, strict envelopes, resource limits and repeat verification reduce exposure. Link races, output substitution, parser flaws, missed targets and partial results can undermine redaction. Use the [publication safeguards](ORIGINAL_INTEGRITY_REPORT.md), independent checks and explicit review. Model the same-user account and installed native libraries as trusted dependencies. A compromised same-user process may still access private information. [Controlled isolation tests](PARSER_ISOLATION.md) demonstrated remaining reads and network access.

@@ -1,4 +1,34 @@
-# Synthetic benchmark methodology
+# Benchmark design
+
+## Phase 8 frozen challenge
+
+A separate same-model session authored [1,000 synthetic rows](benchmarks/blind8.jsonl) without access to implementation details, legacy cases or scores. This is an internal challenge with no independent human review. It includes counterfactual benign variants, related translations, technical identifiers, ambiguous phrases, code and configurations. Related rows share groups. The 40 groups are more informative than 1,000 nominal trials, and still may share semantics. The original 600 and all earlier suites were retired to regression or development.
+
+Freeze and baseline are `fc346841b63db55a0c14a371cfa3793ae8856b94` and `0c800ae950c3fbba8d67e7b4633fc6952adbe9cb`. Input SHA-256 `d09727a5dac35001e8d28bab4f051a338b82246bea644d8d0ed086caa7a2968b`. Both used default policy SHA-256 `3d7369005c0dce89ea7ddd1805f4de78e60eaad500d098854c7c949b1816a9f2`, Gitleaks 8.30.1 and Presidio 2.2.366, spaCy 3.8.21 with en_core_web_sm 3.8.0. The benchmark supplied the ChatGPT HTTPS origin as local policy data. No network request to that site occurred. Revisions are supplied labels, so verify both Git roots before scoring. Later changes isolate the diagnostic CLI, improve warnings and restrict file candidate state following audit failure. No detector or scoring adjustments followed the final results.
+
+[Scorer](benchmarks/score8.py) removes paired span markers, rejects duplicate texts, and compares value-masked, case-folded NFKC shapes with digit and spacing normalization against corpus, held6, held7, challenge, independent and drafts. Character four-gram Jaccard ≥0.80 quarantines the entire affected group. Zero groups were excluded. This cannot catch all paraphrases. All fresh groups stayed together on the evaluation side. No training, calibration or threshold fitting used these rows.
+
+A credential prediction is a merged finding containing credential evidence. Precision counts cases with positive overlap divided by all predicted cases. Recall divides the same hits by positive cases. Mere overlap can be partial. Coverage requires one merged interval containing the entire gold interval. Exact requires equal endpoints. All-value coverage requires containment of every interval. Decisions include PII actions. A proposed replacement was tested for recurrence of any complete labelled string. The procedure uses neither browser approval nor live delivery.
+
+Resample 40 groups with replacement 2,000 times using seed 808, pool counts per draw, omit undefined ratios and take percentile endpoints. Both JSON exports include group intervals. These describe variation over this synthetic mixture. They cannot measure external validity, annotation reliability, statistical independence of translations or future deployment error. Treat these cases as regression data from now on.
+
+### Reproduction
+
+Use the setup and isolated archive procedure in [TESTING](TESTING.md). Run from the checkpoint containing the scorer. In PowerShell, `$p7` holds the extracted baseline and `$p8` holds the frozen tree.
+
+```powershell
+python -I -B benchmarks/score8.py $p8 fc346841b63db55a0c14a371cfa3793ae8856b94 --partition
+python -I -B benchmarks/score8.py $p7 0c800ae950c3fbba8d67e7b4633fc6952adbe9cb
+python -I -B benchmarks/score8.py $p8 fc346841b63db55a0c14a371cfa3793ae8856b94
+```
+
+Expect 1,000 rows, 40 groups, zero quarantines. Recheck the revision, digest, versions and counts independently. Timings vary.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Synthetic benchmark methodology
 
 ## Phase 7
 

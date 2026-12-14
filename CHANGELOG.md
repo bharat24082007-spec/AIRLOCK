@@ -1,5 +1,12 @@
 # Change log
 
+## 0.8.0-dev · 15 December 2026 · incomplete experimental checkpoint
+
+* Introduced [AEGIS](AEGIS.md) candidate generation, source intervals, contextual classes and narrow business-ID handling. Kept the existing local, Gitleaks and Presidio engines.
+* Added per-role Windows AppContainers, restricted inherited handles, staged images, request identities, verified rule names and real runtime health. Tightened policy, plan and audit binding for file release.
+* Replayed the prior suites, published a synthetic grouped comparison and retained interrupted-run evidence. [Quality failed](ACCURACY_REPORT.md) with 340 sensitive allows and 11 residual proposals. [Isolation remains incomplete](WINDOWS_SECURITY_ARCHITECTURE.md). Synthetic testing only.
+
+
 ## 0.7.0-dev · 2026-12-15
 
 * Added GATEKEEPER with a dedicated extension chooser, chunked native transfer, X-Ray policy checks and verified PURIFY candidates. The automatic adapter is limited to the controlled receiver. The regular build offers local export for manual sharing.

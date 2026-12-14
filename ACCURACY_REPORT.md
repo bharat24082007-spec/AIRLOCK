@@ -1,4 +1,97 @@
-# Accuracy report · 15 December 2026
+# Credential accuracy and span coverage
+
+## Phase 8 fails Gate B
+
+Of 500 sensitive cases, 340 were allowed. The detector covered all values in only 135. The improvement over Phase 7 on these same inputs came with more benign blocks and lower precision. This experimental checkpoint is unsuitable for real secrets.
+
+|Metric|Phase 7|Frozen Phase 8|P8 group bootstrap 95%|Gate|
+|---|---:|---:|---:|---|
+|Precision|96/111 (86.49%)|142/175 (81.14%)|71.07–91.27%|Fail ≥95%|
+|Recall|96/500 (19.20%)|142/500 (28.40%)|19.64–37.61%|Fail ≥95%|
+|Fully covered spans|94/526 (17.87%)|141/526 (26.81%)|18.41–35.37%|Fail ≥95%|
+|Exact spans|63/526 (11.98%)|109/526 (20.72%)|12.96–29.45%|Report only|
+|All values per case|90/500 (18%)|135/500 (27%)|18.37–35.65%|Fail ≥95%|
+|Benign blocks|17/500 (3.4%)|26/500 (5.2%)|2.20–9.02%|Fail <2%|
+|Benign warnings|0/500|1/500 (0.2%)|0–0.64%|Pass <5%|
+
+All values in multi-value cases were covered in 3/26 and 4/26 respectively. Of 154 Phase 8 positives with a credential prediction, 12 had no overlap at all. The other 346 positives had no credential prediction. Of 526 gold spans, 385 were incompletely covered and another 32 were covered with excess text. An operationally successful scan can still miss every secret.
+
+|Input and engine|Allow|Warn|Block|Automatic sanitize|Incomplete|
+|---|---:|---:|---:|---:|---:|
+|Sensitive P7|394|0|106|0|0|
+|Sensitive P8|340|0|160|0|0|
+|Benign P7|483|0|17|0|0|
+|Benign P8|473|1|26|0|0|
+
+The scorer performed no user actions. Of 136 proposed sensitive replacements, **11 still contained at least one entire annotated value** after rescan. Phase 7 had 6/103. The remaining 125 and 97 passed only a whole-string absence test. Fragments, alternate encodings and unlabelled material can survive. No release should rely on this result.
+
+### Categories
+
+|Group|P7 hits / positive|P8 hits / positive|P8 hits / predictions|Covered / spans|Exact / spans|All values / positive|Benign blocks + warnings / negative|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|ambiguous|11/40|11/40|11/12|9/40|3/40|9/40|3 + 0 / 40|
+|config|28/60|44/60|44/50|44/65|41/65|42/60|8 + 0 / 60|
+|natural|21/300|29/300|29/32|30/319|11/319|27/300|5 + 0 / 300|
+|source|36/100|58/100|58/81|58/102|54/102|57/100|10 + 1 / 100|
+
+See [language results](MULTILINGUAL_SUPPORT.md), [method and uncertainty](BENCHMARK_METHODOLOGY.md), [ablation](ABLATION_REPORT.md), [P7 aggregate](evidence/phase8/blind7.json) and [P8 aggregate](evidence/phase8/blind8.json). Both exports include counts, intervals, failure row numbers and every breakdown. A zero denominator means undefined.
+
+### All 40 author-assigned groups
+
+|Group|P7 hits / positive|P8 hits / positive|P8 hits / predictions|Covered / spans|Exact / spans|All values / positive|Benign blocks + warnings / negative|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|clutter|0/10|0/10|0/0|0/10|0/10|0/10|0 + 0 / 10|
+|conditions|3/10|3/10|3/9|3/10|3/10|3/10|3 + 0 / 10|
+|context|2/20|2/20|2/2|2/20|2/20|2/20|0 + 0 / 20|
+|desk|2/10|3/10|3/3|4/11|1/11|3/10|0 + 0 / 10|
+|dialog|1/10|1/10|1/1|1/11|0/11|1/10|0 + 0 / 10|
+|dynamic|4/10|8/10|8/8|8/10|7/10|8/10|0 + 0 / 10|
+|handover|0/10|0/10|0/0|0/11|0/11|0/10|0 + 0 / 10|
+|indic-chat|0/20|0/20|0/0|0/20|0/20|0/20|0 + 0 / 20|
+|indic-context|0/20|0/20|0/0|0/21|0/21|0/20|0 + 0 / 20|
+|indic-notes|1/20|2/20|2/3|2/23|2/23|1/20|1 + 0 / 20|
+|indirect|0/10|0/10|0/0|0/10|0/10|0/10|0 + 0 / 10|
+|indirection|1/10|2/10|2/8|2/11|2/11|2/10|1 + 0 / 10|
+|ini|5/10|9/10|9/9|9/11|9/11|8/10|0 + 0 / 10|
+|instructions|3/10|3/10|3/3|2/10|0/10|2/10|0 + 0 / 10|
+|javascript|4/10|6/10|6/6|6/10|6/10|6/10|0 + 0 / 10|
+|json|4/10|10/10|10/10|10/11|10/11|9/10|0 + 0 / 10|
+|markup|1/10|5/10|5/5|5/10|4/10|5/10|0 + 0 / 10|
+|mixed|4/10|4/10|4/4|5/13|2/13|4/10|0 + 0 / 10|
+|network|6/10|7/10|7/7|7/10|5/10|7/10|2 + 0 / 10|
+|notes|0/10|0/10|0/0|0/11|0/11|0/10|0 + 0 / 10|
+|office|1/20|2/20|2/2|2/24|0/24|2/20|0 + 0 / 20|
+|pii|4/10|4/10|4/4|3/10|1/10|3/10|2 + 0 / 10|
+|polysemy|2/10|2/10|2/2|2/10|1/10|2/10|0 + 0 / 10|
+|proof|0/10|1/10|1/1|1/10|0/10|1/10|0 + 0 / 10|
+|prose|1/20|5/20|5/7|5/20|1/20|5/20|2 + 0 / 20|
+|public|2/10|2/10|2/2|2/10|0/10|2/10|0 + 0 / 10|
+|python|7/10|7/10|7/9|7/10|7/10|7/10|0 + 0 / 10|
+|queries|4/10|5/10|5/5|5/11|3/11|4/10|0 + 0 / 10|
+|quoted|4/10|4/10|4/5|3/10|1/10|3/10|1 + 0 / 10|
+|records|1/10|2/10|2/2|2/12|2/12|2/10|0 + 0 / 10|
+|reference|6/10|9/10|9/16|9/10|9/10|9/10|6 + 1 / 10|
+|roman-chat|1/20|1/20|1/1|1/20|1/20|1/20|0 + 0 / 20|
+|roman-mixed|0/20|0/20|0/0|0/22|0/22|0/20|0 + 0 / 20|
+|roman-noisy|2/20|2/20|2/2|2/22|2/22|2/20|0 + 0 / 20|
+|shell|3/10|7/10|7/7|7/10|7/10|7/10|0 + 0 / 10|
+|support|1/20|1/20|1/1|1/20|0/20|1/20|2 + 0 / 20|
+|templates|6/10|7/10|7/12|7/10|7/10|7/10|5 + 0 / 10|
+|territory|1/10|1/10|1/1|1/10|0/10|1/10|0 + 0 / 10|
+|typed|3/10|6/10|6/8|6/10|6/10|6/10|0 + 0 / 10|
+|yaml|6/10|9/10|9/10|9/11|8/11|9/10|1 + 0 / 10|
+
+### Development and historical regressions
+
+The 600-case [replay](evidence/phase8/held7.json) matches Phase 7. On the [same familiar cases](evidence/phase8/regression8.json) P8 reached 295/295 precision, 295/300 recall, 345/350 coverage, 340/350 exact, 295/300 all and zero benign interruptions. Five Greek examples remain missed and five covered ranges remain broad. This test informed development and uses the historical case definition. Its apparent success did not generalize.
+
+On 1,400 development cases ([before](evidence/phase8/dev7.json) and [after](evidence/phase8/dev8.json)), credential TP/FN stayed 400/0. False credential flags rose from 15 to 49 and precision fell from 96.39% to 89.09%. Overall false flags rose from 45 to 79, including 25 low-entropy labels, 19 placeholders, five references, 25 order numbers and five invalid SSNs. Benign allow/warn/block shifted from 555/45/0 to 521/46/33. Both versions blocked 750 positives and warned on 50. Proposed edits fell from 800 to 750, exact edits from 790 to 750. No incomplete runs. Retain Phase 0 for comparison. Reconsider ambiguous classification before broadening coverage.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Accuracy report · 15 December 2026
 
 ## Phase 7 · Fresh 600-case synthetic evaluation
 

@@ -19,7 +19,10 @@ export async function liveUpload(context,page,folder){
   if(process.argv.includes("--manual-sign-in")){
     if(!/AIRLOCK-test-[a-f0-9]{16}$/.test(folder)) throw Error("Unexpected disposable profile");
     const ready=folder+"\\ready-for-upload.txt";
-    console.log("LIVE waiting for manual sign-in in the disposable browser");
+    const fixture = folder.match(/AIRLOCK-test-[a-f0-9]{16}$/)[0];
+    console.log("LIVE waiting up to 12 minutes for manual sign-in in the disposable browser.");
+    console.log("Leave one blank ChatGPT tab. Only after authorizing one synthetic file selection, run in another PowerShell window");
+    console.log('New-Item -ItemType File -Path "$env:LOCALAPPDATA\\'+fixture+'\\ready-for-upload.txt"');
     const deadline=Date.now()+12*60000;
     while(!existsSync(ready) && Date.now()<deadline) await wait(400);
     if(!existsSync(ready)){

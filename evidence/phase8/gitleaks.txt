@@ -1,0 +1,14 @@
+Gitleaks 8.30.1, mandatory publication scans with 100% redaction and default rules
+Pinned executable SHA256 17d87b3feb27b695cce7ff2f7af932528581d8f156b256fa6dd6538910b8dcb6
+Scope and observed results before the closing commit
+Exact proposed source tree from Git index, dir exit 1, three matches
+Staged delta, git --staged exit 0, no matches
+History through freeze, git --log-opts=main exit 1, nine commits and three matches
+Generated extension directory scanned separately, exit 1, one matching manifest entry
+Tree and history disposition
+private-key benchmarks/challenge.py line 56, deliberately invalid synthetic fixture unchanged from Phase 7
+private-key benchmarks/independent.py line 75, deliberately invalid synthetic fixture unchanged from Phase 7
+generic-api-key extension/manifest.json line 7, public 294-byte RSA SubjectPublicKeyInfo unchanged from Phase 7
+The generated dist/manifest.json copy has the same public key.
+No rule suppressions or redaction exceptions. Keep ignored environments and generated data out of publication.
+Repeat scans after the closing commit and stop before pushing on any new or unresolved finding.

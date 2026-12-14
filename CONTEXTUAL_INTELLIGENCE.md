@@ -1,4 +1,16 @@
-# Contextual intelligence
+# Context and structured input
+
+## Phase 8
+
+Classify context separately from extracting values. A message may contain a log, a command and a quoted object at once. Small shallow JSON and TOML parses provide tags. Assignment, namespaced and dotted keys, adjacent name/value fields, simple XML elements, environment syntax, shell flags, setter arguments, authorization headers, section-like settings and direct or reverse disclosures supply candidates. Tokenization supports simple Python tuple literals up to 4,096 characters and 1,024 tokens. Legacy URI and entropy rules still contribute. Do not execute snippets, interpolate references or evaluate formulas.
+
+Inspect literal quoting before treating a token as a variable or selector. Public and technical labels suppress only their own candidate. Format hints cannot establish absence. No general AST, alias resolution, arbitrary section inheritance, escape decoding, shell expansion or reliable cross-sentence reference resolution is implemented. [Language results](MULTILINGUAL_SUPPORT.md) show substantial misses.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Contextual intelligence
 
 Phase 4 adds bounded reverse attribution after selected verbs and a separate check for multiword password or passphrase text starting with a status word. These changes close both earlier disclosure misses. [New evaluation errors](ACCURACY_REPORT.md) include line breaks, intervening qualifiers, unrecognized verbs and language limits.
 

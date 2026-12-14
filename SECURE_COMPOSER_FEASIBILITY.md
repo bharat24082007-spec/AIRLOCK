@@ -1,4 +1,14 @@
-# Secure Composer feasibility · design only
+# Secure Composer feasibility
+
+## Phase 8 · design only
+
+The [controlled autosave result](evidence/phase8/shield.txt) confirms that typing directly into a website can transmit a draft before a Send hook acts. Keep draft text in an extension-owned document with no page bridge until explicit release. Bind the reviewed revision and exact text to a fresh detector result, destination tab, document, editor and policy. Revoke on edits, worker loss, timeout or navigation. Require a second intentional action before insertion. Treat insertion itself as possible disclosure and measure page inputs, autosave, submission, clipboard and history separately with a controlled receiver. No composer was deployed. Detection and isolation remain prerequisites.
+
+## Earlier documentation
+
+The following material describes earlier checkpoints. The Phase 8 section above takes precedence.
+
+### Secure Composer feasibility · design only
 
 Phase 6 retained the controlled autosave observation. PURIFY demonstrates local comparison, explicit approval and per-operation binding. A composer would still require a separate, destination-bound, one-use browser protocol. File approval and receipt hashes must never authorize browser submission. No implementation or live data transfer was added.
 

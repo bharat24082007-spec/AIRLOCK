@@ -245,11 +245,13 @@ class Session:
             blob=transform.blob
             require(self.decision(self.review_verified_copy(transform))=="ALLOW")
             require(0<len(blob)<=MAX_FILE and len(blob)+sum(len(f.alternative or b"") for f in self.files.values())<=MAX_BATCH)
-            item.alternative=blob
-            item.alt_ext=output_ext(plan)
+            reply={"verified":True,"size":len(blob),"ext":output_ext(plan),"sha":sha(blob),
+                   "report":self.public(transform.output,"ALLOW",sha(blob))}
             self.event("verification_passed","ALLOW")
-            return {"verified":True,"size":len(blob),"ext":item.alt_ext,"sha":sha(blob),
-                    "report":self.public(transform.output,"ALLOW",sha(blob))}
+            require(not self.cancel.is_set() and time.monotonic()-self.start<300 and self.policy_stamp()[0]==self.policy_id)
+            item.alt_ext=reply["ext"]
+            item.alternative=blob
+            return reply
         except Exception:
             self.event("verification_failed","UNABLE_TO_VERIFY")
             return {"verified":False}

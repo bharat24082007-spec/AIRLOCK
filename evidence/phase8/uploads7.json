@@ -1,0 +1,2030 @@
+[
+  {
+    "browser": "chrome",
+    "counts": {
+      "baseline": 4,
+      "blocked": 63,
+      "cancelled": 7,
+      "inspected": 127,
+      "released": 50,
+      "sanitized": 1
+    },
+    "protectedMarkerOccurrences": 0,
+    "protectedRequests": 18,
+    "receiverRequests": 22,
+    "releaseMs": [
+      2109,
+      133,
+      128,
+      126,
+      144,
+      122,
+      2120,
+      2123,
+      137,
+      143,
+      123,
+      128,
+      2127,
+      139,
+      126,
+      205,
+      209,
+      135
+    ],
+    "stages": [
+      {
+        "detection": 6007,
+        "native_transfer": 13,
+        "parse": 420,
+        "policy": 0,
+        "snapshot": 13
+      },
+      {
+        "detection": 18,
+        "native_transfer": 28,
+        "parse": 279,
+        "policy": 0,
+        "snapshot": 12
+      },
+      {
+        "native_transfer": 6,
+        "parse": 354,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 2580,
+        "native_transfer": 4,
+        "parse": 115,
+        "policy": 0,
+        "snapshot": 10
+      },
+      {
+        "detection": 4013,
+        "native_transfer": 7,
+        "parse": 256,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 3297,
+        "native_transfer": 6,
+        "parse": 253,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 2448,
+        "native_transfer": 7,
+        "parse": 294,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 4332,
+        "native_transfer": 8,
+        "parse": 237,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 79,
+        "native_transfer": 11,
+        "parse": 580,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 16,
+        "native_transfer": 8,
+        "parse": 239,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 9,
+        "parse": 813,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 14,
+        "native_transfer": 6,
+        "parse": 178,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 190,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 3810,
+        "native_transfer": 12,
+        "parse": 240,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 162,
+        "native_transfer": 5,
+        "parse": 1075,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 28,
+        "native_transfer": 9,
+        "parse": 254,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 5,
+        "parse": 871,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 15,
+        "native_transfer": 7,
+        "parse": 247,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 7,
+        "parse": 307,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 3962,
+        "native_transfer": 7,
+        "parse": 215,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 39,
+        "native_transfer": 12,
+        "parse": 224,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "detection": 32,
+        "native_transfer": 7,
+        "parse": 278,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 10,
+        "parse": 859,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 14,
+        "native_transfer": 9,
+        "parse": 281,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 7,
+        "parse": 200,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 3750,
+        "native_transfer": 8,
+        "parse": 260,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 195,
+        "native_transfer": 9,
+        "parse": 436,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 14,
+        "native_transfer": 9,
+        "parse": 227,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 9,
+        "parse": 712,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 22,
+        "native_transfer": 6,
+        "parse": 197,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 5,
+        "parse": 166,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 4302,
+        "native_transfer": 11,
+        "parse": 212,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 6,
+        "parse": 830,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 12,
+        "native_transfer": 11,
+        "parse": 266,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 5,
+        "parse": 709,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 15,
+        "native_transfer": 5,
+        "parse": 211,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 6,
+        "parse": 244,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 4246,
+        "native_transfer": 10,
+        "parse": 206,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 37,
+        "native_transfer": 122,
+        "parse": 855,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 14,
+        "native_transfer": 8,
+        "parse": 275,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 5,
+        "parse": 862,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 15,
+        "native_transfer": 11,
+        "parse": 234,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 6,
+        "parse": 266,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 4828,
+        "native_transfer": 5,
+        "parse": 174,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 71,
+        "native_transfer": 6,
+        "parse": 703,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 30,
+        "native_transfer": 7,
+        "parse": 262,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 12,
+        "parse": 753,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 12,
+        "native_transfer": 10,
+        "parse": 210,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 6,
+        "parse": 206,
+        "policy": 1,
+        "snapshot": 1
+      },
+      {
+        "detection": 5364,
+        "native_transfer": 4,
+        "parse": 179,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 136,
+        "native_transfer": 7,
+        "parse": 1084,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 10,
+        "native_transfer": 10,
+        "parse": 281,
+        "policy": 0,
+        "snapshot": 7
+      },
+      {
+        "native_transfer": 7,
+        "parse": 859,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 13,
+        "native_transfer": 7,
+        "parse": 201,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 8,
+        "parse": 230,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 5622,
+        "native_transfer": 6,
+        "parse": 222,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "detection": 30,
+        "native_transfer": 6,
+        "parse": 300,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 15,
+        "native_transfer": 10,
+        "parse": 349,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 7,
+        "parse": 882,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 10,
+        "native_transfer": 14,
+        "parse": 212,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 7,
+        "parse": 238,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 7299,
+        "native_transfer": 16,
+        "parse": 248,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 229,
+        "native_transfer": 10,
+        "parse": 694,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 17,
+        "native_transfer": 5,
+        "parse": 209,
+        "policy": 1,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 7,
+        "parse": 874,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 10,
+        "native_transfer": 9,
+        "parse": 289,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 229,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 4906,
+        "native_transfer": 6,
+        "parse": 229,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 5,
+        "parse": 599,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 13,
+        "native_transfer": 7,
+        "parse": 266,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 6,
+        "parse": 708,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 14,
+        "native_transfer": 7,
+        "parse": 181,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 243,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 3795,
+        "native_transfer": 9,
+        "parse": 135,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 23,
+        "native_transfer": 99,
+        "parse": 698,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 13,
+        "native_transfer": 7,
+        "parse": 254,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 9,
+        "parse": 908,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 14,
+        "native_transfer": 8,
+        "parse": 238,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 5,
+        "parse": 224,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 6892,
+        "native_transfer": 5,
+        "parse": 328,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 71,
+        "native_transfer": 12,
+        "parse": 796,
+        "policy": 0,
+        "snapshot": 9
+      },
+      {
+        "detection": 25,
+        "native_transfer": 6,
+        "parse": 296,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 9,
+        "parse": 1206,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 13,
+        "native_transfer": 6,
+        "parse": 360,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 5,
+        "parse": 375,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 4686,
+        "native_transfer": 21,
+        "parse": 210,
+        "policy": 1,
+        "snapshot": 1
+      },
+      {
+        "detection": 164,
+        "native_transfer": 16,
+        "parse": 1203,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 28,
+        "native_transfer": 8,
+        "parse": 333,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 7,
+        "parse": 871,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 12,
+        "native_transfer": 11,
+        "parse": 305,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "native_transfer": 6,
+        "parse": 320,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 5459,
+        "native_transfer": 5,
+        "parse": 280,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 28,
+        "native_transfer": 18,
+        "parse": 282,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 18,
+        "native_transfer": 6,
+        "parse": 323,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 10,
+        "parse": 999,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 18,
+        "native_transfer": 11,
+        "parse": 262,
+        "policy": 0,
+        "snapshot": 8
+      },
+      {
+        "native_transfer": 10,
+        "parse": 265,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 5298,
+        "native_transfer": 15,
+        "parse": 264,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 235,
+        "native_transfer": 27,
+        "parse": 740,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 15,
+        "native_transfer": 28,
+        "parse": 253,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "native_transfer": 6,
+        "parse": 981,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 15,
+        "native_transfer": 18,
+        "parse": 258,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 6,
+        "parse": 288,
+        "policy": 1,
+        "snapshot": 1
+      },
+      {
+        "detection": 5469,
+        "native_transfer": 9,
+        "parse": 220,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 9,
+        "parse": 1009,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 15,
+        "native_transfer": 10,
+        "parse": 270,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 993,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 9,
+        "native_transfer": 22,
+        "parse": 321,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "native_transfer": 19,
+        "parse": 274,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 6304,
+        "native_transfer": 8,
+        "parse": 321,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 26,
+        "native_transfer": 68,
+        "parse": 774,
+        "policy": 0,
+        "snapshot": 8
+      },
+      {
+        "detection": 21,
+        "native_transfer": 8,
+        "parse": 202,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 12,
+        "parse": 986,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 13,
+        "native_transfer": 15,
+        "parse": 304,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "native_transfer": 6,
+        "parse": 315,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 5421,
+        "native_transfer": 10,
+        "parse": 220,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 46,
+        "native_transfer": 7,
+        "parse": 603,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 12,
+        "native_transfer": 6,
+        "parse": 278,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 5,
+        "parse": 795,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 13,
+        "native_transfer": 6,
+        "parse": 213,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 6,
+        "parse": 242,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 5966,
+        "native_transfer": 5,
+        "parse": 266,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 143,
+        "native_transfer": 16,
+        "parse": 1196,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "detection": 11,
+        "native_transfer": 16,
+        "parse": 284,
+        "policy": 0,
+        "snapshot": 7
+      },
+      {
+        "native_transfer": 5,
+        "parse": 941,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 14,
+        "native_transfer": 7,
+        "parse": 266,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 7,
+        "parse": 262,
+        "policy": 0,
+        "snapshot": 4
+      }
+    ],
+    "timings": [
+      {
+        "bytes": 89,
+        "ms": 7564,
+        "n": 3
+      },
+      {
+        "bytes": 40,
+        "ms": 2877,
+        "n": 1
+      },
+      {
+        "bytes": 40,
+        "ms": 4480,
+        "n": 1
+      },
+      {
+        "bytes": 40,
+        "ms": 3935,
+        "n": 1
+      },
+      {
+        "bytes": 8935,
+        "ms": 2886,
+        "n": 1
+      },
+      {
+        "bytes": 10108,
+        "ms": 7009,
+        "n": 6
+      },
+      {
+        "bytes": 1514,
+        "ms": 7533,
+        "n": 6
+      },
+      {
+        "bytes": 415,
+        "ms": 6519,
+        "n": 6
+      },
+      {
+        "bytes": 36792,
+        "ms": 6516,
+        "n": 6
+      },
+      {
+        "bytes": 2647,
+        "ms": 7505,
+        "n": 6
+      },
+      {
+        "bytes": 713154,
+        "ms": 7603,
+        "n": 6
+      },
+      {
+        "bytes": 10246,
+        "ms": 7496,
+        "n": 6
+      },
+      {
+        "bytes": 1652,
+        "ms": 9066,
+        "n": 6
+      },
+      {
+        "bytes": 553,
+        "ms": 8547,
+        "n": 6
+      },
+      {
+        "bytes": 36723,
+        "ms": 10589,
+        "n": 6
+      },
+      {
+        "bytes": 2579,
+        "ms": 7519,
+        "n": 6
+      },
+      {
+        "bytes": 713086,
+        "ms": 7117,
+        "n": 6
+      },
+      {
+        "bytes": 10178,
+        "ms": 10647,
+        "n": 6
+      },
+      {
+        "bytes": 1584,
+        "ms": 8616,
+        "n": 6
+      },
+      {
+        "bytes": 485,
+        "ms": 8524,
+        "n": 6
+      },
+      {
+        "bytes": 36862,
+        "ms": 9125,
+        "n": 6
+      },
+      {
+        "bytes": 2717,
+        "ms": 9075,
+        "n": 6
+      },
+      {
+        "bytes": 713224,
+        "ms": 10167,
+        "n": 6
+      },
+      {
+        "bytes": 10109,
+        "ms": 8523,
+        "n": 6
+      },
+      {
+        "bytes": 1515,
+        "ms": 10132,
+        "n": 6
+      }
+    ],
+    "verifiedCopy": {
+      "bytes": 8875,
+      "expected": "81b98e821ab2d299e63a22b088ca02cf3a2e1948c5330ac67d4c0411f6cb7387",
+      "received": "81b98e821ab2d299e63a22b088ca02cf3a2e1948c5330ac67d4c0411f6cb7387",
+      "source": "70b720b9ff94952ba60becf5108edb2e909362c97ba63830e272af1b55db3cfa"
+    }
+  },
+  {
+    "browser": "edge",
+    "counts": {
+      "baseline": 4,
+      "blocked": 63,
+      "cancelled": 7,
+      "inspected": 127,
+      "released": 50,
+      "sanitized": 1
+    },
+    "protectedMarkerOccurrences": 0,
+    "protectedRequests": 18,
+    "receiverRequests": 22,
+    "releaseMs": [
+      144,
+      138,
+      124,
+      236,
+      119,
+      128,
+      137,
+      130,
+      130,
+      122,
+      134,
+      130,
+      117,
+      2107,
+      2103,
+      2219,
+      130,
+      2091
+    ],
+    "stages": [
+      {
+        "detection": 5978,
+        "native_transfer": 6,
+        "parse": 343,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 17,
+        "native_transfer": 7,
+        "parse": 276,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 9,
+        "parse": 338,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 6195,
+        "native_transfer": 9,
+        "parse": 249,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 6044,
+        "native_transfer": 18,
+        "parse": 357,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 5690,
+        "native_transfer": 7,
+        "parse": 320,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 5700,
+        "native_transfer": 6,
+        "parse": 588,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 5765,
+        "native_transfer": 11,
+        "parse": 210,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 115,
+        "native_transfer": 9,
+        "parse": 543,
+        "policy": 1,
+        "snapshot": 4
+      },
+      {
+        "detection": 44,
+        "native_transfer": 12,
+        "parse": 245,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 7,
+        "parse": 1005,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 16,
+        "native_transfer": 8,
+        "parse": 251,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 9,
+        "parse": 307,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 5488,
+        "native_transfer": 6,
+        "parse": 260,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 156,
+        "native_transfer": 8,
+        "parse": 980,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 13,
+        "native_transfer": 5,
+        "parse": 248,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 5,
+        "parse": 935,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 9,
+        "native_transfer": 9,
+        "parse": 276,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 9,
+        "parse": 300,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 5318,
+        "native_transfer": 9,
+        "parse": 218,
+        "policy": 1,
+        "snapshot": 3
+      },
+      {
+        "detection": 27,
+        "native_transfer": 24,
+        "parse": 237,
+        "policy": 0,
+        "snapshot": 7
+      },
+      {
+        "detection": 17,
+        "native_transfer": 7,
+        "parse": 275,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 7,
+        "parse": 798,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 9,
+        "native_transfer": 7,
+        "parse": 277,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 7,
+        "parse": 232,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 5661,
+        "native_transfer": 12,
+        "parse": 227,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 228,
+        "native_transfer": 10,
+        "parse": 747,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 72,
+        "native_transfer": 6,
+        "parse": 238,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 8,
+        "parse": 778,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 13,
+        "native_transfer": 6,
+        "parse": 227,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 10,
+        "parse": 297,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 4991,
+        "native_transfer": 6,
+        "parse": 269,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 10,
+        "parse": 930,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 11,
+        "native_transfer": 13,
+        "parse": 266,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 7,
+        "parse": 859,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 13,
+        "native_transfer": 13,
+        "parse": 267,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "native_transfer": 5,
+        "parse": 255,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 5199,
+        "native_transfer": 13,
+        "parse": 269,
+        "policy": 0,
+        "snapshot": 17
+      },
+      {
+        "detection": 82,
+        "native_transfer": 79,
+        "parse": 794,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 15,
+        "native_transfer": 7,
+        "parse": 384,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 6,
+        "parse": 987,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 18,
+        "native_transfer": 6,
+        "parse": 288,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 12,
+        "parse": 224,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 4925,
+        "native_transfer": 10,
+        "parse": 310,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 75,
+        "native_transfer": 16,
+        "parse": 629,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 17,
+        "native_transfer": 6,
+        "parse": 210,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 13,
+        "parse": 730,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 10,
+        "native_transfer": 12,
+        "parse": 259,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 243,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 5013,
+        "native_transfer": 21,
+        "parse": 261,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 158,
+        "native_transfer": 20,
+        "parse": 1295,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 12,
+        "native_transfer": 6,
+        "parse": 239,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 12,
+        "parse": 888,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 8,
+        "native_transfer": 6,
+        "parse": 247,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 5,
+        "parse": 293,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 5176,
+        "native_transfer": 7,
+        "parse": 238,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 37,
+        "native_transfer": 8,
+        "parse": 328,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 19,
+        "native_transfer": 10,
+        "parse": 237,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 16,
+        "parse": 1066,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 17,
+        "native_transfer": 6,
+        "parse": 243,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 16,
+        "parse": 241,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 5658,
+        "native_transfer": 6,
+        "parse": 312,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 198,
+        "native_transfer": 17,
+        "parse": 924,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 11,
+        "native_transfer": 12,
+        "parse": 296,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 970,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 19,
+        "native_transfer": 14,
+        "parse": 347,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "native_transfer": 12,
+        "parse": 304,
+        "policy": 1,
+        "snapshot": 5
+      },
+      {
+        "detection": 4566,
+        "native_transfer": 10,
+        "parse": 239,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 8,
+        "parse": 1138,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 9,
+        "native_transfer": 7,
+        "parse": 215,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 937,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 22,
+        "native_transfer": 6,
+        "parse": 249,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 13,
+        "parse": 269,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 4876,
+        "native_transfer": 9,
+        "parse": 227,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 36,
+        "native_transfer": 80,
+        "parse": 696,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 11,
+        "native_transfer": 7,
+        "parse": 230,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 7,
+        "parse": 763,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 11,
+        "native_transfer": 6,
+        "parse": 225,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 10,
+        "parse": 222,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 4885,
+        "native_transfer": 11,
+        "parse": 209,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 47,
+        "native_transfer": 9,
+        "parse": 480,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 14,
+        "native_transfer": 7,
+        "parse": 228,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 6,
+        "parse": 760,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 14,
+        "native_transfer": 6,
+        "parse": 215,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 211,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 4464,
+        "native_transfer": 7,
+        "parse": 186,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 118,
+        "native_transfer": 9,
+        "parse": 1182,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 11,
+        "native_transfer": 10,
+        "parse": 303,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 5,
+        "parse": 1043,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 10,
+        "native_transfer": 9,
+        "parse": 247,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 9,
+        "parse": 283,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 3335,
+        "native_transfer": 6,
+        "parse": 152,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 21,
+        "native_transfer": 4,
+        "parse": 211,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 12,
+        "native_transfer": 5,
+        "parse": 202,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 8,
+        "parse": 564,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 12,
+        "native_transfer": 6,
+        "parse": 224,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 4,
+        "parse": 188,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 4379,
+        "native_transfer": 5,
+        "parse": 192,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 214,
+        "native_transfer": 20,
+        "parse": 879,
+        "policy": 0,
+        "snapshot": 6
+      },
+      {
+        "detection": 11,
+        "native_transfer": 11,
+        "parse": 274,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 833,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 8,
+        "native_transfer": 5,
+        "parse": 210,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 5,
+        "parse": 224,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 5015,
+        "native_transfer": 6,
+        "parse": 216,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 15,
+        "parse": 936,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 20,
+        "native_transfer": 11,
+        "parse": 256,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 6,
+        "parse": 911,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 10,
+        "native_transfer": 11,
+        "parse": 250,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 5,
+        "parse": 267,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 3849,
+        "native_transfer": 11,
+        "parse": 162,
+        "policy": 0,
+        "snapshot": 5
+      },
+      {
+        "detection": 28,
+        "native_transfer": 91,
+        "parse": 753,
+        "policy": 0,
+        "snapshot": 4
+      },
+      {
+        "detection": 13,
+        "native_transfer": 5,
+        "parse": 222,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 6,
+        "parse": 792,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 9,
+        "native_transfer": 4,
+        "parse": 142,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 6,
+        "parse": 197,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 5485,
+        "native_transfer": 7,
+        "parse": 216,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 64,
+        "native_transfer": 7,
+        "parse": 684,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "detection": 12,
+        "native_transfer": 12,
+        "parse": 252,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 6,
+        "parse": 869,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 18,
+        "native_transfer": 6,
+        "parse": 245,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "native_transfer": 5,
+        "parse": 263,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 6039,
+        "native_transfer": 7,
+        "parse": 221,
+        "policy": 0,
+        "snapshot": 1
+      },
+      {
+        "detection": 121,
+        "native_transfer": 11,
+        "parse": 1191,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 12,
+        "native_transfer": 6,
+        "parse": 219,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "native_transfer": 13,
+        "parse": 789,
+        "policy": 0,
+        "snapshot": 3
+      },
+      {
+        "detection": 69,
+        "native_transfer": 6,
+        "parse": 239,
+        "policy": 0,
+        "snapshot": 2
+      },
+      {
+        "native_transfer": 8,
+        "parse": 260,
+        "policy": 0,
+        "snapshot": 3
+      }
+    ],
+    "timings": [
+      {
+        "bytes": 89,
+        "ms": 7162,
+        "n": 3
+      },
+      {
+        "bytes": 40,
+        "ms": 6560,
+        "n": 1
+      },
+      {
+        "bytes": 40,
+        "ms": 6547,
+        "n": 1
+      },
+      {
+        "bytes": 40,
+        "ms": 6526,
+        "n": 1
+      },
+      {
+        "bytes": 8935,
+        "ms": 6505,
+        "n": 1
+      },
+      {
+        "bytes": 10108,
+        "ms": 9081,
+        "n": 6
+      },
+      {
+        "bytes": 1514,
+        "ms": 9058,
+        "n": 6
+      },
+      {
+        "bytes": 415,
+        "ms": 8092,
+        "n": 6
+      },
+      {
+        "bytes": 36792,
+        "ms": 9134,
+        "n": 6
+      },
+      {
+        "bytes": 2647,
+        "ms": 8560,
+        "n": 6
+      },
+      {
+        "bytes": 713154,
+        "ms": 9143,
+        "n": 6
+      },
+      {
+        "bytes": 10246,
+        "ms": 8049,
+        "n": 6
+      },
+      {
+        "bytes": 1652,
+        "ms": 9078,
+        "n": 6
+      },
+      {
+        "bytes": 553,
+        "ms": 8056,
+        "n": 6
+      },
+      {
+        "bytes": 36723,
+        "ms": 9540,
+        "n": 6
+      },
+      {
+        "bytes": 2579,
+        "ms": 8015,
+        "n": 6
+      },
+      {
+        "bytes": 713086,
+        "ms": 8092,
+        "n": 6
+      },
+      {
+        "bytes": 10178,
+        "ms": 7521,
+        "n": 6
+      },
+      {
+        "bytes": 1584,
+        "ms": 8556,
+        "n": 6
+      },
+      {
+        "bytes": 485,
+        "ms": 5496,
+        "n": 6
+      },
+      {
+        "bytes": 36862,
+        "ms": 7545,
+        "n": 6
+      },
+      {
+        "bytes": 2717,
+        "ms": 8518,
+        "n": 6
+      },
+      {
+        "bytes": 713224,
+        "ms": 6552,
+        "n": 6
+      },
+      {
+        "bytes": 10109,
+        "ms": 8556,
+        "n": 6
+      },
+      {
+        "bytes": 1515,
+        "ms": 9597,
+        "n": 6
+      }
+    ],
+    "verifiedCopy": {
+      "bytes": 8875,
+      "expected": "81b98e821ab2d299e63a22b088ca02cf3a2e1948c5330ac67d4c0411f6cb7387",
+      "received": "81b98e821ab2d299e63a22b088ca02cf3a2e1948c5330ac67d4c0411f6cb7387",
+      "source": "70b720b9ff94952ba60becf5108edb2e909362c97ba63830e272af1b55db3cfa"
+    }
+  }
+]

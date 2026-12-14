@@ -1,0 +1,213 @@
+{
+  "cases": 258,
+  "elapsed_seconds": 628.03,
+  "groups": {
+    "cancel": {
+      "UNSUPPORTED": 4,
+      "cases": 4,
+      "unchanged": 4
+    },
+    "docx": {
+      "UNSUPPORTED": 10,
+      "cases": 10,
+      "unchanged": 10
+    },
+    "image": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 24,
+      "cases": 24,
+      "exports": 24,
+      "unchanged": 24
+    },
+    "metadata": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 16,
+      "cases": 16,
+      "exports": 16,
+      "unchanged": 16
+    },
+    "pdf": {
+      "FAILED": 1,
+      "UNSUPPORTED": 19,
+      "VERIFIED_FOR_SELECTED_REMOVALS": 16,
+      "cases": 36,
+      "exports": 16,
+      "unchanged": 36
+    },
+    "pptx": {
+      "UNSUPPORTED": 10,
+      "cases": 10,
+      "unchanged": 10
+    },
+    "refuse": {
+      "UNSUPPORTED": 12,
+      "cases": 12,
+      "unchanged": 12
+    },
+    "text": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 100,
+      "cases": 100,
+      "exports": 100,
+      "unchanged": 100
+    },
+    "xlsx": {
+      "UNSUPPORTED": 10,
+      "cases": 10,
+      "unchanged": 10
+    },
+    "zip": {
+      "UNSUPPORTED": 36,
+      "cases": 36,
+      "unchanged": 36
+    }
+  },
+  "latency_ms": {
+    "image_transform_ms": {
+      "50": 1205.68,
+      "95": 1363.03,
+      "99": 1390.78,
+      "n": 24
+    },
+    "image_verify_ms": {
+      "50": 1950.96,
+      "95": 2545.25,
+      "99": 2758.35,
+      "n": 24
+    },
+    "metadata_transform_ms": {
+      "50": 1364.3,
+      "95": 1743.1,
+      "99": 1743.1,
+      "n": 16
+    },
+    "metadata_verify_ms": {
+      "50": 2190.06,
+      "95": 2913.71,
+      "99": 2913.71,
+      "n": 16
+    },
+    "pdf_transform_ms": {
+      "50": 1401.36,
+      "95": 1882.74,
+      "99": 1882.74,
+      "n": 16
+    },
+    "pdf_verify_ms": {
+      "50": 3349.49,
+      "95": 4244.69,
+      "99": 4244.69,
+      "n": 16
+    },
+    "text_transform_ms": {
+      "50": 498.53,
+      "95": 741.1,
+      "99": 882.75,
+      "n": 100
+    },
+    "text_verify_ms": {
+      "50": 909.65,
+      "95": 1340.53,
+      "99": 1481.6,
+      "n": 100
+    }
+  },
+  "sampled": {
+    "cpu_seconds": 499.469,
+    "peak_rss_mib": 332.93,
+    "wall_seconds": 628.328
+  },
+  "unexpected": {
+    "FAILED_failed": [
+      156
+    ],
+    "UNSUPPORTED_unsupported_format": [
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      254,
+      255,
+      256,
+      257
+    ]
+  }
+}

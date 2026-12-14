@@ -1,0 +1,40 @@
+Phase 8 audit, selected scanner output. Paths to private tool environments removed.
+Semgrep 1.189.0, security/semgrep.yml, metrics off, no git ignore
+• Findings: 0 (0 blocking)
+• Rules run: 6
+• Targets scanned: 43
+Bandit 1.9.4, engine scripts xray
+>> Issue: [B404:blacklist]
+Location: engine\container_win.py:10:0
+>> Issue: [B404:blacklist]
+Location: scripts\airlock.py:7:0
+>> Issue: [B603:subprocess_without_shell_equals_true]
+Location: scripts\airlock.py:26:15
+>> Issue: [B404:blacklist]
+Location: scripts\stage.py:7:0
+>> Issue: [B603:subprocess_without_shell_equals_true]
+Location: scripts\stage.py:53:12
+>> Issue: [B405:blacklist]
+Location: xray\clean_package.py:101:8
+>> Issue: [B405:blacklist]
+Location: xray\clean_package.py:164:8
+Low: 7
+Medium: 0
+High: 0
+Low: 0
+Medium: 0
+High: 7
+Files skipped (0):
+OSV-Scanner 2.7.1 SHA256 7121dcf420aefbbf89a7f0050c4d3094e079ff93afd334dfc96f16b02ec85800
+Scanned package-lock.json file and found 5 packages
+Scanned go.mod file and found 69 packages
+Scanned requirements.txt file and found 54 packages
+Scanned requirements-files.txt file and found 9 packages
+No issues found
+pip-audit 2.10.1 requirements.lock No known vulnerabilities found
+pip-audit 2.10.1 files.lock No known vulnerabilities found
+pip-audit 2.10.1 evalaudit No known vulnerabilities found
+npm 11.19.1 audit found 0 vulnerabilities
+Go 1.27.5 module verification and vet passed.
+govuln No vulnerabilities found.
+govuln-cli No vulnerabilities found.
