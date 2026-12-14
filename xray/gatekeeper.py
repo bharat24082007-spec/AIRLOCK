@@ -14,7 +14,9 @@ from controller import Inspector, ensure_store, VERSION
 from host import initialize, retention, trim
 from model import SECRET
 from purify import Operation, choices, now, output_ext, VERIFIED
-from clean_text import segments
+from pipeline import DEFAULT
+from model import policy_file
+from host import distinct
 
 PROTOCOL = 3
 MAX_FILE = 4 << 20
@@ -95,13 +97,17 @@ class Session:
         mode = "standard"
         raw = b"{}"
         if self.rules.exists():
-            with self.rules.open("rb") as policy_file:
-                raw = policy_file.read(4097)
+            with self.rules.open("rb") as stream:
+                raw = stream.read(4097)
             require(len(raw)<=4096)
-            value = json.loads(raw)
+            value = json.loads(raw, object_pairs_hook=distinct)
             require(type(value) is dict and all(k in KNOWN and v in ("standard","strict","deny") for k,v in value.items()))
             mode = value.get(self.origin,mode)
-        return sha(VERSION.encode()+raw),mode
+        config = policy_file(DEFAULT)
+        if self.inspector.detector is not None:
+            require(config == self.inspector.detector.cfg)
+        effective = json.dumps(config, sort_keys=True, separators=(",", ":")).encode()
+        return sha(VERSION.encode()+bytes.fromhex(sha(raw))+effective),mode
 
     def event(self, stage, state):
         self.events += 1
@@ -173,6 +179,7 @@ class Session:
             return {"bytes":len(item.chunks)}
         if name=="inspect":
             require(item.report is None and len(item.chunks)==item.size and sha(item.chunks)==item.digest)
+            require(self.policy_stamp()[0]==self.policy_id)
             self.event("inspection_started","review")
             item.report=self.inspect(bytes(item.chunks),item.ext)
             policy_started=time.perf_counter()
@@ -236,7 +243,7 @@ class Session:
             result=transform.run(plan)
             require(result==VERIFIED and transform.output is not None)
             blob=transform.blob
-            require(self.decision(self.review_verified_copy(transform,bytes(item.chunks)))=="ALLOW")
+            require(self.decision(self.review_verified_copy(transform))=="ALLOW")
             require(0<len(blob)<=MAX_FILE and len(blob)+sum(len(f.alternative or b"") for f in self.files.values())<=MAX_BATCH)
             item.alternative=blob
             item.alt_ext=output_ext(plan)
@@ -248,19 +255,18 @@ class Session:
             return {"verified":False}
 
     @staticmethod
-    def review_verified_copy(operation,original):
+    def review_verified_copy(operation):
         """Only exclude expected artifacts proved by the independent transformation verifier."""
         report=operation.output.copy()
         kind=operation.plan["kind"]
         if kind=="text":
-            chunks,_,_,_=segments(original,operation.plan["ext"],operation.plan["edits"])
             approved_ranges=set()
-            position=0
-            for chunk in chunks[:-1]:
-                start=position+len(chunk)
+            delta=0
+            for _, a, b in sorted(operation.plan["edits"]):
+                start=a+delta
                 end=start+len("AIRLOCK_REMOVED")
                 approved_ranges.add((start,end))
-                position=end
+                delta += len("AIRLOCK_REMOVED") - (b-a)
             report["findings"]=[finding for finding in report["findings"] if
                 (finding.get("start"),finding.get("end")) not in approved_ranges or
                 set(finding["location"])-{"line","field"} or
@@ -290,10 +296,11 @@ class Session:
                 total+=len(item.alternative)
             else:
                 require(item.policy=="ALLOW" and not row["override"] or item.policy=="WARN" and row["override"])
-                require(row["sha"]==item.digest)
+                require(row["sha"]==item.digest==sha(item.chunks) and len(item.chunks)==item.size)
                 total+=item.size
                 override |= row["override"]
         require(total<=MAX_BATCH)
         self.event("approved_override" if override else "approved","review")
+        require(not self.cancel.is_set() and time.monotonic()-self.start<300 and self.policy_stamp()[0]==self.policy_id)
         self.granted=True
         return {"approved":True}

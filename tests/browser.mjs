@@ -408,15 +408,15 @@ try {
   await paste('password=fixture-only');
   await clickWarning(78);
   await row(10, 'sanitized');
-  assert.equal(await field.inputValue(), '[REDACTED]');
+  assert.equal(await field.inputValue(), 'password=[REDACTED]');
   assert.equal(events()[9].category, 'password');
-  console.log('PASS password assignment, entire payload replaced');
+  console.log('PASS password assignment, exact value replaced');
 
   await paste('x'.repeat(16385));
   await until(() => events()[10]?.warned === 1, 'oversize receipt');
   assert.equal(events()[10].health, 'unsupported');
   await clickWarning(58);
-  assert.equal(await field.inputValue(), '[REDACTED]');
+  assert.equal(await field.inputValue(), 'password=[REDACTED]');
   console.log('PASS oversize rejected before native text transfer');
 
   const other = createServer((req, res) => res.writeHead(200, {'Content-Type':'text/html'})

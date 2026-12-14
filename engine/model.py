@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import uuid
 
-VERSION = "0.7.0-dev"
+VERSION = "0.8.0-dev"
 MAX_BYTES = 16_384
 MAX_HITS = 256
 SECRET = {"api_key", "access_token", "password", "database", "private_key", "configuration"}
@@ -127,7 +127,7 @@ def ambiguous(text, h, cfg):
             h.confidence < cfg["thresholds"].get(h.category, cfg["confidence"]))
 
 
-def correlate(text: str, hits: list[Hit], cfg: dict, origin: str, complete=True):
+def correlate(text: str, hits: list[Hit], cfg: dict, origin: str, complete=True, operation: str = "inspect"):
     if len(hits) > MAX_HITS * 3:
         raise ValueError("findings overflow")
     groups = []
@@ -149,9 +149,19 @@ def correlate(text: str, hits: list[Hit], cfg: dict, origin: str, complete=True)
         top = group[0]
         severity = max((h.severity for h in group), key=LEVEL.get)
         mode = cfg.get("destinations", {}).get(origin, {}).get("paste", "standard")
+        # Only a standalone, explicitly typed business ID under standard paste policy.
+        # Keep mixed content, phone formatting, other evidence and stricter policies.
+        business = (operation == "paste" and complete and mode == "standard" and origin not in cfg["sanitize_origins"]
+                and origin.startswith("https://") and "phone" not in cfg["thresholds"]
+                and "phone" not in cfg["severity"] and all(h.category == "phone" for h in group)
+                and re.fullmatch(r"(?i)(?:(?:job|ticket|order|batch|build|shipment|invoice|serial|"
+                                 r"package) (?:reference|number|tracking|id|no[.]?)|queue item) ", text[:start])
+                and end == len(text) and re.fullmatch("[0-9]{10}", text[start:end]))
         action = "BLOCK"
         if not complete:
             action = "UNABLE_TO_VERIFY"
+        elif business:
+            action = "ALLOW"
         elif mode == "strict":
             action = "BLOCK"
         elif (mode == "sanitize" or origin in cfg["sanitize_origins"]) and not any(h.category in SECRET for h in group):

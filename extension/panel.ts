@@ -106,17 +106,23 @@ function health(r:ReportView|null,worker:boolean) {
   metric(node,"Service worker",worker?"Connected":"Unavailable",!worker);
   metric(node,"Installed browsers",r?.installed?.join(" / ") || "Unknown");
   metric(node,"Native host",r?.registrations?.join(" / ") || "Unverified",!r?.registrations?.length);
-  const names:Record<string,string>={airlock:"Custom rules",gitleaks:"Gitleaks",presidio:"Presidio"};
+  const names:Record<string,string>={airlock:"AEGIS local rules",gitleaks:"Gitleaks",presidio:"Presidio"};
   for (const [id,name] of Object.entries(names)) {
     const item=r?.engines?.find(e=>e.detector===id);
-    const ok=item?.available && item.matched;
+    const ok=item?.available && item.initialized && item.matched;
     metric(node,name,ok?"Passed · "+item.version:item?.result==="timeout"?"Timed out":"Unverified",!ok);
+    if (id!=="airlock") {
+      metric(node,name+" worker",item?.isolated && item.initialized
+        ? "AppContainer · failures "+item.failures : "Isolation unverified",!item?.isolated || !ok);
+    }
     if (id==="presidio") metric(node,"Local NLP",ok && item.model || "Unverified",!ok || !item?.model);
   }
   if (popup) {
     const matches=r?.engines?.filter(e=>e.matched && e.available).length || 0;
     byId("summary").textContent="Integration checks · "+matches+" of "+Object.keys(names).length+" detectors passed";
   }
+  metric(node,"File workers","Checked at launch · file coverage varies");
+  metric(node,"Coverage","Experimental · indirect disclosures can be missed",true);
   metric(node,"Safety probe",r?.passed?"Block + rescan passed":"Incomplete",!r?.passed);
   metric(node,"Loaded policy",r?.policy?"Validated":"Unverified",!r?.policy);
   metric(node,"Event database",r?.database?"Accessible":"Unverified",!r?.database);

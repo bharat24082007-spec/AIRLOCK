@@ -4,6 +4,7 @@ import json
 import logging
 import sys
 import time
+from pathlib import Path
 
 
 def offline(event, args):
@@ -12,6 +13,7 @@ def offline(event, args):
 
 
 def main():
+    sys.path.append(str(Path(__file__).parent / "packages"))
     logging.disable(logging.CRITICAL)
     boot = time.perf_counter()
     import spacy
@@ -56,7 +58,8 @@ def main():
         line = sys.stdin.buffer.readline(131073)
         if not line or len(line) > 131072:
             return
-        text = json.loads(line)
+        request = json.loads(line)
+        text = request["Text"]
         if not text or len(text.encode()) > 16384:
             return
         with model.memory_zone():
@@ -66,8 +69,8 @@ def main():
                 return
             result = [(r.entity_type, r.start, r.end, round(min(1., r.score), 4),
                        r.recognition_metadata["recognizer_name"]) for r in hits]
-        print(json.dumps(result), flush=True)
-        del line, text, hits, result
+        print(json.dumps({"ID": request["ID"], "Hits": result}), flush=True)
+        del line, text, hits, result, request
 
 
 if __name__ == "__main__":

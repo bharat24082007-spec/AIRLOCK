@@ -21,6 +21,18 @@ from clean_text import verify_edit
 
 
 class Safety(unittest.TestCase):
+    def assert_cleanup(self):
+        # A delete-pending entry can outlive the app handle on Windows. Never
+        # remove the file from the harness. Fail if it persists past the bound.
+        start = time.monotonic()
+        pending = list(self.folder.glob("*.tmp"))
+        if pending:
+            while pending and time.monotonic()-start < .5:
+                time.sleep(.005)
+                pending = list(self.folder.glob("*.tmp"))
+            print("Transient cleanup ms", round((time.monotonic()-start)*1000, 2))
+        self.assertFalse(pending)
+
     @classmethod
     def setUpClass(cls):
         cls.tmp=tempfile.TemporaryDirectory()
@@ -114,7 +126,8 @@ class Safety(unittest.TestCase):
         def cancel(_):
             raise Stop
         self.assertRaises(Stop,publish,self.folder/"cancel.txt",b"cancel","txt",cancel)
-        self.assertFalse(list(self.folder.glob("*.tmp")))
+        self.assertFalse((self.folder/"cancel.txt").exists())
+        self.assert_cleanup()
 
     def test_interrupted_stage(self):
         import subprocess
@@ -128,7 +141,7 @@ publish(Path(sys.argv[1]),b'test','txt',lambda b:os._exit(61))
         result=subprocess.run([sys.executable,"-I","-B","-c",program,str(dest)],timeout=15)
         self.assertEqual(result.returncode,61)
         self.assertFalse(dest.exists())
-        self.assertFalse(list(self.folder.glob("*.tmp")))
+        self.assert_cleanup()
 
     def test_transparency_and_ocr(self):
         from PIL import Image,ImageDraw,ImageFont

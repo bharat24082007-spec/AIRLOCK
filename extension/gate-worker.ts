@@ -1,6 +1,6 @@
 // Loaded by the existing classic worker. One memory-only picker session at a time.
 type GateTicket = {token:string; tab:number; document?:string; url:string; expires:number; picker?:number;
-  handoff?:boolean; committed?:boolean};
+  connected?:boolean; handoff?:boolean; committed?:boolean};
 let uploadTicket:GateTicket|undefined;
 const gatePage = () => chrome.runtime.getURL("gatekeeper.html");
 
@@ -34,7 +34,7 @@ async function gateCommit(msg:unknown,sender:chrome.runtime.MessageSender) {
   if (!CONFIG.test || !ticket?.handoff || ticket.committed || Date.now()>ticket.expires || !authorized(sender) ||
       sender.tab?.id!==ticket.tab || sender.documentId!==ticket.document || sender.url!==ticket.url ||
       typeof msg!=="object" || !msg || !("token" in msg) || msg.token!==ticket.token) return false;
-  if(await isPaused() || ticket!==uploadTicket || ticket.committed) return false;
+  if(await isPaused() || ticket!==uploadTicket || ticket.committed || Date.now()>=ticket.expires) return false;
   ticket.committed=true;
   return true;
 }
@@ -42,9 +42,10 @@ async function gateCommit(msg:unknown,sender:chrome.runtime.MessageSender) {
 function serveGate(connection:chrome.runtime.Port) {
   const candidate=uploadTicket;
   const sender=connection.sender;
-  if (!candidate || sender?.id!==chrome.runtime.id || sender.url!==gatePage()+"#"+candidate.token ||
+  if (!candidate || candidate.connected || Date.now()>=candidate.expires || sender?.id!==chrome.runtime.id || sender.url!==gatePage()+"#"+candidate.token ||
       sender.tab?.id===undefined || candidate.picker!==undefined && candidate.picker!==sender.tab.id) return connection.disconnect();
   const ticket:GateTicket=candidate;
+  ticket.connected=true;
   ticket.picker=sender.tab.id;
   const native=chrome.runtime.connectNative(CONFIG.files);
   let outstanding:{id:string, op:string, deadline:number, grant?:unknown}|undefined;
@@ -70,7 +71,7 @@ function serveGate(connection:chrome.runtime.Port) {
     if(ticket!==uploadTicket || ticket.expires<Date.now() || await isPaused()) return false;
     const href=await chrome.tabs.sendMessage(ticket.tab,{op:"gate-where",token:ticket.token},
       {documentId:ticket.document}).catch(()=>null);
-    return ticket===uploadTicket && ticket.url===href;
+    return ticket===uploadTicket && Date.now()<ticket.expires && ticket.url===href;
   }
   chrome.tabs.onRemoved.addListener(retire);
   chrome.tabs.onUpdated.addListener(changed);

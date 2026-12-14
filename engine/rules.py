@@ -5,7 +5,8 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Callable
 
-from contextual import disclosures, nonliteral
+from contextual import disclosures
+from aegis import extract
 from detect import PATTERNS
 from model import Hit, MAX_HITS, SECRET, VERSION
 
@@ -45,32 +46,11 @@ def rule(category, name, expression, *args):
     return Rule(category, name, re.compile(expression, re.ASCII), *args)
 
 
-def literal(value):
-    # A bare null/boolean configuration value is different from a quoted password.
-    if value in {"null", "None", "true", "false", "True", "False"}:
-        return False
-    v = value.strip(" \t\"'")
-    return bool(v and v not in ("[REDACTED]", "[PASSWORD]", "[CONFIGURATION]") and
-                not re.fullmatch(r"(?:\$\{[A-Z_][A-Z_0-9]*\}|\$[A-Z_][A-Z_0-9]*|"
-                                 r"process\.env\.\w+|os\.environ\[['\"]\w+['\"]\]|"
-                                 r"getenv\(['\"]\w+['\"]\))", v))
-
-
 def build(cfg):
     rules = [Rule(c, n, p) for c, n, p in PATTERNS
              if n in ("google-key", "sk-key", "github-token", "ascii-email",
                       "international-phone", "nanp-phone", "us-ssn")]
-    value = (r"""[ \t]{0,32}[:=][ \t]{0,32}(?P<value>"""
-             r'''"(?:[^"\\\r\n]|\\[^\r\n])*"|'(?:[^'\\\r\n]|\\[^\r\n])*'|'''
-             r'''(?:os\.environ\[['"]\w+['"]\]|getenv\(['"]\w+['"]\)|\$\{\w+\})(?=$|[\s,;}'"])|'''
-             r'''[^\s,;'"}]+|["'][^\r\n]*)''')
     rules += [
-        rule("password", "password-assignment",
-             r"""(?i)(?<!\w)['"]?(?:password|passwd|pwd|[a-z][a-z0-9_]{0,40}_(?:password|passwd|pwd)|passphrase)['"]?""" + value,
-             .97, "contextual", "assignment", literal),
-        rule("configuration", "secret-setting",
-             r"""(?i)(?<!\w)['"]?(?:client_secret|api[_-]?key|secret_key|auth_token|access_token)['"]?""" + value,
-             .93, "contextual", "assignment", literal),
         rule("access_token", "authorization",
              r"(?i)\b(?:bearer[ \t]{1,16}(?P<bearer>[-a-z0-9._~+/]{12,}={0,2})|(?:proxy-)?authorization:[ \t]{0,16}(?:basic|token)[ \t]{1,16}(?P<basic>[-a-z0-9._~+/=]{6,}))",
              .97, "contextual", "header"),
@@ -107,30 +87,14 @@ def build(cfg):
 
 
 def recognize(text, rules):
-    hits = disclosures(text)
+    hits = disclosures(text) + extract(text)
     for r in rules:
         for match in r.pattern.finditer(text):
             start, end = match.span(match.lastgroup or 0)
             if r.validator and not r.validator(text[start:end]):
                 continue
-            if r.name in {"password-assignment", "secret-setting"}:
-                if nonliteral(text, match):
-                    continue
-                if end - start > 1 and text[start] in "'\"" and text[end-1] == text[start]:
-                    start, end = start+1, end-1
-                elif match.span() == (0, len(text)):
-                    start = 0  # Preserve the original standalone assignment behavior.
-            evidence, context, score = r.evidence, r.context, r.score
-            if r.name in {"password-assignment", "secret-setting"}:
-                token = match["value"]
-                # Quoted values, provider formats and co-located strong matches retain their force.
-                if re.fullmatch(r"(?i)(?:example|placeholder|required|changeme|your[_-](?:api[_-]?key|password)|"
-                                r"<[a-z][a-z_ -]{1,40}>|\*{3,}|x{4,}|\.{3,})", token):
-                    evidence, context, score = "ambiguous", "placeholder", .4
-                elif re.fullmatch(r"(?:[a-zA-Z_]\w*\.[a-zA-Z_]\w*|==?|>|[a-zA-Z_]\w*\(\))", token):
-                    evidence, context, score = "ambiguous", "expression", .48
-            hits.append(Hit(r.category, "airlock", VERSION, r.name, start, end, score,
-                            "critical" if r.category in SECRET else "high", evidence, context))
+            hits.append(Hit(r.category, "airlock", VERSION, r.name, start, end, r.score,
+                            "critical" if r.category in SECRET else "high", r.evidence, r.context))
             if len(hits) > MAX_HITS:
                 raise ValueError("too many matches")
     return hits

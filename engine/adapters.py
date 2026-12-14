@@ -9,12 +9,14 @@ import threading
 import time
 from dataclasses import dataclass
 
+from container_win import Process, checked, installation
+from vendor_ids import RULES
 from model import Hit, validate_text, MAX_HITS
 
 TOOLS = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
 GITLEAKS = "8.30.1"
 CLI_HASH = "17d87b3feb27b695cce7ff2f7af932528581d8f156b256fa6dd6538910b8dcb6"
-BRIDGE_HASH = "04ef29a39144d0a8c9630175112ff939f55586bba8a10e94a272a9324bba3259"
+BRIDGE_HASH = "6e85c901282588ba62a60a9cdebbd4b04ca56fdfe98dab2bf45840ba4af93275"
 PRESIDIO = ["2.2.366", "3.8.21", "3.8.0"]
 PII = {"PHONE_NUMBER": "phone", "IN_PAN": "pan", "IN_AADHAAR": "aadhaar",
        "EMAIL_ADDRESS": "email", "US_SSN": "personal_id", "CREDIT_CARD": "payment_card",
@@ -97,6 +99,7 @@ class Health:
     failures: int = 0
     model: str | None = None
     stages_ms: dict | None = None
+    isolated: bool = False
 
 
 class Worker:
@@ -109,12 +112,12 @@ class Worker:
     def close(self):
         p, self.child = self.child, None
         self.state.initialized = False
+        self.state.isolated = False
         if p is not None:
             if p.poll() is None:
                 p.kill()
             p.wait(timeout=3)
-            p.stdin.close()
-            p.stdout.close()
+            p.close()
 
     def exchange(self, data, seconds):
         p = self.child
@@ -140,25 +143,34 @@ class Worker:
                 raise TimeoutError("detector timeout")
         if not line.endswith(b"\n") or len(line) > 131072:
             raise ValueError("worker framing")
-        return json.loads(line)
+        def unique(pairs: list) -> dict:
+            if len(pairs) != len(dict(pairs)):
+                raise ValueError("duplicate detector field")
+            return dict(pairs)
+        return json.loads(line, object_pairs_hook=unique)
 
     def start(self):
         t = time.perf_counter()
         if self.state.detector == "gitleaks":
-            exe = TOOLS / "bridge.exe"
+            folder = installation("bridge")
+            exe = folder / "bridge.exe"
             if digest(exe) != BRIDGE_HASH:
                 raise ValueError("bridge integrity")
             args, expected = [str(exe)], "v" + GITLEAKS
         else:
-            args = [str(TOOLS / "runtime/Scripts/python.exe"), "-I", "-B",
-                    str(Path(__file__).with_name("pii.py")), ",".join(self.cfg["regions"]),
+            folder = checked("nlp", Path(__file__).parent, ("pii.py",))
+            args = [str(folder / "python.exe"), "-I", "-B", "-S",
+                    str(folder / "pii.py"), ",".join(self.cfg["regions"]),
                     str(self.cfg["presidio_min_score"])]
             expected = PRESIDIO
-        self.child = subprocess.Popen(args, cwd=TOOLS, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                      stderr=subprocess.DEVNULL, env=environment(),
-                                      creationflags=subprocess.CREATE_NO_WINDOW)
+        self.child = Process(folder, args)
+        self.state.isolated = True
         hello = self.exchange(None, 16)
         if self.state.detector == "presidio":
+            if (type(hello) is not dict or set(hello) != {"versions", "ms"}
+                    or type(hello["ms"]) is not dict or set(hello["ms"]) != {"presidio", "spacy_import", "model"}
+                    or not all(type(v) in (int, float) and 0 <= v <= 16000 for v in hello["ms"].values())):
+                raise ValueError("invalid initialization")
             self.state.stages_ms = hello["ms"]
             hello = hello["versions"]
         if hello != expected:
@@ -175,19 +187,34 @@ class Worker:
             validate_text(text)
             if self.child is None:
                 self.start()
-            rows = self.exchange(text, self.cfg["timeout_ms"]/1000)
+            nonce = os.urandom(16).hex()
+            reply = self.exchange({"ID": nonce, "Text": text}, self.cfg["timeout_ms"]/1000)
+            if type(reply) is not dict or set(reply) != {"ID", "Hits"} or reply["ID"] != nonce:
+                raise ValueError("stale response")
+            rows = reply["Hits"]
             if not isinstance(rows, list) or len(rows) > MAX_HITS:
                 raise ValueError("invalid output")
             hits = []
             for row in rows:
                 if self.state.detector == "gitleaks":
+                    if type(row) is not dict or set(row) != {"Rule", "Start", "End"}:
+                        raise ValueError("invalid bridge fields")
                     rule = rule_id(row["Rule"])
+                    if rule not in RULES:
+                        raise ValueError("unknown vendor rule")
                     hit = Hit(category(rule), "gitleaks", GITLEAKS, rule, row["Start"],
                               row["End"], .91, "critical", "vendor-rule", "credential")
                 else:
+                    if type(row) is not list or len(row) != 5:
+                        raise ValueError("invalid recognizer fields")
                     kind, start, end, score, rule = row
+                    if rule not in {"PhoneRecognizer", "InPanRecognizer", "InAadhaarRecognizer",
+                                    "OfflineEmail", "UsSsnRecognizer", "CreditCardRecognizer", "SupportTicket"}:
+                        raise ValueError("unknown recognizer")
                     hit = Hit(PII[kind], "presidio", PRESIDIO[0], rule_id(rule), start, end, score,
                               "high", "recognizer", "application" if kind == "APP_ID" else "personal")
+                if type(hit.start) is not int or type(hit.end) is not int or type(hit.confidence) not in (int, float):
+                    raise ValueError("invalid detector scalar")
                 if not 0 <= hit.start < hit.end <= len(text) or not 0 <= hit.confidence <= 1:
                     raise ValueError("invalid range")
                 hits.append(hit)

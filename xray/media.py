@@ -1,7 +1,6 @@
 """Read pixels and PDF structures in the disposable parser only."""
 import hashlib
 import io
-import os
 import re
 import time
 import warnings
@@ -29,7 +28,7 @@ def recognize(scan,im,at):
     start=time.perf_counter()
     import tesserocr
     if scan.api is None:
-        folder=Path(os.environ["LOCALAPPDATA"])/"AIRLOCK-Tools-v1"
+        folder=Path(__file__).resolve().parent
         if hashlib.sha256((folder/"eng.traineddata").read_bytes()).hexdigest()!=MODEL:
             raise RuntimeError("model unavailable")
         scan.api=tesserocr.PyTessBaseAPI(path=str(folder),lang="eng",psm=tesserocr.PSM.AUTO)

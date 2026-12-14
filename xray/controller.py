@@ -3,19 +3,16 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import contextlib
 import hashlib
-import json
 import os
 from pathlib import Path
 import re
 import sqlite3
 import stat
 import struct
-import subprocess
 import sys
 import threading
 import time
 import uuid
-import win32api
 import win32file
 import win32job
 import win32security
@@ -23,8 +20,10 @@ import pywintypes
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"engine"))
-from wire import response
-from adapters import environment
+from container_win import Process, FILE_MODULES, checked
+from pipeline import Pipeline
+from dispatch import detect
+from wire import response, validate_analysis
 from host import initialize, history, retention, trim
 from model import VERSION, CATEGORIES
 
@@ -52,7 +51,7 @@ def checkpoint(cancel:threading.Event,deadline:float):
 class Child:
     """A process tree with a kill-on-close Job handle. Attach before writing data."""
     def __init__(self,role:str):
-        if role not in ("parse","detect","build","verify","preview"):
+        if role not in ("parse","build","verify","preview"):
             raise ValueError
         self.role=role
         self.job=win32job.CreateJobObject(None,"AIRLOCK."+uuid.uuid4().hex)
@@ -61,28 +60,19 @@ class Child:
         base["LimitFlags"]=(win32job.JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE |
             win32job.JOB_OBJECT_LIMIT_ACTIVE_PROCESS | win32job.JOB_OBJECT_LIMIT_JOB_MEMORY |
             win32job.JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION)
-        base["ActiveProcessLimit"]=1 if role!="detect" else 5
-        if role!="detect":
-            base["LimitFlags"] |= win32job.JOB_OBJECT_LIMIT_PROCESS_TIME
-            base["PerProcessUserTimeLimit"]=200_000_000
-        info["JobMemoryLimit"]=(640 if role!="detect" else 1536)*MIB
+        base["ActiveProcessLimit"]=1
+        base["LimitFlags"] |= win32job.JOB_OBJECT_LIMIT_PROCESS_TIME
+        base["PerProcessUserTimeLimit"]=200_000_000
+        info["JobMemoryLimit"]=640*MIB
         win32job.SetInformationJobObject(self.job,win32job.JobObjectExtendedLimitInformation,info)
-        if role!="detect":
-            # The parsing roles have no UI contract or clipboard access.
-            ui=win32job.JOB_OBJECT_UILIMIT_HANDLES | win32job.JOB_OBJECT_UILIMIT_READCLIPBOARD | win32job.JOB_OBJECT_UILIMIT_WRITECLIPBOARD
-            win32job.SetInformationJobObject(self.job,win32job.JobObjectBasicUIRestrictions,{"UIRestrictionsClass":ui})
-        self.proc=subprocess.Popen([sys._base_executable,"-I","-B","-S",str(HERE/"worker.py"),role],
-            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
-            env=environment(),cwd=HERE,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        # The parsing roles have no UI contract or clipboard access.
+        ui=win32job.JOB_OBJECT_UILIMIT_HANDLES | win32job.JOB_OBJECT_UILIMIT_READCLIPBOARD | win32job.JOB_OBJECT_UILIMIT_WRITECLIPBOARD
+        win32job.SetInformationJobObject(self.job,win32job.JobObjectBasicUIRestrictions,{"UIRestrictionsClass":ui})
         try:
-            handle=win32api.OpenProcess(0x0101,False,self.proc.pid)
-            try:
-                win32job.AssignProcessToJobObject(self.job,handle)
-            finally:
-                handle.Close()
-        except Exception:
-            self.proc.kill()
-            self.proc.wait()
+            folder = checked("parsers", HERE, FILE_MODULES)
+            self.proc = Process(folder, [str(folder/"python.exe"), "-I", "-B", "-S",
+                                        str(folder/"worker.py"), role], job=int(self.job), role=role)
+        except BaseException:
             self.job.Close()
             raise
 
@@ -95,7 +85,10 @@ class Child:
         n,=struct.unpack("<I",self.proc.stdout.read(4))
         if not 0<n<=6*MIB:
             raise Budget
-        return response(self.proc.stdout.read(n),self.role,nonce,sha)
+        body = self.proc.stdout.read(n)
+        if len(body) != n:
+            raise ValueError("truncated worker reply")
+        return response(body,self.role,nonce,sha)
 
     def run(self,data:bytes,cancel:threading.Event,deadline:float) -> dict:
         with ThreadPoolExecutor(max_workers=1) as pool:
@@ -117,9 +110,7 @@ class Child:
             self.job.Close()
             self.job=None
             self.proc.wait(timeout=4)
-            for stream in (self.proc.stdin,self.proc.stdout):
-                with contextlib.suppress(OSError):
-                    stream.close()
+            self.proc.close()
 
 
 def ensure_store(database:Path):
@@ -292,9 +283,10 @@ class Inspector:
             checkpoint(cancel,deadline)
             t=time.perf_counter()
             if not self.detector:
-                self.detector=Child("detect")
+                self.detector=Pipeline()
             try:
-                found=self.detector.run(json.dumps(parts,ensure_ascii=False).encode(),cancel,deadline)
+                found=detect(self.detector, parts, lambda: checkpoint(cancel, deadline))
+                validate_analysis(found, "detect")
             except Exception:
                 self.close()
                 raise

@@ -78,12 +78,18 @@ func main() {
 	input := bufio.NewScanner(os.Stdin)
 	input.Buffer(make([]byte, 4096), 131072)
 	for input.Scan() {
-		var text string
-		if json.Unmarshal(input.Bytes(), &text) != nil {
+		var request struct {
+			ID   string
+			Text string
+		}
+		if json.Unmarshal(input.Bytes(), &request) != nil || len(request.ID) != 32 {
 			return
 		}
-		spans, ok := scan(d, text)
-		if !ok || encoder.Encode(spans) != nil {
+		spans, ok := scan(d, request.Text)
+		if !ok || encoder.Encode(struct {
+			ID   string
+			Hits []Span
+		}{request.ID, spans}) != nil {
 			return
 		}
 	}

@@ -81,13 +81,15 @@ class Pipeline:
     def _evaluate(self, text, parts, origin, authorized, action):
         complete = all(parts.get(name) is not None for name in ("airlock", "gitleaks", "presidio"))
         hits = [h for values in parts.values() if values for h in values]
-        findings = tuple(correlate(text, interpret(text, hits), self.cfg, origin, complete))
+        findings = tuple(correlate(text, interpret(text, hits), self.cfg, origin, complete, action))
         choice = policy(findings, action, origin, authorized, complete)
         if choice == "UNABLE_TO_VERIFY":
             failure = "timeout" if any(s["result"] == "timeout" for s in self.status()) else "incomplete"
             return Decision(choice, findings, failure)
         if choice == "ALLOW":
-            return Decision(choice, (), "ok")
+            return Decision(choice, findings, "ok")
+        if any(h.evidence == "incomplete" for h in hits):
+            return Decision("BLOCK", findings, "ok", verification="rejected")
         candidate = redact(text, findings, self.cfg)
         if candidate is None:
             return Decision("BLOCK", findings, "ok", verification="rejected")

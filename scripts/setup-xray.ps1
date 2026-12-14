@@ -20,4 +20,6 @@ if (!(Test-Path -LiteralPath $model)) {
 if ((Get-FileHash -LiteralPath $model).Hash -ne '7D4322BD2A7749724879683FC3912CB542F19906C83BCC1A52132556427170B2') {throw 'English model checksum failed'}
 & $py -I -B -c "import tkinterdnd2,win32job,pikepdf,defusedxml,PIL,pypdfium2,tesserocr;print(tesserocr.tesseract_version())"
 if ($LASTEXITCODE) {throw 'Parser import failed'}
+& $py -I -B "$repo\scripts\stage.py" parsers
+if ($LASTEXITCODE) {throw 'Cannot stage worker dependencies'}
 Write-Output 'Ready to launch with .\scripts\xray.ps1'

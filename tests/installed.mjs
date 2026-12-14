@@ -98,8 +98,8 @@ for (const browser of (live && process.argv.includes('--edge-only') ? ['edge'] :
       const button=page.getByRole('button',{name:/Load unpacked/i});
       console.log('Manager switches',await toggle.count(),'load buttons',await button.count());
       if (await button.count()) {
-        const chooser=page.waitForEvent('filechooser',{timeout:3500}).catch(()=>null);
-        await button.first().click({timeout:3000}).catch(e=>console.log(e.message.slice(0,260)));
+        const chooser=page.waitForEvent('filechooser',{timeout:9500}).catch(()=>null);
+        await button.first().click({timeout:9000}).catch(e=>console.log(e.message.slice(0,260)));
         const picker=await chooser;
         if (picker) await picker.setFiles(extension);
         else if(headed) {

@@ -26,7 +26,7 @@ for proc in nodes:
                 print(proc.pid)
                 sys.exit(0)
             kind = "host"
-        elif proc.name().lower() == "bridge.exe" or str(lab/"pii.py") in args:
+        elif proc.name().lower() == "bridge.exe" or any(Path(a).name=="pii.py" for a in args):
             kind = "detector"
         elif proc.name().lower() in {"chrome.exe","msedge.exe"}:
             kind = "browser"

@@ -100,6 +100,29 @@ class Wire(unittest.TestCase):
             self.message("remove",file=self.transfer)
         self.assertNotIn(b"GatekeeperNeverIssued",(self.folder/"events.sqlite").read_bytes())
 
+    def test_expiry_and_snapshot_revalidation(self):
+        data = b"Harmless published notes"
+        self.begin(data)
+        self.piece(data)
+        self.message("inspect",file=self.transfer)
+        row = {"file":self.transfer, "sha":sha(data), "output":False, "override":False}
+        self.session.files[self.transfer].chunks[0] ^= 1
+        with self.assertRaises(Rejected):
+            self.message("approve",action="attach",selection=[row],policy=self.session.policy_id)
+        self.session.files[self.transfer].chunks[0] ^= 1
+        self.session.start -= 301
+        with self.assertRaises(Rejected):
+            self.message("approve",action="attach",selection=[row],policy=self.session.policy_id)
+
+    def test_changed_effective_policy_and_duplicate_origin(self):
+        from unittest.mock import patch
+        import gatekeeper
+        with patch.object(gatekeeper,"policy_file", return_value={"changed":True}):
+            self.assertNotEqual(self.session.policy_stamp()[0], self.session.policy_id)
+        self.session.rules.write_text('{"https://chatgpt.com":"deny","https://chatgpt.com":"standard"}')
+        with self.assertRaises(ValueError):
+            self.session.policy_stamp()
+
     def test_missing_output_and_single_use(self):
         safe=b"Synthetic lab instructions"
         self.begin(safe)

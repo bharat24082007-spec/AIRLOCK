@@ -48,7 +48,7 @@ try {
     $env:GOTOOLCHAIN = 'local'
     Invoke-AirlockTool $go @('mod','download')
     Invoke-AirlockTool $go @('mod','verify')
-    Invoke-AirlockTool $go @('build','-trimpath','-buildvcs=false','-mod=readonly','-o',"$root\bridge.exe",'.')
+    Invoke-AirlockTool $go @('build','-trimpath','-buildvcs=false','-mod=readonly','-o',"$root\bridge8.exe",'.')
     Invoke-AirlockTool $go @('build','-trimpath','-buildvcs=false','-mod=readonly',
         '-ldflags=-X=github.com/zricethezav/gitleaks/v8/version.Version=8.30.1',
         '-o',"$root\gitleaks-cli.exe",'github.com/zricethezav/gitleaks/v8')
@@ -66,5 +66,8 @@ try {
     $env:CGO_ENABLED = $oldCGO
     $env:GOTOOLCHAIN = $oldToolchain
     Pop-Location
+}
+foreach ($kind in 'bridge','nlp') {
+    Invoke-AirlockTool $py @('-I','-B',"$repo\scripts\stage.py",$kind)
 }
 Invoke-AirlockTool 'python' @('-I','-B',"$repo\scripts\airlock.py",'status')

@@ -75,6 +75,7 @@ async function hash(bytes:ArrayBuffer){
   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
 }
 function updatePicker() {
+  for (const row of gateRows) row.card.inert=dead || finished || working;
   picker.disabled=dead || finished || working || !policyStamp || gateRows.length>=6;
   approvalBox.disabled=dead || finished || working || !gateRows.some(row=>eligible(row));
 }
@@ -144,6 +145,7 @@ function draw(row:GateRow,state:string) {
     if(report.format==="docx") append(plan,"label","Remove standard Word comments ").append(comments);
     const allow=document.createElement("input");allow.type="checkbox";
     append(plan,"label","Approve these transformations ").append(allow);
+    plan.addEventListener("input",event=>{if (event.target!==allow) allow.checked=false;});
     action("Sanitize and verify",plan,()=>{
       if(!allow.checked)return display("Approve the selected transformations first.");
       const boxes=box.value.trim()?[box.value.split(",").map(Number)]:[];

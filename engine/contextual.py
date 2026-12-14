@@ -67,17 +67,6 @@ def classify(text: str) -> tuple[str, ...]:
     return tuple(sorted(tags))
 
 
-# Only a full syntactic reference or an explicit template slot can negate an assignment.
-def nonliteral(text, match):
-    start, end = match.span("value")
-    token = text[start:end]
-    if token.startswith("="):
-        return bool(re.match(r"""={1,2}[ \t]*(?:null\b|None\b|undefined\b|true\b|false\b|''|"")""",
-                             text[start:start+64]))
-    return bool(REFERENCE.match(text, start) or SLOT.fullmatch(token) or
-                re.fullmatch(r"(?i)YOUR_(?:API_KEY|TOKEN|PASSWORD|SECRET)", token))
-
-
 # Guard the generic vendor heuristic only. A digest in a secret slot remains a finding.
 def interpret(text: str, hits: list[Hit]) -> list[Hit]:
     output = []
@@ -122,36 +111,42 @@ STATUS_PHRASE = re.compile(r"(?i)^(?:invalid|wrong|expired|weak|incorrect)\s+(?:
 
 
 XML_VALUE = re.compile(r"(?i)<(?P<label>password|passphrase|token|api_key)>\s*(?P<value>[^<\r\n]{1,512})</(?P=label)>")
-SECTION = re.compile(r"(?m)^\s*\[[\w.-]{1,60}\][ \t]*(?:\#[^\r\n]*)?$")
-SECTION_TOKEN = re.compile(r"""(?im)^[ \t]*(?P<label>token)[ \t]*=[ \t]*['"]?(?P<value>[\w.+/@!-]{5,256})(?=['"\s;#]|$)""")
 BEARER = re.compile(r"(?im)^\s*(?:proxy-)?(?P<label>authorization)[ \t]*:[ \t]*bearer[ \t]+(?P<value>[\w.~+/=-]{12,256})(?=\s|$)")
 SELECTOR = re.compile(r"""(?:document|form|root)\.querySelector\(['"][\w.# -]{1,60}['"]\);?""")
 
 def disclosures(text: str) -> list[Hit]:
     found = []
-    for pattern, name in ((XML_VALUE, "xml-literal"), (SECTION_TOKEN, "section-token"), (BEARER,"bearer-context"),
+    for pattern, name in ((XML_VALUE, "xml-literal"), (BEARER,"bearer-context"),
                           (UTTERANCE, "direct-disclosure"), (ARGUMENT, "literal-argument"),
                           (REVERSE, "reverse-disclosure")):
         for m in pattern.finditer(text):
             label = m["label"].lower()
-            if pattern is SECTION_TOKEN and not SECTION.search(text,0,m.start()):
-                continue
             direct = text[m.end("label"):m.start("value")].strip()
             if pattern is UTTERANCE and direct in (":", "=") and label in {"password","passphrase","api_key","api-key","apikey","token"}:
                 continue  # The assignment parser owns quoted and bare values.
             start, end = m.span("value")
             value = m["value"].strip()
-            if not value or value.startswith("[REDACTED]") or SLOT.fullmatch(value) or REFERENCE.fullmatch(value):
+            if not value or value == "[REDACTED]" or SLOT.fullmatch(value) or REFERENCE.fullmatch(value):
                 continue
             if pattern is UTTERANCE:
+                if end-start == 1024:
+                    raise ValueError("disclosure too long")
+                if re.fullmatch(r"(?i)(?:missing|incorrect|stored|expired|unknown|invalid)"
+                                r"(?:[.!?] (?:test|issue|case)(?: number)?| (?:for|in) "
+                                r"(?:account|room|the [a-z ]{1,24}[.] (?:level|step))) [0-9]{1,4}[.]?", value):
+                    continue
+                quoted = re.match(r"""(?P<q>['"])(?P<body>(?:\\.|(?!(?P=q))[^\\])+)(?P=q)(?=$|[\s,.;])""", value)
+                if quoted:
+                    start += 1
+                    value = quoted["body"]
+                    if value=="[REDACTED]":
+                        continue
                 if direct == "=" and SELECTOR.fullmatch(value):
                     continue
-                if (DISCUSSION.match(value) and not re.search(r"[0-9@#!$%&*]", value)
+                if (not quoted and DISCUSSION.match(value) and not re.search(r"[0-9@#!$%&*]", value)
                         and not (label in ("password", "passphrase") and STATUS_PHRASE.fullmatch(value))):
                     continue
                 # Keep the entire rest of a line for unquoted passphrases.
-                if end-start == 1024:
-                    raise ValueError("disclosure too long")
                 end = start+len(value)
             category = ("database" if label in {"connection string","database url"} else
                         "api_key" if "key" in label or label=="api credential" else "access_token" if "token" in label or pattern is BEARER else "password")
@@ -175,6 +170,8 @@ def profile(origin: str, cfg: dict) -> tuple[str, str]:
 def explain(decision, kinds, findings, destination):
     if decision == "UNABLE_TO_VERIFY":
         return "A required check did not complete. Nothing is approved for insertion."
+    if decision == "ALLOW" and findings:
+        return "This standalone business reference matches the standard paste policy."
     if decision == "ALLOW":
         return "All required checks completed without an actionable match."
     hits = [h for f in findings for h in f.provenance]
