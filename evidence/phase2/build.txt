@@ -1,0 +1,7 @@
+
+added 5 packages, and audited 6 packages in 2s
+
+found 0 vulnerabilities
+
+> airlock@0.2.0-dev build
+> node scripts/build.mjs

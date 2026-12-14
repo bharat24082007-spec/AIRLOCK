@@ -1,0 +1,9 @@
+After fresh registration under Python 3.15.1 in LocalAppData
+Folder
+Owner class S-1-3-4 FullControl Allow inherited=False
+NT AUTHORITY\SYSTEM FullControl Allow inherited=False
+BUILTIN\Administrators FullControl Allow inherited=False
+SQLite
+NT AUTHORITY\SYSTEM FullControl Allow inherited=True
+BUILTIN\Administrators FullControl Allow inherited=True
+Owner class S-1-3-4 FullControl Allow inherited=True

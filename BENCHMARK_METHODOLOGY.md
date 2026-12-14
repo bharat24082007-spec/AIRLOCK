@@ -1,6 +1,31 @@
 # Synthetic benchmark methodology
 
-## Corpus and split
+## Phase 2 independent challenge
+
+[challenge.py](benchmarks/challenge.py) imports no Phase 1 corpus code. Its 95 hand-authored base cases cross a chat, email draft and Spanish review wrapper. Ten negative families each contain six different base items. Positive base counts are four API keys, six passwords, five access tokens, four secret configurations, three database strings, two private keys, four email addresses, three phones, two UPI handles and two bank accounts. Total 285. Samples use invented strings, reserved domains, unusable key bodies and deliberately nonfunctional credentials. No private or scraped data. These are offline tests.
+
+Before scoring the challenge, decision logic was changed using known regression failure families and the new cases were written separately. [Frozen file digests](evidence/phase2/freeze.txt) identify the evaluated rule, model, policy, pipeline and generator. Both versions use their default policy on the identical dataset hash. No training, automatic threshold search or post-score tuning. It is an independently authored generator in the same project, without external blind reviewers. The older held results were already public and informed the problem definition.
+
+Reject normalized duplicates after NFKC, case folding and whitespace collapse. All 285 normalized texts are unique. Repeating a payload in three contexts produces intentional near-duplicates. Treat them as one base cluster when interpreting uncertainty. There is no semantic deduplication against old examples. Similar formats across datasets are intentional. The hard-block interval is given per paste and for base negatives with any blocked variant. Other Wilson intervals use nominal independent paste counts and can overstate precision. No probability sample of browsers or languages was collected.
+
+A positive names one intended label and literal. An any-risk score credits any returned category, while per-label scores use all reported labels including overlaps. The credential comparison excludes personal-only positives. BLOCK on benign divided by 180 is the primary false-block metric. WARN, incomplete decisions, total interruptions, unsafe allows and residual literals in offered edits are tracked separately. The JSON omits zero counter keys. A detector hit on a benign public value is still a false positive even with a warning.
+
+### Reproduce on the same checkout
+
+Run after setup. Use a new directory for the archived engine. No checkout change is required.
+
+```powershell
+$lab=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("airlock-"+[guid]::NewGuid()))
+git archive --format=tar -o "$lab\phase1.tar" airlock-phase-1 engine
+tar -xf "$lab\phase1.tar" -C $lab
+python -I -B benchmarks/challenge.py --engine "$lab\engine" | Set-Content -Encoding ascii "$lab\before.json"
+python -I -B benchmarks/challenge.py | Set-Content -Encoding ascii "$lab\after.json"
+Compare-Object (Get-Content evidence/phase2/challenge.json) (Get-Content "$lab\after.json")
+```
+
+See [detailed results](ACCURACY_REPORT.md) and [policy failures](FALSE_POSITIVE_ANALYSIS.md). The original evaluator now writes to `evidence/phase2` by default. Pass `--out` for a separate path. Phase 1 evidence is preserved.
+
+## Phase 1 regression corpus and split
 
 [The generator](benchmarks/corpus.py) creates 2,240 unique texts with case IDs, category labels and half-open Unicode gold spans entirely in memory. It crosses 56 scenario families with five payload variants and eight carrier conditions. Development uses 1,400 cases across five carriers. Evaluation uses 840 cases across three different carriers, including markdown tables, multilingual text with combining marks and emoji, and diagnostic traces. The evaluation split contains 480 positive and 360 negative cases. Payload seed indices differ between splits. Some fixed example values and all families are shared.
 

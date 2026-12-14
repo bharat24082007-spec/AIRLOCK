@@ -1,0 +1,14 @@
+Registered org.airlock.paste.test_8de7e10fd103954e for http://127.0.0.1:62212 on chrome
+chrome 158.0.8127.109 2026-12-14T07:46:46.111Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Manager did not present an automatable file chooser.
+PENDING No running extension in this clean profile.
+Registered org.airlock.paste.test_da06bf33b29102da for http://127.0.0.1:62217 on edge
+edge 159.0.4402.55 2026-12-14T07:46:55.380Z
+AIRLOCK worker observed
+PASS benign insertion and sensitive warning on isolated loopback
+Total events: 2
+decision enforcement health warned count
+allow inserted ok 0 1
+block blocked ok 1 1

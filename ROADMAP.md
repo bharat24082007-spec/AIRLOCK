@@ -1,20 +1,9 @@
-# Roadmap
+# Phase 3 recommendations
 
-## Phase 1 · 0.1.0-dev
+The [Phase 2 gate](TESTING.md) covers local behavior only. Address these gaps before broadening access.
 
-The Phase 0 gate passed again. A real multi-engine paste path, bounded persistent port, deterministic masking, detector status and synthetic evaluation are now implemented. ChatGPT and separate installed-browser qualification remain open. See [limitations](LIMITATIONS.md).
-
-## Recommended Phase 2 order
-
-| Priority | Deliverable | Acceptance criteria |
-| --- | --- | --- |
-| 1 | Qualify the ChatGPT composer and supported browser versions | Follow the manual protocol with authorized synthetic sessions on Chrome and Edge. Verify selection, model consistency, clearing, redaction, cancellation, undo, lifecycle and visible failure. Publish independent results by version. Leave failed targets unsupported. |
-| 2 | Make coverage and failure observable | Add user-controlled site grants, extension action health, stale-tab detection, accessible warning controls and recovery guidance. Exercise disabled, suspended, reloaded, missing and incompatible components. Never display healthy without recent evidence. |
-| 3 | Reduce cold cost and improve outcome reliability | Measure standby options against the 3.4 s first visible block and 247 MiB sampled process-tree usage. Test multi-tab bursts and metadata-only recovery for interrupted receipts. Preserve all current enforcement and timeout gates. |
-| 4 | Improve precision | Independently author new hard negatives and provider-specific cases. Separate database and email labels, refine order-number context and configuration placeholders, then repeat measurements on a fresh holdout. |
-| 5 | Package and secure the product | Prototype Tauri and React for health and event controls only. Replace the script launcher with a signed executable. Test least-privilege installation, updates, rollback, clean removal, integrity checks, dependency hashes, licenses and data deletion in clean Windows VMs. |
-| 6 | Add one new workflow at a time | Start with opt-in Gitleaks evaluation on staged content in disposable repositories. Require accurate handling of partial staging, binary limits, cancellation and index races. Never rewrite a user's history or silently install hooks. |
-
-## Later work
-
-Design file inspection behind an isolated worker boundary. Begin with explicit local file selection and a sanitized copy. Add metadata inspection and separate verification before considering uploads. PDF redaction requires licensing review, independent extraction and rendering, revision and attachment checks, and residual-risk reporting. A browser upload integration must demonstrate prevention at a controlled receiving endpoint for each transfer mechanism. Keep malware analysis optional and separate from privacy decisions.
+1. **Qualify each editor.** Use the [manual guide](MANUAL_VERIFICATION.md) in isolated authorized accounts, first ChatGPT, then Gemini, Claude and Gmail. Verify native menu Paste, toolbar behavior, draft state, IME, undo, SPA transitions and updates. Automate per-editor fixtures only once real behavior is understood. Keep unrelated capabilities disabled.
+2. **Reduce harmful mistakes.** Build new development cases for free-form disclosure, comparison operators, cache identifiers, password documentation and mixed-language inputs. Separate rule tuning and independent labeling. Freeze a fresh external challenge with more unique carriers. Measure residual exposure, interruption and reviewed overrides alongside blocks.
+3. **Harden consent and recovery.** Move raw overrides into trusted extension UI, review stale tab handling after extension reload, distinguish unresolved receipts from closed operations and add privacy-preserving recovery for abandoned events. Investigate timeouts during branded browser loading. Test multiple profiles and perform a multi-day soak with process tracking after forced shutdown.
+4. **Profile cold cost.** Evaluate a user-controlled prewarm lifetime, lazy import costs and OS-level worker limits. Require detector parity, measured RSS, per-phase latency distributions and reliable revocation before changing defaults.
+5. **Prepare packaging.** Verify a clean VM install and upgrades, sign the host and distributable extension, review permissions and ACL migration, retain notices and validate dependency updates. A later desktop UI can use the same narrow status and history operations. Keep review and consent prominent. Defer file and submission protection until their independent stop points and integrity tests exist.

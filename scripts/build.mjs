@@ -12,7 +12,13 @@ export function build(out = 'dist', test = null) {
     .replace(/./g, digit => String.fromCharCode(97 + parseInt(digit,16)));
   if (!der.equals(publicKey.export({type:'spki', format:'der'})) ||
       id !== 'nbdhakpclohjibjoenceeobmlnocbhap') throw Error('Unexpected extension public key');
-  let origin = 'https://chatgpt.com';
+  const sites = {chatgpt:'https://chatgpt.com', gemini:'https://gemini.google.com',
+    claude:'https://claude.ai', gmail:'https://mail.google.com'};
+  const site = test ? 'chatgpt' : process.env.AIRLOCK_SITE || 'chatgpt';
+  if (!Object.hasOwn(sites, site)) throw Error('Unknown AIRLOCK_SITE');
+  let origin = sites[site];
+  manifest.content_scripts[0].matches = [origin + '/*'];
+  manifest.description = 'Local plain text paste checks for ' + origin + '. Live site qualification pending.';
   let host = 'org.airlock.paste';
   if (test) {
     if (!/^[a-f0-9]{16}$/.test(test.id) || !Number.isInteger(test.port) ||
@@ -24,9 +30,12 @@ export function build(out = 'dist', test = null) {
   }
   execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--outDir', out],
     { stdio: 'inherit' });
-  for (const name of ['content', 'worker']) {
+  for (const asset of ['popup.html','activity.html','panel.css']) {
+    writeFileSync(resolve(out, asset), readFileSync(resolve('extension', asset)));
+  }
+  for (const name of ['content', 'worker','panel']) {
     const file = resolve(out, name + '.js');
-    const config = JSON.stringify({origin, host});
+    const config = JSON.stringify({origin, host, sites, test:!!test});
     writeFileSync(file, '"use strict";\nconst CONFIG = ' + config + ';\n' + readFileSync(file, 'utf8'));
   }
   writeFileSync(resolve(out, 'manifest.json'), JSON.stringify(manifest, null, 2));

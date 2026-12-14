@@ -2,6 +2,10 @@
 
 All labels represent exposure risk. A checksum or contextual indicator never verifies a person's identity, account ownership, credential validity or issuing institution.
 
+## Phase 2 evidence and policy
+
+Structure covers recognizable formats, checksum evidence indicates an arithmetic check, contextual and entropy rules identify suspected values, and ambiguous assignment hits record placeholder or expression context. A public identifier without a hit produces no risk finding. Ambiguity is decided per group including other detectors. Phone-shaped references retain their provenance. Incomplete scans always withhold insertion. See [policy errors](FALSE_POSITIVE_ANALYSIS.md).
+
 ## AIRLOCK rules
 
 [Rules](engine/rules.py) use reviewed expressions, optional validation, a score, severity, evidence type and context. Several static formats reuse the unchanged [Phase 0 patterns](engine/detect.py). Enable custom IDs through literal prefix specifications. Never accept arbitrary user regex or executable callbacks from a page.

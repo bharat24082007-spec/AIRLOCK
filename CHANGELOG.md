@@ -1,5 +1,12 @@
 # Change log
 
+## 0.2.0-dev · 2026-12-14
+
+* Added a working toolbar popup, real scanner probe, site pause control, status matrix and SQLite activity view with retention and deletion.
+* Added per-message versioning and correlation, context-bound receipts, warm-up and reconnection, editor mutation and navigation checks, and a private-directory request for fresh Windows hosts.
+* Narrowed ambiguous decisions to warnings with reviewed one-time insertion. Strong credential matches and partial scans still stop the original.
+* Added [challenge results](FALSE_POSITIVE_ANALYSIS.md), [browser evidence](RELIABILITY_REPORT.md), [performance](PERFORMANCE_REPORT.md), [installation](MANUAL_VERIFICATION.md) and [security review](SECURITY.md). Independent false blocks and cold readiness missed their targets. Live applications are pending.
+
 ## 0.1.0-dev · 2026-12-14
 
 * Integrated the pinned Gitleaks command and library, Presidio Analyzer, local English NLP and configurable AIRLOCK rules. Added an India pack, literal organization ID definitions and health diagnostics.

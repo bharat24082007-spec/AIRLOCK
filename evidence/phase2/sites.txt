@@ -1,0 +1,8 @@
+
+> airlock@0.2.0-dev probe
+> node tests/probe.mjs
+
+{"url":"https://chatgpt.com/","at":"2026-12-14T07:47:04.552Z","version":"160.0.8195.19","origin":"https://chatgpt.com","title":"","visibleCandidates":0}
+{"url":"https://gemini.google.com/","at":"2026-12-14T07:47:09.572Z","version":"160.0.8195.19","origin":"https://gemini.google.com","title":"Google Gemini","visibleCandidates":1}
+{"url":"https://claude.ai/","at":"2026-12-14T07:47:10.875Z","version":"160.0.8195.19","origin":"https://claude.ai","title":"Just a moment...","visibleCandidates":0}
+{"url":"https://mail.google.com/","at":"2026-12-14T07:47:13.267Z","version":"160.0.8195.19","origin":"https://accounts.google.com","title":"Gmail","visibleCandidates":0}

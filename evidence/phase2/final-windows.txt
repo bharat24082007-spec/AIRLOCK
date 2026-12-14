@@ -1,0 +1,18 @@
+Registered org.airlock.paste.test_dd46d6d720c2bc7d for http://127.0.0.1:59537 on chrome
+chrome 158.0.8127.109 2026-12-14T12:20:36.811Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+No matching dialog or menu
+Total events: 0
+PENDING chrome Error Command failed: pwsh.exe -NoProfile -File tests/dialog.ps1 -Fixture dd46d6d720c2bc7d
+Registered org.airlock.paste.test_7e5ae644693dbec1 for http://127.0.0.1:59540 on edge
+edge 159.0.4402.55 2026-12-14T12:20:46.585Z
+AIRLOCK worker observed
+Test document focus true
+PASS benign insertion and sensitive warning on isolated loopback
+PASS zero page capture paste events
+Total events: 2
+decision enforcement health warned count
+allow inserted ok 0 1
+block blocked ok 1 1

@@ -1,0 +1,27 @@
+Registered org.airlock.paste.test_58d51d431e7abe97 for http://127.0.0.1:55002 on chrome
+chrome 158.0.8127.109 2026-12-14T12:21:47.170Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Selected isolated extension in Load unpacked
+AIRLOCK worker observed
+Test document focus true
+PASS benign insertion and sensitive warning on isolated loopback
+Invoked native Paste
+PASS native Paste invoked, new warning visible
+PASS zero page capture paste events
+Total events: 3
+decision enforcement health warned count
+allow inserted ok 0 1
+block blocked ok 1 1
+block cancelled ok 1 1
+Registered org.airlock.paste.test_5e87503b3c35970f for http://127.0.0.1:54205 on edge
+edge 159.0.4402.55 2026-12-14T12:22:05.471Z
+AIRLOCK worker observed
+Test document focus true
+PASS benign insertion and sensitive warning on isolated loopback
+PASS zero page capture paste events
+Total events: 2
+decision enforcement health warned count
+allow inserted ok 0 1
+block blocked ok 1 1

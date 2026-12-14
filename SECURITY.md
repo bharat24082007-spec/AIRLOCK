@@ -1,6 +1,6 @@
 # Security posture
 
-Version 0.1.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+Version 0.2.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
 
 ## Controls to preserve
 
@@ -10,7 +10,23 @@ Version 0.1.0-dev is an unsigned development build. Use synthetic input in a ded
 * Register only in HKCU. Keep the native host manifest bound to the expected extension. Protect the interpreter, application files, browser profile, registry and build directory from untrusted writers. The public ID key is not a secret or a signature.
 * Keep the scanner offline. Never add TLS interception, a root certificate, unauthenticated scanner endpoints, password collection or background clipboard access.
 
-## Review on 14 December 2026
+## Phase 2 review · 14 December 2026
+
+**Surface and consent.** The current manifest adds [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) for the user-invoked origin view and [storage](https://developer.chrome.com/docs/extensions/reference/api/storage) for pause state and session metrics. No tabs, clipboardRead, webRequest, all-sites match, debugger, remote code or externally connectable page interface. Only the exact selected HTTPS origin is listed. The isolated monitor uses extension-local scripts, static markup and text nodes. No scanner data is interpreted as markup. Literal markup insertion was checked in an editable DIV. Host pages can still mislead users through overlays. Raw WARN overrides would be safer on a trusted extension surface.
+
+**Transport.** The [negative tests](evidence/phase2/unit.txt) and [isolated worker tests](evidence/phase2/transport.txt) cover identity, frame size, duplicate fields, invalid protocol and administrative requests, malformed outcomes, wrong sender and tab, overflow and duplicate or stale replies. Database errors stop the paste. Confirmation and retention operations originate only in extension UI. See the [wire limits](NATIVE_PROTOCOL.md). A native host identity check assumes the browser and installed files are trusted. Same-user compromise defeats this boundary.
+
+**Four Bandit findings reviewed individually.** [Bandit](evidence/phase2/bandit.txt) again reports B404 for importing subprocess and B603 at each of three calls in [adapters.py](engine/adapters.py). The version check uses a pinned executable with fixed arguments and empty stdin. The second call runs that same hash-checked CLI with a fixed redacted stdin scan and a timeout. The persistent launch uses the pinned bridge or the dedicated interpreter with isolated flags, a local script and validated region and threshold arguments. No shell is used for these calls. Contents enter via stdin. The launch environment is restricted, stderr discarded, worker messages bounded and timeout tested. No exploitable command interpolation was identified. The subprocess API remains necessary and all warnings remain enabled. Hash checks cannot prevent same-user replacement between check and execution. Windows invokes a separate fixed .cmd launcher for the host. It never receives the paste as a command argument.
+
+**Local permissions.** A [fresh ordinary directory](evidence/phase2/permissions.txt) inherited an additional read grant in this environment. Registration now requests mode 0700 for new folders, rejects a redirected host root and uses a [Python version with Windows private directory support](https://docs.python.org/3/library/os.html#os.mkdir). The [repeat ACL inspection](evidence/phase2/permissions-fixed.txt) observed owner rights, SYSTEM and Administrators only on the new directory and database. Older interpreters and pre-existing installations can retain inherited ACLs. Prefer Python 3.13+ and inspect with `Get-Acl -LiteralPath "$env:LOCALAPPDATA\AIRLOCK"`. No existing ACL was reset. The database is unencrypted. Confirmed clearing uses secure_delete and foreign keys. Sidecars, backups, profile sync and disk recovery remain outside the guarantee.
+
+**Abuse and privacy.** Fixed patterns, literal organization prefixes, a 16 KiB byte cap, hit limits, adversarial regex tests and external detector deadlines bound common exhaustion paths. Custom Python recognition runs in-process without its own hard CPU quota. The progress card can cancel a pending edit. Startup and abort do not guarantee immediate memory erasure. No production plaintext staging files or raw application logs are created. Test-only pages submit synthetic data to a controlled loopback receiver. Temporary profiles and registrations use random names with cleanup. The test suite writes the system clipboard. [Receiver and storage canary checks](RELIABILITY_REPORT.md) cover specified samples only.
+
+**Tool results.** [Semgrep](evidence/phase2/semgrep.txt) ran six project rules on 14 files, including a DOM sink check, with zero findings. [Python](evidence/phase2/python-deps.txt), [npm](evidence/phase2/npm.txt), [Go source](evidence/phase2/go.txt) and [rebuilt CLI](evidence/phase2/cli.txt) checks reported no known vulnerabilities. Go module verification and vet passed. Coverage excludes the separate model wheel, OS, compiler trust, test automation and unlisted package sources. The wheel is pinned by hash. See [reproduction](TESTING.md). No rule was disabled.
+
+The [staged Gitleaks review](evidence/phase2/staged.txt) reported one private-key match in [the independent dataset](benchmarks/challenge.py). The PEM-shaped sample has only the literal word INVALID as its body. It cannot encode a private key. It remains in the frozen benchmark and the finding remains visible. The historical public extension key is discussed below.
+
+## Earlier Phase 1 review
 
 [Phase 1 dependency checks](evidence/phase1/dependencies.txt) found no known vulnerabilities in the npm tree or the hash-locked Python runtime list. The separate language model wheel is SHA-256 pinned. [Semgrep](evidence/phase1/semgrep.txt) ran five local rules on 13 targets with zero findings. These are narrow checks for shell execution, network access, logging, SQL construction and command invocation. They do not analyze every data flow or the PowerShell installer.
 

@@ -1,0 +1,203 @@
+start airlock-phase-1 2026-12-14T13:07:49.7689820+05:30
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+
+> airlock@0.1.0-dev build
+> node scripts/build.mjs
+
+
+> airlock@0.1.0-dev test
+> python -I -B -m unittest discover -s tests -v
+
+test_actual_gitleaks_cli (test_advanced.IntegrationTests.test_actual_gitleaks_cli) ... ok
+test_real_partial_and_recovery (test_advanced.IntegrationTests.test_real_partial_and_recovery) ... ok
+test_sanitizer_rejects_new_matches (test_advanced.IntegrationTests.test_sanitizer_rejects_new_matches) ... ok
+test_tool_status_and_storage_no_raw (test_advanced.IntegrationTests.test_tool_status_and_storage_no_raw) ... ok
+test_verification_failure_refuses_candidate (test_advanced.IntegrationTests.test_verification_failure_refuses_candidate) ... ok
+test_warm_workers_unicode_and_model_reuse (test_advanced.IntegrationTests.test_warm_workers_unicode_and_model_reuse) ... ok
+test_context_and_entropy (test_advanced.LocalTests.test_context_and_entropy) ... ok
+test_corpus_partition (test_advanced.LocalTests.test_corpus_partition) ... ok
+test_country_rules (test_advanced.LocalTests.test_country_rules) ... ok
+test_policy_and_overlap (test_advanced.LocalTests.test_policy_and_overlap) ... ok
+test_policy_validation (test_advanced.LocalTests.test_policy_validation) ... ok
+test_resource_bounds (test_advanced.LocalTests.test_resource_bounds) ... ok
+test_selective_masking (test_advanced.LocalTests.test_selective_masking) ... ok
+test_benign_and_false_positives (test_engine.DetectorTests.test_benign_and_false_positives) ... ok
+test_categories (test_engine.DetectorTests.test_categories) ... ok
+test_redaction_merges_and_preserves_benign_context (test_engine.DetectorTests.test_redaction_merges_and_preserves_benign_context) ... ok
+test_refuse_bad_inputs (test_engine.DetectorTests.test_refuse_bad_inputs) ... ok
+test_duplicate_and_conflicting_receipts (test_engine.ProtocolTests.test_duplicate_and_conflicting_receipts) ... ok
+test_failure_is_not_allow (test_engine.ProtocolTests.test_failure_is_not_allow) ... ok
+test_frame_bounds_binary_stdio (test_engine.ProtocolTests.test_frame_bounds_binary_stdio) ... ok
+test_no_content_in_events_or_blocked_response (test_engine.ProtocolTests.test_no_content_in_events_or_blocked_response) ... ok
+test_not_replayable_allow (test_engine.ProtocolTests.test_not_replayable_allow) ... ok
+test_unauthorized_and_extra_fields (test_engine.ProtocolTests.test_unauthorized_and_extra_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.153s
+
+OK
+
+> airlock@0.1.0-dev test:browser
+> node tests/browser.mjs --measure
+
+Registered org.airlock.paste.test_dba4e13fc1356fa0 for http://127.0.0.1:62161 on chrome
+Browser: 160.0.8195.19 at 2026-12-14T07:38:04.973Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 3895 ms to visible warning
+First committed event before user choice {"id":"04b77ee7-f0c2-4a69-ae40-16502bef1b7a","timestamp":"2026-12-14T07:38:08.767+00:00","origin":"http://127.0.0.1:62161","action":"paste","category":"email","detector":"airlock/ascii-email,presidio/OfflineEmail","decision":"block","latency_ms":3494.6864,"enforcement":"blocked","health":"ok","warned":1,"can_sanitize":1}
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 49 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+PASS multi-engine Unicode masking and verified receipt {"id":"5d9bb949-d745-4d8f-ac67-6c606164ca96","timestamp":"2026-12-14T07:38:21.557+00:00","origin":"http://127.0.0.1:62161","action":"paste","category":"access_token,email","detector":"airlock/ascii-email,airlock/github-token,gitleaks/github-pat,presidio/OfflineEmail","decision":"block","latency_ms":22.1797,"enforcement":"sanitized","health":"ok","warned":1,"can_sanitize":1}
+PASS rapid pastes, stale response discarded
+PASS navigation during scan, no cross-document edit
+allow to input ms samples [28,38,24,33,26,31,28,26,28,27,37,24,36,45,36,31,26,32,34,23,33,45,22,27,25,37,36,22,32,41,22,39,23,40,39,29,27,45,27,29,29,30,27,41,22,20,39,26,46,27,32,28,44,35,38,34,24,24,30,28,28,33,26,43,26,25,30,39,32,29,28,30,28,27,37,37,45,22,35,37,27,36,43,27,33,37,26,25,35,29,28,30,22,27,22,35,29,24,29,29]
+allow to input n 100 p50/p95/p99 ms 29 44 45 max ms 46
+block to visible panel ms samples [49,36,41,42,35,50,46,40,46,47,42,41,32,42,37,44,42,38,44,38,43,39,50,44,37,45,44,35,38,36,106,37,39,35,49,52,39,41,45,39,44,44,42,42,50,40,40,39,34,35,35,51,38,48,32,36,50,33,36,41,38,38,41,43,37,49,41,43,38,44,39,48,39,39,106,42,37,40,41,47,44,47,40,42,47,43,39,39,40,40,32,44,40,33,38,42,39,39,44,95]
+block to visible panel n 100 p50/p95/p99 ms 41 50 106 max ms 106
+PASS actual detector timeout, unable to verify, no insertion
+PASS explicit cancellation during cold startup, late allow ignored
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS receiver POSTs: 109 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 218 unique IDs: 218
+
+> airlock@0.1.0-dev bench
+> python -I -B tests/bench.py
+
+CPython 3.15.1 on Windows-11-10.0.26300-SP0
+scan benign 128 B: n=500, median=0.015 ms, p95=0.025 ms, max=0.215 ms
+scan and redact email: n=500, median=0.012 ms, p95=0.032 ms, max=0.286 ms
+scan benign 16 KiB: n=100, median=1.496 ms, p95=3.033 ms, max=4.285 ms
+many candidates 16 KiB: n=50, median=2.572 ms, p95=6.311 ms, max=7.761 ms
+host.handle incl SQLite commit, warm process: n=100, median=20.786 ms, p95=25.552 ms, max=36.180 ms
+found 0 vulnerabilities
+{
+  "python": "3.12.16",
+  "logical_cpus": 14,
+  "cold_ms": [
+    2917.711,
+    2857.998,
+    2825.384
+  ],
+  "benign": {
+    "n": 150,
+    "p50_ms": 9.084,
+    "p95_ms": 11.643,
+    "p99_ms": 12.901,
+    "max_ms": 13.737,
+    "cpu_core_percent": 93.96
+  },
+  "block_and_verify": {
+    "n": 150,
+    "p50_ms": 17.216,
+    "p95_ms": 20.761,
+    "p99_ms": 22.918,
+    "max_ms": 23.016,
+    "cpu_core_percent": 97.92
+  },
+  "long": {
+    "n": 20,
+    "p50_ms": 156.464,
+    "p95_ms": 230.587,
+    "p99_ms": 237.674,
+    "max_ms": 237.674,
+    "cpu_core_percent": 96.73
+  },
+  "max_sampled_tree_rss_mib": 246.66,
+  "process_peak_working_set_mib": [
+    29.19,
+    12.15,
+    41.15,
+    12.52,
+    12.68,
+    186.67
+  ],
+  "cli_with_version_check": {
+    "n": 5,
+    "p50_ms": 310.69,
+    "p95_ms": 344.54,
+    "p99_ms": 344.54,
+    "max_ms": 344.54
+  }
+}
+detect-secrets cases 2240 elapsed s 2.09
+dev 250 cases
+dev 500 cases
+dev 750 cases
+dev 1000 cases
+dev 1250 cases
+{
+  "split": "dev",
+  "cases": 1400,
+  "sha256": "3a082c3f1d538aab9e2346f60d2ced3aa6ae18013232a83002ffc1c044a31190",
+  "masking": {
+    "positives": 800,
+    "offered": 800,
+    "all_gold_removed": 800,
+    "exact_gold_edit": 790
+  },
+  "policy": {
+    "positive/BLOCK": 750,
+    "positive/WARN": 50,
+    "negative/ALLOW": 555,
+    "negative/BLOCK": 40,
+    "negative/WARN": 5
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 15,
+    "fp/order-number": 25,
+    "fp/bad-ssn": 5
+  },
+  "gains": {
+    "combined_only_vs_custom": 50,
+    "additional_fp_vs_custom": 5
+  }
+}
+Identical dev scores
+held 250 cases
+held 500 cases
+held 750 cases
+{
+  "split": "held",
+  "cases": 840,
+  "sha256": "649b3bd573ec2f032dda47f5bc9325ef8fef6d0513a90b5c02eee66935022f4c",
+  "masking": {
+    "positives": 480,
+    "offered": 480,
+    "all_gold_removed": 480,
+    "exact_gold_edit": 480
+  },
+  "policy": {
+    "positive/BLOCK": 450,
+    "positive/WARN": 30,
+    "negative/ALLOW": 333,
+    "negative/BLOCK": 24,
+    "negative/WARN": 3
+  },
+  "incomplete": {},
+  "errors_by_family": {
+    "fp/placeholders": 9,
+    "fp/order-number": 15,
+    "fp/bad-ssn": 3
+  },
+  "gains": {
+    "combined_only_vs_custom": 30,
+    "additional_fp_vs_custom": 3
+  }
+}
+Identical held scores
+end airlock-phase-1 2026-12-14T13:10:03.3894011+05:30

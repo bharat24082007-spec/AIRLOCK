@@ -1,31 +1,26 @@
-# Compatibility report
+# Integration matrix · 14 December 2026
 
-Observed on Windows 11 on 14 December 2026. The launch mode and target page are part of each result. A functioning browser listener alone does not establish editor compatibility.
+Open **Activity & settings → Coverage by website** to see the current build's scope. A build has exactly one selected site. Other rows are Unavailable. Pausing makes the selected row Disabled by user. A failed scanner check makes it Unavailable. A Ready scanner alone never marks a live editor Verified.
 
-| Target | Result | Evidence and boundary |
-| --- | --- | --- |
-| Controlled HTTP fixture in Playwright Chrome for Testing 160.0.8195.19 | **Local gate passed** | Real clipboard write, trusted Ctrl+V, capture listener, Python Native Messaging, SQLite and HTTP receiver. No external application is involved. [Run](evidence/phase1/browser.txt) |
-| Textarea and text input on fixture | Passed for tested paths | Textarea allowed, blocked, cancelled and sanitized. A single-line input rejected a delayed edit after the field changed. Search input has code coverage only by shared implementation. |
-| Editable div on fixture | Passed for tested paths | The dedicated `div#prompt-textarea` selector accepted literal text and blocked a marker. A basic DOM fixture has no third-party editor model. |
-| Exclusions | Passed for tested paths | Ordinary password paste proceeded without an event. The same loopback hostname on a second port was left alone. |
-| **https://chatgpt.com/** | **Pending manual verification** | An isolated public session reached “Just a moment…” without a visible composer. No authentication, challenge handling, clipboard transfer, draft or submission was attempted there. [Probe](evidence/phase1/chatgpt.txt) |
-| Installed Google Chrome 158.0.8127.109 | Pending | Inventory only. No user profile was modified. The automated browser used a separately provisioned build. |
-| Installed Edge 159.0.4402.55 | Pending | Manifest and registry path designed for it. Native launch, editor and lifecycle checks remain outstanding. |
-| Other websites, frames, desktop apps, drag and drop, upload dialogs and Git clients | Unsupported | No enforcement adapter ships for these paths. |
+| Surface | Clipboard plain text | Editable DIV with plain-text insertion | Formatted paste | Direct typing | File upload | Message submission | Last verification and evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Chrome for Testing 160 loopback | Verified | Experimental | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [receiver](evidence/phase2/browser.txt) |
+| Installed Chrome 158 loopback | Verified for Ctrl+V and menu in textarea | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [headed check](evidence/phase2/private-host.txt) |
+| Installed Edge 159 loopback | Verified for Ctrl+V and menu in textarea | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | 14 Dec 2026 [installed channel](evidence/phase2/edge-menu.txt) |
+| ChatGPT | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
+| Google Gemini | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
+| Claude | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
+| Gmail | Pending manual verification | Pending manual verification | Unsupported | Unsupported | Unsupported | Unsupported | None · [public probe](evidence/phase2/sites.txt) |
 
-The Phase 1 run recorded 218 unique controlled events, including a multi-engine Unicode redaction with contributions from all three engines. It also exercised repeated paste, navigation, cold cancellation, timeout and restarts. The receiver saw 109 requests with zero blocked markers. The separate public ChatGPT observation again stopped at a challenge. No credential, user profile or authentication bypass was used.
+Verified describes the exact fixture and gesture recorded. Experimental indicates a tested DOM strategy that still needs application-level validation. Pending manual verification has no successful end-to-end editor evidence. Unsupported has no enforcement adapter. Unavailable means that a required scope or integration is absent. Disabled by user means a site was expressly paused. The fixture's explicit submit is a measurement control. There is no interception at send time.
 
-## Manual ChatGPT check
+## Site investigations
 
-Use an account and machine you are authorized to test. Use only the harmless samples below. A site may synchronize a draft before explicit submission.
+No authenticated account, paste, draft or send was used in these [public navigations](evidence/phase2/sites.txt). An element count says nothing about whether an app accepts replacement input.
 
-1. Install in a dedicated profile per [README](README.md). Note the AIRLOCK version, browser version, local time, starting `counts` output and whether the session is logged in. Keep account details, cookies, URLs beyond the origin and screenshots of real conversations out of the report.
-2. Open [ChatGPT](https://chatgpt.com/) normally. If the service requests user interaction, complete only ordinary authorized steps yourself or leave this pending. Start an empty chat. Verify the origin and enable site access for this profile. Refresh the tab.
-3. Inspect the focused composer using the browser's Elements panel. Record only the element type, editability and whether the supported selector matches. If it is a different editor, report it as unsupported. Do not alter the site.
-4. Copy `AIRLOCK local check` and paste once with Ctrl+V. Expect exactly one editable copy, preserved cursor placement, a functioning editor and one `allow inserted` row in the totals. Type one punctuation character and undo it to check whether the editor model retained the inserted text. Clear the draft manually.
-5. Copy `Reach me at lab@example.invalid`. Paste once. Expect an empty composer, a possible email warning and one additional block. Click **Cancel** and verify the draft remains empty and the outcome is `cancelled`.
-6. Repeat that paste and click **Insert redacted**. Expect exactly `Reach me at [REDACTED]`, a responsive editor and a `block sanitized` outcome. Clear the draft. Never send the message.
-7. Repeat the block after a browser restart and after an extension reload plus tab refresh. Test a missing host only in a dedicated installation by unregistering it, pasting the benign phrase, checking the visible failure and empty field, then reinstalling it.
-8. Compare counts after receipts settle. Stop at any unexpected insertion, lost warning, duplicate, stale edit or mismatch. Record pass, fail or pending per action, plus version, time, broad selector and anonymized counts. No payloads or network traces from the live session are required.
+* **ChatGPT**. The [official help page](https://help.openai.com/en/articles/9125172-the-chatgpt-home-page) describes the prompt workflow. No visible candidate appeared in this probe. The [Phase 1 run](evidence/phase1/chatgpt.txt) saw a challenge. Check a new chat and an in-app route change manually.
+* **Gemini**. One visible candidate was observed. [Gemini help](https://support.google.com/gemini/answer/14886647?hl=en-SG) describes prompting. Check the editable root, multiline rendering and actual draft state.
+* **Claude**. The page showed “Just a moment...” without an editor. Stop at the challenge. Access to a public page does not validate the chat composer. Use an authorized test session for [Claude](https://claude.ai/).
+* **Gmail**. Redirected to Google Accounts, outside the allowed host. [Compose and draft behavior](https://support.google.com/mail/answer/9259768?hl=en) can save content before Send. Test only in an account authorized for draft creation and cleanup.
 
-Even a successful manual run establishes behavior only for that editor and version. Use the independent receiving endpoint for network observations.
+No stable editor-specific contract was established. The origin choices gate the same input and DIV adapter. Special-case selectors and application model writes would require separate evidence. Consult [manual verification](MANUAL_VERIFICATION.md) and the [browser report](RELIABILITY_REPORT.md).

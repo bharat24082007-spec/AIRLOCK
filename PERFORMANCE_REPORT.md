@@ -1,37 +1,52 @@
-# Performance report
+# Performance · 14 December 2026
 
-Observed on 14 December 2026 on a 14-logical-processor Intel Core Ultra 5 225H Windows 11 workstation, approximately 15.5 GiB visible memory. The test environment and reproduction commands are in [TESTING.md](TESTING.md). Values are milliseconds, nearest-rank percentiles. Results are from real processes on a shared workstation.
+**Warm short paste target met in this run. Cold readiness target missed.** P99 was 51 ms for allowed insertion and 112 ms to a visible block. A real cold native connection including a positive multi-engine probe and clean rescan took a median 3,604 ms. A site visit starts the probe before a paste where possible. This can hide startup time for a later interaction. It does not shorten the required cold work.
 
-## Browser decisions
+## Browser observations
 
-| Ctrl+V through observation | n | P50 | P95 | P99 | Maximum |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Allowed text appears | 100 | 19 | 23 | 23 | 24 |
-| Block warning appears | 100 | 34 | 45 | 45 | 46 |
+| Run | Samples per path | Allow P50 / P95 / P99 ms | Block P50 / P95 / P99 ms |
+| --- | ---: | --- | --- |
+| [Phase 1 published](evidence/phase1/browser.txt) | 100 | 19 / 23 / 23 | 34 / 45 / 45 |
+| [Phase 1 rerun](evidence/phase2/airlock-phase-1.txt) | 100 | 29 / 44 / 45 | 41 / 50 / 106 |
+| [Phase 2 first endurance](evidence/phase2/endurance-first.txt) | 160 | 24 / 39 / 47 | 41 / 52 / 112 |
+| [Phase 2 repeat](evidence/phase2/browser.txt) | 160 | 29 / 47 / 51 | 44 / 93 / 112 |
 
-The **warm short-text median goal below 200 ms was met** for both measured paths. The first cold warning took **3,415 ms** in this run. The progress UI appears after 300 ms and permits cancellation. Blocking always precedes analysis. The [browser transcript](evidence/phase1/browser.txt) includes the 200 samples. Measurements include automation observation delay, the extension, native transport, decision and database commit. They exclude user reaction and receipt persistence. They do not measure a real ChatGPT editor.
+The last run had maximum 52 and 168 ms respectively. The first had one 321 ms blocked observation. Under 200 ms at P99 is not an upper bound. The separate first-warning observations were 3,895 ms for the Phase 1 rerun and 6,458 and 3,415 ms for the two Phase 2 runs. Browser activity overlapped other qualification work in the first endurance run. Warm P95 and P99 regressed relative to the Phase 1 rerun. The larger fixture and extra status writes merit profiling. The evidence cannot isolate a cause.
 
-Before modification, the [Phase 0 repeat](evidence/phase1/before.txt) measured 286 ms safe and 329 ms block medians over 15 trials each, versus the original 196 and 222 ms. Browser load and sampling differ between runs. The updated build replaces per-message startup with one reusable native port and two warm workers. It adds a significant first-use cost.
+Playwright starts the clock after clipboard write, immediately before Ctrl+V. Allow waits for the value or next input and checks the field. Block waits for a visible warning. Both include browser and automation scheduling. Cancellation and the receipt wait are outside the timed interval. Samples alternate. Nearest rank uses ceil(p × n). The warm run follows correctness tests, restarts and an idle interval with a separate recovery paste. [Hardware, versions and exact commands](TESTING.md) apply. No CPU pinning, OS cache flush, load control or paired randomization.
 
-## Process measurements
+### Phase 0 discrepancy
 
-| Operation | n | P50 | P95 | P99 | Peak | CPU during loop |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Short benign message | 150 | 8.396 | 11.047 | 14.782 | 16.963 | 100.26% |
-| Mixed credential and email including verification | 150 | 15.522 | 18.001 | 26.074 | 26.413 | 94.71% |
-| 16,000-byte ordinary message | 20 | 131.141 | 172.850 | 180.624 | 180.624 | 97.26% |
-| Gitleaks CLI including digest and version check | 5 | 327.360 | 367.590 | 367.590 | 367.590 | — |
+| Same original implementation | n per path | Allow median | Block median |
+| --- | ---: | ---: | ---: |
+| [First Phase 0 record](evidence/browser.txt) | 15 | 196 ms | 222 ms |
+| [Phase 1 baseline](evidence/phase1/before.txt) | 15 | 286 ms | 329 ms |
+| [Phase 2 fresh tag export](evidence/phase2/airlock-phase-0.txt) | 15 | 282 ms | 318 ms |
 
-[Raw measurements](evidence/phase1/performance.json) came from the [performance harness](benchmarks/performance.py). Full pipeline initialization plus the first short benign decision took 2,527.544, 2,627.571 and 2,573.352 ms across three new pipelines. The warm host handler including a SQLite commit had a 17.625 ms median in the [separate host benchmark](evidence/phase1/bench.txt). The other four lines in that script retain the earlier rule-only microbenchmarks.
+The discrepancy is real. The latest repeat was close to the second run. The three traces include clustered observations around 200 and 320 ms and block maxima of 341, 840 and 838 ms. In Phase 0 each request launches a host and imports Python modules. A paste also leads to a receipt. The Phase 0 in-process warm host median was only 2.28 ms on the repeat. The browser run includes launch, message delivery and locator observation. Changes in scheduling, process startup, filesystem caching and competing load can move the median of just 15 samples. Historical load and process timing were not recorded at each event. No single cause or isolated speedup can be inferred. The Phase 0 matcher is much simpler. Later builds keep a heavier process tree alive and use different test flows.
 
-Peak sampled sum of resident working sets across the Python harness and its descendants was **247.41 MiB**. The largest individual process peak was 186.79 MiB. Shared pages can be counted more than once. Samples taken after each operation can miss transient peaks. CPU is total process-tree CPU time divided by wall time during a continuous loop, with 100% equal to one logical processor. It includes sampling cost. No browser CPU, idle consumption or system-wide maximum is inferred. P99 in small runs is effectively the maximum.
+## Cold decomposition
 
-Run after detector setup in PowerShell.
+[Five instrumented runs](evidence/phase2/startup.json) on the system interpreter, in ms. Ranges show observed minima and maxima. Separate launches include shutdown. Nested or concurrent timings cannot be added.
 
-```powershell
-& "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\runtime\Scripts\python.exe" -I -B benchmarks/performance.py
-npm.cmd run bench
-npm.cmd run test:browser -- --measure
-```
+| Measurement | Median | Range |
+| --- | ---: | ---: |
+| Python blank process, isolated without site | 41 | 34–71 |
+| Python plus host imports and exit | 151 | 108–260 |
+| Create empty SQLite tables and read history | 8.78 | 6.56–11.17 |
+| Read and validate policy | 0.33 | 0.26–0.54 |
+| Construct pipeline before starting workers | 0.25 | 0.23–2.71 |
+| Gitleaks bridge startup | 135 | 94–180 |
+| Presidio child launch through handshake | 3,084 | 2,979–3,357 |
+| spaCy import inside child | 1,991 | 1,893–2,207 |
+| Model load | 267 | 225–296 |
+| Other Presidio imports and setup | 605 | 543–669 |
+| First allow from constructed pipeline | 3,091 | 2,987–3,367 |
 
-The current scheduling strategy overlaps Gitleaks and Presidio with local rules. A bounded serial host prevents unbounded model copies, but a long paste delays queued work. The worker closes an idle port after 45 seconds, so another paste may pay the cold cost. A real 1 ms detector timeout and a cancelled cold allow were tested separately. No source cache is used to improve latency.
+A [separate browser probe](evidence/phase2/connection.txt) connected five fresh native hosts. Connection through the first history response took 299–460 ms, median 310. This includes launch, IPC and storage. The following diagnostic took 3,175–3,516 ms. Full readiness was 3,486–3,884 ms, median 3,604 and P95/P99 3,884, both the maximum with n=5. All probes passed and created zero events. A [second series](evidence/phase2/worker-stop.txt) ranged from 3,118 to 3,842 ms.
+
+The engine now excludes unused parser and NER components at model load. Existing token, tag, lemma, context and pattern checks remain on the real path. spaCy import alone exceeded the 1.5 s budget in all five samples. Keeping workers resident across browser use would cost memory and expand their lifetime. This build retains the 45-second idle disconnect. No detector is skipped to meet a timing goal.
+
+## Warm engine and resources
+
+The [runtime harness](evidence/phase2/performance.json) used CPython 3.12.16. Its three cold trials were 3,286, 3,377 and 3,137 ms compared with 2,918, 2,858 and 2,825 ms in the archived Phase 1 rerun. Short warm P50/P95/P99 were 6.249/10.601/13.155 ms for an allow and 18.524/25.592/28.978 ms for a block plus verification, n=150 each. The near-limit input reached 167.832/209.754/212.892 ms, n=20. Peak sampled tree RSS was 240.57 MiB. Loop CPU use was 93.57%, 95.11% and 99.14% of one logical CPU, respectively. The [separate browser resources](RELIABILITY_REPORT.md) use a different process set. The [legacy microbenchmark](evidence/phase2/bench.txt) includes 100 warm host transactions and a 21.001 ms median.

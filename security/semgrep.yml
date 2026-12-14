@@ -34,3 +34,13 @@ rules:
     severity: ERROR
     message: The Gitleaks bridge should only inspect stdin.
     pattern: exec.Command(...)
+  - id: no-dom-html-injection
+    languages: [typescript]
+    severity: ERROR
+    message: Build local UI with text nodes and static markup.
+    pattern-either:
+      - pattern: $E.innerHTML = $HTML
+      - pattern: $E.outerHTML = $HTML
+      - pattern: $E.insertAdjacentHTML(...)
+      - pattern: document.write(...)
+      - pattern: eval(...)

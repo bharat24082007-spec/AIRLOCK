@@ -114,9 +114,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["dev", "held"])
     parser.add_argument("baseline", type=Path)
+    parser.add_argument("--out", type=Path, default=HERE.parent/"evidence"/"phase2")
     args = parser.parse_args()
     report = evaluate(args.split, json.loads(args.baseline.read_text()))
-    out = HERE.parent/"evidence"/"phase1"/(args.split+".json")
+    args.out.mkdir(parents=True, exist_ok=True)
+    out = args.out/(args.split+".json")
     out.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="scores"}, indent=2))
     if report["incomplete"]:

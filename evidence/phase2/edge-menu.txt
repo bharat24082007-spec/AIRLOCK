@@ -1,0 +1,13 @@
+Registered org.airlock.paste.test_71681d81fb54ba76 for http://127.0.0.1:63614 on edge
+edge 159.0.4402.55 2026-12-14T12:23:28.162Z
+AIRLOCK worker observed
+Test document focus true
+PASS benign insertion and sensitive warning on isolated loopback
+Invoked native Paste
+PASS native Paste invoked, new warning visible
+PASS zero page capture paste events
+Total events: 3
+decision enforcement health warned count
+allow inserted ok 0 1
+block blocked ok 1 1
+block cancelled ok 1 1

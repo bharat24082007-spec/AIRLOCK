@@ -8,49 +8,71 @@ Observed 14 December 2026 on Windows 11 Home Single Language x64 build 26300. In
 * Google Chrome 158.0.8127.109 and Microsoft Edge 159.0.4402.55 installed. A Playwright 1255 cache existed. Tests used Playwright 1.66.0 with matching Chrome for Testing 160.0.8195.19, revision 1259.
 * Windows Security Center listed Kaspersky and Windows Defender. Defender reported its own antivirus and real-time flags off. No security setting was changed. ExifTool was available. Gitleaks, Semgrep, Bandit, OSV-Scanner, YARA, ClamAV CLI and Tesseract were absent from PATH at inspection. The lab provisioned isolated tools below.
 
-## Phase 1 gate
+## Phase 2 reproduction
 
-From a Windows x64 checkout with PowerShell 7, Python 3.11+ and Node 24, run the following as the current user. The [installer](scripts/setup.ps1) prepares local detectors without registering a production host. First-time installation requires a network connection. Reuse the installed dependencies for offline scanning.
+Use 64-bit Python 3.13+ for Windows private directory creation, Node 24, PowerShell 7 and a standard Windows account. During Phase 2 initial free RAM was about 2.15 GiB. The system Python was 3.15.1. Detector setup uses managed 3.12.16, spaCy 3.8.21, en_core_web_sm 3.8.0, Presidio Analyzer 2.2.366, Gitleaks 8.30.1 and Go 1.27.5. See [installer](scripts/setup.ps1), [locks](requirements.lock) and [browser evidence](RELIABILITY_REPORT.md). Local measurements were collected throughout 14 December under variable load.
+
+The browser commands use disposable directories and a random HKCU fixture registration under the current Windows account. They overwrite the OS clipboard with synthetic text. Do not run them concurrently with personal clipboard work. The headed switches open the installed browsers in clean test profiles. The optional public probe navigates four sites without entering data.
 
 ```powershell
-.\scripts\setup.ps1
-python -I -B scripts/airlock.py status
 npm.cmd ci --ignore-scripts
 npm.cmd run build
+.\scripts\setup.ps1
+python -I -B scripts/airlock.py status
 .\node_modules\.bin\playwright.cmd install chromium --no-shell
 npm.cmd test
-npm.cmd run test:browser -- --measure
+node tests/transport.mjs
+npm.cmd run test:browser
+npm.cmd run test:browser -- --qualify --measure --idle
 npm.cmd run bench
-npm.cmd audit
+python -I -B benchmarks/startup.py
+node tests/connection.mjs
 & "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\runtime\Scripts\python.exe" -I -B benchmarks/performance.py
+node tests/installed.mjs
+node tests/installed.mjs --windows-dialog
+node tests/installed.mjs --edge-only --edge-dialog
+npm.cmd run probe
+npm.cmd audit
 git diff --check
+git diff --cached --check
 ```
 
-The [corpus commands](BENCHMARK_METHODOLOGY.md#reproduce) reproduce all engine comparisons. The separate `npm.cmd run probe` public browser check contacts ChatGPT without attempting sign-in, paste or submission. It cannot establish live compatibility. See [manual procedure](INTEGRATION_MATRIX.md#manual-chatgpt-check).
+Use a fresh shell with no AIRLOCK_SITE override for the gate. [Benchmark instructions](BENCHMARK_METHODOLOGY.md) include both original splits, detect-secrets and the additional challenge. Set `$env:AIRLOCK_CAPTURE='1'` only to regenerate the three synthetic UI screenshots in `evidence/phase2`. The ordinary browser test runs the original 18-event sequence. The extended run adds failure, UI, idle and endurance cases. Installed-channel checks print PENDING on blocked capabilities. Read the transcript instead of relying solely on the process exit status. The native folder test uses an English Windows dialog, an exact disposable profile, a matching browser PID and a dedicated extension path. It never operates a personal profile.
 
-## Evidence and acceptance
+### Baseline reproduction
 
-| Scope | Observations |
-| --- | --- |
-| Phase 0 baseline | [Pre-change run](evidence/phase1/before.txt) matched checkpoint `da735b9`. Ten tests passed and all 41 events were unique, with 21 POSTs and no blocked marker. The original [Phase 0 evidence](evidence/browser.txt) remains available. |
-| Unit and real-tool integration | [23 tests](evidence/phase1/unit.txt) passed. Coverage includes the upstream CLI, timed-out execution, substituted binary rejection, warm worker reuse, process failure and recovery, incomplete verification, malformed frames, bad origins, caller validation, policy modes, Unicode, masking and storage privacy. |
-| Browser | [Recorded measured run](evidence/phase1/browser.txt) started empty, recorded 218 unique events and received 109 HTTP POSTs. No blocked canary appeared in received requests, page logs or the database. A committed mixed event contains AIRLOCK, Gitleaks and Presidio provenance and a verified sanitized receipt. |
-| Lifecycle | Extension reload, same-profile browser restart, stale selection, rapid paste, navigation, a real one-millisecond detector timeout, cancellation of a pending cold decision, missing host and locked database all passed. The actual workers run in the browser suite. |
-| Accuracy | [Report](ACCURACY_REPORT.md) and [error analysis](FALSE_POSITIVE_ANALYSIS.md). Both aggregate files reproduced byte-for-byte on a second run with a new comparison environment. No incomplete accuracy scans were observed. |
-| Performance | [Process measurements](evidence/phase1/performance.json) and [browser timings](PERFORMANCE_REPORT.md). Cold initialization and repeated warm decisions are reported separately. |
-| Live website | [Public observation](evidence/phase1/chatgpt.txt) saw a challenge without the composer. Pending verification. |
+Export each older tag to its own new directory and use the original tests from the export. The installed detectors and Playwright browser may be reused.
 
-The browser fixture uses a separate unpacked extension build for an ephemeral loopback origin. A disposable profile receives clipboard-write permission for the test origins. Playwright writes synthetic samples, then presses Ctrl+V. A capture handler, input listener and explicit submission send actual HTTP POSTs to an independent test receiver. The benign insertion and redacted submission provide positive controls. This is evidence for those paths only. The receiver has no scanner endpoint.
+```powershell
+$base=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("airlock-baselines-"+[guid]::NewGuid()))
+foreach($tag in 'airlock-phase-1','airlock-phase-0') {
+  $dir=New-Item -ItemType Directory -Path "$base\$tag"
+  git archive --format=tar -o "$dir.tar" $tag
+  tar -xf "$dir.tar" -C $dir
+  Push-Location $dir
+  try {
+    npm.cmd ci --ignore-scripts
+    npm.cmd run build
+    npm.cmd test
+    npm.cmd run test:browser -- --measure
+    npm.cmd run bench
+    npm.cmd audit
+    if ($tag -eq 'airlock-phase-1') {
+      $root=Join-Path $env:LOCALAPPDATA 'AIRLOCK-Tools-v1'
+      & "$root\runtime\Scripts\python.exe" -I -B benchmarks/performance.py
+      & "$root\comparison\Scripts\python.exe" -I -B benchmarks/baseline_ds.py "$base\ds.json"
+      python -I -B benchmarks/evaluate.py dev "$base\ds.json"
+      python -I -B benchmarks/evaluate.py held "$base\ds.json"
+    }
+  } finally { Pop-Location }
+}
+```
 
-The ordinary browser run creates 18 events. The measurement option adds 100 pairs. Set `$env:AIRLOCK_CAPTURE='1'` to replace [the screenshot](evidence/phase1/blocked.png). Tests clean up the test registration, profile and database in a finally block. After a forced interruption, confirm the printed test host's manifest path and unregister only that fixture with `python -I -B scripts/register.py unregister --fixture <id> --port <port>`. Do not delete a personal browser profile.
+The [Phase 0 transcript](evidence/phase2/airlock-phase-0.txt) passed ten tests and 41 distinct browser events. [Phase 1](evidence/phase2/airlock-phase-1.txt) passed 23 tests and 218 distinct events, and reproduced the original development and held scores. [Phase 2](evidence/phase2/unit.txt) includes all 23 plus three new cases. [Transport](evidence/phase2/transport.txt), [endurance](evidence/phase2/browser.txt), [restart](evidence/phase2/worker-stop.txt), [cold connection](evidence/phase2/connection.txt) and [site observations](evidence/phase2/sites.txt) are separate evidence. A [clean export](evidence/phase2/clean.txt) checks repeat builds and scores on the same workstation. No clean VM or live editor qualification is implied.
 
-## Baseline defects and remaining debt
-
-The earlier host started an interpreter for each request, took the SQLite write lock before scanning, used a single rule engine and could not distinguish engine-specific incomplete work. It also accepted duplicate JSON fields. Phase 1 reuses processes, moves scanning before the transaction, rejects duplicate keys, correlates detectors and separates scan verification from edit receipts. No critical regression was observed in the pre-change gate. Earlier extension reload problems and the need for a tab refresh are described in the Phase 0 checkpoint. An inactive script or unavailable audit store can still leave a protection or evidence gap.
+If interrupted, inspect the manifest path for the exact printed test UUID before unregistering with `python -I -B scripts/register.py unregister --fixture <16hex> --port <port> --browser <browser>`. Only remove that matching disposable directory after its browser exits. Do not delete an existing user profile.
 
 ## Security checks
-
-An initial clean export found that a second setup run tried to overwrite a read-only Gitleaks license copied from Go's module cache. Setup now compares that file with the pinned source and only copies it when absent. A new staged-file export produced byte-identical extension files, passed setup against the installed tool directory, passed 23 tests and passed the ordinary browser run with 18 distinct events and nine receiver POSTs. This checked an upgrade on the same machine. A fresh Windows VM remains untested.
 
 Use separate audit environments to avoid changing the product runtime. The commands below expect the detector setup. Review findings even if a tool exits nonzero. The four reviewed Bandit warnings are intentionally retained.
 
@@ -76,4 +98,28 @@ go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
 Pop-Location
 ```
 
-The evidence records specific tool versions and advisory data available at the time of execution. Future results can change. See [security review](SECURITY.md).
+Inspect staged changes with the pinned CLI before creating a checkpoint. This pipeline prints only rule, file and line. A finding returns status 1 and requires review.
+
+```powershell
+& "$root\gitleaks-cli.exe" git --staged --redact=100 --no-banner --no-color --report-format json --report-path - |
+  ConvertFrom-Json | Select-Object RuleID,File,StartLine
+```
+
+For a fresh local permission check, register a disposable fixture with an unused random 16-hex identifier and the matching test command, run `node tests/connection.mjs` for the live transport check, and inspect the relevant directory ACL. The connection test removes its own separate registration on exit. An offline example for a temporary host follows.
+
+```powershell
+$id=[guid]::NewGuid().ToString('N').Substring(0,16)
+$folder=Join-Path $env:LOCALAPPDATA "AIRLOCK-test-$id"
+if (Test-Path -LiteralPath $folder) { throw 'Use another fixture ID' }
+python -I -B scripts/register.py install --fixture $id --port 49899
+try {
+  $file=Join-Path $folder events.sqlite
+  python -I -B -c "import sys;sys.path.insert(0,'engine');import host;host.history(sys.argv[1],'history')" $file
+  (Get-Acl -LiteralPath $folder).Access
+  (Get-Acl -LiteralPath $file).Access
+} finally {
+  python -I -B scripts/register.py unregister --fixture $id --port 49899
+}
+```
+
+After inspecting, remove only that printed test directory. The evidence records specific tool versions and advisory data available at the time of execution. Future results can change. See [security review](SECURITY.md).

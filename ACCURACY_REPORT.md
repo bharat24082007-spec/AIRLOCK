@@ -1,5 +1,30 @@
 # Accuracy report · 14 December 2026
 
+## Phase 2 · Challenge and regression
+
+The [new evaluation](evidence/phase2/challenge.json) contains 105 positive and 180 benign pastes. The [same cases on Phase 1](evidence/phase2/challenge-before.json) gave identical detection counts. Policy changed what the user can do after an ambiguous hit. [Hard blocks fell from 28.33% to 5.00%](FALSE_POSITIVE_ANALYSIS.md), with the total benign interruption rate unchanged at 28.33%.
+
+| Challenge metric | TP | FP | TN | FN | Precision | Recall | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any category | 102 | 51 | 129 | 3 | 66.67% | 97.14% | 81.05% |
+| Credential group | 69 | 42 | 138 | 3 | 62.16% | 95.83% | 82.14% |
+| Access token | 15 | 0 | 270 | 0 | 100% | 100% | 100% |
+| API key | 12 | 3 | 270 | 0 | 80% | 100% | 98.95% |
+| Password | 15 | 27 | 240 | 3 | 35.71% | 83.33% | 89.47% |
+| Configuration | 12 | 12 | 261 | 0 | 50% | 100% | 95.79% |
+| Database | 9 | 0 | 276 | 0 | 100% | 100% | 100% |
+| Private key | 6 | 0 | 279 | 0 | 100% | 100% | 100% |
+| Email | 12 | 9 | 264 | 0 | 57.14% | 100% | 96.84% |
+| Phone | 9 | 9 | 267 | 0 | 50% | 100% | 96.84% |
+| UPI | 6 | 0 | 279 | 0 | 100% | 100% | 100% |
+| Bank account | 6 | 0 | 279 | 0 | 100% | 100% | 100% |
+
+Confidence intervals and error IDs are in the JSON. Nominal 95% Wilson bounds for credential recall are 88.45–98.57%. Counting all labels on a database connection also produces email-like findings. The group denominator excludes personal-only positives. The challenge has no explicit case in several other registry categories, which remain in regression only. Synthetic samples are clustered and too few to infer a real deployment rate.
+
+The unchanged [development](evidence/phase2/dev.json) and [held regression](evidence/phase2/held.json) inputs preserved aggregate credential precision 96.39% and recall 100% on held, overall 94.67% and 100%, and 480/480 held gold edits. The original held set is now regression data. The challenge results take precedence for assessing new generalization.
+
+## Archived Phase 1 measurement
+
 **Held-out synthetic results.** The credential group met both 95% targets. Individual API-key, password and configuration labels missed the precision target. The entire mixed corpus scored 94.67% precision and 100% recall for finding at least one risk. The [method](BENCHMARK_METHODOLOGY.md) explains why this does not estimate real-user accuracy.
 
 ## Credential flagging

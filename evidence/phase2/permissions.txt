@@ -1,0 +1,5 @@
+Disposable event database in LocalAppData. Inherited permissions
+Other principal ReadAndExecute, Synchronize Allow inherited=True
+NT AUTHORITY\SYSTEM FullControl Allow inherited=True
+BUILTIN\Administrators FullControl Allow inherited=True
+Current user FullControl Allow inherited=True

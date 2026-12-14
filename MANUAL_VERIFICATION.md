@@ -1,0 +1,57 @@
+# Chrome, Edge and live-site verification
+
+Use synthetic data only. Work in a new, unsynced browser profile or an isolated Windows test account. Browser registration is per Windows user and the two browsers share one host installation. Do not overwrite an existing active deployment for this test. No administrator access, remote debugging flag or security policy change is required. If managed policy forbids sideloading, stop and record the constraint.
+
+## Install
+
+From the repository root in PowerShell 7 with Python and Node 24 installed, choose one entry. The same choice must be used for the distribution build and the host.
+
+| AIRLOCK_SITE | Destination | Intended field |
+| --- | --- | --- |
+| chatgpt | https://chatgpt.com | New chat composer |
+| gemini | https://gemini.google.com | New prompt editor |
+| claude | https://claude.ai | Chat composer, outside sign-in |
+| gmail | https://mail.google.com | Blank draft body, no recipients |
+
+```powershell
+$env:AIRLOCK_SITE='chatgpt'
+$browser='chrome'
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+.\scripts\setup.ps1
+python -I -B scripts/airlock.py status
+python -I -B scripts/register.py install --browser $browser --site $env:AIRLOCK_SITE
+python -I -B scripts/register.py counts --browser $browser
+```
+
+For Edge set `$browser='edge'` before registration. Use a local ASCII Python path and avoid percent signs in paths. Check CLI status for all three detectors and the installed model. Installing over an older AIRLOCK preserves its policy and events. Inspect custom policy before reuse. A fresh database starts empty.
+
+1. In the separate profile open `chrome://extensions/` or `edge://extensions/`. Enable Developer mode. Choose **Load unpacked** and select the generated `dist` directory. Verify ID `nbdhakpclohjibjoenceeobmlnocbhap`, version 0.2.0-dev, native messaging, local storage, active-tab access and exactly the selected site. Do not enable incognito. See [Chrome loading instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) and [Edge sideloading](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading).
+2. Pin AIRLOCK. Open or refresh the selected site. Follow ordinary sign-in only when authorized. Do not paste into login fields. Stop at a challenge or restricted account. Do not try to work around it.
+3. Click the toolbar icon. Check the exact origin, enabled state, **Ready**, the three detector results, registration, policy, database and **Safety probe**. A Ready result confirms the scanner and listener at that instant. Check the [field boundaries](BROWSER_PROTECTION.md). The site still requires this test.
+4. Switching sites requires closing all test browser processes using this host, changing `AIRLOCK_SITE`, rebuilding, repeating registration, reloading the extension and refreshing the site. All registered browsers use the same host origin. Reset the shell choice after building with `Remove-Item Env:AIRLOCK_SITE`.
+
+## Harmless verification checklist
+
+Use local [fixture testing](TESTING.md) if the website could upload drafts and you lack permission for even synthetic content. On a live service use only an authorized test account. Never press Enter to send, click Send, add recipients or attach files. The site may transmit as you edit.
+
+1. Paste `Garden notes for Monday` using Ctrl+V. Expect one edit, matching visible text and an inserted receipt. Undo or clear it manually.
+2. Paste `Contact fixture-check@example.invalid`. The editor should remain unchanged and a warning should identify email. Review findings. Confirm the original is hidden. Choose **Cancel** and inspect the cancelled receipt.
+3. Repeat the paste. Choose **Insert redacted**. Expect `Contact [REDACTED]` with a verified sanitized receipt. Check actual editor state after moving focus and returning. A visible DOM edit can differ from the app's draft.
+4. Paste `password=fixture-only` into the same message editor, never a password control. Expect a block with no raw override. Cancel. Optionally test the ambiguous `order #8123456791` and inspect the review-only **Allow once** choice. Use Cancel to avoid sharing the original.
+5. Repeat with Shift+Insert and the browser's native right-click Paste. Record each path separately, including unsupported paths. Also try replacing selected words and navigating to a new draft while a scan is pending.
+6. Inspect **Activity & settings**. Compare origin, time, masked categories, detectors, policy, enforcement, duration and verification. A diagnostic check should create no event. Cancel or delete synthetic drafts in accordance with account policy.
+7. For a failure check **only on the dedicated Windows test account**, close all test browsers to release native ports. Run `python -I -B scripts/register.py unregister --browser $browser`. Edge may find an existing Chrome registration. Use a clean lab account with no fallback registration. Reopen the browser, refresh the site and use only the benign phrase. Expect **Unavailable**, a stopped paste and no invented row. Close the test browser, repeat the install command, restart and check readiness and recovery. Never delete a shared registration to force failure.
+
+Record date, browser and extension versions, origin, editor, gesture, visible result, event ID if available locally, decision and discrepancies. Record no pasted values, personal URLs or account details. Stop on unexpected insertion. Keep site status pending until results have been reviewed.
+
+## Remove
+
+Use **Delete event history** first if you want the shared local history cleared. Remove AIRLOCK in each test browser's extension manager, close affected tabs and close the test browser instances. Unregister each browser that you installed.
+
+```powershell
+python -I -B scripts/register.py unregister --browser chrome
+python -I -B scripts/register.py unregister --browser edge
+```
+
+This retains files and settings. Confirm the relevant HKCU native host entries are gone. For full cleanup after retirement, see [local state and removal](PRIVACY.md).

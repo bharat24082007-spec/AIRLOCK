@@ -1,0 +1,69 @@
+start airlock-phase-0 2026-12-14T13:10:03.5378106+05:30
+
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+
+> airlock@0.0.1-dev build
+> node scripts/build.mjs
+
+
+> airlock@0.0.1-dev test
+> python -I -B -m unittest discover -s tests -v
+
+test_benign_and_false_positives (test_engine.DetectorTests.test_benign_and_false_positives) ... ok
+test_categories (test_engine.DetectorTests.test_categories) ... ok
+test_redaction_merges_and_preserves_benign_context (test_engine.DetectorTests.test_redaction_merges_and_preserves_benign_context) ... ok
+test_refuse_bad_inputs (test_engine.DetectorTests.test_refuse_bad_inputs) ... ok
+test_duplicate_and_conflicting_receipts (test_engine.ProtocolTests.test_duplicate_and_conflicting_receipts) ... ok
+test_failure_is_not_allow (test_engine.ProtocolTests.test_failure_is_not_allow) ... ok
+test_frame_bounds_binary_stdio (test_engine.ProtocolTests.test_frame_bounds_binary_stdio) ... ok
+test_no_content_in_events_or_blocked_response (test_engine.ProtocolTests.test_no_content_in_events_or_blocked_response) ... ok
+test_not_replayable_allow (test_engine.ProtocolTests.test_not_replayable_allow) ... ok
+test_unauthorized_and_extra_fields (test_engine.ProtocolTests.test_unauthorized_and_extra_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.284s
+
+OK
+
+> airlock@0.0.1-dev test:browser
+> node tests/browser.mjs --measure
+
+Registered org.airlock.paste.test_b46775557dc7b528 for http://127.0.0.1:55733 on chrome
+Browser: 160.0.8195.19 at 2026-12-14T07:40:11.703Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 241 ms to visible warning
+First committed event before user choice {"id":"0ff0c12e-7bd8-4921-840f-cfef7bdb739c","timestamp":"2026-12-14T07:40:11.927+00:00","origin":"http://127.0.0.1:55733","action":"paste","category":"email","detector":"ascii-email","decision":"block","latency_ms":1.3204,"enforcement":"blocked","health":"ok","warned":1,"can_sanitize":1}
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 285 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+allow to input ms samples [325,250,263,238,293,296,273,141,314,269,282,299,261,307,317]
+allow to input n=15 median ms 282 max ms 325
+block to visible panel ms samples [314,323,838,315,318,213,331,215,323,340,334,314,215,315,327]
+block to visible panel n=15 median ms 318 max ms 838
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS receiver POSTs: 21 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 41 unique IDs: 41
+
+> airlock@0.0.1-dev bench
+> python -I -B tests/bench.py
+
+CPython 3.15.1 on Windows-11-10.0.26300-SP0
+scan benign 128 B: n=500, median=0.014 ms, p95=0.022 ms, max=0.028 ms
+scan and redact email: n=500, median=0.015 ms, p95=0.016 ms, max=0.022 ms
+scan benign 16 KiB: n=100, median=1.500 ms, p95=2.439 ms, max=4.221 ms
+many candidates 16 KiB: n=50, median=2.546 ms, p95=4.366 ms, max=5.884 ms
+host.handle incl SQLite commit, warm process: n=100, median=2.280 ms, p95=3.971 ms, max=6.823 ms
+found 0 vulnerabilities
+end airlock-phase-0 2026-12-14T13:10:43.8262809+05:30

@@ -17,6 +17,24 @@ const extension = join(folder, 'extension');
 const profile = join(folder, 'profile');
 const received = [];
 const logs = [];
+const observed = [];
+const qualified = process.argv.includes('--qualify');
+const workerURL='chrome-extension://nbdhakpclohjibjoenceeobmlnocbhap/';
+const observe=(action='sample')=>JSON.parse(execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
+  ['-I','-B','tests/observe.py',String(process.pid),id,action],{encoding:'utf8'}));
+let baseline;
+function resources(at) {
+  const all=observe(), now=performance.now();
+  if(!baseline) baseline={all,now};
+  const report={at,seconds:+((now-baseline.now)/1000).toFixed(2)};
+  for(const scope of ['browser','host','detector']) {
+    const entries=Object.entries(all).filter(([,v])=>v[0]===scope);
+    const cpu=entries.reduce((t,[pid,v])=>t+v[2]-(baseline.all[pid]?.[2]??v[2]),0);
+    report[scope]={processes:entries.length,rssMiB:+entries.reduce((t,[,v])=>t+v[1],0).toFixed(2),cpuSeconds:+cpu.toFixed(3)};
+  }
+  console.log('Resources',JSON.stringify(report));
+  return all;
+}
 const path = '/' + randomBytes(20).toString('hex');
 const html = readFileSync('tests/fixture.html');
 const server = createServer(async (req, res) => {
@@ -70,6 +88,7 @@ async function open() {
   page = context.pages()[0];
   page.on('console', msg => logs.push(msg.text()));
   page.on('pageerror', err => logs.push(err.message));
+  page.on('console',msg=>{ if(msg.text().startsWith('fixture-event ')) observed.push(msg.text()); });
   page.setDefaultTimeout(30000);
   await page.goto(url);
   field = page.locator('#field');
@@ -92,6 +111,184 @@ async function clickWarning(offset) {
 const marker = 'sample-private-38@example.invalid';
 const token = 'ghp_' + 'a1B2c3D4e5F6g7H8i9'.repeat(2);
 const safe = 'Hello from the local clipboard';
+async function dashboard() {
+  const admin=await context.newPage();
+  await admin.goto(workerURL+'activity.html');
+  admin.setDefaultTimeout(25000);
+  return admin;
+}
+
+async function qualify(total) {
+  const admin=await dashboard();
+  await admin.getByText('Ready',{exact:true}).waitFor();
+  const status=await admin.locator('#engines').innerText();
+  assert(status.includes('Chrome') && status.includes('Gitleaks') && status.includes('en_core_web_sm'));
+  console.log('PASS runtime checks',status.replaceAll('\n',' '));
+  assert.equal(await admin.locator('article').count(),total);
+  assert(!(await admin.locator('body').innerText()).includes(marker));
+  if(process.env.AIRLOCK_CAPTURE==='1') await admin.screenshot({path:'evidence/phase2/activity.png'});
+  await page.bringToFront();
+  const before=observed.length;
+  await field.focus();
+  await page.evaluate(t=>navigator.clipboard.writeText(t),marker);
+  await page.keyboard.press('Shift+Insert');
+  await panel.waitFor({state:'visible'});
+  assert.equal(observed.length,before);
+  await clickWarning(190);
+  await row(++total,'cancelled');
+  assert.equal(await field.inputValue(),'');
+  await admin.bringToFront();
+  await until(async()=> (await admin.locator('#total').innerText()).includes(total+' saved'), 'monitor refresh');
+  console.log('PASS Shift+Insert stopped before capture/bubble listeners, live monitor refreshed');
+  admin.on('dialog',d=>d.accept());
+  await admin.locator('#toggle').click();
+  await admin.getByText('Disabled',{exact:true}).waitFor();
+  await page.bringToFront();
+  await paste('unprotected control');
+  assert.equal(await field.inputValue(),'unprotected control');
+  await field.fill('');
+  assert.equal(events().length,total);
+  await admin.bringToFront();
+  await admin.getByRole('button',{name:'Enable'}).click();
+  await admin.getByText('Ready',{exact:true}).waitFor();
+  await admin.close();
+  await page.bringToFront();
+  const sw=()=>context.serviceWorkers().find(w=>w.url().startsWith(workerURL));
+  const popupWait=context.waitForEvent('page',{timeout:2400}).catch(()=>null);
+  await sw().evaluate(()=>chrome.action.openPopup()).catch(()=>{});
+  let popup=await popupWait;
+  if (!popup) {
+    const created=context.waitForEvent('page');
+    await sw().evaluate(()=>chrome.tabs.create({active:false,url:chrome.runtime.getURL("popup.html")}));
+    popup=await created;
+    console.log('Popup document in background tab, fixture active');
+  }
+  await popup.locator('#engines .metric').first().waitFor({timeout:20000,state:'attached'});
+  assert.equal(await popup.locator('#state').innerText(),'Ready');
+  console.log('Popup',await popup.locator('#state').innerText(),await popup.locator('#origin').innerText());
+  assert((await popup.locator('#counts').innerText()).includes('Scan attempts'));
+  if(process.env.AIRLOCK_CAPTURE==='1') await popup.locator('body').screenshot({path:'evidence/phase2/popup.png'});
+  await popup.close();
+  await page.bringToFront();
+  await paste('safe login excluded',page.locator('#login'));
+  assert.equal(await page.locator('#login').inputValue(),'safe login excluded');
+  assert.equal(events().length,total);
+  await page.evaluate(()=>{
+    const node=document.createElement('textarea');
+    node.id='dynamic'; document.body.append(node);
+    history.pushState({},'',location.pathname+'#conversation');
+  });
+  await paste('🌍 नमस्ते\nline two',page.locator('#dynamic'));
+  await row(++total,'inserted');
+  assert.equal(await page.locator('#dynamic').inputValue(),'🌍 नमस्ते\nline two');
+  const rich=page.locator('#rich');
+  await rich.focus();
+  await rich.evaluate(el=>{
+    const node=el.querySelector('strong').firstChild;
+    getSelection().setBaseAndExtent(node,0,node,4);
+  });
+  await paste('bold <i>literal</i>',rich);
+  await row(++total,'inserted');
+  assert.equal(await rich.locator('strong').innerText(),'bold <i>literal</i>');
+  await paste(marker,rich);
+  await clickWarning(190);
+  await row(++total,'cancelled');
+  console.log('PASS authentication form exclusion, dynamic textarea, SPA, Unicode multiline and rich selection');
+  await paste('x'.repeat(16384));
+  await row(++total,'inserted');
+  assert.equal((await field.inputValue()).length,16384);
+  await field.fill('');
+  for(const kind of ['selection','focus','replacement','route']) {
+    await field.fill('stay');
+    await paste('late reply '.repeat(1300));
+    await page.evaluate(kind=>{
+      const el=document.querySelector('#field');
+      if (kind==='selection') el.setSelectionRange(0,1);
+      if (kind==='focus') document.querySelector('#line').focus();
+      if (kind==='replacement') el.replaceWith(el.cloneNode(true));
+      if (kind==='route') history.pushState({},'',location.pathname+'#updated');
+    },kind);
+    await row(++total,'stale');
+    assert(!(await field.inputValue()).includes('late reply'));
+    await clickWarning(60);
+  }
+  console.log('PASS exact 16 KiB, stale selection, blur, element replacement and same-document navigation');
+  await field.fill('');
+  const ambiguous='order #8123456791';
+  await paste(ambiguous);
+  await panel.waitFor({state:'visible'});
+  let rect=await panel.boundingBox();
+  await page.mouse.click(rect.x+70,rect.y+rect.height-78);
+  rect=await panel.boundingBox();
+  await page.mouse.click(rect.x+195,rect.y+rect.height-78);
+  await row(++total,'allowed_once');
+  assert.equal(await field.inputValue(),ambiguous);
+  assert.equal(events().at(-1).decision,'warn');
+  console.log('PASS explicit masked review then WARN-only allow once');
+  await field.fill('');
+  const second=await context.newPage();
+  await second.goto(url);
+  const otherField=second.locator('#field');
+  const warnOn=async tab=>{
+    await tab.bringToFront();
+    await tab.locator('#field').focus();
+    await tab.evaluate(v=>navigator.clipboard.writeText(v),marker);
+    await tab.keyboard.press('Control+v');
+    await tab.locator('airlock-warning').waitFor();
+  };
+  await warnOn(page);
+  await warnOn(second);
+  const box=await second.locator('airlock-warning').boundingBox();
+  await second.mouse.click(box.x+72,box.y+box.height-36);
+  await row(total+2,'sanitized');
+  assert.equal(await otherField.inputValue(),'[REDACTED]');
+  await page.bringToFront();
+  await clickWarning(78);
+  await until(()=>['sanitized','stale'].includes(events()[total].enforcement),'other receipt');
+  console.log('PASS overlapping tab reviews',events().slice(-2).map(e=>e.enforcement));
+  total+=2;
+  await second.close();
+  const opened=context.waitForEvent('page');
+  const wid=await sw().evaluate(async url=>(await chrome.windows.create({url})).id,url);
+  const third=await opened;
+  await third.waitForLoadState();
+  await warnOn(third);
+  await sw().evaluate(id=>chrome.windows.remove(id),wid);
+  await until(()=>events().length===total+1,'window event');
+  total++;
+  await page.bringToFront();
+  await page.reload();
+  assert.equal(await field.inputValue(),'');
+  console.log('PASS separate window closed during review, no cross-window insertion');
+  for (let i=0;i<20;i++) {
+    await field.selectText();
+    await paste('round '+i+' '+marker);
+    await clickWarning(78);
+    await row(++total,'sanitized');
+    assert.equal(await field.inputValue(),'round '+i+' [REDACTED]');
+  }
+  console.log('PASS 20 repeated verified sanitizations');
+  for(let i=0;i<2;i++) {
+    const pid=observe('stop');
+    await delay(500);
+    await field.selectText();
+    const start=await paste('recovered '+i);
+    await row(++total,'inserted');
+    console.log('PASS real native host restart',pid,'to inserted receipt ms',Math.round(performance.now()-start));
+  }
+  if(process.argv.includes('--idle')) {
+    const prior=sw();
+    await prior.evaluate(()=>{globalThis.idleCanary=true;});
+    await delay(85000);
+    console.log('After 85s idle',JSON.stringify(observe()));
+    await field.selectText();
+    const start=await paste('after idle');
+    await row(++total,'inserted');
+    const restarted=await sw().evaluate(()=>!globalThis.idleCanary);
+    console.log('PASS idle recovery ms',Math.round(performance.now()-start),'worker restarted',restarted);
+  }
+  return total;
+}
 let installed = false;
 try {
   registration('install');
@@ -116,7 +313,7 @@ try {
     Math.round(blockedMs), 'ms to visible warning');
   console.log('First committed event before user choice', JSON.stringify(first));
   if (process.env.AIRLOCK_CAPTURE === '1')
-    await page.screenshot({path:'evidence/phase1/blocked.png'});
+    await page.screenshot({path:'evidence/phase2/blocked.png'});
   await clickWarning(190);
   await row(1, 'cancelled');
   await page.locator('#submit').click();
@@ -262,9 +459,16 @@ try {
   console.log('PASS navigation during scan, no cross-document edit');
   await page.reload();
   let total = 16;
+  if (qualified) {
+    total=await qualify(total);
+    await page.reload();
+    await page.bringToFront();
+    await page.waitForTimeout(250);
+    resources(0);
+  }
   if (process.argv.includes('--measure')) {
     const allowed = [], blocked = [];
-    const n = 100;
+    const n = qualified ? 160 : 100;
     for (let i = 0; i < n; i++) {
       await field.selectText();
       const value = safe + ' ' + i;
@@ -283,6 +487,7 @@ try {
       assert.equal(await field.inputValue(), value);
       await clickWarning(190);
       await row(++total, 'cancelled');
+      if (qualified && (i+1)%40===0) resources(2*(i+1));
     }
     for (const [label, samples] of [['allow to input', allowed], ['block to visible panel', blocked]]) {
       console.log(label, 'ms samples', JSON.stringify(samples.map(t => Math.round(t))));
@@ -294,6 +499,11 @@ try {
     await page.reload();
   }
   await context.close();
+  if (qualified) {
+    await delay(1200);
+    const left=resources('closed');
+    assert(!Object.keys(left).length);
+  }
   // Force a real deadline using a separate fixture policy and unmodified engines.
   const config = join(folder, 'policy.json');
   const standard = JSON.parse(readFileSync(config, 'utf8'));
@@ -327,17 +537,42 @@ try {
   assert.equal(await field.inputValue(), '');
   assert.equal(events().length, total);
   console.log('PASS native host absent, warning shown, no insertion or fabricated event');
+  if (qualified) {
+    const health=await dashboard();
+    await health.locator('#state').getByText('Unavailable').waitFor();
+    console.log('PASS dashboard reports missing host',await health.locator('#help').textContent());
+  }
   await context.close();
   for (const canary of [marker, 'fixture-only', token, 'deadline check ']) {
     assert(!JSON.stringify(received).includes(canary));
     assert(!logs.join('').includes(canary));
     assert(!readFileSync(dbPath).includes(canary));
   }
-  assert(!received.some(e => e.kind === 'paste'));
+  const bypass=received.filter(e=>e.kind==='paste').map(e=>e.value);
+  assert.deepEqual(bypass, qualified ? ['unprotected control','safe login excluded'] : []);
+  console.log('PASS only expected disabled and excluded paste controls',bypass.length);
   assert(!readFileSync(dbPath).includes(safe));
   assert.equal(new Set(events().map(r => r.id)).size, total);
   console.log('PASS receiver POSTs:', received.length, 'blocked marker occurrences: 0, page console and SQLite canary checks clean');
   console.log('PASS database events:', events().length, 'unique IDs:', new Set(events().map(r => r.id)).size);
+  if(qualified) {
+    console.log('Observations from page capture and bubble listeners',observed.length);
+    assert(observed.length>0);
+    registration('install'); installed=true;
+    await open();
+    const admin=await dashboard();
+    await admin.getByText('Ready',{exact:true}).waitFor();
+    admin.on('dialog',d=>d.accept());
+    await admin.locator('#keep').selectOption('100');
+    await admin.getByText('Apply',{exact:true}).click();
+    await until(()=>events().length===Math.min(total,100),'retention applied');
+    await admin.locator('#clear').click();
+    await until(()=>events().length===0,'history cleared');
+    const db=new DatabaseSync(dbPath,{readOnly:true});
+    assert.equal(db.prepare('select count(*) n from checks').get().n,0);
+    db.close();
+    console.log('PASS confirmed history retention and deletion, no orphaned checks');
+  }
 } finally {
   server.close();
   await context?.close().catch(() => {});

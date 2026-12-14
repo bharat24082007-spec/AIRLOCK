@@ -1,0 +1,56 @@
+{
+  "configuration": "validated",
+  "decision": "ALLOW",
+  "verification": "not_requested",
+  "health": "ok",
+  "tools": [
+    {
+      "detector": "airlock",
+      "version": "0.2.0-dev",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 0.079,
+      "startup_ms": null,
+      "failures": 0,
+      "model": null,
+      "stages_ms": null
+    },
+    {
+      "detector": "gitleaks",
+      "version": "8.30.1",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 143.425,
+      "startup_ms": 142.56,
+      "failures": 0,
+      "model": null,
+      "stages_ms": null
+    },
+    {
+      "detector": "presidio",
+      "version": "2.2.366",
+      "available": true,
+      "initialized": true,
+      "result": "clean",
+      "duration_ms": 2613.75,
+      "startup_ms": 2609.48,
+      "failures": 0,
+      "model": "en_core_web_sm@3.8.0 spacy@3.8.21",
+      "stages_ms": {
+        "spacy_import": 1678.93,
+        "model": 205.73,
+        "presidio": 482.06
+      }
+    }
+  ],
+  "findings": [],
+  "official_cli": {
+    "engine": "gitleaks-cli",
+    "version": "8.30.1",
+    "rules": [],
+    "status": "clean",
+    "duration_ms": 222.66
+  }
+}

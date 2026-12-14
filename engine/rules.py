@@ -117,8 +117,17 @@ def recognize(text, rules):
                     start, end = start+1, end-1
                 elif match.span() == (0, len(text)):
                     start = 0  # Preserve the original standalone assignment behavior.
-            hits.append(Hit(r.category, "airlock", VERSION, r.name, start, end, r.score,
-                            "critical" if r.category in SECRET else "high", r.evidence, r.context))
+            evidence, context, score = r.evidence, r.context, r.score
+            if r.name in {"password-assignment", "secret-setting"}:
+                token = match["value"]
+                # Quoted values, provider formats and co-located strong matches retain their force.
+                if re.fullmatch(r"(?i)(?:example|placeholder|required|changeme|your[_-](?:api[_-]?key|password)|"
+                                r"<[a-z][a-z_ -]{1,40}>|\*{3,}|x{4,}|\.{3,})", token):
+                    evidence, context, score = "ambiguous", "placeholder", .4
+                elif re.fullmatch(r"(?:[a-zA-Z_]\w*\.[a-zA-Z_]\w*|==?|>|[a-zA-Z_]\w*\(\))", token):
+                    evidence, context, score = "ambiguous", "expression", .48
+            hits.append(Hit(r.category, "airlock", VERSION, r.name, start, end, score,
+                            "critical" if r.category in SECRET else "high", evidence, context))
             if len(hits) > MAX_HITS:
                 raise ValueError("too many matches")
     return hits

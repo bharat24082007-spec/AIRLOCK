@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import uuid
 
-VERSION = "0.1.0-dev"
+VERSION = "0.2.0-dev"
 MAX_BYTES = 16_384
 MAX_HITS = 256
 SECRET = {"api_key", "access_token", "password", "database", "private_key", "configuration"}
@@ -87,6 +87,22 @@ def policy_file(path: Path):
     return cfg
 
 
+def ambiguous(text, h, cfg):
+    """Weaken a decision only if *every* overlapping signal is ambiguous."""
+    if h.evidence == "ambiguous":
+        return h.confidence < cfg["thresholds"].get(h.category, cfg["confidence"])
+    if h.category == "phone":
+        prefix = text[max(0, h.start-45):h.start]
+        if re.search(r"(?i)\b(?:order|invoice|tracking|parcel|shipment|build|issue|receipt)"
+                     r"(?: (?:id|number|no\.?))?[ \t:#=-]{1,8}$", prefix) and re.fullmatch(
+                         r"\d{9,12}", text[h.start:h.end], re.ASCII):
+            return h.confidence < cfg["thresholds"].get("phone", 1.01)
+    if h.category in SECRET:
+        return False
+    return (h.rule in cfg["approved_warnings"] or LEVEL[h.severity] <= 1 or
+            h.confidence < cfg["thresholds"].get(h.category, cfg["confidence"]))
+
+
 def correlate(text: str, hits: list[Hit], cfg: dict, origin: str, complete=True):
     if len(hits) > MAX_HITS * 3:
         raise ValueError("findings overflow")
@@ -111,12 +127,10 @@ def correlate(text: str, hits: list[Hit], cfg: dict, origin: str, complete=True)
         action = "BLOCK"
         if not complete:
             action = "UNABLE_TO_VERIFY"
-        elif top.category not in SECRET:
-            if origin in cfg["sanitize_origins"]:
-                action = "SANITIZE"
-            elif all(h.rule in cfg["approved_warnings"] or LEVEL[h.severity] <= 1 or
-                     h.confidence < cfg["thresholds"].get(h.category, cfg["confidence"]) for h in group):
-                action = "WARN"
+        elif origin in cfg["sanitize_origins"] and not any(h.category in SECRET for h in group):
+            action = "SANITIZE"
+        elif all(ambiguous(text, h, cfg) for h in group):
+            action = "WARN"
         output.append(Finding(str(uuid.uuid4()), start, end, top.category, top.confidence,
                               severity, tuple(group), action, "complete" if complete else "partial"))
     return output

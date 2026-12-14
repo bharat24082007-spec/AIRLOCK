@@ -1,11 +1,11 @@
-# Local detection engine · 0.1.0-dev
+# Local detection engine · 0.2.0-dev
 
 ## Decision path
 
 1. A trusted, authorized paste is stopped before waiting. The extension sends a UUID, normalized text and operation to the worker. The worker supplies the pinned origin. Input is capped at 16,384 UTF-16 units in the browser and 16,384 UTF-8 bytes in Python. A separate `inspect` action is available from local stdin.
 2. [The pipeline](engine/pipeline.py) runs the [custom recognizers](engine/rules.py) while two local workers analyze the **same** text concurrently. One embeds Gitleaks, the other runs Presidio Analyzer with a local spaCy model. All three engines are required. The pipeline does not skip external recognizers for apparently harmless text.
 3. [Correlation](engine/model.py) validates and sorts hits, removes exact duplicates, merges intersecting half-open ranges transitively and preserves adjacent ranges. Severity represents impact. Confidence is a detector heuristic, never a probability of validity. A credential source wins over a non-credential label. Within each group, the highest confidence, then severity and stable labels break ties. The group uses the winning confidence and maximum configured severity. Every original classification remains in provenance.
-4. Policy considers the authorized origin, supported action, health, confidence, severity and approved warning rules. A decision cannot allow unverified content. No raw-text override exists for a match.
+4. Policy considers the authorized origin, supported action, health, confidence, severity and approved warning rules. A decision cannot allow unverified content. Only a completed WARN permits explicit Allow once after masked review.
 5. For a stopped match, construct a replacement, check literal survival and rerun all three engines. A rejected or incomplete candidate never reaches an insertion button. A successful verification only establishes that the selected checks passed.
 6. The host commits minimal metadata before replying. The browser revalidates the original target, operation generation and selection. It sends a separate outcome. A successful rescan and a successful DOM insertion are distinct events in the lifecycle of the same UUID.
 
@@ -20,12 +20,12 @@ Offsets are Unicode code points, start inclusive and end exclusive, on the norma
 | Decision | Conditions and enforcement |
 | --- | --- |
 | ALLOW | Complete scan with no hits. Insert only after a committed allow and a fresh target check. |
-| WARN | All hits in the relevant groups qualify for warning due to confidence, impact or named approval. Hold the original, show a review prompt and offer only verified redaction or cancellation. |
-| BLOCK | Any credential, high-confidence sensitive group, or unsuccessful candidate rescan. Original never inserted. |
+| WARN | All hits in the relevant groups qualify for warning due to confidence, impact or named approval. Hold the original, show a review prompt and offer verified redaction, cancellation or a deliberate one-time override. |
+| BLOCK | A strong credential, high-confidence sensitive group, or unsuccessful candidate rescan. Original never inserted. |
 | SANITIZE | An explicitly configured destination requires replacement for personal information. User confirmation remains necessary. A credential block takes precedence. |
 | UNABLE_TO_VERIFY | Unsupported scope, failed or unavailable detector, timeout, busy pipeline or incomplete verification. Do not insert. Transport and input errors also stop the operation. |
 
-The default thresholds change the warning/block distinction for non-credentials. `presidio_min_score` is an actual Presidio detection cutoff. Raising it can hide matches. `approved_warnings` contains exact rule names and cannot exempt credentials. An authorized-origin match is mandatory, even when an origin is listed under `sanitize_origins`. No configuration here grants browser permissions.
+Thresholds affect non-credentials and narrowly identified ambiguous assignments. The [context rules](FALSE_POSITIVE_ANALYSIS.md) require all overlapping hits to qualify before reducing a decision to WARN. `presidio_min_score` is an actual Presidio detection cutoff. Raising it can hide matches. `approved_warnings` contains exact rule names and cannot exempt credentials. An authorized-origin match is mandatory, even when an origin is listed under `sanitize_origins`. No configuration here grants browser permissions.
 
 ## Sanitization
 
@@ -35,4 +35,4 @@ An independent literal check rejects a candidate containing any full matched val
 
 ## Operational limits
 
-The worker holds eight pending calls at most. Native replies are serial and FIFO. The browser drops stale responses after another paste, cancellation or navigation. The UI displays a cancellable progress notice after 300 ms. Cancellation invalidates the future edit. An already running scan can drain to its own deadline. There is no persistent source or decision cache. See [tool integration](TOOL_INTEGRATION.md) and [known limitations](LIMITATIONS.md).
+The worker holds eight pending calls at most. The host works serially. Browser replies are correlated by a separate per-message UUID. The browser drops stale responses after another paste, cancellation or navigation. The UI displays a cancellable progress notice after 300 ms. Cancellation invalidates the future edit. An already running scan can drain to its own deadline. There is no persistent source or decision cache. See [tool integration](TOOL_INTEGRATION.md) and [known limitations](LIMITATIONS.md).

@@ -1,0 +1,25 @@
+
+
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 23 files with 6 Code rules:
+
+  Language   Rules   Files          Origin   Rules
+ ──────────────────────────        ────────────────
+  python         3       9          Custom       6
+  ts             2       4
+  go             1       1
+
+
+
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 6
+ • Targets scanned: 14
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 6 rules on 14 files: 0 findings.

@@ -96,6 +96,7 @@ class Health:
     startup_ms: float | None = None
     failures: int = 0
     model: str | None = None
+    stages_ms: dict | None = None
 
 
 class Worker:
@@ -156,7 +157,11 @@ class Worker:
         self.child = subprocess.Popen(args, cwd=TOOLS, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                       stderr=subprocess.DEVNULL, env=environment(),
                                       creationflags=subprocess.CREATE_NO_WINDOW)
-        if self.exchange(None, 16) != expected:
+        hello = self.exchange(None, 16)
+        if self.state.detector == "presidio":
+            self.state.stages_ms = hello["ms"]
+            hello = hello["versions"]
+        if hello != expected:
             raise ValueError("version mismatch")
         self.state.version = GITLEAKS if self.state.detector == "gitleaks" else PRESIDIO[0]
         if self.state.detector == "presidio":

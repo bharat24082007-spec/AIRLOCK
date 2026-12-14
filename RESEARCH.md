@@ -1,5 +1,11 @@
 # Technology review and feasibility
 
+## Phase 2 browser review · 14 December 2026
+
+The [Chrome security guidance](https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure) and [messaging model](https://developer.chrome.com/docs/extensions/develop/concepts/messaging) informed explicit sender, schema and operation checks. [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) supports user-invoked tab inspection. [Local and session storage](https://developer.chrome.com/docs/extensions/reference/api/storage) separate the pause flag from transient counters. The [worker lifetime guidance](https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle) supports a bounded native connection and reconnection on demand.
+
+[Playwright's extension guidance](https://playwright.dev/docs/chrome-extensions) recommends bundled Chromium for automation. We report actual branded browser behavior separately, including installed Edge accepting the test flag and Chrome requiring a headed picker. See [installation](MANUAL_VERIFICATION.md), [browser events](BROWSER_PROTECTION.md), [native transport](NATIVE_PROTOCOL.md) and [app-specific observations](INTEGRATION_MATRIX.md). Website help pages describe user workflows. They are insufficient evidence of DOM compatibility.
+
 ## Phase 1 update
 
 The detailed table below preserves the Phase 0 options assessment. Current deployment decisions supersede its recommendations about keeping both external engines off the paste path. A persistent [Gitleaks Go detector](https://pkg.go.dev/github.com/zricethezav/gitleaks/v8/detect), a warm [Presidio Analyzer](https://presidio.dataprivacystack.org/analyzer/) and a bounded [Chrome Native Messaging port](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) achieved the short-text latency goal after startup. [Memory zones](https://spacy.io/usage/memory-management) reduce NLP object retention. [Tool experiments](TOOL_INTEGRATION.md), [accuracy](ACCURACY_REPORT.md), [false positives](FALSE_POSITIVE_ANALYSIS.md) and [performance](PERFORMANCE_REPORT.md) cover the evidence and remaining costs. The independent detect-secrets baseline had no unique positive credential cases. No production dependency was added for it.

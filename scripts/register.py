@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import sqlite3
+import stat
 import sys
 import winreg
 from pathlib import Path
@@ -17,8 +18,12 @@ KEYS = {"chrome": r"Software\Google\Chrome", "edge": r"Software\Microsoft\Edge",
         "chromium": r"Software\Chromium"}
 
 
+SITES = {"chatgpt": "https://chatgpt.com", "gemini": "https://gemini.google.com",
+         "claude": "https://claude.ai", "gmail": "https://mail.google.com"}
+
+
 def configure(args):
-    name, folder, origin = HOST, HOME, "https://chatgpt.com"
+    name, folder, origin = HOST, HOME, SITES[args.site]
     if args.fixture:
         if not re.fullmatch("[0-9a-f]{16}", args.fixture) or not 1024 <= args.port <= 65535:
             raise ValueError("invalid fixture")
@@ -54,7 +59,10 @@ def configure(args):
     # Chrome starts .cmd hosts through cmd.exe. Only the browser origin is forwarded.
     launcher = ('@echo off\r\nsetlocal DisableDelayedExpansion\r\n'
                 f'"{sys.executable}" -I -B -S "%~dp0host.py" "%~1"\r\n').encode("ascii")
-    folder.mkdir(parents=True, exist_ok=True)
+    # Windows Python 3.13+ applies a user/admin ACL to newly created private folders.
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if folder.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        raise ValueError("Refusing a redirected AIRLOCK host directory")
     for filename in ["host.py", "detect.py", "model.py", "rules.py", "pipeline.py", "pii.py", "adapters.py"]:
         shutil.copyfile(ENGINE / filename, folder / filename)
     if not (folder / "policy.json").exists():
@@ -73,6 +81,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("install", "unregister", "counts"))
     parser.add_argument("--browser", choices=KEYS, default="chrome")
+    parser.add_argument("--site", choices=SITES, default="chatgpt")
     parser.add_argument("--fixture")
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--port", type=int, default=0)

@@ -25,20 +25,40 @@ async function request(id: string, body: RequestBody): Promise<NativeReply | nul
 }
 
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLDivElement;
+let paused = false;
+const setting = "paused@" + CONFIG.origin;
 function supported(element: Element | null): element is Field {
-  if (!(element instanceof HTMLElement) || element.matches(":disabled,[readonly],[aria-disabled=true]") ||
+  if (!(element instanceof HTMLElement) || /\/(?:auth|login|signin|sign-in|register|password)(?:[/?#]|$)/i.test(location.pathname) ||
+      element.closest('form,[role=form]')?.querySelector('input[type=password],[autocomplete*=one-time-code i],[autocomplete*=username i]') ||
+      ((element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) &&
+        element.form?.querySelector('input[type=password],[autocomplete*=one-time-code i]')) || element.matches(":disabled,[readonly],[aria-disabled=true]") ||
       element.closest('[autocomplete*="password" i],[autocomplete*="one-time-code" i],[autocomplete*="cc-" i],[autocomplete*="username" i]') ||
       /password|passcode|passphrase|pin\b|otp\b|card.?number|cvv|security.?code|one.?time.?code/i.test(
         [element.id, element.getAttribute("name"), element.getAttribute("aria-label"),
           element.getAttribute("placeholder")].join(" "))) return false;
   return (element instanceof HTMLInputElement && ["text","search"].includes(element.type)) ||
     element instanceof HTMLTextAreaElement ||
-    (element instanceof HTMLDivElement && element.id === "prompt-textarea" && element.isContentEditable);
+    (element instanceof HTMLDivElement && element.hasAttribute("contenteditable") && element.isContentEditable &&
+      !element.parentElement?.isContentEditable);
 }
 
 // Hold selection coordinates only for this operation. Never re-target the current focus.
 function snapshot(field: Field) {
-  const active = () => field.isConnected && document.hasFocus() && document.activeElement === field && supported(field);
+  const url = location.href;
+  const revision = window.navigation?.currentEntry?.id;
+  let changed = false;
+  const controls = new AbortController();
+  const mark = () => { changed=true; };
+  const monitor = new MutationObserver(mark);
+  monitor.observe(field,{childList:true, characterData:true, subtree:true, attributes:true,
+    attributeFilter:["disabled","readonly","type","contenteditable","name","autocomplete"]});
+  field.addEventListener("blur",mark,{signal:controls.signal});
+  field.addEventListener("input",mark,{signal:controls.signal});
+  window.addEventListener("blur",mark,{signal:controls.signal});
+  const release = () => { monitor.disconnect(); controls.abort(); };
+  releaseSnapshot = release;
+  const active = () => !paused && !changed && location.href === url &&
+    window.navigation?.currentEntry?.id === revision && field.isConnected && document.hasFocus() && document.activeElement === field && supported(field);
   if (field instanceof HTMLDivElement) {
     const selection = window.getSelection();
     if (!selection || selection.rangeCount !== 1) return null;
@@ -71,6 +91,7 @@ function snapshot(field: Field) {
   };
 }
 
+let releaseSnapshot: (()=>void)|undefined;
 let panel: HTMLElement | null = null;
 let current = 0;
 let cancelPending: (() => void) | null = null;
@@ -80,7 +101,8 @@ function dismiss() {
   panel = null;
 }
 
-function notice(title: string, detail: string, cancel = dismiss, sanitize?: () => void, progress = false) {
+function notice(title: string, detail: string, cancel = dismiss, sanitize?: () => void, progress = false,
+                review?:string, once?:()=>void) {
   dismiss();
   const box = document.createElement(progress ? "airlock-progress" : "airlock-warning");
   panel = box;
@@ -109,6 +131,21 @@ function notice(title: string, detail: string, cancel = dismiss, sanitize?: () =
     btn.addEventListener("mousedown", event => event.preventDefault());
     btn.addEventListener("click", event => { if (event.isTrusted && panel === box) act(); });
     card.append(btn);
+    return btn;
+  }
+  if (review) {
+    const findings = document.createElement("p");
+    findings.hidden=true;
+    findings.style.overflowWrap="anywhere";
+    findings.textContent=review;
+    card.append(findings);
+    button("Review findings",()=>{
+      findings.hidden=!findings.hidden;
+      if (onceButton) onceButton.hidden=findings.hidden;
+    });
+    const onceButton = once ? button("Allow once",once) : null;
+    if (onceButton) onceButton.hidden=true;
+    card.append(document.createElement("br"));
   }
   if (sanitize) button("Insert redacted", sanitize);
   button(cancel === dismiss ? "Dismiss" : "Cancel", cancel);
@@ -124,6 +161,7 @@ async function receipt(id: string, outcome: Outcome, ticket: number) {
 
 async function protect(event: ClipboardEvent, field: Field) {
   cancelPending?.();
+  releaseSnapshot?.();
   dismiss();
   const ticket = ++current;
   const id = crypto.randomUUID();
@@ -140,6 +178,7 @@ async function protect(event: ClipboardEvent, field: Field) {
     if (ticket !== current) return;
     notice("Checking paste locally", "The field will stay unchanged until the checks finish.", () => {
       cancelled = true;
+      releaseSnapshot?.();
       current++;
       dismiss();
     }, undefined, true);
@@ -152,20 +191,21 @@ async function protect(event: ClipboardEvent, field: Field) {
     return;
   }
   dismiss();
-  function commit(value: string, redacted: boolean) {
+  function commit(value: string, redacted: boolean, once=false) {
+    releaseSnapshot?.();
     let outcome: Outcome = "insert_failed";
     try {
       if (insert) outcome = insert(value);
     } catch { /* No fallback to a browser paste. */ }
     if (outcome !== "inserted")
       notice("Paste stopped", "The field, selection or page changed, or the edit could not be confirmed. Check the field before retrying.");
-    void receipt(id, redacted && outcome === "inserted" ? "sanitized" : outcome, ticket);
+    void receipt(id, outcome === "inserted" ? redacted ? "sanitized" : once ? "allowed_once" : outcome : outcome, ticket);
   }
   if (valid && reply?.status === "allow" && reply.health === "ok") {
     commit(text, false);
     return;
   }
-  text = "";
+  if (reply?.status !== "warn") text = "";
   if (valid && (reply?.status === "block" || reply?.status === "warn" || reply?.status === "sanitize") && Array.isArray(reply.categories) &&
       reply.categories.length && reply.categories.every(key => Object.hasOwn(labels, key))) {
     const replacement = reply.replacement;
@@ -174,23 +214,29 @@ async function protect(event: ClipboardEvent, field: Field) {
     const help = !redactable ? "Edit the source and try again." :
       replacement === "[REDACTED]" ? "Redaction replaces the entire paste with [REDACTED]." :
         "Redaction masks matching values. Review before sending.";
-    const finish = (use: boolean) => {
+    const finish = (use: boolean, once=false) => {
       if (ticket !== current || !cancelPending) return;
       clearTimeout(timer);
       cancelPending = null;
       dismiss();
-      if (use && redactable) commit(replacement, true);
-      else void receipt(id, "cancelled", ticket);
+      if (once && reply.status === "warn") commit(text, false, true);
+      else if (use && redactable) commit(replacement, true);
+      else { releaseSnapshot?.(); void receipt(id, "cancelled", ticket); }
+      text="";
     };
     cancelPending = () => finish(false);
     const timer = window.setTimeout(cancelPending, 30000);
     const title = reply.status === "warn" ? "Review before pasting" :
       reply.status === "sanitize" ? "Redaction required" : "Paste blocked";
     notice(title, "Possible " + summary + ". " + help, cancelPending,
-      redactable ? () => finish(true) : undefined);
+      redactable ? () => finish(true) : undefined, false,
+      "[hidden] · " + reply.sources.join(", ") + (reply.status === "warn" ?
+        ". Allow once shares the original text with this site." : ". Original paste unavailable."),
+      reply.status === "warn" ? () => finish(false,true) : undefined);
     void receipt(id, "warned", ticket);
     return;
   }
+  releaseSnapshot?.();
   const timedOut = reply?.status === "unable_to_verify" && reply.health === "timeout";
   notice("Paste stopped", !valid ? "Unsupported paste. Use plain text up to 16 KiB and try again." :
     timedOut ? "A local detector timed out. Nothing was inserted. Retry the paste." :
@@ -199,13 +245,32 @@ async function protect(event: ClipboardEvent, field: Field) {
 }
 
 if (location.origin === CONFIG.origin && self === top) {
+  function invalidate() {
+    cancelPending?.();
+    releaseSnapshot?.();
+    current++;
+    dismiss();
+  }
+  function applySetting(value:unknown) {
+    paused = value === true;
+    if (paused) invalidate();
+    else void chrome.runtime.sendMessage({op:"warm"}).catch(()=>{});
+  }
+  void chrome.storage.local.get(setting).then(data=>applySetting(data[setting])).catch(()=>{});
+  chrome.storage.onChanged.addListener((changes,area)=>{
+    if (area==="local" && changes[setting]) applySetting(changes[setting].newValue);
+  });
+  chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
+    if (sender.id===chrome.runtime.id && msg?.op==="coverage")
+      respond({origin:location.origin, paused, version:chrome.runtime.getManifest().version_name});
+  });
   window.addEventListener("paste", event => {
-    if (!event.isTrusted || !event.cancelable || event.defaultPrevented) return;
+    if (paused || !event.isTrusted || !event.cancelable || event.defaultPrevented) return;
     const field = document.activeElement;
     if (!supported(field) || !event.composedPath().includes(field)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     void protect(event, field).catch(() => notice("Paste stopped", "Protection could not complete. Check the extension."));
   }, {capture: true, passive: false});
-  window.addEventListener("pagehide", () => { cancelPending?.(); current++; dismiss(); });
+  window.addEventListener("pagehide", invalidate);
 }

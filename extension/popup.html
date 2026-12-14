@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIRLOCK · Local paste protection</title><link rel="stylesheet" href="panel.css"><script src="panel.js" defer></script></head>
+<body class="popup"><header><span class="brand"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 24 6V14Q24 21 13 26Q2 21 2 14V6Z"/><path d="m7 16 6-9 6 9m-10-1h8"/></svg>AIRLOCK</span><small id="version"></small></header>
+<div id="fixture" hidden>Controlled test environment</div>
+<section id="signal" aria-live="polite"><div class="line"><h1 id="state">Starting</h1><button id="check">Check again</button></div>
+<p id="help">Waiting for all local checks.</p></section>
+<section><h2>Current website</h2><strong id="origin">Checking tab</strong><p id="scope"></p><div class="line"><strong id="site"></strong><button id="toggle" disabled>Checking</button></div></section>
+<div class="counts" id="counts"></div>
+<section><h2>Latest local event</h2><div id="latest">Checking history</div></section>
+<section><details><summary id="summary">Integration checks</summary><div id="engines"></div></details></section>
+<footer><a href="activity.html" target="_blank" rel="noopener">Activity &amp; settings ↗</a><span>Plain text paste only</span></footer>
+</body></html>

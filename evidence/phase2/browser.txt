@@ -1,0 +1,55 @@
+Registered org.airlock.paste.test_abe4b48f927b91cd for http://127.0.0.1:64445 on chrome
+Browser: 160.0.8195.19 at 2026-12-14T12:15:09.652Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 3415 ms to visible warning
+First committed event before user choice {"id":"da4ecf32-519f-4654-b9f6-7338916936a9","timestamp":"2026-12-14T12:15:12.784+00:00","origin":"http://127.0.0.1:64445","action":"paste","category":"email","detector":"airlock/ascii-email,presidio/OfflineEmail","decision":"block","latency_ms":21.7319,"enforcement":"blocked","health":"ok","warned":1,"can_sanitize":1}
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 54 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+PASS multi-engine Unicode masking and verified receipt {"id":"7100110f-3e2d-4fef-88de-ec90c5d94e8b","timestamp":"2026-12-14T12:15:24.400+00:00","origin":"http://127.0.0.1:64445","action":"paste","category":"access_token,email","detector":"airlock/ascii-email,airlock/github-token,gitleaks/github-pat,presidio/OfflineEmail","decision":"block","latency_ms":21.9347,"enforcement":"sanitized","health":"ok","warned":1,"can_sanitize":1}
+PASS rapid pastes, stale response discarded
+PASS navigation during scan, no cross-document edit
+PASS runtime checks Extension Loaded · 0.2.0-dev Service worker Connected Native host Chrome Custom rules Passed · 0.2.0-dev Gitleaks Passed · 8.30.1 Presidio Passed · 2.2.366 Local NLP en_core_web_sm@3.8.0 spacy@3.8.21 Safety probe Block + rescan passed Loaded policy Validated Event database Accessible
+PASS Shift+Insert stopped before capture/bubble listeners, live monitor refreshed
+Popup document in background tab, fixture active
+Popup Ready http://127.0.0.1:64445
+PASS authentication form exclusion, dynamic textarea, SPA, Unicode multiline and rich selection
+PASS exact 16 KiB, stale selection, blur, element replacement and same-document navigation
+PASS explicit masked review then WARN-only allow once
+PASS overlapping tab reviews [ 'sanitized', 'sanitized' ]
+PASS separate window closed during review, no cross-window insertion
+PASS 20 repeated verified sanitizations
+PASS real native host restart 13432 to inserted receipt ms 3605
+PASS real native host restart 12060 to inserted receipt ms 3247
+After 85s idle {"5696":["browser",87.1,0.8438],"10024":["browser",22.86,0.0156],"10308":["browser",156.45,5.25],"15016":["browser",11.3,0.0781],"17080":["browser",36.48,0.5469],"19220":["browser",66.62,0.2656],"25020":["browser",103.21,2.9219],"25528":["browser",30.08,0.0625],"29544":["browser",203.24,2.7812]}
+PASS idle recovery ms 3215 worker restarted false
+Resources {"at":0,"seconds":0,"browser":{"processes":9,"rssMiB":740.4,"cpuSeconds":0},"host":{"processes":1,"rssMiB":28.94,"cpuSeconds":0},"detector":{"processes":3,"rssMiB":182.42,"cpuSeconds":0}}
+Resources {"at":80,"seconds":7.14,"browser":{"processes":9,"rssMiB":856.94,"cpuSeconds":4.672},"host":{"processes":1,"rssMiB":29.03,"cpuSeconds":1.359},"detector":{"processes":3,"rssMiB":182.81,"cpuSeconds":0.656}}
+Resources {"at":160,"seconds":14.28,"browser":{"processes":9,"rssMiB":863.4,"cpuSeconds":9.375},"host":{"processes":1,"rssMiB":29.07,"cpuSeconds":2.578},"detector":{"processes":3,"rssMiB":182.91,"cpuSeconds":1.516}}
+Resources {"at":240,"seconds":19.82,"browser":{"processes":9,"rssMiB":859.02,"cpuSeconds":13.906},"host":{"processes":1,"rssMiB":29.08,"cpuSeconds":3.438},"detector":{"processes":3,"rssMiB":182.99,"cpuSeconds":2.109}}
+Resources {"at":320,"seconds":26.63,"browser":{"processes":9,"rssMiB":862.01,"cpuSeconds":18.515},"host":{"processes":1,"rssMiB":29.11,"cpuSeconds":4.719},"detector":{"processes":3,"rssMiB":183.05,"cpuSeconds":2.813}}
+allow to input ms samples [32,23,18,20,20,21,31,29,20,21,25,42,40,34,48,42,28,30,52,27,46,42,35,37,38,27,29,37,26,51,27,41,28,26,37,43,44,44,41,49,28,41,32,35,27,43,24,49,36,29,34,51,34,35,44,46,39,35,32,50,38,37,28,32,31,37,47,29,41,38,41,27,23,27,35,28,25,28,18,15,15,15,42,27,29,25,28,26,28,32,28,19,27,25,21,29,25,27,28,23,31,23,29,23,26,26,26,25,30,27,23,23,24,29,27,20,23,27,22,20,27,29,29,17,17,22,15,18,19,23,21,28,29,34,30,32,29,29,29,23,29,29,30,41,43,36,43,36,32,48,41,34,44,31,32,41,37,28,27,41]
+allow to input n 160 p50/p95/p99 ms 29 47 51 max ms 52
+block to visible panel ms samples [111,37,41,30,32,44,46,48,37,41,93,46,45,50,49,54,40,53,40,36,47,45,42,48,55,39,45,46,168,50,42,44,35,49,44,47,41,41,105,50,49,48,43,111,49,42,47,38,38,54,52,45,52,46,53,34,45,51,44,47,44,47,53,48,112,44,43,48,49,49,44,42,31,47,45,42,29,42,26,34,41,32,48,43,43,40,36,51,40,34,38,39,37,35,43,36,46,46,46,39,36,50,37,34,38,43,45,38,44,45,40,46,39,42,45,35,40,33,34,41,41,39,38,38,34,36,42,32,36,36,93,94,104,43,39,53,37,41,45,33,33,101,50,44,45,92,50,44,42,48,51,55,44,41,53,44,50,38,48,45]
+block to visible panel n 160 p50/p95/p99 ms 44 93 112 max ms 168
+Resources {"at":"closed","seconds":28.37,"browser":{"processes":0,"rssMiB":0,"cpuSeconds":0},"host":{"processes":0,"rssMiB":0,"cpuSeconds":0},"detector":{"processes":0,"rssMiB":0,"cpuSeconds":0}}
+PASS actual detector timeout, unable to verify, no insertion
+PASS explicit cancellation during cold startup, late allow ignored
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS dashboard reports missing host No valid native response. Check installation.
+PASS only expected disabled and excluded paste controls 2
+PASS receiver POSTs: 210 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 374 unique IDs: 374
+Observations from page capture and bubble listeners 432
+Registered org.airlock.paste.test_abe4b48f927b91cd for http://127.0.0.1:64445 on chrome
+PASS confirmed history retention and deletion, no orphaned checks

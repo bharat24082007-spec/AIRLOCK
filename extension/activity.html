@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIRLOCK · Local paste protection</title><link rel="stylesheet" href="panel.css"><script src="panel.js" defer></script></head>
+<body><main><header><span class="brand"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 24 6V14Q24 21 13 26Q2 21 2 14V6Z"/><path d="m7 16 6-9 6 9m-10-1h8"/></svg>AIRLOCK</span><small id="version"></small></header>
+<div id="fixture" hidden>Controlled test environment</div>
+<section id="signal" aria-live="polite"><div class="line"><h1 id="state">Starting</h1><button id="check">Check again</button></div>
+<p id="help">Waiting for all local checks.</p></section>
+<div class="columns"><div><section><div class="line"><h2>Paste activity</h2><small id="total"></small></div>
+<p id="refresh" role="status"></p><div id="events"></div></section></div>
+<aside><section><h2>Protection settings</h2><div class="line"><strong id="site"></strong><button id="toggle" disabled>Checking</button></div><p id="scope"></p>
+<form id="settings"><label for="keep">Maximum saved events</label>
+<select id="keep"><option value="100">100</option><option value="1000">1,000</option><option value="10000">10,000</option></select>
+<button>Apply</button></form><button class="danger" id="clear">Delete event history</button><p id="feedback" role="status"></p></section>
+<section><h2>Integration checks</h2><div id="engines"></div></section><section><h2>Browser session</h2><div class="counts" id="counts"></div><div id="times"></div></section>
+<section><h2>Coverage by website</h2><div id="matrix"></div></section></aside></div></main>
+</body></html>

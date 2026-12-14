@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from model import MAX_BYTES
-from pipeline import scan
+from model import MAX_BYTES, VERSION, policy_file
+from pipeline import DEFAULT, get_service, scan
 
 CALLER = "chrome-extension://nbdhakpclohjibjoenceeobmlnocbhap/"
 FRAME_LIMIT = 128 * 1024
@@ -46,6 +46,8 @@ def read_message(stream):
 
 def write_message(stream, message):
     data = json.dumps(message, ensure_ascii=False, allow_nan=False).encode()
+    if len(data) > FRAME_LIMIT:
+        raise ValueError("oversize response")
     stream.write(struct.pack("<I", len(data)) + data)
     stream.flush()
 
@@ -72,14 +74,12 @@ def record(db, req, started, result):
         (req["id"], stamp, req["origin"], category, detector, decision,
          round(elapsed, 4), enforcement, health, int(candidate is not None)))
     if result is not None:
-        db.execute("CREATE TABLE IF NOT EXISTS checks(id TEXT PRIMARY KEY REFERENCES events(id) "
-                   "ON DELETE CASCADE, verification TEXT NOT NULL)")
         db.execute("INSERT INTO checks VALUES(?,?)", (req["id"], result.verification))
     response = {"status": decision, "id": req["id"], "health": health,
                 "policy": result.action if result is not None else "UNABLE_TO_VERIFY"}
     if decision in ("block", "warn", "sanitize"):
         response.update(categories=list(result.categories), replacement=candidate,
-                        verified=result.verification == "verified")
+                        verified=result.verification == "verified", sources=list(result.detectors)[:12])
     return response
 
 
@@ -97,6 +97,7 @@ def finish(db, req):
     elif ((state == "intercepted" and outcome in ("inserted", "stale", "insert_failed", "cancelled"))
           or (state == "blocked" and decision in ("block", "warn", "sanitize") and
               (outcome in ("cancelled", "stale", "insert_failed") or
+               (decision == "warn" and outcome == "allowed_once") or
                (outcome == "sanitized" and can_sanitize)))):
         db.execute("UPDATE events SET enforcement=?, health=? WHERE id=?",
                    (outcome, "insertion_error" if outcome == "insert_failed" else "ok", req["id"]))
@@ -119,7 +120,7 @@ def handle(req, origin, database):
     if op == "scan" and (not isinstance(req["text"], str) or len(req["text"]) > MAX_BYTES):
         return ERROR
     if op == "finish" and req["outcome"] not in (
-            "warned", "inserted", "cancelled", "stale", "sanitized", "insert_failed"):
+            "warned", "inserted", "allowed_once", "cancelled", "stale", "sanitized", "insert_failed"):
         return ERROR
     result = None
     if op == "scan":
@@ -132,28 +133,150 @@ def handle(req, origin, database):
         db.execute("PRAGMA trusted_schema=OFF")
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE")
-        db.execute(SCHEMA)
+        initialize(db)
         if op == "finish":
             return finish(db, req)
         # A replay, even with different text, must never return a previous allow.
         if db.execute("SELECT 1 FROM events WHERE id=?", (req["id"],)).fetchone():
             return ERROR
-        db.execute("DELETE FROM events WHERE rowid IN "
-                   "(SELECT rowid FROM events ORDER BY rowid DESC LIMIT -1 OFFSET 9999)")
+        trim(db, retention(db)-1)
         return record(db, req, started, result)
+
+
+RETENTION = (100, 1000, 10000)
+PROTOCOL = 2
+
+
+def initialize(db):
+    db.execute(SCHEMA)
+    db.execute("CREATE TABLE IF NOT EXISTS checks(id TEXT PRIMARY KEY REFERENCES events(id) "
+               "ON DELETE CASCADE, verification TEXT NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value INTEGER NOT NULL)")
+
+
+def retention(db):
+    row = db.execute("SELECT value FROM settings WHERE key='retention'").fetchone()
+    return row[0] if row and row[0] in RETENTION else 10000
+
+
+def trim(db, keep):
+    db.execute("DELETE FROM events WHERE rowid IN "
+               "(SELECT rowid FROM events ORDER BY rowid DESC LIMIT -1 OFFSET ?)", (keep,))
+
+
+def history(database, op, limit=None):
+    with contextlib.closing(sqlite3.connect(database, timeout=.4)) as db, db:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA secure_delete=ON")
+        db.execute("BEGIN IMMEDIATE")
+        initialize(db)
+        if op == "clear":
+            db.execute("DELETE FROM events")
+        if op == "retain":
+            db.execute("INSERT OR REPLACE INTO settings VALUES('retention',?)", (limit,))
+            trim(db, limit)
+        rows = db.execute("""
+            SELECT timestamp,origin,action,category,substr(detector,1,512) AS detector,
+                   decision,latency_ms,enforcement,health,verification,warned
+            FROM events LEFT JOIN checks USING(id) ORDER BY events.rowid DESC LIMIT 25""")
+        return {"events": [dict(row) for row in rows], "retention": retention(db),
+                "total": db.execute("SELECT COUNT(*) FROM events").fetchone()[0]}
+
+
+def registrations():
+    import winreg
+    manifest = ROOT / "manifest.json"
+    data = json.loads(manifest.read_text(encoding="utf8"))
+    found = []
+    if (data.get("allowed_origins") != [CALLER] or data.get("type") != "stdio" or
+            data.get("path") != str(ROOT / "start.cmd") or not (ROOT/"start.cmd").is_file()):
+        return found
+    for name, vendor in [("Chrome", "Google\\Chrome"), ("Edge", "Microsoft\\Edge"), ("Chromium", "Chromium")]:
+        key = "Software\\" + vendor + "\\NativeMessagingHosts\\" + data["name"]
+        try:
+            if winreg.QueryValue(winreg.HKEY_CURRENT_USER, key) == str(manifest):
+                found.append(name)
+        except OSError:
+            continue
+    return found
+
+
+def dashboard(req, origin, database):
+    op = req["op"]
+    info = dict(status="report", id=req["id"], version=VERSION, database=False)
+    try:
+        info.update(history(database, op, req.get("limit")))
+        info["database"] = True
+    except sqlite3.Error:
+        pass  # Expose store failure independently of scanner diagnostics.
+    if op != "check":
+        return info
+    info.update(policy=False, registrations=[], engines=[], passed=False)
+    try:
+        info["registrations"] = registrations()
+        service = get_service()
+        info["policy"] = service.cfg == policy_file(DEFAULT)
+        # Require a positive response from all three real engines plus a clean rescan.
+        probe = "runtime@example.invalid " + "ghp_" + "a1B2c3D4e5F6g7H8i9"*2
+        result = service.scan(probe, origin, origin)
+        sources = {h.detector for f in result.findings for h in f.provenance}
+        info["passed"] = (sources == {"airlock", "presidio", "gitleaks"}
+                          and result.action == "BLOCK" and result.verification == "verified")
+        info["engines"] = service.status()
+        for item in info["engines"]:
+            item["matched"] = item["detector"] in sources
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError):
+        info["passed"] = False
+    return info
+
+
+def dispatch(packet, origin, database):
+    if (type(packet) is not dict or set(packet) != {"v", "request", "body"} or
+            type(packet["v"]) is not int or packet["v"] != PROTOCOL or
+            type(packet["request"]) is not str or not ID.fullmatch(packet["request"])):
+        return ERROR
+    req = packet["body"]
+    if (type(req) is not dict or type(req.get("id")) is not str or not ID.fullmatch(req["id"])
+            or req.get("origin") != origin or type(req.get("op")) is not str):
+        return ERROR
+    outer = {"request": packet["request"], "v": PROTOCOL}
+    try:
+        if req["op"] in ("check", "history", "retain", "clear"):
+            fields = {"op", "origin", "id"}
+            if req["op"] == "retain":
+                fields.add("limit")
+                if type(req.get("limit")) is not int or req["limit"] not in RETENTION:
+                    return ERROR
+            if set(req) != fields:
+                return ERROR
+            answer = dashboard(req, origin, database)
+        else:
+            if req["op"] == "scan" and get_service().cfg != policy_file(DEFAULT):
+                raise ValueError("restart required after policy changes")
+            answer = handle(req, origin, database)
+    except Exception:
+        answer = ERROR
+    return outer | {"body": answer}
 
 
 def main():
     if sys.argv[1:2] != [CALLER]:
         return 1
     origin = (ROOT / "origin.txt").read_text(encoding="ascii").strip()
+    if origin not in ("https://chatgpt.com", "https://gemini.google.com", "https://claude.ai",
+                      "https://mail.google.com") and not (
+            re.fullmatch(r"AIRLOCK-test-[0-9a-f]{16}", ROOT.name)
+            and re.fullmatch(r"http://127\.0\.0\.1:\d{4,5}", origin)):
+        return 1
     while True:
         try:
             request = read_message(sys.stdin.buffer)
         except (ValueError, struct.error, OSError, RecursionError):
             return 0
         try:
-            response = handle(request, origin, ROOT / "events.sqlite")
+            response = dispatch(request, origin, ROOT / "events.sqlite")
         except Exception:
             response = ERROR
         try:

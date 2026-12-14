@@ -3,6 +3,7 @@ import importlib.metadata as metadata
 import json
 import logging
 import sys
+import time
 
 
 def offline(event, args):
@@ -12,7 +13,9 @@ def offline(event, args):
 
 def main():
     logging.disable(logging.CRITICAL)
+    boot = time.perf_counter()
     import spacy
+    loaded = time.perf_counter()
     from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerRegistry
     from presidio_analyzer.nlp_engine import SpacyNlpEngine
     from presidio_analyzer.predefined_recognizers import (
@@ -23,7 +26,9 @@ def main():
     regions = sys.argv[1].split(",")
     nlp = SpacyNlpEngine()
     # Explicit loading bypasses any automatic download path in SpacyNlpEngine.load.
-    model = spacy.load("en_core_web_sm", disable=["parser", "ner"])
+    model_start = time.perf_counter()
+    model = spacy.load("en_core_web_sm", exclude=["parser", "ner"])
+    model_end = time.perf_counter()
     nlp.nlp = {"en": model}
     registry = RecognizerRegistry(supported_languages=["en"])
     recognizers = [
@@ -42,8 +47,11 @@ def main():
     for rec in recognizers:
         registry.add_recognizer(rec)
     analyzer = AnalyzerEngine(registry=registry, nlp_engine=nlp, log_decision_process=False)
-    print(json.dumps([metadata.version("presidio-analyzer"), metadata.version("spacy"),
-                      metadata.version("en-core-web-sm")]), flush=True)
+    print(json.dumps({"versions": [metadata.version("presidio-analyzer"), metadata.version("spacy"),
+                      metadata.version("en-core-web-sm")],
+                      "ms": {"spacy_import": round(1000*(loaded-boot), 2),
+                             "model": round(1000*(model_end-model_start), 2),
+                             "presidio": round(1000*(model_start-loaded+time.perf_counter()-model_end), 2)}}), flush=True)
     while True:
         line = sys.stdin.buffer.readline(131073)
         if not line or len(line) > 131072:

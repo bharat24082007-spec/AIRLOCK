@@ -1,5 +1,11 @@
 # Threat model
 
+## Additional Phase 2 boundaries
+
+A site can disguise, obscure or remove the in-page warning. Trusted clicks limit script automation but do not defeat clickjacking. A reviewed warning can release the original. The toolbar and activity documents are extension-owned. Verify the exact site first. Pausing intentionally sends future pastes through normal browser behavior. An unauthorized origin cannot request history or change retention through the worker. A same-account attacker can replace an unpacked build, registration, policy or local binaries. Deletion can race with a pending receipt. Session timestamps, site settings and origin metadata remain sensitive.
+
+The [independent challenge](FALSE_POSITIVE_ANALYSIS.md) demonstrates a missed free-form password disclosure. Do not infer that an empty findings list means no confidential data. See [actual browser boundaries](BROWSER_PROTECTION.md).
+
 ## Security objective
 
 Help a consenting person avoid an accidental exposure on their own Windows device. Protect the **pending supported paste** before its default insertion. Preserve evidence of what was decided and minimize new sensitive records. AIRLOCK cannot recall material already copied, previously inserted or shared.
@@ -8,7 +14,7 @@ Assets include clipboard text, drafts, credentials, personal data, event metadat
 
 | Boundary or failure | Implemented response | Residual risk or verification |
 | --- | --- | --- |
-| API key, access token, database credentials or private key pasted accidentally | Check known shapes and contextual indicators offline. Stop matches and replace the whole paste if requested. | Novel formats, isolated key bodies, split credentials and encoded data may pass. No liveness tests. |
+| API key, access token, database credentials or private key pasted accidentally | Check known shapes and contextual indicators offline. Stop matches and replace verified spans if requested. | Novel formats, isolated key bodies, split credentials and encoded data may pass. No liveness tests. |
 | Password leakage | Match password assignments in ordinary text. Exclude password controls and common sign-in, payment and one-time-code hints. | Standalone passwords need not match. Excluded controls receive normal browser behavior. |
 | Personal data exposure | Match selected email, phone, US and Indian identifiers and payment patterns. Mask spans and rescan before offering insertion. | False positives and missed characters or identifiers are possible. Redaction can retain identifying context. |
 | Confidential file sharing or uploads | No current prevention. A file-bearing paste into a supported text field is refused. | File pickers, drop, attachment buttons, programmatic uploads and other apps remain outside coverage. |

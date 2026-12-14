@@ -1,0 +1,8 @@
+Registered org.airlock.paste.test_ae826ac223df4a17 for http://127.0.0.1:47291 on chrome
+{"connectAndHistory":310,"probe":3293,"ready":3604,"passed":true}
+{"connectAndHistory":299,"probe":3298,"ready":3597,"passed":true}
+{"connectAndHistory":312,"probe":3175,"ready":3486,"passed":true}
+{"connectAndHistory":368,"probe":3516,"ready":3884,"passed":true}
+{"connectAndHistory":460,"probe":3344,"ready":3805,"passed":true}
+Total events: 0
+decision enforcement health warned count

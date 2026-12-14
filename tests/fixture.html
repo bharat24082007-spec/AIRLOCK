@@ -21,7 +21,20 @@
 <label for="excluded">Excluded field</label>
 <input id="excluded" type="password">
 <button id="submit">Submit message</button>
+<form id="auth"><label>Sign in<input id="login"></label><input type="password" autocomplete="current-password"></form>
+<div id="rich" contenteditable="true"><strong>Rich</strong> text</div>
 <script>
+  window.seen = [];
+  for (const name of ["paste","beforeinput","input","submit"]) {
+    for (const capture of [true,false]) {
+      window.addEventListener(name, event => {
+        if (event.target.closest("#auth") || event.target.id==="excluded") return;
+        seen.push({name,capture,trusted:event.isTrusted,value:event.target.value ?? event.target.textContent,
+          data:event.clipboardData?.getData("text/plain") ?? event.data});
+        console.log("fixture-event " + JSON.stringify(seen.at(-1)));
+      },capture);
+    }
+  }
   const send = (kind, value) => fetch(location.pathname, {
     method: "POST", body: JSON.stringify({kind, value})
   });
@@ -31,6 +44,12 @@
   window.addEventListener("input", e => {
     if (e.target.id !== "excluded") send("input", e.target.value ?? e.target.textContent);
   });
-  document.querySelector("#submit").onclick = () => send("submit", document.querySelector("#field").value);
+  const form = document.createElement("form");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    send("submit",document.querySelector("#field").value);
+  });
+  document.body.append(form);
+  document.querySelector("#submit").onclick = () => form.requestSubmit();
 </script>
 </html>

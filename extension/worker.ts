@@ -1,65 +1,169 @@
-function authorized(sender: chrome.runtime.MessageSender): boolean {
-  return sender.id === chrome.runtime.id && sender.tab?.id !== undefined &&
+const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const outcomes = ["inserted","sanitized","cancelled","stale","insert_failed","warned","allowed_once"];
+const bindings = new Map<string, {context:string, expires:number}>();
+type Job = {op:string, id:string, [key:string]:unknown};
+type Pending = {job:Pick<Job,"id"|"op">, done:(data:any)=>void, deadline:number};
+const pending = new Map<string,Pending>();
+let port:chrome.runtime.Port|undefined;
+let idle:number|undefined;
+const pauseKey = "paused@" + CONFIG.origin;
+
+function authorized(sender: chrome.runtime.MessageSender) {
+  return sender.id === chrome.runtime.id && sender.tab?.id !== undefined && sender.documentId &&
     sender.frameId === 0 && sender.origin === CONFIG.origin &&
     !!sender.url && new URL(sender.url).origin === CONFIG.origin;
 }
 
-function valid(msg: RequestBody & {id: string}): boolean {
-  if (typeof msg?.id !== "string" || !/^[a-f0-9-]{36}$/.test(msg.id)) return false;
+function valid(msg: Job, sender:chrome.runtime.MessageSender) {
+  if (typeof msg?.id !== "string" || !uuid.test(msg.id)) return false;
   const size = Object.keys(msg).length;
-  if (msg.op === "scan") return size === 3 && typeof msg.text === "string" && msg.text.length <= 16384;
-  if (msg.op === "reject") return size === 2;
-  return msg.op === "finish" && size === 3 && typeof msg.outcome === "string" &&
-    ["inserted","sanitized","cancelled","stale","insert_failed","warned"].includes(msg.outcome);
+  const context = [sender.tab?.id, sender.frameId, sender.documentId, sender.origin].join("/");
+  for (const [id,b] of bindings) if (b.expires < Date.now()) bindings.delete(id);
+  if (msg.op === "finish") {
+    if (size !== 3 || typeof msg.outcome !== "string" || !outcomes.includes(msg.outcome) ||
+        bindings.get(msg.id)?.context !== context) return false;
+    if (msg.outcome !== "warned") bindings.delete(msg.id);
+    return true;
+  }
+  if (bindings.has(msg.id) || bindings.size >= 128) return false;
+  if (!(msg.op === "reject" && size === 2) && !(msg.op === "scan" && size === 3 &&
+    typeof msg.text === "string" && msg.text.length > 0 && msg.text.length <= 16384)) return false;
+  bindings.set(msg.id,{context, expires:Date.now()+65000});
+  return true;
 }
 
-type Pending = {id: string, respond: (result: unknown) => void, deadline: number};
-const pending: Pending[] = [];
-let port: chrome.runtime.Port | undefined;
-let idle: number | undefined;
-
-function reset(connection: chrome.runtime.Port) {
-  if (connection !== port) return;
+// Only counters and timestamps survive worker sleep. Never keep payloads in browser storage.
+let updates = Promise.resolve();
+async function stats():Promise<SessionInfo> {
+  const stored = (await chrome.storage.session.get("counters")).counters;
+  return stored as SessionInfo ?? {scans:0, failed:0, stopped:0};
+}
+function update(edit:(s:SessionInfo)=>void) {
+  updates = updates.then(async () => {
+    const s = await stats();
+    edit(s);
+    await chrome.storage.session.set({counters:s});
+  }).catch(()=>{});
+}
+function reset(connection:chrome.runtime.Port, failed=true) {
+  if (port !== connection) return;
   port = undefined;
   clearTimeout(idle);
-  for (const item of pending.splice(0)) {
+  if (failed) update(s=>{s.disconnected=true;});
+  for (const item of pending.values()) {
     clearTimeout(item.deadline);
-    item.respond(null);
+    item.done(null);
   }
+  pending.clear();
   connection.disconnect();
 }
 
+function acceptable(job:Pending["job"], reply:any) {
+  if (reply?.id !== job.id) return false;
+  if (job.op === "finish") return reply.status === "ack";
+  if (job.op === "reject") return reply.status === "error";
+  if (job.op !== "scan") return reply.status === "report" && typeof reply.database === "boolean" &&
+    reply.version === chrome.runtime.getManifest().version_name;
+  if (["error","unable_to_verify"].includes(reply.status)) return true;
+  if (reply.health !== "ok" || reply.policy !== String(reply.status).toUpperCase()) return false;
+  if (reply.status === "allow") return true;
+  return ["block","warn","sanitize"].includes(reply.status) && Array.isArray(reply.categories) &&
+    Array.isArray(reply.sources) && reply.sources.every((s:unknown)=>typeof s==="string" && /^[\w./-]{1,128}$/.test(s)) &&
+    (reply.verified === false && reply.replacement === null ||
+     reply.verified === true && typeof reply.replacement === "string" && reply.replacement.length <= 16384);
+}
 function connect() {
   const connection = chrome.runtime.connectNative(CONFIG.host);
-  connection.onDisconnect.addListener(() => {
+  connection.onDisconnect.addListener(()=>{
     void chrome.runtime.lastError;
     reset(connection);
   });
-  // Serial host and FIFO replies. Two different receipts can share the same event ID.
-  connection.onMessage.addListener(reply => {
+  connection.onMessage.addListener(packet=>{
     if (connection !== port) return;
-    const item = pending.shift();
-    if (!item) return reset(connection);
+    if (packet?.v !== 2 || typeof packet.request!=="string" || !uuid.test(packet.request))
+      return reset(connection);
+    const item = pending.get(packet.request);
+    if (!item) return; // A stale or repeated reply cannot consume another job.
+    pending.delete(packet.request);
     clearTimeout(item.deadline);
-    item.respond(item.id === reply?.id ? reply : null);
-    if (!pending.length) idle = self.setTimeout(() => reset(connection), 45000);
+    item.done(acceptable(item.job, packet.body) ? packet.body : null);
+    if (!pending.size) idle = self.setTimeout(()=>reset(connection,false),45000);
   });
   return connection;
 }
+function exchange(job:Job):Promise<any> {
+  if (pending.size >= 8) return Promise.resolve(null);
+  return new Promise(resolve=>{
+    clearTimeout(idle);
+    const request = crypto.randomUUID();
+    const channel = port ??= connect();
+    const deadline = self.setTimeout(()=>reset(channel),28000);
+    pending.set(request,{job:{id:job.id,op:job.op},done:resolve,deadline});
+    try { channel.postMessage({v:2,request,body:{...job,origin:CONFIG.origin}}); }
+    catch { reset(channel); }
+  }).catch(()=>null);
+}
 
-chrome.runtime.onMessage.addListener((msg, sender, respond) => {
-  if (!authorized(sender) || !valid(msg) || pending.length >= 8) {
-    respond(null);
-    return false;
+let checking:Promise<ReportView|null>|undefined;
+async function check() {
+  if (checking) return checking;
+  checking = exchange({op:"check",id:crypto.randomUUID()}).finally(()=>{checking=undefined;});
+  const info = await checking;
+  update(s=>{
+    const ok = info?.passed && info.policy && info.database && info.registrations?.length;
+    if (ok && (s.disconnected || s.degraded)) s.recovery=Date.now();
+    s.disconnected=!info;
+    s.degraded=!ok;
+  });
+  return info;
+}
+async function isPaused() {
+  return (await chrome.storage.local.get(pauseKey))[pauseKey] === true;
+}
+async function route(msg:any, sender:chrome.runtime.MessageSender) {
+  if (sender.id !== chrome.runtime.id || !msg || typeof msg !== "object") return null;
+  if ([chrome.runtime.getURL("popup.html"),chrome.runtime.getURL("activity.html")].includes(sender.url || "")) {
+    if (msg.op==="pause" && typeof msg.value==="boolean") {
+      await chrome.storage.local.set({[pauseKey]:msg.value});
+      return true;
+    }
+    if (!["check","history","clear","retain","session"].includes(msg.op)) return null;
+    const job:Job={op:msg.op,id:crypto.randomUUID()};
+    if (msg.op==="retain") {
+      if (![100,1000,10000].includes(msg.limit)) return null;
+      job.limit=msg.limit;
+    }
+    const result = msg.op==="session" ? null : msg.op==="check" ? await check() : await exchange(job);
+    await updates;
+    return {result, stats:await stats(), paused:await isPaused()};
   }
-  clearTimeout(idle);
-  const active = port ??= connect();
-  const deadline = self.setTimeout(() => reset(active), 28000);
-  pending.push({id:msg.id, respond, deadline});
-  try {
-    active.postMessage({...msg, origin: CONFIG.origin});
-  } catch {
-    reset(active);
+  if (!authorized(sender)) return null;
+  if (msg.op==="warm") {
+    if (!await isPaused() && !port) await check();
+    return true;
   }
+  if (!valid(msg,sender)) return null;
+  if (msg.op!=="finish" && await isPaused()) return null;
+  const reply = await exchange(msg);
+  if (msg.op==="scan") {
+    const now = Date.now();
+    update(s=>{
+      s.scans++;
+      if (reply?.health === "ok") {
+        s.success=now;
+        if (s.disconnected || s.degraded) s.recovery=now;
+        s.disconnected=s.degraded=false;
+      } else {
+        s.failed++;
+        s.failure=now;
+        s.degraded=true;
+      }
+      if (reply?.status!=="allow") s.stopped++;
+    });
+  }
+  return reply;
+}
+chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
+  void route(msg,sender).then(respond,()=>respond(null));
   return true;
 });

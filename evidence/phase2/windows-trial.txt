@@ -1,0 +1,19 @@
+Registered org.airlock.paste.test_03efad61fd9e48e2 for http://127.0.0.1:58614 on chrome
+chrome 158.0.8127.109 2026-12-14T12:12:54.313Z
+No AIRLOCK worker from launch. Trying standard Load unpacked.
+Manager switches 1 load buttons 1
+Folder request via extension manager
+Picker ControlType.Pane Edit 263756 Select Folder
+Select Folder button 4130890
+Selected isolated extension in Load unpacked
+AIRLOCK worker observed
+PENDING chrome TimeoutError page.waitForFunction: Timeout 25000ms exceeded.
+Registered org.airlock.paste.test_e9fe6633c9c568a6 for http://127.0.0.1:55950 on edge
+edge 159.0.4402.55 2026-12-14T12:13:31.252Z
+AIRLOCK worker observed
+PASS benign insertion and sensitive warning on isolated loopback
+PASS zero page capture paste events
+Total events: 2
+decision enforcement health warned count
+allow inserted ok 0 1
+block blocked ok 1 1

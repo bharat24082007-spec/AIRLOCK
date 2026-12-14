@@ -1,0 +1,328 @@
+{
+  "actions": {
+    "negative/ALLOW": 129,
+    "negative/BLOCK": 9,
+    "negative/WARN": 42,
+    "positive/ALLOW": 3,
+    "positive/BLOCK": 96,
+    "positive/WARN": 6
+  },
+  "block_interval": [
+    0.02652,
+    0.09228
+  ],
+  "cluster_any_block_interval": [
+    0.01715,
+    0.13701
+  ],
+  "dataset_sha256": "da30b847cc710a833dea8be16b6ad48786338fc7cabc3562e7c81386d182575e",
+  "errors": {
+    "category_miss": [
+      "password/5/chat",
+      "password/5/draft",
+      "password/5/review"
+    ],
+    "hard_block": [
+      "password-doc/5/chat",
+      "digest/4/chat",
+      "source/4/chat",
+      "password-doc/5/draft",
+      "digest/4/draft",
+      "source/4/draft",
+      "password-doc/5/review",
+      "digest/4/review",
+      "source/4/review"
+    ],
+    "interruptions": [
+      "api-doc/0/chat",
+      "api-doc/4/chat",
+      "password-doc/0/chat",
+      "password-doc/1/chat",
+      "password-doc/2/chat",
+      "password-doc/3/chat",
+      "password-doc/4/chat",
+      "password-doc/5/chat",
+      "public-id/0/chat",
+      "public-id/1/chat",
+      "public-id/3/chat",
+      "digest/4/chat",
+      "source/0/chat",
+      "source/1/chat",
+      "source/2/chat",
+      "source/3/chat",
+      "source/4/chat",
+      "api-doc/0/draft",
+      "api-doc/4/draft",
+      "password-doc/0/draft",
+      "password-doc/1/draft",
+      "password-doc/2/draft",
+      "password-doc/3/draft",
+      "password-doc/4/draft",
+      "password-doc/5/draft",
+      "public-id/0/draft",
+      "public-id/1/draft",
+      "public-id/3/draft",
+      "digest/4/draft",
+      "source/0/draft",
+      "source/1/draft",
+      "source/2/draft",
+      "source/3/draft",
+      "source/4/draft",
+      "api-doc/0/review",
+      "api-doc/4/review",
+      "password-doc/0/review",
+      "password-doc/1/review",
+      "password-doc/2/review",
+      "password-doc/3/review",
+      "password-doc/4/review",
+      "password-doc/5/review",
+      "public-id/0/review",
+      "public-id/1/review",
+      "public-id/3/review",
+      "digest/4/review",
+      "source/0/review",
+      "source/1/review",
+      "source/2/review",
+      "source/3/review",
+      "source/4/review"
+    ],
+    "unsafe_allow": [
+      "password/5/chat",
+      "password/5/draft",
+      "password/5/review"
+    ]
+  },
+  "false_block_rate": 0.05,
+  "n": 285,
+  "negatives": 180,
+  "scores": {
+    "any": {
+      "accuracy": 0.81053,
+      "fn": 3,
+      "fp": 51,
+      "precision": 0.66667,
+      "precision_interval": [
+        0.58869,
+        0.73647
+      ],
+      "recall": 0.97143,
+      "recall_interval": [
+        0.91934,
+        0.99024
+      ],
+      "tn": 129,
+      "tp": 102
+    },
+    "category/access_token": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.79611,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.79611,
+        1.0
+      ],
+      "tn": 270,
+      "tp": 15
+    },
+    "category/api_key": {
+      "accuracy": 0.98947,
+      "fp": 3,
+      "precision": 0.8,
+      "precision_interval": [
+        0.54814,
+        0.92953
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.7575,
+        1.0
+      ],
+      "tn": 270,
+      "tp": 12
+    },
+    "category/bank_account": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.60966,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.60966,
+        1.0
+      ],
+      "tn": 279,
+      "tp": 6
+    },
+    "category/configuration": {
+      "accuracy": 0.95789,
+      "fp": 12,
+      "precision": 0.5,
+      "precision_interval": [
+        0.31427,
+        0.68573
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.7575,
+        1.0
+      ],
+      "tn": 261,
+      "tp": 12
+    },
+    "category/database": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.70085,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.70085,
+        1.0
+      ],
+      "tn": 276,
+      "tp": 9
+    },
+    "category/email": {
+      "accuracy": 0.96842,
+      "fp": 9,
+      "precision": 0.57143,
+      "precision_interval": [
+        0.36546,
+        0.7553
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.7575,
+        1.0
+      ],
+      "tn": 264,
+      "tp": 12
+    },
+    "category/password": {
+      "accuracy": 0.89474,
+      "fn": 3,
+      "fp": 27,
+      "precision": 0.35714,
+      "precision_interval": [
+        0.22989,
+        0.50834
+      ],
+      "recall": 0.83333,
+      "recall_interval": [
+        0.60778,
+        0.94164
+      ],
+      "tn": 240,
+      "tp": 15
+    },
+    "category/phone": {
+      "accuracy": 0.96842,
+      "fp": 9,
+      "precision": 0.5,
+      "precision_interval": [
+        0.29031,
+        0.70969
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.70085,
+        1.0
+      ],
+      "tn": 267,
+      "tp": 9
+    },
+    "category/private_key": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.60966,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.60966,
+        1.0
+      ],
+      "tn": 279,
+      "tp": 6
+    },
+    "category/upi": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "precision_interval": [
+        0.60966,
+        1.0
+      ],
+      "recall": 1.0,
+      "recall_interval": [
+        0.60966,
+        1.0
+      ],
+      "tn": 279,
+      "tp": 6
+    },
+    "credentials": {
+      "accuracy": 0.82143,
+      "fn": 3,
+      "fp": 42,
+      "precision": 0.62162,
+      "precision_interval": [
+        0.52876,
+        0.70635
+      ],
+      "recall": 0.95833,
+      "recall_interval": [
+        0.88451,
+        0.98573
+      ],
+      "tn": 138,
+      "tp": 69
+    },
+    "negative/api-doc": {
+      "ALLOW": 12,
+      "WARN": 6
+    },
+    "negative/configuration": {
+      "ALLOW": 18
+    },
+    "negative/conversation": {
+      "ALLOW": 18
+    },
+    "negative/digest": {
+      "ALLOW": 15,
+      "BLOCK": 3
+    },
+    "negative/everyday": {
+      "ALLOW": 18
+    },
+    "negative/multilingual": {
+      "ALLOW": 18
+    },
+    "negative/password-doc": {
+      "BLOCK": 3,
+      "WARN": 15
+    },
+    "negative/public-id": {
+      "ALLOW": 9,
+      "WARN": 9
+    },
+    "negative/source": {
+      "ALLOW": 3,
+      "BLOCK": 3,
+      "WARN": 12
+    },
+    "negative/uuid": {
+      "ALLOW": 18
+    }
+  },
+  "unique": 285,
+  "version": "0.2.0-dev"
+}
