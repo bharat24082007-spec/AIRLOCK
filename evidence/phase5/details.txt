@@ -1,0 +1,4 @@
+normal partial email on page 1 ['airlock', 'presidio'] verified features []
+markup partial email on page 1 ['airlock', 'presidio'] verified features ['annotation', 'bookmark', 'form', 'form_field', 'link']
+objects partial email on page 1 ['airlock', 'presidio'] verified features ['javascript', 'pdf_action', 'pdf_attachment', 'xmp']
+obscured partial email on page 1 ['airlock', 'presidio'] verified features ['possible_obscured_text']

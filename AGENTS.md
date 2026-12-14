@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.4.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.5.0-dev` for this checkpoint.
 
 ## Development
 
@@ -13,8 +13,14 @@ Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated pr
 
 ## Acceptance
 
-Prepare tools with `.\scripts\setup.ps1`. Run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, `npm.cmd test`, `npm.cmd run test:browser`, `npm.cmd run bench`, `npm.cmd audit` and `git diff --check`. See [TESTING.md](TESTING.md) for prerequisites and optional lab checks. Inspect redacted scanner findings. Never suppress a category to obtain a green check.
+Prepare tools with `.\scripts\setup.ps1` and `.\scripts\setup-xray.ps1`. For file changes run the parser, UI and generated file checks in [TESTING.md](TESTING.md) and [FILE_BENCHMARK_REPORT.md](FILE_BENCHMARK_REPORT.md). Run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, `npm.cmd test`, `npm.cmd run test:browser`, `npm.cmd run bench`, `npm.cmd audit` and `git diff --check`. See [TESTING.md](TESTING.md) for prerequisites and optional lab checks. Inspect redacted scanner findings. Never suppress a category to obtain a green check.
 
 Pin detector versions, verify hashes and review all build and runtime dependency changes. Preserve the Phase 0 matcher as a baseline. Report the effect of rule changes using the development set. Reserve new held-out cases for independent evaluation and record performance and category misses.
 
 For enforcement changes, require a trusted paste through the real extension and host, a committed decision, correct final field state, a positive receiver control, absence of blocked canaries in received requests and tested storage, and an explicit failure-path result. Record versions and measurements from the actual run. If a gate fails, retain the failure and state the scope that remains unverified.
+
+## Mandatory GitHub publication from Phase 5 onward
+
+For every completed phase verify the local history and earlier tags, GitHub CLI version, user-controlled authentication, permissions and the existing public repository `bharat24082007-spec/AIRLOCK`. Check remotes, fetch before publishing and reconcile divergence without rewriting history. Scope credential setup to this repository or invocation. Run the full acceptance suite, security review and redacted Gitleaks scans on the tree, index and all history to publish. Review all findings, metadata, binary rights, evidence, logs and screenshots for privacy. Never publish sensitive history or bypass push protection. Stop publication and report blockers if anything is unresolved.
+
+Review the diff, update documentation, CHANGELOG.md and ROADMAP.md. Commit locally and annotate the phase tag after controlled acceptance. Push only the verified branch and checkpoint tags to the verified repository. Never force push. Verify the remote branch SHA, tag object and peeled commit with Git and GitHub CLI and confirm a clean working tree. Report local and published status independently. See [workflow](GITHUB_WORKFLOW.md).

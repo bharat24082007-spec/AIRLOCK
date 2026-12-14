@@ -1,0 +1,104 @@
+{
+  "by_family": {
+    "access_token": {
+      "BLOCK": 6
+    },
+    "api_key": {
+      "BLOCK": 6
+    },
+    "configuration": {
+      "BLOCK": 4
+    },
+    "database": {
+      "BLOCK": 4
+    },
+    "email": {
+      "BLOCK": 2
+    },
+    "everyday": {
+      "ALLOW": 20
+    },
+    "mixed": {
+      "BLOCK": 2
+    },
+    "password": {
+      "BLOCK": 20
+    },
+    "support": {
+      "ALLOW": 18,
+      "BLOCK": 1,
+      "WARN": 1
+    },
+    "technical": {
+      "ALLOW": 19,
+      "WARN": 1
+    },
+    "upi": {
+      "BLOCK": 1
+    }
+  },
+  "counts": {
+    "all_values_removed": 45,
+    "benign": 60,
+    "benign/ALLOW": 57,
+    "benign/BLOCK": 1,
+    "benign/WARN": 2,
+    "fp": 1,
+    "gold": 42,
+    "offered": 45,
+    "positive": 45,
+    "positive/BLOCK": 45,
+    "tp": 42
+  },
+  "errors": {
+    "benign/BLOCK": [
+      "support/16"
+    ],
+    "benign/WARN": [
+      "technical/8",
+      "support/17"
+    ],
+    "credential_fp": [
+      "technical/8"
+    ]
+  },
+  "false_block": {
+    "count": 1,
+    "n": 60,
+    "rate": 0.01667,
+    "wilson95": [
+      0.00295,
+      0.08855
+    ]
+  },
+  "n": 105,
+  "precision": {
+    "count": 42,
+    "n": 43,
+    "rate": 0.97674,
+    "wilson95": [
+      0.87941,
+      0.99588
+    ]
+  },
+  "recall": {
+    "count": 42,
+    "n": 42,
+    "rate": 1.0,
+    "wilson95": [
+      0.9162,
+      1.0
+    ]
+  },
+  "sha256": "8153bbfb7f20397614fff733aef39a74f4e98ba451a9d5caf706bfafbee3e19c",
+  "version": "0.5.0-dev",
+  "warning": {
+    "count": 2,
+    "n": 60,
+    "rate": 0.03333,
+    "wilson95": [
+      0.00919,
+      0.11364
+    ]
+  }
+}

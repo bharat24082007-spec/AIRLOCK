@@ -1,0 +1,8 @@
+Starting filesystem walk for root: C:\
+Scanned <user>\AppData\Local\AIRLOCK-Phase5-lab\deps\package-lock.json file and found 5 packages
+Scanned <user>\AppData\Local\AIRLOCK-Phase5-lab\deps\go.mod file and found 69 packages
+Scanned <user>\AppData\Local\AIRLOCK-Phase5-lab\deps\requirements.txt file and found 54 packages
+Scanned <user>\AppData\Local\AIRLOCK-Phase5-lab\deps\requirements-files.txt file and found 9 packages
+End status: 0 dirs visited, 4 inodes visited, 4 Extract calls, 32.0063ms elapsed, 32.0063ms wall time
+
+No issues found

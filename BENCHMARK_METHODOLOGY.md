@@ -1,5 +1,21 @@
 # Synthetic benchmark methodology
 
+## Phase 5
+
+[File reproduction](FILE_BENCHMARK_REPORT.md) uses a separate generated directory and runtime. For [draft scoring](ACCURACY_REPORT.md), the development and historical splits use the comparison commands below with `--out` pointing to a new results directory. Preserve historical JSON. To compare the previous and current engines from the repository root after setup, use the following commands.
+
+```powershell
+$prev = Join-Path $env:TEMP ("airlock-previous-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $prev
+git archive --format=tar --output="$prev\prior.tar" airlock-phase-4 engine
+tar -xf "$prev\prior.tar" -C $prev
+python -I -B benchmarks/drafts.py
+python -I -B benchmarks/excerpts.py --engine "$prev\engine"
+python -I -B benchmarks/excerpts.py
+```
+
+Detector sources were [fingerprinted](evidence/phase5/freeze.txt) before scoring. The new generator checks for exact draft overlap with previous sets. One duplicated benign phrase was replaced during uniqueness checking before evaluation. Do not reuse this set as a fresh holdout in later phases.
+
 ## Phase 4 draft evaluation
 
 Both earlier missed disclosures informed changes to [contextual rules](engine/contextual.py). The original 154 cases are now regression material. The [frozen engine files](evidence/phase4/freeze.txt) precede the new [draft set](benchmarks/drafts.py). Reuse the Phase 3 scorer in a separate process with new cases. A preflight assertion caught one repeated Hindi transliteration before scoring. It was replaced with a different benign question. No scored item was relabeled. Both historical and current engines received the same final texts, origin and labels. No post-evaluation detector tuning.

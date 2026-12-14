@@ -1,5 +1,9 @@
 # Threat model
 
+## Phase 5 file boundary
+
+Assets include filenames, locations, content, metadata, activity and originals. Treat selected bytes, suffixes, document relationships, rendered text and archive paths as untrusted. Guard against malformed inputs, decompression, stale originals, accidental content logging and UI interpretation. Fixed worker roles, byte snapshots, Job Objects, bounded parsing, non-executing readers, literal UI strings, digest comparison and fixed ledger labels reduce exposure. [Parser review](PARSER_SECURITY.md) explains why native compromise, path races, same-account access, egress and OS artifacts remain risks. A complete result has no authority over future sharing.
+
 ## Phase 4 draft boundary
 
 An approved site already controls typed text. Autosave received the typed test draft before submission in the [receiver exercise](COMPATIBILITY_REPORT.md). The application can use hidden state, earlier handlers, direct network calls or a different editor. A matching form or button is a capability hint only. A permit is short-lived, tied to the original document, field, form, Send control, focus, text and gesture. Check again after a change. Trusted second gestures and worker-disconnect revocation reduce stale release risk. They cannot defeat a hostile site, UI overlays, browser compromise or same-account malware. Qualification reports contain activity metadata. Keep exports private.

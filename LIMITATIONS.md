@@ -1,4 +1,8 @@
-# Limits of 0.4.0-dev
+# Limits of 0.5.0-dev
+
+* File inspection only covers explicitly selected local files. No file sanitization, upload blocking, malware verdict or local Secure Composer exists. [Parser limits](PARSER_SECURITY.md) can stop work early. A complete scan can still miss sensitive information.
+* OCR is English-only. Visual discrepancies are heuristic. Thumbnails, hidden layers, prior revisions, attachments, legacy Office formats and encrypted content can remain unread. The current-user process boundary lacks OS-enforced filesystem and network isolation.
+* [Fresh credential recall was 87.50%](ACCURACY_REPORT.md). Precision and benign blocks also missed release targets. Sample sizes and formats limit generalization.
 
 **Use synthetic inputs in a test profile. No production or third-party readiness claim.**
 

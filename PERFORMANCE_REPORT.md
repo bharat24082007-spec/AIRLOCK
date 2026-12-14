@@ -1,4 +1,26 @@
-# Performance · 14 December 2026
+# Performance · 15 December 2026
+
+## Phase 5 · Windows 11 x64 build 26300
+
+[Final file run](evidence/phase5/final.json) measures wall time from inspection start through integrity recheck, excluding final history commit and UI updates. It includes first detector startup. Stage rows are cumulative time within each participating file, including embedded images. Nearest-rank P99 is the maximum for each small group.
+
+| Work | n | P50 ms | P95 ms | P99 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Small text | 80 | 226.18 | 331.83 | 5216.79 |
+| PDF | 25 | 776.07 | 849.56 | 862.09 |
+| Image | 32 | 480.57 | 620.58 | 775.16 |
+| Metadata stage | 53 | 18.05 | 28.56 | 34.41 |
+| OCR stage | 78 | 79.34 | 146.66 | 237.67 |
+| DOCX | 10 | 653.77 | 708.45 | 708.45 |
+| XLSX | 10 | 371.24 | 487.93 | 487.93 |
+| PPTX | 10 | 947.81 | 1356.68 | 1356.68 |
+| ZIP | 24 | 212.08 | 317.96 | 332.37 |
+
+Generated inputs include text in the tens to hundreds of bytes, small PDFs up to about 14 KB, TIFFs of 712,940 bytes, Office packages around 5–38 KB and an oversized 16 MiB + 1 byte guard. Real multi-page scans and large workbooks are underrepresented.
+
+The controller and descendants used a sampled peak of 378.69 MiB RSS and 67.891 CPU seconds over 91.312 seconds, about 74% of one logical core on average. The 80 ms sampler can miss short-lived workers and count shared pages more than once. [Cancellation and recovery](evidence/phase5/parser.txt) measured 35.5 ms from cancellation signal to return and 164.98 ms for the next healthy inspection after forced loss. These are single trials.
+
+[Warm browser](evidence/phase5/browser.txt) n=160 each measured 21/26/30 ms to insert and 38/46/50 ms to visible block at P50/P95/P99. The initial warning took 3,909 ms. Idle recovery took 3,095 ms. The browser has its own native host and queue. File workers run below normal priority and perform short ledger transactions. A worst-case concurrent latency bound has not been established. See [submission](evidence/phase5/shield.txt), [microbenchmark](evidence/phase5/bench.txt), [OCR](OCR_ENGINE.md) and [reproduction](FILE_BENCHMARK_REPORT.md).
 
 ## Phase 4 · Windows 11 x64 build 26300
 

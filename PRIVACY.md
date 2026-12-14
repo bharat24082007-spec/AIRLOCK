@@ -1,5 +1,11 @@
 # Privacy and removal
 
+## Phase 5 file inspection
+
+Only the chosen paths are processed. Names appear in the viewer. Snapshots, extracted content, GPS fields and OCR transcripts may be in memory. Workers use pipes. AIRLOCK creates no extracted member files or automatic report exports. **Clear view** is not secure memory erasure. Windows recent items, clipboard history, syncing, paging, dumps and endpoint software can retain separate data.
+
+The per-user `%LOCALAPPDATA%\AIRLOCK\events.sqlite` ledger stores scan IDs, timestamp, local origin, action, detector and category labels, risk, status, latency, health and integrity. These can reveal inspection times and sensitive categories. Original names, paths, fingerprints, member names, matched values and document contents are excluded. The viewer shows the newest 25 events. Browser retention settings apply to both paths. Delete shared history from either interface. This does not purge OS or backup copies. Closing File X-Ray ends its worker processes. Its runtime is under `AIRLOCK-Tools-v1\xray` with `eng.traineddata` in the parent tools directory. No file watcher or upload hook is installed.
+
 ## Phase 4 submission and qualification
 
 On a recognized Send click or plain Enter in a matched form, the extension checks only that editor's current body locally. It does not record key sequences or read surrounding history. Structural discovery observes editor metadata. A transient snapshot supports a bounded review. A typed draft can already be on the site or its servers. The extension does not intercept that traffic.

@@ -1,4 +1,12 @@
-# Integration matrix · Phase 4 · 14 December 2026
+# Integration matrix · 15 December 2026
+
+## Phase 5
+
+[Chrome for Testing 160](evidence/phase5/browser.txt) passed trusted paste and failure paths. The [controlled shield](evidence/phase5/shield.txt) recorded 240 unique events, 4 approved POSTs and 49 autosaves. In [installed Chrome 158 and Edge 159](evidence/phase5/installed.txt), each completed 29 events with native Paste and 4 approved submission POSTs. Chrome's [first launch](evidence/phase5/installed-first.txt) missed the folder dialog. A [second run](evidence/phase5/installed-second.txt) missed its native menu. The final fresh-profile run exercised both. Autosave observed typed text before submission review.
+
+ChatGPT guest paste retains its Phase 4 evidence only. Authenticated ChatGPT, Gemini, Claude and Gmail remain unverified. Live submission is unverified across applications. Upload protection is unimplemented. [File X-Ray](FILE_XRAY.md) is a separate local action.
+
+## Phase 4 evidence
 
 | Surface | Plain-text paste | Submission | Evidence and limits |
 | --- | --- | --- | --- |

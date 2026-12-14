@@ -38,6 +38,15 @@ class ContextTests(unittest.TestCase):
                      "api_key = " + "af6c"*16, "curl --password 'demo%13'"]:
             self.assertEqual(get_service().scan(text,SITE,SITE).action,"BLOCK",text)
 
+    def test_phase4_missed_drafts(self):
+        for text in ("Reply:\nUse OnlyInAFable!28 for your password.",
+                     "The password for this lab is N0Site-Bear!37",
+                     "They assigned no-login.apricot-89 as my password.",
+                     "パスワード: TestNoAccess-7"):
+            result=get_service().scan(text,SITE,SITE)
+            self.assertEqual(result.action,"BLOCK")
+            self.assertEqual(result.verification,"verified")
+
     def test_formats(self):
         for tag, text in [("json",'{"x":7}'),("source","def sample(): pass"),
                           ("comment","# demo"), ("example-credential","sample token"), ("yaml-like","name: value"),("toml-compatible",'name="dev"'),

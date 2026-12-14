@@ -1,5 +1,13 @@
 # Change log
 
+## 0.5.0-dev · 2026-12-15
+
+* Added an opt-in Windows [File X-Ray viewer](FILE_XRAY.md) with selection, drop, cancellation, masked reports and shared local activity. File inspection is read-only. Upload interception and file sanitization remain future work.
+* Added bounded parser processes, pre/post SHA-256 checks, source and configuration scanning, recursive ZIP, OOXML, PDF structure and rendering, image metadata and English OCR.
+* Added [211 generated cases](FILE_BENCHMARK_REPORT.md), PDF detail checks, crash recovery, privacy, UI and archive tests. Documented [residual parser risks](PARSER_SECURITY.md).
+* Fixed four previous context misses. [Fresh evaluation](ACCURACY_REPORT.md) still misses five credentials and exceeds the benign block target.
+* Preserved the browser protocol and permission scope. Added a mandatory [public checkpoint workflow](GITHUB_WORKFLOW.md).
+
 ## 0.4.0-dev · 2026-12-15
 
 * Added scoped composer discovery, explicit submission checks, review, redaction and per-action receipts. A safe result requires another trusted gesture. Earlier autosave remains outside the boundary.

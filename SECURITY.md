@@ -1,6 +1,20 @@
 # Security posture
 
-Version 0.4.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+Version 0.5.0-dev is an unsigned development build. Use synthetic input in a dedicated profile. The [threat model](THREAT_MODEL.md) and [observed integrations](INTEGRATION_MATRIX.md) define its scope.
+
+## Phase 5 review · 15 December 2026
+
+Read the [parser boundary](PARSER_SECURITY.md), [inspection data flow](FILE_INSPECTION_ARCHITECTURE.md) and [privacy notes](PRIVACY.md) before using this unsigned build. Existing browser permission scope and native protocol are unchanged. The viewer and file parsers add native dependencies with current-user access.
+
+* [Semgrep 1.189.0](evidence/phase5/semgrep.txt) ran six repository rules on 23 targets and found zero matches. [Bandit 1.9.4](evidence/phase5/bandit.txt) returned eight high-confidence low-severity B404/B603 findings. None were suppressed. The previous import and three launches in engine/adapters.py invoke the version check, redacted stdin scan and configured detector workers. The new import and launch pairs in scripts/airlock.py and xray/controller.py invoke the local viewer and fixed worker roles. Arguments use lists without a shell. File contents travel through pipes. User-controlled executable replacement, startup files and compromised runtime dependencies remain risks.
+* [OSV-Scanner 2.7.1](evidence/phase5/osv.txt) recognized 5 npm, 69 Go, 54 Python detector and 9 Python file-runtime entries. [npm](evidence/phase5/npm.txt), pip-audit 2.10.1 for [detectors](evidence/phase5/pip.txt), [file runtime](evidence/phase5/pip-files.txt) and [evaluation](evidence/phase5/pip-eval.txt), [Go verification, vet and govulncheck](evidence/phase5/go.txt) and [CLI binary analysis](evidence/phase5/cli.txt) returned no known issues in their scopes. The evaluation list was scanned without resolving dependencies and lacks wheel hashes. Advisory results do not cover every bundled codec, training file or native library.
+* [Parser tests](evidence/phase5/parser.txt) cover traversal, denial of XML declarations with DTDs, forced termination and recovery, budget and cancellation, changed input, injection-like strings, database checks and clear-during-scan. [File guards](FILE_BENCHMARK_REPORT.md) add malformed PDFs, symlinks, oversized and high-expansion data. UI results use literal text, fixed labels and withheld evidence. [Tested reports and ledger bytes](tests/xray_checks.py) excluded selected markers. No production diagnostic payload logging was added.
+* A separate [211-file observation](evidence/phase5/connections.json) sampled inspection processes for internet sockets every approximately 350 ms. Zero of 2,550 successful process samples had a socket. One sample could not be read. Combined with source review and the scoped Python audit hook, no unauthorized transmission was observed. Sampling can miss brief traffic. Workers have no OS egress denial. Setup, package audits and publication use networking separately.
+* [Browser checks](INTEGRATION_MATRIX.md) confirm the tested receiver controls. A typed draft reached controlled autosave before Send. [New draft misses](ACCURACY_REPORT.md) and current-user parser exposure remain release risks.
+
+### Initial public repository review
+
+Reviewed all five earlier checkpoints, planned files, identities, reachable blob types, logs, ignored outputs and evidence images for disclosure. Gitleaks 8.30.1 [redacted results](evidence/phase5/gitleaks.txt) include two invalid private-key examples in benchmarks/challenge.py and benchmarks/independent.py. Their bodies are intentionally nonfunctional. The manifest match is a public SPKI extension identity checked by [the build](scripts/build.mjs). The directory scan also sees its ignored build copy. No private credential was identified. The test data uses invented, invalid examples. No rule exclusion, history rewrite or protection override was used. Follow the [publication procedure](GITHUB_WORKFLOW.md) for every phase.
 
 ## Phase 4 review
 

@@ -98,8 +98,8 @@ def interpret(text: str, hits: list[Hit]) -> list[Hit]:
 UTTERANCE = re.compile(
     r"(?i)(?<!\w)(?P<label>password|passphrase|passcode|pin|access code|recovery code|"
     r"backup code|api credential|api[ _-]?key|auth(?:entication)? token|access token|api token|token|"
-    r"connection string|database url|पासवर्ड|पिन|एक्सेस कोड)"
-    r"(?:[ \t]{1,8}(?:is now|for login is|is|was|hai|है|equals)[ \t:=]{1,8}|[ \t]{0,6}[:=][ \t]{0,6})"
+    r"connection string|database url|पासवर्ड|पिन|एक्सेस कोड|パスワード)"
+    r"(?:[ \t]{1,8}(?:is now|for (?:this |the |my )?(?:login|lab|account|portal|server|demo|site|app|test) is|is|was|hai|है|equals)[ \t:=]{1,8}|[ \t]{0,6}[:=：][ \t]{0,6})"
     r"(?=(?P<value>[^\r\n]{1,1024}))")
 DISCUSSION = re.compile(
     r"(?i)^(?:what\b|how\b|a (?:secret|credential|password)\b|an (?:example|identifier)\b|the (?:same|default)\b|not |never |used |required\b|optional\b|expired\b|invalid\b|"
@@ -112,7 +112,7 @@ ARGUMENT = re.compile(
 
 
 REVERSE = re.compile(
-    r"(?i)(?:^|[ \t])(?:with|use|enter|type|try)[ \t]+"
+    r"(?im)(?:^|[ \t])(?:with|use|enter|type|try|assigned|selected|chose|set)[ \t]+"
     r"(?P<value>[^\s]{4,256})[ \t]+(?:as|for)[ \t]+(?:(?:my|the|your)[ \t]+)?"
     r"(?P<label>password|passcode|pin|passphrase|access token|api key)\b")
 STATUS_PHRASE = re.compile(r"(?i)^(?:invalid|wrong|expired|weak|incorrect)\s+(?:[\w-]+\s+){1,}[\w-]+$")

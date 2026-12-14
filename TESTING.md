@@ -1,5 +1,55 @@
 # Verification and reproduction
 
+## Phase 5 acceptance
+
+Use a standard Windows x64 account, PowerShell 7, Python 3.13+ and Node 24. The recorded workstation used CPython 3.15.1, Node 24.22.1, npm 11.19.1, uv 0.13.15, managed Python 3.12.16 and Go 1.27.5. Browser checks write synthetic text to the system clipboard and open disposable profiles. Finish unrelated clipboard work first. Use a fresh shell with no site or screenshot overrides. Start at the repository root.
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+.\scripts\setup.ps1
+.\scripts\setup-xray.ps1
+python -I -B scripts/airlock.py status
+.\node_modules\.bin\playwright.cmd install chromium --no-shell
+$py = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe"
+npm.cmd test
+node tests/transport.mjs
+node tests/adapters.mjs
+python -I -B tests/protocol.py
+& $py -I -B tests/xray_checks.py
+& $py -I -B tests/xray_ui.py
+npm.cmd run test:browser
+npm.cmd run test:browser -- --qualify --measure --idle
+node tests/installed.mjs --chromium-shield
+node tests/installed.mjs --windows-dialog --edge-dialog
+npm.cmd run bench
+npm.cmd audit
+git diff --check
+git diff --cached --check
+```
+
+The [before-change run](evidence/phase5/baseline.txt) passed 37 tests and 18 browser events, with [29 events per installed browser](evidence/phase5/baseline-installed.txt). The [new build](evidence/phase5/build.txt), [38 unit tests](evidence/phase5/unit.txt), [14 file tests](evidence/phase5/parser.txt), [UI](evidence/phase5/ui.txt), [transport](evidence/phase5/transport.txt), [protocol](evidence/phase5/protocol.txt), [controlled adapters](evidence/phase5/adapters.txt), [ordinary browser](evidence/phase5/ordinary.txt) and [browser matrix](INTEGRATION_MATRIX.md) are separate runs. Check each channel for PENDING. The qualified browser run includes the base scenarios.
+
+Reproduce the [generated corpus](FILE_BENCHMARK_REPORT.md), [accuracy comparison](BENCHMARK_METHODOLOGY.md) and [privacy review](GITHUB_WORKFLOW.md). Using the audit tools described below, include the new runtime in the scan. Package audits may send dependency coordinates to advisory services.
+
+```powershell
+semgrep scan --metrics=off --disable-version-check --config security/semgrep.yml --no-git-ignore --error engine extension scripts native xray
+bandit -r engine scripts xray
+pip-audit -r requirements.lock --disable-pip --require-hashes
+pip-audit -r files.lock --disable-pip --require-hashes
+pip-audit -r benchmarks/file-requirements.txt --disable-pip --no-deps
+$deps = Join-Path $env:TEMP ("airlock-locks-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $deps
+Copy-Item native/go.mod,native/go.sum,package-lock.json $deps
+Copy-Item requirements.lock "$deps\requirements.txt"
+Copy-Item files.lock "$deps\requirements-files.txt"
+Push-Location $deps
+osv-scanner scan source --no-resolve -L package-lock.json -L go.mod -L requirements.txt -L requirements-files.txt
+Pop-Location
+```
+
+See [security findings](SECURITY.md) for the nonzero Bandit and Gitleaks results. Keep generated files outside Git. Do not invoke real website tests without specific authorization.
+
 ## Recorded environment
 
 Observed 14 December 2026 on Windows 11 Home Single Language x64 build 26300. Intel Core Ultra 5 225H, 14 logical processors, about 15.5 GiB visible RAM and 304 GiB free on C at inspection. Free RAM was about 0.95 GiB in the initial snapshot. These are workstation measurements under variable load.

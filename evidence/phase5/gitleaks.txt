@@ -1,0 +1,18 @@
+Gitleaks 8.30.1 history exit 1
+1:33AM INF 5 commits scanned.
+1:33AM INF scanned ~1180786 bytes (1.18 MB) in 735ms
+1:33AM WRN leaks found: 3
+private-key benchmarks/independent.py line 75
+private-key benchmarks/challenge.py line 56
+generic-api-key extension/manifest.json line 7
+Gitleaks 8.30.1 staged exit 0
+1:33AM INF 0 commits scanned.
+1:33AM INF scanned ~253689 bytes (253.69 KB) in 123ms
+1:33AM INF no leaks found
+Gitleaks 8.30.1 tree exit 1
+1:33AM INF scanned ~1380574 bytes (1.38 MB) in 129ms
+1:33AM WRN leaks found: 4
+generic-api-key dist/manifest.json line 7
+private-key benchmarks/independent.py line 75
+private-key benchmarks/challenge.py line 56
+generic-api-key extension/manifest.json line 7

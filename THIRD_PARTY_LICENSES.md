@@ -1,5 +1,24 @@
 # Third-party inventory
 
+## Phase 5 · Windows file environment
+
+[Hash lock](files.lock) pins nine Windows-compatible packages for managed CPython 3.12.16. [Setup](scripts/setup-xray.ps1) obtains wheels and the model separately. This source tree does not redistribute those binaries. Preserve the exact license texts and attribution for the shipped build, including transitive native libraries, before packaging.
+
+| Dependency | Role and distribution considerations |
+| --- | --- |
+| [pikepdf 10.18.4](https://pikepdf.readthedocs.io/en/latest/) | MPL-2.0. Preserve notices and make covered source, including modifications, available when distributing. Review bundled QPDF 12.4.2 and its dependencies. |
+| [pypdfium2 5.15.2](https://pypdfium2.readthedocs.io/en/stable/readme.html) | Wrapper Apache-2.0 or BSD-3-Clause. Include PDFium and all bundled third-party notices separately. |
+| [Pillow 13.0.0](https://github.com/python-pillow/Pillow/blob/main/LICENSE) | MIT-CMU. Preserve license and review bundled image codecs. |
+| [tesserocr 2.13.0](https://github.com/sirfz/tesserocr) | MIT binding, Apache-2.0 [Tesseract](https://github.com/tesseract-ocr/tesseract) 5.5.4 and [English data](https://github.com/tesseract-ocr/tessdata_fast) from 4.1.0. Retain notices including Leptonica 1.87.0 and codec terms. |
+| [defusedxml 0.7.1](https://pypi.org/project/defusedxml/) | PSF license. Preserve license and copyright. |
+| [tkinterdnd2 0.7.0](https://github.com/Eliav2/tkinterdnd2) | MIT wrapper. Include the bundled TkDND 2.10.3 and Tcl/Tk notices. |
+| [pywin32 312](https://github.com/mhammond/pywin32) | PSF terms. Windows process and directory controls. |
+| [lxml 6.2.1](https://lxml.de/), [packaging 26.4](https://github.com/pypa/packaging) | BSD-style lxml plus XML dependencies and Apache-2.0 or BSD terms for packaging. Retain applicable notices. |
+
+[RapidOCR](https://github.com/RapidAI/RapidOCR) is Apache-2.0. Its [benchmark environment](benchmarks/file-requirements.txt) uses rapidocr-onnxruntime 1.4.4 with ONNX Runtime 1.32.0, OpenCV 5.1.0.95, fixture writers and psutil. These are separate evaluation dependencies. Review model, codec and font rights before any redistribution. Windows fonts are used locally. Images of private files and the generated corpus are excluded from publication.
+
+[ExifTool](https://github.com/exiftool/exiftool) 13.64 ran separately for the image audit. Check Perl terms and bundled runtime licenses before redistribution. [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) requires an AGPL-compatible distribution or commercial terms. [libmagic](https://github.com/file/file) and [YARA](https://github.com/VirusTotal/yara) have BSD-style terms with separate database or rule review. [ClamAV](https://www.clamav.net/) adds GPL and signature distribution considerations. None is included in the deployed path. This inventory is preliminary. Binary redistribution remains unqualified.
+
 ## Phase 3 additions
 
 Context analysis uses Python standard-library modules including tokenize, tomllib and json. No new production package or browser permission. The audit used Google OSV-Scanner 2.7.1 under [Apache-2.0](https://raw.githubusercontent.com/google/osv-scanner/v2.7.1/LICENSE) separately. Its executable is outside this repository.

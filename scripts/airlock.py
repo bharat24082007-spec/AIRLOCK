@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import os
+import subprocess
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
 from pipeline import Pipeline, DEFAULT
@@ -12,9 +14,16 @@ from model import MAX_BYTES
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("operation", choices=["status", "scan", "gitleaks"])
+    parser.add_argument("operation", choices=["status", "scan", "gitleaks", "xray"])
     parser.add_argument("--policy", type=Path, default=DEFAULT)
     args = parser.parse_args()
+    if args.operation == "xray":
+        app = Path(__file__).resolve().parents[1]/"xray"/"app.py"
+        python = Path(os.environ["LOCALAPPDATA"])/"AIRLOCK-Tools-v1"/"xray"/"Scripts"/"python.exe"
+        if not python.is_file():
+            print("Install File X-Ray first using scripts/setup-xray.ps1")
+            return 2
+        return subprocess.run([str(python), "-I", "-B", str(app)], check=False).returncode
     checking = args.operation == "status"
     text = "AIRLOCK local diagnostic" if checking else sys.stdin.buffer.read(MAX_BYTES+1).decode("utf8")
     if args.operation == "gitleaks":

@@ -1,4 +1,21 @@
-# Accuracy report · 14 December 2026
+# Accuracy report · 15 December 2026
+
+## Phase 5 · Fresh draft evaluation
+
+**Release remains blocked.** The [new 102-case set](benchmarks/excerpts.py) contains 40 credential-bearing drafts, two email-only drafts and 60 benign drafts. The same case-level scorer ran against the previous checkpoint and this [frozen engine](evidence/phase5/freeze.txt). Examples are distinct from prior draft sets. This is an internally authored synthetic evaluation, without external validation. No rules changed after scoring.
+
+| Metric | [Phase 4](evidence/phase5/excerpts-4.json) | [Phase 5](evidence/phase5/excerpts-5.json) | Target |
+| --- | ---: | ---: | ---: |
+| Credential precision | 31/33 · 93.94% | 35/37 · 94.59% | ≥95% |
+| Credential recall | 31/40 · 77.50% | 35/40 · 87.50% | ≥95% |
+| Benign blocks | 4/60 · 6.67% | 4/60 · 6.67% | <2% |
+| Benign warnings | 0/60 | 0/60 | <5% |
+
+The engine stopped 37/42 positive drafts and removed the labeled values from all 37 offered edits. It missed password/7 (long workspace qualifier), /11 (prefixed environment variable), /16 (access phrase wording), /18 (XML tag) and configuration/3 (token in a config section). A DOM selector assignment and UUID session reference caused credential false positives. Two numeric references also triggered benign blocks. The JSON includes Wilson intervals. These samples are too small to establish production error rates.
+
+The previous four misses involved reverse attribution at a new line, an intervening lab qualifier, assignment wording and a Japanese password label. Added [regressions](tests/test_context.py) verify blocking and a checked replacement. The [old draft rerun](evidence/phase5/draft-regression.json) now has 42/42 credential recall, 42/43 precision, one benign block and two warnings. This set now informs development.
+
+On [development](evidence/phase5/dev.json) and [older held cases](evidence/phase5/held.json) the combined engine retained 100% credential recall and 96.39% precision. Overall false positives were unchanged at 45/600 and 27/360. Historical results below remain intact. [File category checks](FILE_BENCHMARK_REPORT.md) are scored separately.
 
 ## Phase 4 · Fresh draft challenge
 

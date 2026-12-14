@@ -1,0 +1,24 @@
+{
+  "tesseract": {
+    "n": 32,
+    "exact": 27,
+    "mean_similarity": 0.997,
+    "init_ms": 41.47,
+    "ms": [
+      20.262,
+      29.92,
+      44.999
+    ]
+  },
+  "rapidocr": {
+    "n": 32,
+    "exact": 23,
+    "mean_similarity": 0.9114,
+    "init_ms": 295.64,
+    "ms": [
+      766.871,
+      1041.0,
+      1548.77
+    ]
+  }
+}

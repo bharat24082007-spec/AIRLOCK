@@ -1,0 +1,116 @@
+{
+  "by_family": {
+    "access_token": {
+      "BLOCK": 4
+    },
+    "api_key": {
+      "BLOCK": 6
+    },
+    "code": {
+      "ALLOW": 18,
+      "BLOCK": 2
+    },
+    "configuration": {
+      "ALLOW": 1,
+      "BLOCK": 3
+    },
+    "database": {
+      "BLOCK": 4
+    },
+    "email": {
+      "BLOCK": 2
+    },
+    "help": {
+      "ALLOW": 20
+    },
+    "mixed": {
+      "BLOCK": 2
+    },
+    "ordinary": {
+      "ALLOW": 18,
+      "BLOCK": 2
+    },
+    "password": {
+      "ALLOW": 4,
+      "BLOCK": 16
+    }
+  },
+  "counts": {
+    "all_values_removed": 37,
+    "benign": 60,
+    "benign/ALLOW": 56,
+    "benign/BLOCK": 4,
+    "fp": 2,
+    "gold": 40,
+    "offered": 37,
+    "positive": 42,
+    "positive/ALLOW": 5,
+    "positive/BLOCK": 37,
+    "tp": 35
+  },
+  "errors": {
+    "benign/BLOCK": [
+      "code/1",
+      "code/9",
+      "ordinary/12",
+      "ordinary/13"
+    ],
+    "credential_fp": [
+      "code/1",
+      "code/9"
+    ],
+    "credential_miss": [
+      "password/7",
+      "password/11",
+      "password/16",
+      "password/18",
+      "configuration/3"
+    ],
+    "positive/ALLOW": [
+      "password/7",
+      "password/11",
+      "password/16",
+      "password/18",
+      "configuration/3"
+    ]
+  },
+  "false_block": {
+    "count": 4,
+    "n": 60,
+    "rate": 0.06667,
+    "wilson95": [
+      0.02623,
+      0.15926
+    ]
+  },
+  "n": 102,
+  "precision": {
+    "count": 35,
+    "n": 37,
+    "rate": 0.94595,
+    "wilson95": [
+      0.82295,
+      0.98505
+    ]
+  },
+  "recall": {
+    "count": 35,
+    "n": 40,
+    "rate": 0.875,
+    "wilson95": [
+      0.73888,
+      0.94541
+    ]
+  },
+  "sha256": "b718921f76cc20866e0a48e634787b52ed00ca266a38833110ae989839846a69",
+  "version": "0.5.0-dev",
+  "warning": {
+    "count": 0,
+    "n": 60,
+    "rate": 0.0,
+    "wilson95": [
+      -0.0,
+      0.06017
+    ]
+  }
+}
