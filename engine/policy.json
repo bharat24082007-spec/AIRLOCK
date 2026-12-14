@@ -1,0 +1,12 @@
+{
+  "confidence": 0.55,
+  "presidio_min_score": 0.35,
+  "thresholds": {"bank_account": 0.8},
+  "severity": {"ifsc": "medium"},
+  "approved_warnings": [],
+  "sanitize_origins": [],
+  "mask": {},
+  "identifiers": [],
+  "regions": ["IN", "US"],
+  "timeout_ms": 1800
+}

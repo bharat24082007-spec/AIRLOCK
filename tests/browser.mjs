@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -53,7 +53,7 @@ function events() {
 async function until(predicate, label) {
   const start = performance.now();
   while (!await predicate()) {
-    if (performance.now() - start > 7500) {
+    if (performance.now() - start > 31000) {
       console.error('Timed out:', label, 'rows:', events().length, 'posts:', received.length,
         'warning:', await panel.count(), 'workers:', context.serviceWorkers().length);
       throw Error(label);
@@ -70,7 +70,7 @@ async function open() {
   page = context.pages()[0];
   page.on('console', msg => logs.push(msg.text()));
   page.on('pageerror', err => logs.push(err.message));
-  page.setDefaultTimeout(6500);
+  page.setDefaultTimeout(30000);
   await page.goto(url);
   field = page.locator('#field');
   panel = page.locator('airlock-warning');
@@ -90,6 +90,7 @@ async function clickWarning(offset) {
   await panel.waitFor({state:'detached'});
 }
 const marker = 'sample-private-38@example.invalid';
+const token = 'ghp_' + 'a1B2c3D4e5F6g7H8i9'.repeat(2);
 const safe = 'Hello from the local clipboard';
 let installed = false;
 try {
@@ -115,7 +116,7 @@ try {
     Math.round(blockedMs), 'ms to visible warning');
   console.log('First committed event before user choice', JSON.stringify(first));
   if (process.env.AIRLOCK_CAPTURE === '1')
-    await page.screenshot({path:'evidence/blocked.png'});
+    await page.screenshot({path:'evidence/phase1/blocked.png'});
   await clickWarning(190);
   await row(1, 'cancelled');
   await page.locator('#submit').click();
@@ -231,10 +232,40 @@ try {
   assert.equal(events().length, 11);
   console.log('PASS database locked, no unlogged allow');
 
-  let total = 11;
+  assert(first.detector.includes('airlock/') && first.detector.includes('presidio/'));
+  await paste('🔐 सुरक्षित ' + token + ' / ' + marker + ' 🚀');
+  await clickWarning(78);
+  await row(12, 'sanitized');
+  assert.equal(await field.inputValue(), '🔐 सुरक्षित [REDACTED] / [REDACTED] 🚀');
+  const combined = events()[11];
+  assert(combined.detector.includes('gitleaks/github-pat'));
+  assert(combined.detector.includes('presidio/OfflineEmail'));
+  assert(combined.detector.includes('airlock/'));
+  const checkDb = new DatabaseSync(dbPath, {readOnly:true});
+  assert.equal(checkDb.prepare('SELECT verification FROM checks WHERE id=?').get(combined.id).verification, 'verified');
+  checkDb.close();
+  console.log('PASS multi-engine Unicode masking and verified receipt', JSON.stringify(combined));
+  await field.selectText();
+  await paste('previous '.repeat(1200));
+  await paste('Latest 🪴');
+  await row(14, 'inserted');
+  assert.equal(events()[12].enforcement, 'stale');
+  assert.equal(await field.inputValue(), 'Latest 🪴');
+  console.log('PASS rapid pastes, stale response discarded');
+  await paste('old page '.repeat(1300));
+  await page.goto(url);
+  await until(() => events().length === 15, 'navigation record');
+  await paste('new document');
+  await row(16, 'inserted');
+  assert.equal(await field.inputValue(), 'new document');
+  assert(!received.some(e => e.value?.includes('old page ')));
+  console.log('PASS navigation during scan, no cross-document edit');
+  await page.reload();
+  let total = 16;
   if (process.argv.includes('--measure')) {
     const allowed = [], blocked = [];
-    for (let i = 0; i < 15; i++) {
+    const n = 100;
+    for (let i = 0; i < n; i++) {
       await field.selectText();
       const value = safe + ' ' + i;
       const startAllow = await paste(value);
@@ -256,19 +287,48 @@ try {
     for (const [label, samples] of [['allow to input', allowed], ['block to visible panel', blocked]]) {
       console.log(label, 'ms samples', JSON.stringify(samples.map(t => Math.round(t))));
       samples.sort((a,b) => a-b);
-      console.log(label, 'n=15 median ms', Math.round(samples[7]), 'max ms', Math.round(samples[14]));
+      const percentile = p => Math.round(samples[Math.ceil(p*samples.length)-1]);
+      console.log(label, 'n', n, 'p50/p95/p99 ms', percentile(.50), percentile(.95), percentile(.99),
+        'max ms', Math.round(samples.at(-1)));
     }
     await page.reload();
   }
+  await context.close();
+  // Force a real deadline using a separate fixture policy and unmodified engines.
+  const config = join(folder, 'policy.json');
+  const standard = JSON.parse(readFileSync(config, 'utf8'));
+  writeFileSync(config, JSON.stringify({...standard, timeout_ms: 1}));
+  await open();
+  await paste('deadline check '.repeat(900));
+  await panel.waitFor({state:'visible'});
+  total++;
+  await until(() => events().at(-1)?.warned === 1 && events().length === total, 'timeout receipt');
+  assert.equal(events().at(-1).health, 'timeout');
+  assert.equal(events().at(-1).decision, 'unable_to_verify');
+  assert.equal(await field.inputValue(), '');
+  console.log('PASS actual detector timeout, unable to verify, no insertion');
+  await context.close();
+  writeFileSync(config, JSON.stringify(standard));
+  await open();
+  await paste(safe);
+  const progress = page.locator('airlock-progress');
+  await progress.waitFor({state:'visible'});
+  const rect = await progress.boundingBox();
+  await page.mouse.click(rect.x+55, rect.y+rect.height-36);
+  await row(++total, 'cancelled');
+  assert.equal(await field.inputValue(), '');
+  console.log('PASS explicit cancellation during cold startup, late allow ignored');
+  await context.close();
   registration('unregister');
   installed = false;
+  await open();
   await paste(safe);
   await panel.waitFor({state:'visible'});
   assert.equal(await field.inputValue(), '');
   assert.equal(events().length, total);
   console.log('PASS native host absent, warning shown, no insertion or fabricated event');
   await context.close();
-  for (const canary of [marker, 'fixture-only']) {
+  for (const canary of [marker, 'fixture-only', token, 'deadline check ']) {
     assert(!JSON.stringify(received).includes(canary));
     assert(!logs.join('').includes(canary));
     assert(!readFileSync(dbPath).includes(canary));

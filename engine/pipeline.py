@@ -1,0 +1,109 @@
+"""Serial requests, parallel isolated detectors, no text cache."""
+import atexit
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass
+from pathlib import Path
+import threading
+import time
+
+from adapters import Health, Worker
+from model import Finding, VERSION, correlate, policy_file, policy, redact, validate_text
+from rules import build, recognize
+
+DEFAULT = Path(__file__).with_name("policy.json")
+
+
+@dataclass(frozen=True)
+class Decision:
+    action: str
+    findings: tuple[Finding, ...]
+    health: str
+    replacement: str | None = None
+    verification: str = "not_requested"
+
+    @property
+    def categories(self):
+        return tuple(sorted({hit.category for f in self.findings for hit in f.provenance}))
+
+    @property
+    def detectors(self):
+        return tuple(sorted({hit.detector + "/" + hit.rule for f in self.findings for hit in f.provenance}))
+
+
+class Pipeline:
+    def __init__(self, config=DEFAULT):
+        self.cfg = policy_file(config)
+        self.rules = build(self.cfg)
+        self.workers = [Worker(name, self.cfg) for name in ("gitleaks", "presidio")]
+        self.pool = ThreadPoolExecutor(max_workers=2)
+        self.local = Health("airlock", VERSION)
+        self.lock = threading.Lock()
+
+    def close(self):
+        self.pool.shutdown()
+        for w in self.workers:
+            w.close()
+
+    def status(self):
+        return [asdict(s) for s in [self.local, *(w.state for w in self.workers)]]
+
+    def detect(self, text):
+        validate_text(text)
+        tasks = {w.state.detector: self.pool.submit(w.scan, text) for w in self.workers}
+        t = time.perf_counter()
+        try:
+            local = recognize(text, self.rules)
+            self.local.available = self.local.initialized = True
+            self.local.result = "findings" if local else "clean"
+        except Exception:
+            self.local.available = False
+            self.local.failures += 1
+            self.local.result = "error"
+            local = None
+        self.local.duration_ms = round((time.perf_counter()-t)*1000, 3)
+        return {"airlock": local, **{k: f.result() for k, f in tasks.items()}}
+
+    def decide(self, text, parts, origin, authorized, action="paste"):
+        complete = all(parts.get(name) is not None for name in ("airlock", "gitleaks", "presidio"))
+        hits = [h for values in parts.values() if values for h in values]
+        findings = tuple(correlate(text, hits, self.cfg, origin, complete))
+        choice = policy(findings, action, origin, authorized, complete)
+        if choice == "UNABLE_TO_VERIFY":
+            failure = "timeout" if any(s["result"] == "timeout" for s in self.status()) else "incomplete"
+            return Decision(choice, findings, failure)
+        if choice == "ALLOW":
+            return Decision(choice, (), "ok")
+        candidate = redact(text, findings, self.cfg)
+        if candidate is None:
+            return Decision("BLOCK", findings, "ok", verification="rejected")
+        check = self.detect(candidate)
+        if any(v is None for v in check.values()):
+            return Decision("UNABLE_TO_VERIFY", findings, "verification_failed", verification="incomplete")
+        if any(check.values()):
+            return Decision("BLOCK", findings, "ok", verification="rejected")
+        return Decision(choice, findings, "ok", candidate, "verified")
+
+    def scan(self, text, origin, authorized, action="paste"):
+        if not self.lock.acquire(blocking=False):
+            return Decision("UNABLE_TO_VERIFY", (), "busy")
+        try:
+            if origin != authorized or action not in ("paste", "inspect"):
+                return Decision("UNABLE_TO_VERIFY", (), "unsupported")
+            return self.decide(text, self.detect(text), origin, authorized, action)
+        finally:
+            self.lock.release()
+
+
+_service = None
+
+
+def get_service():
+    global _service
+    if _service is None:
+        _service = Pipeline()
+        atexit.register(_service.close)
+    return _service
+
+
+def scan(text, origin, authorized):
+    return get_service().scan(text, origin, authorized)

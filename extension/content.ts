@@ -1,9 +1,12 @@
 const LIMIT = 16384;
-const DEADLINE = 4000;
+const DEADLINE = 30000;
 const labels: Record<string, string> = {
   api_key: "API key", access_token: "access token", private_key: "private key",
   database: "database URI", password: "password", email: "email address",
   phone: "phone number", personal_id: "personal ID",
+  pan: "PAN", aadhaar: "Aadhaar number", upi: "UPI address", ifsc: "IFSC",
+  bank_account: "bank account", payment_card: "payment card", organization: "organization ID",
+  college: "college ID", configuration: "configuration secret",
 };
 
 async function request(id: string, body: RequestBody): Promise<NativeReply | null> {
@@ -77,9 +80,9 @@ function dismiss() {
   panel = null;
 }
 
-function notice(title: string, detail: string, cancel = dismiss, sanitize?: () => void) {
+function notice(title: string, detail: string, cancel = dismiss, sanitize?: () => void, progress = false) {
   dismiss();
-  const box = document.createElement("airlock-warning");
+  const box = document.createElement(progress ? "airlock-progress" : "airlock-warning");
   panel = box;
   const root = box.attachShadow({mode: "closed"});
   const style = document.createElement("style");
@@ -132,11 +135,23 @@ async function protect(event: ClipboardEvent, field: Field) {
   // Scan the representation the control can actually store.
   text = field instanceof HTMLInputElement ? text.replace(/[\r\n]/g, "") : text.replace(/\r\n?/g, "\n");
   const valid = !!insert && text.length > 0 && text.length <= LIMIT;
+  let cancelled = false;
+  const waiting = window.setTimeout(() => {
+    if (ticket !== current) return;
+    notice("Checking paste locally", "The field will stay unchanged until the checks finish.", () => {
+      cancelled = true;
+      current++;
+      dismiss();
+    }, undefined, true);
+  }, 300);
   const reply = await request(id, valid ? {op: "scan", text} : {op: "reject"});
+  clearTimeout(waiting);
   if (ticket !== current) {
-    if (reply?.status === "allow" || reply?.status === "block") void receipt(id, "stale", ticket);
+    if (reply && ["allow","block","warn","sanitize"].includes(reply.status))
+      void receipt(id, cancelled ? "cancelled" : "stale", ticket);
     return;
   }
+  dismiss();
   function commit(value: string, redacted: boolean) {
     let outcome: Outcome = "insert_failed";
     try {
@@ -146,19 +161,19 @@ async function protect(event: ClipboardEvent, field: Field) {
       notice("Paste stopped", "The field, selection or page changed, or the edit could not be confirmed. Check the field before retrying.");
     void receipt(id, redacted && outcome === "inserted" ? "sanitized" : outcome, ticket);
   }
-  if (valid && reply?.status === "allow") {
+  if (valid && reply?.status === "allow" && reply.health === "ok") {
     commit(text, false);
     return;
   }
   text = "";
-  if (valid && reply?.status === "block" && Array.isArray(reply.categories) &&
+  if (valid && (reply?.status === "block" || reply?.status === "warn" || reply?.status === "sanitize") && Array.isArray(reply.categories) &&
       reply.categories.length && reply.categories.every(key => Object.hasOwn(labels, key))) {
     const replacement = reply.replacement;
-    const redactable = typeof replacement === "string" && replacement.length > 0 && replacement.length <= LIMIT;
+    const redactable = reply.verified === true && typeof replacement === "string" && replacement.length > 0 && replacement.length <= LIMIT;
     const summary = reply.categories.map(key => labels[key]).join(", ");
     const help = !redactable ? "Edit the source and try again." :
       replacement === "[REDACTED]" ? "Redaction replaces the entire paste with [REDACTED]." :
-        "Redaction masks matching personal data. Review before sending.";
+        "Redaction masks matching values. Review before sending.";
     const finish = (use: boolean) => {
       if (ticket !== current || !cancelPending) return;
       clearTimeout(timer);
@@ -169,14 +184,18 @@ async function protect(event: ClipboardEvent, field: Field) {
     };
     cancelPending = () => finish(false);
     const timer = window.setTimeout(cancelPending, 30000);
-    notice("Paste blocked", "Possible " + summary + ". " + help, cancelPending,
+    const title = reply.status === "warn" ? "Review before pasting" :
+      reply.status === "sanitize" ? "Redaction required" : "Paste blocked";
+    notice(title, "Possible " + summary + ". " + help, cancelPending,
       redactable ? () => finish(true) : undefined);
     void receipt(id, "warned", ticket);
     return;
   }
+  const timedOut = reply?.status === "unable_to_verify" && reply.health === "timeout";
   notice("Paste stopped", !valid ? "Unsupported paste. Use plain text up to 16 KiB and try again." :
+    timedOut ? "A local detector timed out. Nothing was inserted. Retry the paste." :
     "Protection could not complete. Check the local scanner and the 16 KiB limit, then retry.");
-  if (reply?.status === "error") void receipt(id, "warned", ticket);
+  if (reply?.status === "error" || reply?.status === "unable_to_verify") void receipt(id, "warned", ticket);
 }
 
 if (location.origin === CONFIG.origin && self === top) {

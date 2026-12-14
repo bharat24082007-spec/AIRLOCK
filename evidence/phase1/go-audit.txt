@@ -1,0 +1,61 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-6888
+    Excessive memory allocation when decompressing crafted streams in
+    github.com/andybalholm/brotli
+  More info: https://pkg.go.dev/vuln/GO-2026-6888
+  Module: github.com/andybalholm/brotli
+    Found in: github.com/andybalholm/brotli@v1.1.2-0.20250424173009-453214e765f3
+    Fixed in: github.com/andybalholm/brotli@v1.2.7
+    Example traces found:
+      #1: main.go:75:19: gitleaks.main calls json.Encoder.Encode, which eventually calls brotli.decodeError.Error
+
+Vulnerability #2: GO-2026-6865
+    Panic on two-block frames in github.com/klauspost/compress
+  More info: https://pkg.go.dev/vuln/GO-2026-6865
+  Module: github.com/klauspost/compress
+    Found in: github.com/klauspost/compress@v1.17.11
+    Fixed in: github.com/klauspost/compress@v1.20.2
+    Example traces found:
+      #1: main.go:75:19: gitleaks.main calls json.Encoder.Encode, which eventually calls fse.Decompress
+      #2: main.go:75:19: gitleaks.main calls json.Encoder.Encode, which eventually calls huff0.ReadTable
+
+Vulnerability #3: GO-2025-3922
+    Memory leaks when decoding a corrupted multiple LZMA archives in
+    github.com/ulikunitz/xz
+  More info: https://pkg.go.dev/vuln/GO-2025-3922
+  Module: github.com/ulikunitz/xz
+    Found in: github.com/ulikunitz/xz@v0.5.12
+    Fixed in: github.com/ulikunitz/xz@v0.5.15
+    Example traces found:
+      #1: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls hash.CyclicPoly.RollByte
+      #2: main.go:13:2: gitleaks.init calls detect.init, which eventually calls hash.init
+      #3: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.ByteReader
+      #4: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.DecodeDictCap
+      #5: main.go:13:2: gitleaks.init calls detect.init, which eventually calls lzma.Properties.String
+      #6: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.Reader2.Read
+      #7: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.Reader2Config.NewReader2
+      #8: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.Reader2Config.Verify
+      #9: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.Writer2.Write
+      #10: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.breader.ReadByte
+      #11: main.go:13:2: gitleaks.init calls detect.init, which eventually calls lzma.chunkHeader.String
+      #12: main.go:13:2: gitleaks.init calls detect.init, which eventually calls lzma.chunkType.String
+      #13: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls lzma.decoderDict.Write
+      #14: main.go:13:2: gitleaks.init calls detect.init, which eventually calls lzma.init
+      #15: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls xlog.Debugf
+      #16: main.go:13:2: gitleaks.init calls detect.init, which eventually calls xlog.init
+      #17: main.go:80:16: gitleaks.main calls bufio.Scanner.Scan, which eventually calls xz.Reader.Read
+      #18: main.go:13:2: gitleaks.init calls detect.init, which eventually calls xz.blockHeader.String
+      #19: main.go:68:43: gitleaks.main calls detect.NewDetectorDefaultConfig, which eventually calls xz.countingReader.Read
+      #20: main.go:68:43: gitleaks.main calls detect.NewDetectorDefaultConfig, which eventually calls xz.countingWriter.Write
+      #21: main.go:13:2: gitleaks.init calls detect.init, which eventually calls xz.footer.String
+      #22: main.go:13:2: gitleaks.init calls detect.init, which eventually calls xz.header.String
+      #23: main.go:13:2: gitleaks.init calls detect.init, which eventually calls xz.init
+      #24: main.go:13:2: gitleaks.init calls detect.init, which eventually calls xz.lzmaFilter.String
+      #25: main.go:68:43: gitleaks.main calls detect.NewDetectorDefaultConfig, which eventually calls xz.noneHash.Write
+
+Your code is affected by 3 vulnerabilities from 3 modules.
+This scan also found 4 vulnerabilities in packages you import and 20
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.

@@ -1,22 +1,26 @@
 # AIRLOCK
 
-**0.0.1-dev · Windows · Phase 0**
+**0.1.0-dev · Windows x64 · Phase 1**
 
-AIRLOCK stops a supported plain-text paste while a local Python process checks it. When a rule matches, the original stays out of the field. The user can cancel or insert a rescanned replacement. A per-user SQLite database records the decision and outcome without the pasted text.
+AIRLOCK stops a supported plain-text paste while a local Python process checks it. When any detector reports a match, the original stays out of the field. The user can cancel or insert a rescanned replacement. A per-user SQLite database records the decision and outcome without the pasted text.
 
-**Local workflow verified on 14 December 2026. ChatGPT verification is pending.** The controlled test used an unpacked Manifest V3 extension in Chrome for Testing. The [browser transcript](evidence/browser.txt) shows a real block, an empty submission after cancellation and a successful redacted submission. The [integration report](INTEGRATION_MATRIX.md) explains the separate website check. Treat this as a development build for harmless testing.
+**Local workflow verified on 14 December 2026. ChatGPT verification is pending.** The controlled test used an unpacked Manifest V3 extension in Chrome for Testing. The [browser transcript](evidence/phase1/browser.txt) shows a real block, an empty submission after cancellation and a successful redacted submission. The [integration report](INTEGRATION_MATRIX.md) explains the separate website check. Treat this as a development build for harmless testing.
 
-![Actual warning over the controlled local fixture, with the target field empty](evidence/blocked.png)
+![Actual warning over the controlled local fixture, with the target field empty](evidence/phase1/blocked.png)
+
+The [detection engine](DETECTION_ENGINE.md) combines AIRLOCK rules, Gitleaks and Presidio with local spaCy analysis. The [accuracy report](ACCURACY_REPORT.md) separates synthetic credential performance from label errors and false blocks. See [latency and resources](PERFORMANCE_REPORT.md), [tool health](TOOL_INTEGRATION.md), [rules](DETECTOR_REGISTRY.md) and [benchmark reproduction](BENCHMARK_METHODOLOGY.md).
 
 ## Install the development build
 
 Use a standard Windows account, 64-bit CPython 3.11 or newer with sqlite3, Node.js 24 with npm, and a Chromium browser that permits unpacked extensions. The tested versions are in [TESTING.md](TESTING.md). Use a separate browser profile for evaluation. The native launcher currently needs an ASCII Python executable path with no percent sign.
 
-From this repository in PowerShell, run the following commands.
+Use PowerShell 7 in this repository. Close previous AIRLOCK test browsers before rebuilding. First use downloads a pinned compiler, Go modules, a managed Python 3.12 runtime, wheels and an English language model into a dedicated tool environment and developer caches. Allow several GiB of space. Registration is a separate step. The scanner works locally after setup.
 
 ```powershell
 npm.cmd ci --ignore-scripts
 npm.cmd run build
+.\scripts\setup.ps1
+python -I -B scripts/airlock.py status
 python -I -B scripts/register.py install --browser chrome
 python -I -B scripts/register.py counts
 ```
@@ -28,9 +32,11 @@ python -I -B scripts/register.py counts
 
 For Edge, use `--browser edge` and `edge://extensions/`. This route is unverified. The host is per Windows user, not per browser profile. Registering both browsers uses the same event file. See [privacy and removal](PRIVACY.md) for local storage, registry scope and cleanup.
 
-To update, repeat the build and host installation, reload the extension and refresh the target tab. To stop, remove the extension from the browser, close affected tabs and run `python -I -B scripts/register.py unregister --browser chrome`. Unregister Edge separately if installed. This preserves history.
+To update from Phase 0, repeat dependency setup, the build and host installation, reload the extension and refresh the target tab. To stop, remove the extension from the browser, close affected tabs and run `python -I -B scripts/register.py unregister --browser chrome`. Unregister Edge separately if installed. This preserves history.
 
 ## Reproduce the local protection test
+
+Run `.\scripts\setup.ps1` first. A production browser registration is unnecessary for the test. Cold analysis can take several seconds. The progress card allows cancellation. WARN and SANITIZE require a choice and never insert the original.
 
 ```powershell
 npm.cmd ci --ignore-scripts
@@ -47,7 +53,7 @@ These tests do not need a production installation, ChatGPT account or real crede
 
 | Area | Entry point |
 | --- | --- |
-| Detection and masking | [engine/detect.py](engine/detect.py) |
+| Detection and masking | [Pipeline](engine/pipeline.py) · [Rules](engine/rules.py) · [Policy](engine/model.py) |
 | Native protocol, policy and audit trail | [engine/host.py](engine/host.py) |
 | Browser event, UI and re-insertion | [extension/content.ts](extension/content.ts) |
 | Sender validation and local messaging | [extension/worker.ts](extension/worker.ts) |

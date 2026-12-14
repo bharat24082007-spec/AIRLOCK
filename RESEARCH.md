@@ -1,5 +1,11 @@
 # Technology review and feasibility
 
+## Phase 1 update
+
+The detailed table below preserves the Phase 0 options assessment. Current deployment decisions supersede its recommendations about keeping both external engines off the paste path. A persistent [Gitleaks Go detector](https://pkg.go.dev/github.com/zricethezav/gitleaks/v8/detect), a warm [Presidio Analyzer](https://presidio.dataprivacystack.org/analyzer/) and a bounded [Chrome Native Messaging port](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) achieved the short-text latency goal after startup. [Memory zones](https://spacy.io/usage/memory-management) reduce NLP object retention. [Tool experiments](TOOL_INTEGRATION.md), [accuracy](ACCURACY_REPORT.md), [false positives](FALSE_POSITIVE_ANALYSIS.md) and [performance](PERFORMANCE_REPORT.md) cover the evidence and remaining costs. The independent detect-secrets baseline had no unique positive credential cases. No production dependency was added for it.
+
+## Phase 0 reference review
+
 Review date 14 December 2026. Links go to the relevant upstream documentation, repositories or papers. Recommendations are engineering judgments for a personal Windows installation. Costs below are qualitative unless a measurement is linked. This review does not assert compatibility with untested versions.
 
 ## Enforcement and browser behavior

@@ -1,0 +1,33 @@
+> airlock@0.1.0-dev test:browser
+> node tests/browser.mjs --measure
+
+Registered org.airlock.paste.test_5d67ea09baed9942 for http://127.0.0.1:54903 on chrome
+Browser: 160.0.8195.19 at 2026-12-14T07:25:07.734Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 3415 ms to visible warning
+First committed event before user choice {"id":"62276885-213e-4bd9-9605-c900a600a967","timestamp":"2026-12-14T07:25:10.865+00:00","origin":"http://127.0.0.1:54903","action":"paste","category":"email","detector":"airlock/ascii-email,presidio/OfflineEmail","decision":"block","latency_ms":2775.9683,"enforcement":"blocked","health":"ok","warned":1,"can_sanitize":1}
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 44 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+PASS multi-engine Unicode masking and verified receipt {"id":"cc17aa28-e690-400b-9ce9-19a9dd672b0d","timestamp":"2026-12-14T07:25:22.531+00:00","origin":"http://127.0.0.1:54903","action":"paste","category":"access_token,email","detector":"airlock/ascii-email,airlock/github-token,gitleaks/github-pat,presidio/OfflineEmail","decision":"block","latency_ms":13.6018,"enforcement":"sanitized","health":"ok","warned":1,"can_sanitize":1}
+PASS rapid pastes, stale response discarded
+PASS navigation during scan, no cross-document edit
+allow to input ms samples [23,22,20,18,15,18,19,20,18,20,21,20,17,18,21,16,17,18,23,21,17,22,20,22,20,24,19,16,20,17,20,15,17,21,21,20,22,19,18,19,17,22,19,19,18,19,18,17,20,19,21,17,23,21,20,17,18,20,19,19,19,19,20,18,22,17,20,18,16,18,15,20,15,14,14,20,21,18,16,19,22,20,18,19,19,20,16,20,18,17,23,20,18,23,17,20,21,20,19,21]
+allow to input n 100 p50/p95/p99 ms 19 23 23 max ms 24
+block to visible panel ms samples [45,33,40,39,29,32,44,40,35,45,31,33,33,31,32,32,45,34,45,31,37,45,35,39,43,34,32,30,30,33,38,40,33,42,33,34,38,31,29,30,32,44,36,32,45,30,32,34,32,45,41,38,33,44,44,45,32,32,42,44,42,32,39,44,35,32,44,43,29,36,28,34,30,33,33,44,41,29,30,43,42,36,44,40,32,31,31,32,31,31,32,45,36,31,44,36,39,32,46,32]
+block to visible panel n 100 p50/p95/p99 ms 34 45 45 max ms 46
+PASS actual detector timeout, unable to verify, no insertion
+PASS explicit cancellation during cold startup, late allow ignored
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS receiver POSTs: 109 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 218 unique IDs: 218

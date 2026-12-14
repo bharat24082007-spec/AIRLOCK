@@ -1,0 +1,76 @@
+# Accuracy report · 14 December 2026
+
+**Held-out synthetic results.** The credential group met both 95% targets. Individual API-key, password and configuration labels missed the precision target. The entire mixed corpus scored 94.67% precision and 100% recall for finding at least one risk. The [method](BENCHMARK_METHODOLOGY.md) explains why this does not estimate real-user accuracy.
+
+## Credential flagging
+
+240 credential-bearing cases and 360 benign cases. A credential hit anywhere in a positive case counts. A label discrepancy within the credential group does not count as a miss here. Presidio is a personal-data detector and has no credential scope in this configuration.
+
+| Detector or label | TP | FP | TN | FN | Precision | Recall | F1 | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 0 | 177 | 24 | 336 | 63 | 88.06% | 73.75% | 80.27% | 85.50% |
+| Gitleaks | 90 | 0 | 360 | 150 | 100.00% | 37.50% | 54.55% | 75.00% |
+| detect-secrets | 114 | 0 | 360 | 126 | 100.00% | 47.50% | 64.41% | 79.00% |
+| Custom | 240 | 9 | 351 | 0 | 96.39% | 100.00% | 98.16% | 98.50% |
+| Combined | 240 | 9 | 351 | 0 | 96.39% | 100.00% | 98.16% | 98.50% |
+
+Gitleaks corroborated credential matches without improving binary credential recall over custom rules here. The observed 96.39% combined precision and 100% recall are case-level results. They do not guarantee that a specific format will meet either target.
+
+## Coverage across all 840 cases
+
+This table measures whether any detector flagged anything. Specialist tools will miss categories outside their remit. Use the next table for scope-specific questions.
+
+| Detector or label | TP | FP | TN | FN | Precision | Recall | F1 | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 0 | 282 | 24 | 336 | 198 | 92.16% | 58.75% | 71.76% | 73.57% |
+| Gitleaks | 90 | 0 | 360 | 390 | 100.00% | 18.75% | 31.58% | 53.57% |
+| Presidio | 207 | 18 | 342 | 273 | 92.00% | 43.13% | 58.72% | 65.36% |
+| Custom | 450 | 24 | 336 | 30 | 94.94% | 93.75% | 94.34% | 93.57% |
+| Combined | 480 | 27 | 333 | 0 | 94.67% | 100.00% | 97.26% | 96.79% |
+
+## Within each system's defined scope
+
+| Detector or label | TP | FP | TN | FN | Precision | Recall | F1 | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 0 | 282 | 24 | 336 | 48 | 92.16% | 85.46% | 88.68% | 89.57% |
+| Gitleaks | 90 | 0 | 360 | 150 | 100.00% | 37.50% | 54.55% | 75.00% |
+| Presidio | 177 | 18 | 342 | 18 | 90.77% | 90.77% | 90.77% | 93.51% |
+| detect-secrets | 114 | 0 | 360 | 126 | 100.00% | 47.50% | 64.41% | 79.00% |
+| Custom | 450 | 24 | 336 | 15 | 94.94% | 96.77% | 95.85% | 95.27% |
+| Combined | 480 | 27 | 333 | 0 | 94.67% | 100.00% | 97.26% | 96.79% |
+
+The denominators differ. detect-secrets provides a binary secret signal in this experiment. No category accuracy is imputed to it. Gitleaks and Presidio rows use the respective deployed worker in isolation. Cross-engine inputs were shared in memory and the combined policy ran on those exact outputs.
+
+## Combined label accuracy
+
+Each label is evaluated independently on the same 840 cases using the union of contributing labels. A database URI can also trigger email recognition. Retaining provenance exposes that error even when the overall block was warranted.
+
+| Detector or label | TP | FP | TN | FN | Precision | Recall | F1 | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| aadhaar | 15 | 0 | 825 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| access token | 90 | 0 | 750 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| api key | 45 | 30 | 765 | 0 | 60.00% | 100.00% | 75.00% | 96.43% |
+| bank account | 30 | 0 | 810 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| college | 15 | 0 | 825 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| configuration | 30 | 15 | 795 | 0 | 66.67% | 100.00% | 80.00% | 98.21% |
+| database | 30 | 0 | 810 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| email | 45 | 30 | 765 | 0 | 60.00% | 100.00% | 75.00% | 96.43% |
+| ifsc | 15 | 0 | 825 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| organization | 30 | 0 | 810 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| pan | 30 | 0 | 810 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| password | 30 | 9 | 801 | 0 | 76.92% | 100.00% | 86.96% | 98.93% |
+| payment card | 15 | 0 | 825 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| personal id | 15 | 3 | 822 | 0 | 83.33% | 100.00% | 90.91% | 99.64% |
+| phone | 60 | 15 | 765 | 0 | 80.00% | 100.00% | 88.89% | 98.21% |
+| private key | 30 | 0 | 810 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+| upi | 30 | 0 | 810 | 0 | 100.00% | 100.00% | 100.00% | 100.00% |
+
+## Enforcement and verified edits
+
+* 450 of 480 positive cases produced BLOCK and 30 produced WARN. Both stopped the original.
+* 333 of 360 negatives were allowed. The false block rate was 24/360 or **6.67%**. Three additional warnings brought the total benign interruption rate to **7.50%**.
+* All 480 positive cases offered a rescanned replacement. All labeled values were covered and absent. All 480 outputs matched the expected gold edit exactly. In development, 800 of 800 removed the gold values but only 790 of 800 matched the exact expected edit. The standalone assignment rule can remove the field key along with the value.
+* There were zero incomplete scans in either accuracy run. Separate resilience tests deliberately induced failures.
+* Relative to custom rules alone, the combined engine found 30 additional positive cases at a cost of three additional false positives. Combined F1 increased from 94.34% to 97.26%. Credit-card and contextual ticket recognizers cover the additional positive families. detect-secrets found no unique positive credential case missed by the combined engine.
+
+Inspect [development aggregates](evidence/phase1/dev.json), [held-out aggregates](evidence/phase1/held.json) and [false-positive analysis](FALSE_POSITIVE_ANALYSIS.md). These include per-detector category counts beyond the tables here.

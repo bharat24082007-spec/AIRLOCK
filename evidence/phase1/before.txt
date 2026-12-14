@@ -1,0 +1,71 @@
+added 5 packages, and audited 6 packages in 1s
+
+found 0 vulnerabilities
+
+> airlock@0.0.1-dev build
+> node scripts/build.mjs
+
+
+> airlock@0.0.1-dev test
+> python -I -B -m unittest discover -s tests -v
+
+test_benign_and_false_positives (test_engine.DetectorTests.test_benign_and_false_positives) ... ok
+test_categories (test_engine.DetectorTests.test_categories) ... ok
+test_redaction_merges_and_preserves_benign_context (test_engine.DetectorTests.test_redaction_merges_and_preserves_benign_context) ... ok
+test_refuse_bad_inputs (test_engine.DetectorTests.test_refuse_bad_inputs) ... ok
+test_duplicate_and_conflicting_receipts (test_engine.ProtocolTests.test_duplicate_and_conflicting_receipts) ... ok
+test_failure_is_not_allow (test_engine.ProtocolTests.test_failure_is_not_allow) ... ok
+test_frame_bounds_binary_stdio (test_engine.ProtocolTests.test_frame_bounds_binary_stdio) ... ok
+test_no_content_in_events_or_blocked_response (test_engine.ProtocolTests.test_no_content_in_events_or_blocked_response) ... ok
+test_not_replayable_allow (test_engine.ProtocolTests.test_not_replayable_allow) ... ok
+test_unauthorized_and_extra_fields (test_engine.ProtocolTests.test_unauthorized_and_extra_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.111s
+
+OK
+
+> airlock@0.0.1-dev test:browser
+> node tests/browser.mjs --measure
+
+Registered org.airlock.paste.test_6e807f0e25e4c91e for http://127.0.0.1:54888 on chrome
+Browser: 160.0.8195.19 at 2026-12-14T07:05:03.377Z
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 350 ms to visible warning
+First committed event before user choice {"id":"3147e0aa-d717-41e9-8b27-cc5fe02e206a","timestamp":"2026-12-14T07:05:03.738+00:00","origin":"http://127.0.0.1:54888","action":"paste","category":"email","detector":"ascii-email","decision":"block","latency_ms":1.7473,"enforcement":"blocked","health":"ok","warned":1,"can_sanitize":1}
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 243 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, entire payload replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+allow to input ms samples [290,290,286,313,333,334,320,252,243,287,276,146,191,193,216]
+allow to input n=15 median ms 286 max ms 334
+block to visible panel ms samples [332,840,342,339,320,210,346,211,334,329,337,217,200,213,223]
+block to visible panel n=15 median ms 329 max ms 840
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS receiver POSTs: 21 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 41 unique IDs: 41
+
+> airlock@0.0.1-dev bench
+> python -I -B tests/bench.py
+
+CPython 3.15.1 on Windows-11-10.0.26300-SP0
+scan benign 128 B: n=500, median=0.023 ms, p95=0.029 ms, max=0.198 ms
+scan and redact email: n=500, median=0.013 ms, p95=0.019 ms, max=0.026 ms
+scan benign 16 KiB: n=100, median=1.496 ms, p95=2.625 ms, max=4.375 ms
+many candidates 16 KiB: n=50, median=2.544 ms, p95=5.464 ms, max=6.101 ms
+host.handle incl SQLite commit, warm process: n=100, median=2.619 ms, p95=4.807 ms, max=5.819 ms
+found 0 vulnerabilities
+
+> airlock@0.0.1-dev probe
+> node tests/probe.mjs
+
+{"version":"160.0.8195.19","origin":"https://chatgpt.com","title":"Just a moment...","composerVisible":false,"promptDivVisible":false}

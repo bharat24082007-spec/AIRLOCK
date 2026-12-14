@@ -1,0 +1,7 @@
+{
+  "confidence": 0.55, "presidio_min_score": 0.35, "severity": {"ifsc":"medium"}, "thresholds": {"bank_account":0.8},
+  "mask": {}, "approved_warnings": [], "sanitize_origins": [],
+  "identifiers": [{"prefix":"DEMO-", "digits":5, "category":"college"},
+                  {"prefix":"ORGX", "digits":4, "category":"organization"}],
+  "regions": ["IN","US"], "timeout_ms":1800
+}

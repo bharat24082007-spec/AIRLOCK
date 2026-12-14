@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.0-dev · 2026-12-14
+
+* Integrated the pinned Gitleaks command and library, Presidio Analyzer, local English NLP and configurable AIRLOCK rules. Added an India pack, literal organization ID definitions and health diagnostics.
+* Added overlap correlation, Unicode offsets, five policy outcomes and verified replacement modes. Kept the existing per-user event rows and added a separate verification record.
+* Reused bounded native connections and worker processes. Added visible cancellation during cold startup and actual timeout, navigation, rapid paste and recovery tests.
+* Added a 2,240-case synthetic evaluation, repeatable performance measurements and dependency remediation. Individual category precision gaps and ChatGPT verification remain open.
+
 ## 0.0.1-dev · 2026-12-14
 
 * Added the site-scoped TypeScript Manifest V3 extension, Windows Native Messaging installer, offline Python detectors and SQLite decisions and outcomes.

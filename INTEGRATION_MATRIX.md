@@ -4,14 +4,16 @@ Observed on Windows 11 on 14 December 2026. The launch mode and target page are 
 
 | Target | Result | Evidence and boundary |
 | --- | --- | --- |
-| Controlled HTTP fixture in Playwright Chrome for Testing 160.0.8195.19 | **Local gate passed** | Real clipboard write, trusted Ctrl+V, capture listener, Python Native Messaging, SQLite and HTTP receiver. No external application is involved. [Run](evidence/browser.txt) |
+| Controlled HTTP fixture in Playwright Chrome for Testing 160.0.8195.19 | **Local gate passed** | Real clipboard write, trusted Ctrl+V, capture listener, Python Native Messaging, SQLite and HTTP receiver. No external application is involved. [Run](evidence/phase1/browser.txt) |
 | Textarea and text input on fixture | Passed for tested paths | Textarea allowed, blocked, cancelled and sanitized. A single-line input rejected a delayed edit after the field changed. Search input has code coverage only by shared implementation. |
 | Editable div on fixture | Passed for tested paths | The dedicated `div#prompt-textarea` selector accepted literal text and blocked a marker. A basic DOM fixture has no third-party editor model. |
 | Exclusions | Passed for tested paths | Ordinary password paste proceeded without an event. The same loopback hostname on a second port was left alone. |
-| **https://chatgpt.com/** | **Pending manual verification** | An isolated public session reached “Just a moment…” without a visible composer. No authentication, challenge handling, clipboard transfer, draft or submission was attempted there. [Probe](evidence/chatgpt.txt) |
+| **https://chatgpt.com/** | **Pending manual verification** | An isolated public session reached “Just a moment…” without a visible composer. No authentication, challenge handling, clipboard transfer, draft or submission was attempted there. [Probe](evidence/phase1/chatgpt.txt) |
 | Installed Google Chrome 158.0.8127.109 | Pending | Inventory only. No user profile was modified. The automated browser used a separately provisioned build. |
 | Installed Edge 159.0.4402.55 | Pending | Manifest and registry path designed for it. Native launch, editor and lifecycle checks remain outstanding. |
 | Other websites, frames, desktop apps, drag and drop, upload dialogs and Git clients | Unsupported | No enforcement adapter ships for these paths. |
+
+The Phase 1 run recorded 218 unique controlled events, including a multi-engine Unicode redaction with contributions from all three engines. It also exercised repeated paste, navigation, cold cancellation, timeout and restarts. The receiver saw 109 requests with zero blocked markers. The separate public ChatGPT observation again stopped at a challenge. No credential, user profile or authentication bypass was used.
 
 ## Manual ChatGPT check
 

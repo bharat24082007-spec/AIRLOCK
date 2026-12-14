@@ -16,7 +16,21 @@ This source checkpoint contains AIRLOCK code, synthetic examples and lockfiles. 
 
 See [package-lock.json](package-lock.json) for the npm dependency graph and integrity digests. Developer tools are not embedded in the emitted browser scripts.
 
-## Separate lab
+## Phase 1 runtime additions
+
+| Project | Version and terms | Distribution implications |
+| --- | --- | --- |
+| [Gitleaks](https://github.com/gitleaks/gitleaks/blob/v8.30.1/LICENSE) | 8.30.1, MIT | Both native programs compile this module. Preserve copyright and permission notices. Setup copies the upstream license. Include notices for all linked dependencies before redistributing locally rebuilt binaries. |
+| [Go](https://go.dev/LICENSE) | 1.27.5, BSD-style | Toolchain and standard library terms apply. The complete compiler-selected dependency graph is recorded in [go.mod](native/go.mod) and [go.sum](native/go.sum). |
+| [Presidio Analyzer](https://github.com/microsoft/presidio) | 2.2.366, MIT | Preserve license and copyright. Local Python worker. |
+| [spaCy](https://github.com/explosion/spaCy) and [English model](https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0) | 3.8.21 and en_core_web_sm 3.8.0, MIT | Retain the framework and model notices and inspect any training-data terms before redistribution. |
+| [psutil](https://github.com/giampaolo/psutil) | 7.2.2, BSD-3-Clause | Local resource measurements only. |
+| [detect-secrets](https://github.com/Yelp/detect-secrets) and [unidiff](https://github.com/matiasb/python-unidiff) | 1.5.0 Apache-2.0 and 0.7.5 MIT | Optional evaluation environment only. |
+| [Semgrep CE](https://semgrep.dev/docs/licensing) and [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck) | 1.189.0 LGPL-2.1 and 1.11.0 BSD-style | Developer checks. The rules used here are in the repository. |
+
+The [Python runtime lock](requirements.lock) contains artifact hashes for 54 resolved packages. The pinned English wheel is installed separately. Third-party distributions, including scientific libraries and any bundled native components, require review of their individual notices. This checkpoint builds locally and does not include a redistributable binary bundle or a complete packaging notice set.
+
+## Separate Phase 0 lab
 
 * [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 and [Presidio](https://github.com/microsoft/presidio) Analyzer 2.2.366 are MIT-licensed projects. The lab downloader retains the Gitleaks license next to the executable.
 * [Bandit](https://github.com/PyCQA/bandit) 1.9.4 and [pip-audit](https://github.com/pypa/pip-audit) 2.10.1 are Apache-2.0. [uv](https://github.com/astral-sh/uv) 0.13.15 offers Apache-2.0 or MIT. The lab interpreter is CPython 3.12.16.

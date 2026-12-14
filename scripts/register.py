@@ -55,8 +55,10 @@ def configure(args):
     launcher = ('@echo off\r\nsetlocal DisableDelayedExpansion\r\n'
                 f'"{sys.executable}" -I -B -S "%~dp0host.py" "%~1"\r\n').encode("ascii")
     folder.mkdir(parents=True, exist_ok=True)
-    for filename in ["host.py", "detect.py"]:
+    for filename in ["host.py", "detect.py", "model.py", "rules.py", "pipeline.py", "pii.py", "adapters.py"]:
         shutil.copyfile(ENGINE / filename, folder / filename)
+    if not (folder / "policy.json").exists():
+        shutil.copyfile(args.policy or ENGINE / "policy.json", folder / "policy.json")
     (folder / "origin.txt").write_text(origin, encoding="ascii")
     (folder / "start.cmd").write_bytes(launcher)
     manifest.write_text(json.dumps({
@@ -72,5 +74,6 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=("install", "unregister", "counts"))
     parser.add_argument("--browser", choices=KEYS, default="chrome")
     parser.add_argument("--fixture")
+    parser.add_argument("--policy", type=Path)
     parser.add_argument("--port", type=int, default=0)
     configure(parser.parse_args())

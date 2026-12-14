@@ -1,0 +1,36 @@
+rules:
+  - id: no-shell
+    languages: [python]
+    severity: ERROR
+    message: Native launches must avoid shell evaluation.
+    pattern-either:
+      - pattern: subprocess.$F(..., shell=True, ...)
+      - pattern: os.system(...)
+  - id: no-web-client
+    languages: [python]
+    severity: ERROR
+    message: No outbound scanning network calls.
+    pattern-either:
+      - pattern: requests.$METHOD(...)
+      - pattern: urllib.request.urlopen(...)
+      - pattern: socket.create_connection(...)
+  - id: no-clipboard-or-remote-access
+    languages: [typescript]
+    severity: ERROR
+    message: Use only user-initiated paste events and extension messaging.
+    pattern-either:
+      - pattern: navigator.clipboard.$METHOD(...)
+      - pattern: fetch(...)
+      - pattern: console.$METHOD(...)
+  - id: no-dynamic-sql
+    languages: [python]
+    severity: ERROR
+    message: Use constant SQL and parameter binding.
+    pattern-either:
+      - pattern: $DB.execute(f"...", ...)
+      - pattern: $DB.execute($A + $B, ...)
+  - id: no-go-command
+    languages: [go]
+    severity: ERROR
+    message: The Gitleaks bridge should only inspect stdin.
+    pattern: exec.Command(...)
