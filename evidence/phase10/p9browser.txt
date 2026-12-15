@@ -1,0 +1,46 @@
+
+> airlock@0.9.0-dev test:browser
+> node tests/browser.mjs --qualify --measure --idle
+
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 7029 ms to visible warning
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 39 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, exact value replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+PASS rapid pastes, stale response discarded
+PASS navigation during scan, no cross-document edit
+PASS partial disclosure refused before insertion, no replacement eligible
+PASS runtime checks Extension Loaded · 0.9.0-dev Service worker Connected Installed browsers Chrome / Edge Native host Chrome AEGIS local rules Passed · 0.9.0-dev Gitleaks Passed · 8.30.1 Gitleaks worker AppContainer · failures 0 Presidio Passed · 2.2.366 Presidio worker AppContainer · failures 0 Local NLP en_core_web_sm@3.8.0 spacy@3.8.21 File workers Checked at launch · file coverage varies Coverage Experimental · indirect disclosures can be missed Safety probe Block + rescan passed Loaded policy Validated Event database Accessible
+PASS Shift+Insert stopped before capture/bubble listeners, live monitor refreshed
+Popup document in background tab, fixture active
+PASS authentication form exclusion, dynamic textarea, SPA, Unicode multiline and rich selection
+PASS exact 16 KiB, stale selection, blur, element replacement and same-document navigation
+PASS source reference inserted and natural password sanitized before submission
+PASS explicit masked review then WARN-only allow once
+PASS overlapping tab reviews [ 'sanitized', 'sanitized' ]
+PASS separate window closed during review, no cross-window insertion
+PASS 20 repeated verified sanitizations
+PASS real native host restart to inserted receipt ms 5509
+PASS real native host restart to inserted receipt ms 6560
+PASS idle recovery ms 5752 worker restarted false
+allow to input n 160 p50/p95/p99 ms 20 26 29 max ms 39
+block to visible panel n 160 p50/p95/p99 ms 37 45 97 max ms 106
+PASS actual detector timeout, unable to verify, no insertion
+PASS explicit cancellation during cold startup, late allow ignored
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS dashboard reports missing host No valid native response. Check installation.
+PASS only expected disabled and excluded paste controls 2
+PASS receiver POSTs: 214 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 377 unique IDs: 377
+Observations from page capture and bubble listeners 442
+PASS confirmed history retention and deletion, no orphaned checks

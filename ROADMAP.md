@@ -1,3 +1,12 @@
+# Phase 11 · qualification priorities
+
+1. Use consenting independent speakers and developers to adjudicate new digit-balanced examples before a frozen automatic detection evaluation. Keep Phase 9 and the Phase 10 pilot out of final tuning.
+2. Qualify VAULT accessibility, review effort, remaining-finding comprehension and secure workflow utility. Evaluate exact source preservation and user mistakes separately.
+3. Bound aggregate worker resources and state in a disposable Windows lab. Test package lifecycle, signed distribution, runtime image compatibility and interruption recovery.
+4. Preserve dedicated browser and file contracts. Require explicit authorization and separate controlled and real-site evidence before adding an automatic handoff path.
+
+## Earlier roadmap
+
 # Roadmap
 
 ## Phase 10 · validation before expansion

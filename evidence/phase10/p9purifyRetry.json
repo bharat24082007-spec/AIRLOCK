@@ -1,0 +1,45 @@
+{
+  "cases": 5,
+  "elapsed_seconds": 16.72,
+  "groups": {
+    "docx": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 1,
+      "cases": 1,
+      "exports": 1,
+      "unchanged": 1
+    },
+    "text": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 4,
+      "cases": 4,
+      "exports": 4,
+      "unchanged": 4
+    }
+  },
+  "latency_ms": {
+    "docx_transform_ms": {
+      "50": 735.63,
+      "95": 735.63,
+      "99": 735.63,
+      "n": 1
+    },
+    "docx_verify_ms": {
+      "50": 2425.07,
+      "95": 2425.07,
+      "99": 2425.07,
+      "n": 1
+    },
+    "text_transform_ms": {
+      "50": 376.67,
+      "95": 480.22,
+      "99": 480.22,
+      "n": 4
+    },
+    "text_verify_ms": {
+      "50": 717.41,
+      "95": 861.78,
+      "99": 861.78,
+      "n": 4
+    }
+  },
+  "unexpected": {}
+}

@@ -1,3 +1,9 @@
+# Phase 10 implementation
+
+[VAULT](SECURE_COMPOSER.md) implements the extension-owned composition boundary and manual local output. Direct site injection remains outside the scope. Controlled autosave evidence compares website entry with a separate extension document. [Receiver evidence](AUTOSAVE_RECEIVER_EVIDENCE.md)
+
+## Earlier feasibility notes
+
 # Secure Composer feasibility
 
 ## Phase 8 · design only

@@ -1,0 +1,7 @@
+# Local draft privacy
+
+The extension-owned document and its dedicated native process keep the active draft, registered target strings, selections and proposal in memory. A normal draft edit invalidates the reviewed output. Clear removes the visible draft and confidential values and revokes pending review. Closing the document clears its UI state and disconnects the native port. No global keyboard capture or clipboard polling. The only clipboard read from a Paste gesture is the event payload used to check the field limit.
+
+SQLite stores fixed composer stage labels, opaque event IDs, timestamps and existing activity fields populated with fixed labels. No draft, selection text, values, output, content fingerprint or destination is persisted there. Existing retention and Clear history apply. The optional receipt contains application and review policy versions, scoped verification, counts of selected ranges and additional findings. It omits draft and output digests, file paths and values.
+
+The operating system, browser process memory, accessibility tools, input methods, privileged users, malicious extensions, clipboard history, paging and crash infrastructure can affect confidentiality. Clearing references does not guarantee memory erasure. After an intentional copy or save, platform clipboard, storage and download settings apply. Ordinary copy, cut, drag and drop gestures on the composer fields are suppressed in the page. This narrow UI guard cannot control privileged or platform access. [Security review](SECURITY_REVIEW.md)

@@ -1,0 +1,15 @@
+test_cancel_and_sensitive (__main__.Wire.test_cancel_and_sensitive) ... ok
+test_changed_effective_policy_and_duplicate_origin (__main__.Wire.test_changed_effective_policy_and_duplicate_origin) ... ok
+test_expiry_and_snapshot_revalidation (__main__.Wire.test_expiry_and_snapshot_revalidation) ... ok
+test_identity_and_sequence (__main__.Wire.test_identity_and_sequence) ... ok
+test_invalid_encoding_and_limits (__main__.Wire.test_invalid_encoding_and_limits) ... ok
+test_missing_output_and_single_use (__main__.Wire.test_missing_output_and_single_use) ... ok
+test_policy_revocation_and_exact_grant (__main__.Wire.test_policy_revocation_and_exact_grant) ... ok
+test_protocol_frame_and_os_caller (__main__.Wire.test_protocol_frame_and_os_caller) ... ok
+test_verified_text_copy_and_repeated_secret (__main__.Wire.test_verified_text_copy_and_repeated_secret) ... ok
+test_warning_requires_an_approved_override (__main__.Wire.test_warning_requires_an_approved_override) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 33.178s
+
+OK

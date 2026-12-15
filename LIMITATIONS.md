@@ -1,3 +1,9 @@
+# Phase 10 limitations
+
+VAULT supports synthetic local preparation and verified selected edits. An eligible output may still contain undesignated marked text. Exact occurrence matching is case-sensitive. NFC equivalence can refuse output, while encoded or fragmented presentations are outside its scope. Ordinary website editing can autosave before the Send control. Clipboard success and browser save requests do not measure delivery. Memory references may survive page cleanup through platform mechanisms. Full Windows resource containment and the automatic detection quality gate remain release blockers.
+
+## Earlier limitations
+
 # Phase 9 limits
 
 Synthetic experiments only. [Fresh results](ACCURACY_REPORT.md) missed 65 of 98 disclosures by overlap and blocked 8/98 credential-negative messages. No eligible fresh text proposals survived the stricter checks. A successful selected-mask check cannot establish that unknown material was removed. Deployed models and permissions are unchanged. Additional experimental models have no production execution path. AppContainer state persists, shared memory exceeds private limits and local image owners can change dependencies. Historical guest paste evidence does not qualify authenticated ChatGPT, file upload, Send, autosave, or any new application.

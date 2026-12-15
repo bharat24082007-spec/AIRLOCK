@@ -1,10 +1,10 @@
 # AIRLOCK
 
-**0.9.0-dev · SENTINEL · Incomplete experimental checkpoint for Windows x64**
+**0.10.0-dev · VAULT · Incomplete experimental checkpoint for Windows x64**
 
 AIRLOCK checks supported browser pastes and inspects files you choose. File X-Ray and PURIFY support local review and verified copies. GATEKEEPER adds protected selection from the browser extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
-**Use synthetic inputs only. Production deployment is blocked.** AIRLOCK allowed 61 of 98 disclosures on a new 196-message test. Independent checks refused all 11 earlier unsafe text proposals. No text proposal on the new evaluation was eligible for insertion. Other sensitive material may remain even after a selected edit. [Phase 9 gates](SENTINEL.md) · [Accuracy](ACCURACY_REPORT.md) · [Verification safety](VERIFICATION_SAFETY_REPORT.md)
+**Use synthetic inputs only. Production deployment remains blocked.** Secure Composer supports a local draft, required confidential values, manual range selection, review of exact masked edits and explicit copy or save. Verified selected removals are scoped to the values and ranges you chose. The automatic detector remains best effort. [Phase 10 capability matrix](VAULT.md)
 
 [AppContainer probes](WINDOWS_SECURITY_ARCHITECTURE.md) denied the tested unauthorized access in seven roles. Shared memory and other isolation gaps remain. Verified copies cover only the selected checks. Read the [security review](SECURITY_REVIEW.md) and [limitations](LIMITATIONS.md).
 
@@ -36,6 +36,8 @@ Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report an
 | Earlier live evidence | [Guest ChatGPT paste in Chrome](LIVE_QUALIFICATION.md) on a Phase 4 textarea. No live Send action |
 | Unqualified | ChatGPT file upload, authenticated editors, Gemini, Claude, Gmail and live submission interception |
 | Planned | Further isolation work and a [local composer](SECURE_COMPOSER_FEASIBILITY.md) |
+
+Open **Secure Composer** from the AIRLOCK popup. Use a dedicated browser profile and reload both the rebuilt extension and installed native host when upgrading. Launch X-Ray and PURIFY or open the protected file picker separately for file workflows. [Composer instructions](SECURE_COMPOSER.md)
 
 Browser use is optional. Follow the [dedicated profile and native host instructions](MANUAL_VERIFICATION.md) and upgrade both components together. The default build targets ChatGPT. Website scripts and autosave can receive a typed draft before the [submission shield](PRE_SUBMISSION_SHIELD.md) acts.
 

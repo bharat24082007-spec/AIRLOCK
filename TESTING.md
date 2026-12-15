@@ -1,3 +1,27 @@
+# Phase 10 VAULT checks
+
+Use the standard Windows setup, then run the Phase 9 and core acceptance commands below. Use disposable profiles and synthetic content. UI tests write synthetic data to the system clipboard. Run browser suites serially.
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+.\scripts\setup.ps1
+.\scripts\setup-xray.ps1
+npm.cmd test
+npm.cmd run test:browser
+node tests/vault.mjs
+npm.cmd run bench
+python -I -B benchmarks/vault10.py
+npm.cmd audit
+git diff --check
+```
+
+The VAULT UI harness starts a loopback receiver, installs a temporary native host, loads the built extension and uses the real scanners. It grants test clipboard-read permission to compare synthetic values. Clipboard writes use an actual user click. It independently reopens the browser-managed download and drives separate failure paths with test-only copy and export rejection. Keep real receiver results separate from injected failure tests. The benchmark runs actual candidate rescans and SQLite writes without a browser. Qualification evidence stays synthetic and paths, IDs and raw runtime files stay private.
+
+To reproduce Phase 9, export the annotated tag with `git archive`, use its original dependency locks and commands, and reproduce file fixtures in a private lab from the locked generators. Reuse only generated synthetic fixtures. Inspect the individual outcome dictionaries, protected request membership, output reopen results and browser console summaries. A zero script exit alone does not establish full scope.
+
+## Earlier reproduction instructions
+
 # Phase 9 reproduction
 
 Use the [installation steps](README.md), the complete Phase 8 clipboard, browser, parser, isolation, installed-channel, Shield, receiver, performance and audit commands below. Run interactive suites serially with disposable profiles. Browser checks replace the system clipboard. No real-site switches. Never run with -O. Keep generated outputs in ignored private lab locations. Use the signed-in user's existing scoped GitHub CLI helper for publication.

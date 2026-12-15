@@ -1,0 +1,4 @@
+PASS controlled DOM only ChatGPT selection, auth exclusion, lookalike and ambiguity. Mean discovery ms 0.13
+PASS controlled DOM only Gemini selection, auth exclusion, lookalike and ambiguity. Mean discovery ms 0.032999999970197674
+PASS controlled DOM only Claude selection, auth exclusion, lookalike and ambiguity. Mean discovery ms 0.02
+PASS controlled DOM only Gmail selection, auth exclusion, lookalike and ambiguity. Mean discovery ms 0.02100000001490116

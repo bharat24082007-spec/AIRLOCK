@@ -1,0 +1,158 @@
+{
+  "by_case": {
+    "adjacent": {
+      "all_labeled_removed": 16,
+      "automatic_findings_remained": 0,
+      "eligible": 16,
+      "mandatory_remaining_eligible": 0,
+      "matched_occurrences": 32,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "selected_removed": 16,
+      "unaffected_preserved": 16,
+      "unselected_labeled_value_remained": 0
+    },
+    "cancelled": {
+      "correct_refusal": 16,
+      "matched_occurrences": 16,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "stale_refused": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "exact_case": {
+      "all_labeled_removed": 0,
+      "automatic_findings_remained": 0,
+      "eligible": 16,
+      "mandatory_remaining_eligible": 0,
+      "matched_occurrences": 16,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "selected_removed": 16,
+      "unaffected_preserved": 16,
+      "unselected_labeled_value_remained": 16
+    },
+    "expiry": {
+      "correct_refusal": 16,
+      "matched_occurrences": 16,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "stale_refused": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "extra_remains": {
+      "correct_refusal": 16,
+      "matched_occurrences": 32,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "invalid": {
+      "correct_refusal": 16,
+      "matched_occurrences": 16,
+      "scenarios": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "manual_only": {
+      "all_labeled_removed": 0,
+      "automatic_findings_remained": 0,
+      "eligible": 16,
+      "mandatory_remaining_eligible": 0,
+      "matched_occurrences": 0,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "selected_removed": 16,
+      "unaffected_preserved": 16,
+      "unselected_labeled_value_remained": 16
+    },
+    "missed_repeat": {
+      "correct_refusal": 16,
+      "matched_occurrences": 32,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "overlap": {
+      "correct_refusal": 16,
+      "matched_occurrences": 16,
+      "scenarios": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "repeat": {
+      "all_labeled_removed": 0,
+      "automatic_findings_remained": 0,
+      "eligible": 16,
+      "mandatory_remaining_eligible": 0,
+      "matched_occurrences": 32,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "selected_removed": 16,
+      "unaffected_preserved": 16,
+      "unselected_labeled_value_remained": 16
+    },
+    "selected_once": {
+      "correct_refusal": 16,
+      "matched_occurrences": 0,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "single": {
+      "all_labeled_removed": 0,
+      "automatic_findings_remained": 0,
+      "eligible": 16,
+      "mandatory_remaining_eligible": 0,
+      "matched_occurrences": 16,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "selected_removed": 16,
+      "unaffected_preserved": 16,
+      "unselected_labeled_value_remained": 16
+    },
+    "stale_identity": {
+      "correct_refusal": 16,
+      "matched_occurrences": 16,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "stale_refused": 16,
+      "unauthorized_attempts_refused": 32
+    },
+    "two": {
+      "all_labeled_removed": 16,
+      "automatic_findings_remained": 0,
+      "eligible": 16,
+      "mandatory_remaining_eligible": 0,
+      "matched_occurrences": 32,
+      "preview_exact": 16,
+      "scenarios": 16,
+      "selected_removed": 16,
+      "unaffected_preserved": 16,
+      "unselected_labeled_value_remained": 0
+    }
+  },
+  "cases": {
+    "all_labeled_removed": 32,
+    "automatic_findings_remained": 0,
+    "correct_refusal": 128,
+    "eligible": 96,
+    "mandatory_remaining_eligible": 0,
+    "matched_occurrences": 272,
+    "preview_exact": 192,
+    "scenarios": 224,
+    "selected_removed": 96,
+    "stale_refused": 48,
+    "unaffected_preserved": 96,
+    "unauthorized_attempts_refused": 256,
+    "unselected_labeled_value_remained": 64
+  },
+  "cold_verify_ms": 5013.363,
+  "elapsed_seconds": 11.526,
+  "families": 16,
+  "persisted_metadata_events": 1104,
+  "unauthorized_approvals": 0,
+  "warm_verify_ms": [
+    12.224,
+    18.222,
+    21.331
+  ]
+}

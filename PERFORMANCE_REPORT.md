@@ -1,3 +1,22 @@
+# Phase 10 VAULT measurements
+
+The [224-case benchmark](COMPOSER_BENCHMARK_REPORT.md) measured a cold selected verification near 5.01 s, including first local detector readiness. Warm P50/P95/P99 were 12.22/18.22/21.33 ms across successful native verification trials. These include exact edit checks, real rescans, and selected verification event commits. They exclude editing time and renderer handoff. [Benchmark](evidence/phase10/benchmark.json)
+
+A separate [stdio concurrency probe](benchmarks/vault10_concurrency.py) exercised two warm native text connections and an actual local file inspection, with generated synthetic data. The old paste port and the new composer port used one temporary metadata database. File inspection had independent controller and storage.
+
+|Native path|Separate P50/P95/P99 ms|Concurrent P50/P95/P99 ms|
+|---|---:|---:|
+|Paste scan|13.75 / 16.47 / 17.53|27.55 / 57.86 / 70.58|
+|Composer scan|18.79 / 25.28 / 30.52|27.83 / 65.08 / 92.57|
+
+Forty samples per lane in each condition. Twenty-two resource samples observed all three jobs overlapping. Sampled child tree peaked at 730.84 MiB total working sets. The long file fixture returned partial inspection. All text responses completed. These native times exclude browser routing or gesture latency and do not guarantee latency under other loads. [Concurrency evidence](evidence/phase10/concurrency.json)
+
+The Phase 9 qualified browser archive replay measured 20/26/29 ms to insert and 37/45/97 ms to block on 160 samples each. Warm short-path targets stay at 150 ms and 200 ms P99. Cold, large, concurrent and incomplete paths need distinct reporting.
+
+The [extension composer](evidence/phase10/composer.json) cold scan took 3.40 s from trusted click through visible completion. Eight warm scans took 52–69 ms, with P50/P95/P99 of 65/69/69 ms by nearest rank. Browser automation and rendering are included. This small sample does not bound real-world tail latency.
+
+## Earlier measurements
+
 # Phase 9 · measured on Windows 11 x64 build 26300
 
 Intel Core Ultra 5 225H, 14 logical processors, Intel Arc 130T reported. No GPU used. Approximately 15.5 GiB visible RAM, 3.55 GiB free at first measurement and 295 GiB free on C. Workstation load varied. Some runs overlapped parser and browser work. Timing discontinuities during interruptions invalidate whole-session throughput estimates.

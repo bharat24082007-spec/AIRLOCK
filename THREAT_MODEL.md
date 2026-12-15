@@ -1,3 +1,9 @@
+# Phase 10 Secure Composer
+
+The editor's extension document and its dedicated native connection hold the draft. A website cannot participate in this review protocol through AIRLOCK. Native caller identity relies on the accepted extension, and private content can still be exposed by a compromised extension or local system. Clipboard writes and download requests occur only after a matching approval. SQLite errors before authorization withhold it. Errors after a platform side effect cannot undo it. Known selected values and exact text preservation are checked separately from the automatic rescan. [Approval model](COMPOSER_APPROVAL_MODEL.md) · [Local boundary](COMPOSER_ENFORCEMENT_BOUNDARIES.md)
+
+## Earlier threat analysis
+
 # Phase 9 delta
 
 An attacker or an ordinary mixed message can cause a detector to choose a neighboring field, part of a value or the wrong argument. A rescan may repeat the same mistake. [Independent replay](RESIDUAL_SECRET_VERIFICATION.md) now rejects unsupported residual forms before a mandatory detector pass. Unknown disclosures, misleading context, overbroad edits, persistent worker state, shared-memory exhaustion and same-account tampering remain credible threats. No learned classifier runs on production text.

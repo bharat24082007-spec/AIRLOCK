@@ -1,3 +1,13 @@
+# Phase 10 VAULT security review
+
+VAULT retains the production block. Its editor is a trusted extension document with a page-specific CSP and a dedicated native port. Native approvals are bound to one exact reviewed output. Clipboard and download handling starts with a user gesture and validates the same document, candidate hash and operation state before handing bytes to the respective platform API. Existing file and clipboard paths retain their separate policy and traffic boundaries.
+
+A separate model session reviewed the composer and bench. It identified silently truncated input, uncommitted target changes, old approvals that survived match queries, ambiguous activity text, malformed scan replies, broad receipt fields, ordinary clipboard or drag paths, and a policy/expiry race during audit write. The final review inspected the corrections. The browser harness directly tests a subset of them, including Ctrl+C on the candidate, Ctrl+Z after clearing the draft and approval invalidation. The reviewer ran 224 in-memory transformation cases with stub work at the scan and audit boundary. The published qualification records genuine scans, audit transactions and receiver behavior. Independent human audit remains pending.
+
+The Semgrep rule against clipboard or remote access flags the explicit Copy reviewed text call. The finding is retained. The exception in design is the requested one-use user-driven handoff, after mandatory checks and before fixed result metadata. It is reviewed with the actual browser qualification and a fault-injected denial. No Semgrep suppression or allowlist was added. Bandit retained earlier low product findings and also reported assertions in the synthetic benchmark. The audit and publication record gives actual counts and reruns. [Audit record](evidence/phase10/audit.txt) · [Boundaries](COMPOSER_ENFORCEMENT_BOUNDARIES.md)
+
+## Earlier reviews
+
 # Phase 9 · security review
 
 **Blocked for production.** The controlled [residual tests](VERIFICATION_SAFETY_REPORT.md) establish a narrow selected-edit property. Broad detection, complete Windows isolation, human language validation and real-site file enforcement remain unqualified. No personal profile or live transfer was used.

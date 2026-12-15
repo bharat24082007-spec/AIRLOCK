@@ -1,3 +1,9 @@
+# Phase 10 automatic detection
+
+The deployed rules, Gitleaks and Presidio detection logic stay as measured in Phase 9. The full-scope automatic detection gate remains failed. Keep targets unchanged. Precision, recall, full-span coverage and all-value coverage each require at least 95%. Benign blocks must be below 2% and benign warnings below 5%. The [associated pilot](research/ANNOTATION10_PILOT.md) is preparation for independent annotation. Selected-removal performance in VAULT is a separate measurement.
+
+## Earlier results
+
 # Phase 9 · Gate C failed
 
 [Phase 8](evidence/phase9/fresh8.json) and [Phase 9](evidence/phase9/fresh9.json) used the identical [196-case challenge](DATASET_CARD.md). Deployed detection is unchanged. The safety change affects eligibility. Both versions allowed **61/98 sensitive messages**. They interrupted 37 positives and eight negatives. Neither issued warnings or incomplete results, so observed abstentions were 0/98 on each side. A block can concern a different value.

@@ -1,0 +1,82 @@
+{
+  "automaticScans": 9,
+  "coldMs": 3398,
+  "composerHttpRequests": 0,
+  "events": [
+    {
+      "enforcement": "approved",
+      "n": 8
+    },
+    {
+      "enforcement": "cancelled",
+      "n": 1
+    },
+    {
+      "enforcement": "candidate_generated",
+      "n": 10
+    },
+    {
+      "enforcement": "cleared",
+      "n": 3
+    },
+    {
+      "enforcement": "copied",
+      "n": 1
+    },
+    {
+      "enforcement": "designated",
+      "n": 8
+    },
+    {
+      "enforcement": "handoff_failed",
+      "n": 2
+    },
+    {
+      "enforcement": "handoff_requested",
+      "n": 5
+    },
+    {
+      "enforcement": "opened",
+      "n": 4
+    },
+    {
+      "enforcement": "receipt_requested",
+      "n": 1
+    },
+    {
+      "enforcement": "refused",
+      "n": 3
+    },
+    {
+      "enforcement": "save_requested",
+      "n": 1
+    },
+    {
+      "enforcement": "scan_complete",
+      "n": 9
+    },
+    {
+      "enforcement": "scan_requested",
+      "n": 10
+    },
+    {
+      "enforcement": "selected",
+      "n": 10
+    },
+    {
+      "enforcement": "verified",
+      "n": 9
+    }
+  ],
+  "warmMs": [
+    63,
+    65,
+    67,
+    52,
+    66,
+    65,
+    69,
+    67
+  ],
+  "websiteAutosaves": 2
+}

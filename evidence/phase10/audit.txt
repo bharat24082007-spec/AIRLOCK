@@ -1,0 +1,16 @@
+Phase 10 security results, 15 December 2026
+Semgrep 1.189.0 ran six checked-in rules on 49 targets. One retained blocking rule match.
+security.no-clipboard-or-remote-access in extension/vault-page.ts.
+Disposition: requested explicit clipboard write, scoped to exact reviewed bytes by native policy and verified app state.
+The rule remains enabled. The controlled test covers the trusted click, stale approval, write rejection and memory-only values.
+Bandit 1.9.4 returned 21 low findings, zero medium/high. No skips or suppressions.
+The retained product imports/calls use fixed local tools and structured arguments. XML tree construction follows defensive parsing.
+Additional warnings cover synthetic test assertions, and use of subprocess in a local concurrency harness with fixed executable and script shapes.
+pip-audit 2.10.1 passed both hash-locked deployments and the benchmark list. No known findings in scanned coordinates.
+OSV-Scanner 2.7.1 scanned four lock manifests. No reported issues.
+npm 11.19.1 ci --ignore-scripts and audit passed. Go 1.27.5 module verification and vet passed.
+govulncheck v1.11.0 source and Gitleaks CLI binary checks reported no vulnerabilities.
+Gitleaks 8.30.1 tree, index, dist and history findings dispositioned separately.
+Windows: actual scoped access denials passed. Shared memory and package-state gaps persist in seven identities.
+VAULT used three actual detector responses. All tested editor bytes stayed outside the controlled receiver before manual handoff.
+Independent model-session review completed. Human security and linguistic reviews are pending.

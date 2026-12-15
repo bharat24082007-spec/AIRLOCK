@@ -1,3 +1,11 @@
+# Phase 10 · 0.10.0-dev · VAULT
+
+- Added the local Secure Composer, in-memory required values and manual range selection, exact candidate preview, independent verification and one-use approval for copy, save or metadata receipt.
+- Added a dedicated v4 Native Messaging lane and fixed privacy-preserving composer events. Preserved clipboard and file protocol boundaries.
+- Added targeted utility and autosave qualification, a digit-balanced annotation pilot and bounded Windows investigation. Automatic detection and full resource isolation remain unqualified.
+
+## Earlier changes
+
 # Change log
 
 ## 0.9.0-dev · 15 December 2026 · SENTINEL research checkpoint

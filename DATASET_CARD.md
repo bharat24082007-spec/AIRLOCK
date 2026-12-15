@@ -1,3 +1,9 @@
+# Phase 10 annotation pilot
+
+[56 synthetic examples](research/ANNOTATION10_PILOT.md), 14 related groups, seven language varieties, 28 positives and 28 credential negatives. Each digit-presence × outcome × cue cell has seven examples. Groups include the same candidate under sensitive and benign context. Code-point boundaries include accents, emoji and a newline. The separate author and initial annotator were one model session with no detector or historical dataset access. Independent second annotation and human review are pending. No model tuning or scoring was done. The pilot is a review packet, with two credential categories and limited sample size.
+
+## Phase 9 dataset
+
 # SENTINEL dataset card
 
 [blind9.jsonl](benchmarks/blind9.jsonl) is a synthetic challenge authored by a separate model session with no access to code, past scores or rows. The author delivered a sealed digest before evaluation. This is internal validation. Human and native-speaker adjudication remain pending. No personal documents, credential collections or private messages.

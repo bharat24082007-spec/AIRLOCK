@@ -1,3 +1,9 @@
+# Phase 10 product scope
+
+VAULT lets the user supply required values, inspect all exact occurrences and independently verify selected masks. These user decisions do not use confidence thresholds. Automatic findings remain advisory in the composer. Completion means all three scans returned, and additional findings require acknowledgement before manual handoff. Exact masked edits preserve surrounding content. See the [capability matrix](VAULT.md) and [benchmark limitations](TRANSFORMATION_UTILITY_REPORT.md).
+
+## Earlier reports
+
 # Detection capabilities
 
 All findings express potential sensitivity. AIRLOCK cannot establish validity or account ownership. An arbitrary unlabelled password can be indistinguishable from a word or an identifier.

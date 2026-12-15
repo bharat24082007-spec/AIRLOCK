@@ -1,0 +1,3 @@
+PASS empty view, no synthetic historical rows
+PASS real multiple file results, masked category, rule, source line and corrupt status
+PASS clear view and shutdown

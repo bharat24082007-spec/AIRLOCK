@@ -1,0 +1,26 @@
+{
+  "all_three_overlap_samples": 22,
+  "composer_concurrent_ms": [
+    27.826,
+    65.083,
+    92.569
+  ],
+  "composer_separate_ms": [
+    18.793,
+    25.28,
+    30.517
+  ],
+  "file_result": "partial",
+  "paste_concurrent_ms": [
+    27.546,
+    57.863,
+    70.575
+  ],
+  "paste_separate_ms": [
+    13.753,
+    16.47,
+    17.531
+  ],
+  "peak_children_mib": 730.84,
+  "samples_per_text_lane": 40
+}

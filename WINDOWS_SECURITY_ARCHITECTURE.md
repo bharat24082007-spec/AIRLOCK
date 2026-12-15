@@ -1,3 +1,13 @@
+# Phase 10 Windows scope
+
+VAULT uses a separate native connection and process through the installed AIRLOCK host. The same Gitleaks and Presidio workers receive scan text within the existing AppContainer architecture. No unrestricted scanner fallback. Separate connections allow an ordinary paste and a composer scan to proceed independently, with shared audit storage and machine resources. The file-host protocol and four file worker identities remain separate.
+
+The Phase 9 access and resource probes were repeated with all seven identities and did not establish shared-section or package-state containment. Windows 11 Home Single Language build 26300 reported a hypervisor present. Sandbox and Hyper-V launch tools were absent from the resolved command paths. These observations do not establish that a disposable VM can be provisioned on this installation. No Windows features, firewall settings or privileged components changed. An aggregate job budget would constrain the scope of tested private memory. CPU caps can control scheduled CPU use. Neither observation establishes a bound on all pagefile-backed shared sections. A bounded disposable VM with networking disabled remains a candidate for a separately authorized lab. See [job CPU control](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_cpu_rate_control_information) and [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-overview).
+
+Per-image inventory and atomic marker publication remain. Built extension and installed host require the same version at open. A live policy change invalidates approvals. Mixed-version runtime images, ACL drift, artifact signing, global rollback and obsolete package cleanup remain outside the qualified lifecycle. Reinstall from reviewed sources to recover. No automatic deletion of profile directories.
+
+## Earlier security measurements
+
 # Phase 9 · Gate E incomplete
 
 [Access probes](evidence/phase9/isolation.txt) ran with positive controls on both loopback and a private interface of this machine. All seven worker identities read their dependency and denied all seven other tested operations. Malformed IPC, deadline termination and parser recovery passed. No evidence about unrestricted internet routing, every Windows namespace, packaged app grants or another account.

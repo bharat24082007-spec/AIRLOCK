@@ -1,3 +1,9 @@
+# Phase 10 preparation
+
+Use the [56-example pilot and schema](research/ANNOTATION10_PILOT.md) to test reviewer instructions. Hide group relationships, known ranges and detector output from the second annotator. Have reviewers slice the original decoded UTF-8 text before normalizing. Include decimal digits across scripts, digit-free multiword values and benign technical references with the same surface shape as positives. Keep the paired families intact across splits. Ask an adjudicator who did not score the detector to record boundary, language and explicitness disagreements. First authorship and first annotation came from one separate model session. Second annotation and consenting human review remain pending.
+
+## Earlier instructions
+
 # Independent annotation packet
 
 Run locally. Give authors only this guide, a blank record and a language assignment. Hide implementation, earlier datasets, model predictions and performance. Use invented people, reserved domains and deliberately nonfunctional values. Do not copy real strings or upload drafts. Recruit two fluent speakers per language and a developer for syntax-dependent cases. Human review remains pending.

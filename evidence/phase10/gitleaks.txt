@@ -1,0 +1,11 @@
+Gitleaks 8.30.1 with all default rules and 100% redaction.
+Reviewed pinned executable SHA-256 17d87b3feb27b695cce7ff2f7af932528581d8f156b256fa6dd6538910b8dcb6.
+Both intermediate staged scans found zero new issues. Their full history and final main review were checked against the six known findings:
+  private-key benchmarks/challenge.py line 56, deliberately invalid synthetic PEM
+  private-key benchmarks/independent.py line 75, deliberately invalid synthetic PEM
+  generic-api-key extension/manifest.json line 7, unchanged public extension identity key
+  generic-api-key benchmarks/semantic9.py line 10, public tokenizer SHA-256
+  generic-api-key evidence/phase9/deep.json line 8, same public tokenizer SHA-256
+  generic-api-key evidence/phase9/shadow.json line 39, same public tokenizer SHA-256
+Generated extension produces the same identity key finding.
+The exact tracked tree was exported separately from ignored lab material. Only known entries allowed for review. No raw reports, drafts, designated values from activity, live content, model weights or native binaries in the checkpoint. Redaction and rules unchanged.
