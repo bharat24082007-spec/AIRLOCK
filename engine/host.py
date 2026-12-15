@@ -7,12 +7,16 @@ import sqlite3
 import struct
 import sys
 import time
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from model import MAX_BYTES, VERSION, policy_file
 from pipeline import DEFAULT, get_service, scan
+from contextual import interpret
+from model import correlate, validate_text
+from vault import ENGINES, Refusal, Session, policy_digest
 
 CALLER = "chrome-extension://nbdhakpclohjibjoenceeobmlnocbhap/"
 FRAME_LIMIT = 128 * 1024
@@ -25,6 +29,11 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS events(
     can_sanitize INTEGER NOT NULL DEFAULT 0
 )"""
 ERROR = {"status": "error"}
+VAULT_STAGES = frozenset({
+    "opened", "scan_requested", "scan_complete", "designated", "selected",
+    "candidate_generated", "verified", "approved", "handoff_authorized", "copied",
+    "save_requested", "receipt_requested", "handoff_failed", "cleared", "cancelled", "refused",
+})
 
 
 def distinct(pairs):
@@ -324,21 +333,91 @@ def main():
             re.fullmatch(r"AIRLOCK-test-[0-9a-f]{16}", ROOT.name)
             and re.fullmatch(r"http://127\.0\.0\.1:\d{4,5}", origin)):
         return 1
+    serve(sys.stdin.buffer, sys.stdout.buffer, origin, ROOT / "events.sqlite")
+    return 0
+
+
+def vault_scan(text: str) -> list[dict]:
+    validate_text(text)
+    service = get_service()
+    if service.cfg != policy_file(DEFAULT):
+        raise Refusal("policy_changed")
+    results = service.detect(text)
+    if any(results.get(name) is None for name in ENGINES):
+        raise Refusal("scan_incomplete")
+    hits = interpret(text, [hit for name in ENGINES for hit in results[name]])
+    findings = correlate(text, hits, service.cfg, "local", operation="inspect")
+    return [dict(start=f.start, end=f.end, category=f.category, confidence=f.confidence,
+                 severity=f.severity, incomplete=any(h.evidence=="incomplete" for h in f.provenance),
+                 sources=sorted({h.detector+"/"+h.rule for h in f.provenance})[:8]) for f in findings]
+
+
+def vault_event(database: Path, stage: str) -> None:
+    if stage not in VAULT_STAGES:
+        raise ValueError("unknown VAULT event")
+    with contextlib.closing(sqlite3.connect(database, timeout=.4)) as db, db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE")
+        initialize(db)
+        trim(db, retention(db)-1)
+        db.execute("""INSERT INTO events
+            (id,timestamp,origin,action,category,detector,decision,latency_ms,enforcement,health)
+            VALUES (?,?,?,?,?,?,?,?,?,?)""",
+            (str(uuid.uuid4()), datetime.datetime.now(datetime.UTC).isoformat(timespec="milliseconds"),
+             "local", "composer", "none", "vault", "review", 0, stage,
+             "incomplete" if stage in ("refused", "handoff_failed") else "ok"))
+
+
+def vault_dispatch(session: Session, request: dict) -> dict:
+    if set(request) != {"v", "request", "body"} or type(request["body"]) is not dict:
+        raise ValueError("vault frame")
+    try:
+        answer = session.handle(request["body"])
+        if len(json.dumps(answer, ensure_ascii=False, allow_nan=False).encode()) > FRAME_LIMIT-256:
+            session.reset()
+            session.audit("refused")
+            answer = {"status": "unsupported"}
+    except Exception:
+        session.reset()
+        answer = {"status": "unavailable"}
+    return {"request": request["request"], "v": 4, "body": answer}
+
+
+def serve(incoming, outgoing, origin: str, database: Path) -> None:
     connection = Connection()
+    lane = None
+    vault = None
     while True:
         try:
-            request = read_message(sys.stdin.buffer)
+            request = read_message(incoming)
             accepted = connection.accept(request)
         except (ValueError, struct.error, OSError, RecursionError):
-            return 0
+            return
         try:
-            response = dispatch(request, origin, ROOT / "events.sqlite") if accepted else ERROR
+            if accepted:
+                version = request.get("v")
+                if lane is None and type(version) is int and version in (2, 4):
+                    lane = version
+                    if lane == 4:
+                        vault = Session(vault_scan, lambda stage: vault_event(database, stage),
+                                        lambda: policy_digest(policy_file(DEFAULT)))
+                if lane == 4:
+                    if type(version) is not int or version != lane:
+                        return
+                    response = vault_dispatch(vault, request)
+                else:
+                    response = dispatch(request, origin, database)
+            else:
+                if lane == 4:
+                    return
+                response = ERROR
         except Exception:
-            response = ERROR
+            return
         try:
-            write_message(sys.stdout.buffer, response)
+            write_message(outgoing, response)
         except OSError:
-            return 1
+            return
         finally:
             del request, response
 
