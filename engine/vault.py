@@ -235,7 +235,7 @@ class Session:
             if digest(r.candidate) != r.output:
                 raise Refusal("verification_failed")
             check_edits(r.source, r.selections, r.targets, r.candidate)
-            self.audit("handoff_authorized")
+            self.audit("handoff_requested")
             self.current(body)
             self.review = None
             self.pending = body["method"]

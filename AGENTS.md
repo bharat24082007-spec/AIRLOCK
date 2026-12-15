@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.9.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.10.0-dev` for this checkpoint.
 
 ## Development
 
@@ -14,6 +14,10 @@ Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated pr
 ## SENTINEL
 
 Keep text proposals separate from eligibility. Require independent full-mask replay and a complete rescan. Do not infer that the output contains no secrets. Keep synthetic model experiments outside the deployed host. Phase 9 data is retired to regression. Keep human review and release gates explicit.
+
+## VAULT
+
+Keep drafts and confidential values in the extension-owned editor and dedicated local port memory. Bind full-mask verification and one-use approval to the current draft, policy, selections and output bytes. Persist fixed activity stages only. Require explicit local export or clipboard copy. Keep website handoff outside the composer.
 
 ## PURIFY
 

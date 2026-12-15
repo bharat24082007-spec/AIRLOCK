@@ -55,6 +55,12 @@ function signal(name:string,reason:string,tone="") {
 function eventCard(node:HTMLElement,item:EventView) {
   const card=add(node,"article");
   const row=add(card,"div","","line");
+  if (item.action==="composer") {
+    add(row,"b","Secure Composer · "+label(item.enforcement));
+    add(row,"small",when(item.timestamp));
+    if (item.enforcement==="verified") add(card,"p","Selected removals checked. Other confidential values may remain.");
+    return;
+  }
   add(row,"b",item.decision.toUpperCase()+" · "+label(item.enforcement));
   add(row,"small",when(item.timestamp));
   const app=item.action==="upload"?"GATEKEEPER":item.action==="purify"?"PURIFY":item.action==="inspect"?"File X-Ray":Object.keys(CONFIG.sites).find(k=>CONFIG.sites[k]===item.origin) || (item.origin.startsWith("http://127.0.0.1:")?"fixture":"unknown");

@@ -31,7 +31,7 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS events(
 ERROR = {"status": "error"}
 VAULT_STAGES = frozenset({
     "opened", "scan_requested", "scan_complete", "designated", "selected",
-    "candidate_generated", "verified", "approved", "handoff_authorized", "copied",
+    "candidate_generated", "verified", "approved", "handoff_requested", "copied",
     "save_requested", "receipt_requested", "handoff_failed", "cleared", "cancelled", "refused",
 })
 

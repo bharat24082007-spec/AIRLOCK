@@ -44,7 +44,7 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(self.send("result", method="copy", success=True)["status"], "ok")
         self.assertEqual(self.send("release", method="copy", **key)["status"], "stale")
         self.assertEqual(self.events,
-                         ["opened","candidate_generated","verified","approved","handoff_authorized","copied","refused"])
+                         ["opened","candidate_generated","verified","approved","handoff_requested","copied","refused"])
 
     def test_residuals_and_output_mutation(self):
         for text, value, span in [("violet violet","violet",[0,6]), ("café cafe\u0301","cafe\u0301",[5,10]),
@@ -89,6 +89,44 @@ class VaultTests(unittest.TestCase):
         self.send("release", method="save", **key)
         self.assertEqual(self.send("result", method="save", success=False)["status"], "ok")
         self.assertIn("handoff_failed", self.events)
+
+    def test_match_query_and_policy_change_during_release(self):
+        _, key = self.preview()
+        self.send("verify", **key)
+        self.send("approve", acknowledge=True, **key)
+        self.assertEqual(self.send("matches", text="another draft", targets=[])["status"], "ok")
+        self.assertEqual(self.send("release", method="copy", **key)["status"], "stale")
+        _, key = self.preview()
+        self.send("verify", **key)
+        self.send("approve", acknowledge=True, **key)
+
+        def policy_flip(stage):
+            self.events.append(stage)
+            if stage == "handoff_requested":
+                self.policy = "changed"
+
+        with patch.object(self.session,"audit",side_effect=policy_flip):
+            self.assertEqual(self.send("release", method="copy", **key)["status"], "policy_changed")
+        self.assertNotIn("copied",self.events)
+
+    def test_failed_handoff_audit_consumes_grant(self):
+        _, key = self.preview()
+        self.send("verify", **key)
+        self.send("approve", acknowledge=True, **key)
+        with patch.object(self.session,"audit",side_effect=sqlite3.OperationalError("locked")):
+            locked = host.vault_dispatch(self.session,{"v":4,"request":"fixture",
+                "body":dict(op="release", method="copy", **key)})
+        self.assertEqual(locked["body"]["status"], "unavailable")
+        self.assertEqual(self.send("release", method="copy", **key)["status"], "stale")
+        _, key = self.preview()
+        self.send("verify", **key)
+        self.send("approve", acknowledge=True, **key)
+        self.send("release", method="copy", **key)
+        with patch.object(self.session,"audit",side_effect=sqlite3.OperationalError("locked")):
+            locked = host.vault_dispatch(self.session,{"v":4,"request":"fixture",
+                "body":dict(op="result", method="copy", success=True)})
+        self.assertEqual(locked["body"]["status"], "unavailable")
+        self.assertEqual(self.send("result",method="copy",success=True)["status"],"stale")
 
     def test_native_lanes_history_and_failed_store(self):
         with tempfile.TemporaryDirectory() as td:

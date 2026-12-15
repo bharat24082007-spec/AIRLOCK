@@ -33,10 +33,10 @@ export function build(out = 'dist', test = null) {
   }
   execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--outDir', out],
     { stdio: 'inherit' });
-  for (const asset of ['popup.html','activity.html','panel.css','gatekeeper.html','gatekeeper.css']) {
+  for (const asset of ['popup.html','activity.html','panel.css','gatekeeper.html','gatekeeper.css','vault.html','vault.css']) {
     writeFileSync(resolve(out, asset), readFileSync(resolve('extension', asset)));
   }
-  for (const name of ['content', 'worker','panel','gate-page']) {
+  for (const name of ['content', 'worker','panel','gate-page','vault-page']) {
     const file = resolve(out, name + '.js');
     const config = JSON.stringify({origin, host, files:host.replace('org.airlock.paste','org.airlock.files'), sites, test:!!test && !test.qualification});
     const support = name==='worker' ? readFileSync(resolve(out,'gate-worker.js'),'utf8') : '';

@@ -15,9 +15,7 @@ def series(values):
     return dict(n=len(values),**{str(q):sorted(values)[ceil(len(values)*q/100)-1] for q in (50,95,99)})
 
 
-def run(root: Path, dest: Path, sample=False, shard="0/1"):
-    dest.mkdir()
-    inspector=Inspector(dest/"lab.sqlite")
+def run(root: Path, dest: Path, sample=False, shard="0/1", cases=None):
     rows=json.loads((root/"purify.json").read_text())
     counts=defaultdict(Counter)
     failures=defaultdict(list)
@@ -27,6 +25,12 @@ def run(root: Path, dest: Path, sample=False, shard="0/1"):
     if not 0 <= index < parts <= 4:
         raise ValueError("invalid shard")
     selected = {i for i in range(len(rows)) if (not sample or i in selected) and i % parts == index}
+    if cases is not None:
+        if not cases or not cases <= selected:
+            raise ValueError("invalid case list")
+        selected = cases
+    dest.mkdir()
+    inspector=Inspector(dest/"lab.sqlite")
     total = len(selected)
     start=time.monotonic()
     try:
@@ -105,4 +109,6 @@ def run(root: Path, dest: Path, sample=False, shard="0/1"):
 
 if __name__=="__main__":
     shard = sys.argv[sys.argv.index("--shard")+1] if "--shard" in sys.argv else "0/1"
-    print(json.dumps(run(Path(sys.argv[1]),Path(sys.argv[2]),"--sample" in sys.argv[3:],shard),indent=2))
+    cases = ({int(i) for i in sys.argv[sys.argv.index("--cases")+1].split(",")}
+             if "--cases" in sys.argv else None)
+    print(json.dumps(run(Path(sys.argv[1]),Path(sys.argv[2]),"--sample" in sys.argv[3:],shard,cases),indent=2))

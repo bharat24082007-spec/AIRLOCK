@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AIRLOCK Secure Composer</title>
+<link rel="stylesheet" href="vault.css">
+<script src="vault-page.js" defer></script>
+</head>
+<body>
+<header><h1>Secure Composer</h1><nav><a href="activity.html" target="_blank" rel="noopener">Activity and settings</a></nav></header>
+<p>Local experimental workspace for synthetic drafts. Use the browser’s normal Paste, Undo and Redo shortcuts in the draft editor. Drafts and confidential values are held in memory.</p>
+<main>
+<section aria-labelledby="draft-title">
+<h2 id="draft-title">Draft</h2>
+<label for="draft">Local draft text</label>
+<textarea id="draft" rows="10" autocomplete="off" spellcheck="false" autocapitalize="off" translate="no" aria-describedby="draft-limit"></textarea>
+<p id="draft-limit">Up to 16 KiB of UTF-8. Scanning runs when requested.</p>
+<div class="actions">
+<button id="scan">Scan draft</button><button id="mark">Select range for removal</button>
+<button id="designate">Require removal of selected value</button><button id="clear">Clear draft</button>
+</div>
+</section>
+<section aria-labelledby="review-title">
+<h2 id="review-title">Review edits</h2>
+<label for="target">Add a confidential value</label>
+<textarea id="target" rows="2" autocomplete="off" spellcheck="false" autocapitalize="off" translate="no"></textarea>
+<button id="add-target">Require removal of value</button>
+<p>All exact occurrences of a required value must be removed. Values are masked in the list.</p>
+<ul id="targets" aria-label="Required values"></ul>
+<button id="matches">Find exact occurrences</button><button id="select-all">Select all listed occurrences</button>
+<ul id="occurrences" aria-label="Exact occurrences"></ul>
+<h3>Automatic findings</h3><ul id="findings" aria-label="Automatic findings"></ul>
+<h3>Selected ranges</h3><ul id="selected" aria-label="Selected ranges"></ul>
+<button id="preview">Preview selected edits</button>
+</section>
+<section aria-labelledby="candidate-title">
+<h2 id="candidate-title">Candidate</h2>
+<p>Full masks can change how code or configuration works. The draft above stays available for comparison.</p>
+<label for="candidate">Candidate text</label>
+<textarea id="candidate" rows="10" readonly autocomplete="off" spellcheck="false" translate="no"></textarea>
+<div class="actions"><button id="verify">Verify selected removals</button><button id="discard">Discard review</button></div>
+<ul id="remaining" aria-label="Findings in candidate"></ul>
+<label id="ack-label" hidden><input id="ack" type="checkbox"> I reviewed the additional automatic findings and still want to approve this output.</label>
+<div class="actions">
+<button id="approve">Approve reviewed output</button><button id="copy">Copy reviewed text</button>
+<button id="save">Save reviewed text</button><button id="receipt">Save verification receipt</button>
+</div>
+<p>Copy replaces the operating-system clipboard. A save request hands the file to the browser. Any later sharing is a separate action.</p>
+</section>
+</main>
+<p id="status" role="status" aria-live="polite">Connecting to the local host.</p>
+</body></html>
