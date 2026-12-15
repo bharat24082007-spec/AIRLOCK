@@ -96,7 +96,7 @@ def record(db, req, started, result):
         detector = ",".join(result.detectors) or "airlock,gitleaks,presidio"
     elapsed = (time.perf_counter_ns() - started) / 1e6
     stamp = datetime.datetime.now(datetime.UTC).isoformat(timespec="milliseconds")
-    candidate = result.replacement if result else None
+    candidate = result.replacement if result and result.verification == "verified" and health == "ok" else None
     db.execute("""INSERT INTO events
         (id,timestamp,origin,action,category,detector,decision,latency_ms,enforcement,health,can_sanitize)
         VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
@@ -110,7 +110,7 @@ def record(db, req, started, result):
                 "policy": result.action if result is not None else "UNABLE_TO_VERIFY"}
     if decision in ("block", "warn", "sanitize"):
         response.update(categories=list(result.categories), replacement=candidate,
-                        verified=result.verification == "verified", sources=list(result.detectors)[:12])
+                        verified=candidate is not None, sources=list(result.detectors)[:12])
     return response
 
 

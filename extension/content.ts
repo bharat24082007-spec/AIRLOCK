@@ -216,7 +216,7 @@ async function protect(event: ClipboardEvent, field: Field) {
     const summary = reply.categories.map(key => labels[key]).join(", ");
     const help = !redactable ? "Edit the source and try again." :
       replacement === "[REDACTED]" ? "Redaction replaces the entire paste with [REDACTED]." :
-        "Redaction can leave secrets behind. The site sees inserted text immediately.";
+        "Selected spans checked. Other secrets may remain. The site sees edits immediately.";
     const finish = (use: boolean, once=false) => {
       if (ticket !== current || !cancelPending) return;
       clearTimeout(timer);

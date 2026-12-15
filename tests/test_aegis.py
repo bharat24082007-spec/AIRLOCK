@@ -36,6 +36,10 @@ class AegisTests(TestCase):
                 result = self.scan(text)
                 self.assertEqual(result.action, "BLOCK")
                 self.assertEqual([text[f.start:f.end] for f in result.findings if f.category in SECRET], expected)
+                if text.startswith(("{", 'password="""')):
+                    self.assertEqual(result.verification, "unsupported")
+                    self.assertIsNone(result.replacement)
+                    continue
                 self.assertEqual(result.verification, "verified")
                 for value in expected:
                     self.assertNotIn(value, result.replacement)

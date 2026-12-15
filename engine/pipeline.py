@@ -9,6 +9,7 @@ import time
 
 from adapters import Health, Worker
 from model import SECRET, Finding, VERSION, correlate, policy_file, policy, redact, validate_text
+from residual import verify
 from rules import build, recognize
 
 DEFAULT = Path(__file__).with_name("policy.json")
@@ -93,8 +94,11 @@ class Pipeline:
         candidate = redact(text, findings, self.cfg)
         if candidate is None:
             return Decision("BLOCK", findings, "ok", verification="rejected")
+        verdict = verify(text, findings, candidate)
+        if verdict != "verified":
+            return Decision("WARN" if choice == "WARN" else "BLOCK", findings, "ok", verification=verdict)
         check = self.detect(candidate)
-        if any(v is None for v in check.values()):
+        if any(check.get(k) is None for k in ("airlock", "presidio", "gitleaks")):
             return Decision("UNABLE_TO_VERIFY", findings, "verification_failed", verification="incomplete")
         if interpret(candidate, [h for rows in check.values() for h in rows]):
             return Decision("BLOCK", findings, "ok", verification="rejected")

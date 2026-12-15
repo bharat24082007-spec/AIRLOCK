@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.8.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.9.0-dev` for this checkpoint.
 
 ## Development
 
@@ -10,6 +10,10 @@ Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated pr
 * Do not add raw payload logging, provider validation, global input monitoring, scanner networking or production test events. Keep test-only fixtures and dependency experiments separate from the deployed path.
 * Describe a new adapter's stopping point and failure modes before claiming coverage. Reproduce on a controlled receiver and report any real application test separately.
 * Update the threat model, privacy notes, known limitations and change log when their claims change. Use synthetic samples in issue reports, screenshots and traces.
+
+## SENTINEL
+
+Keep text proposals separate from eligibility. Require independent full-mask replay and a complete rescan. Do not infer that the output contains no secrets. Keep synthetic model experiments outside the deployed host. Phase 9 data is retired to regression. Keep human review and release gates explicit.
 
 ## PURIFY
 

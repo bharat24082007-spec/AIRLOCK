@@ -46,6 +46,10 @@ class ContextTests(unittest.TestCase):
         for body in cases:
             result=get_service().scan(body,SITE,SITE)
             self.assertEqual(result.action,"BLOCK",body.split()[0])
+            if "mode=lab" in body:
+                self.assertEqual(result.verification,"unsupported")
+                self.assertIsNone(result.replacement)
+                continue
             self.assertEqual(result.verification,"verified")
             self.assertNotIn("LabEmpty62",result.replacement)
             self.assertNotIn("SecondUnused82",result.replacement)

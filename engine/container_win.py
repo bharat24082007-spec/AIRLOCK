@@ -109,6 +109,9 @@ def digest(path: Path) -> str:
 
 def checked(kind: str, source: Path, modules: tuple[str, ...]) -> Path:
     folder = installation(kind)
+    if kind == "parsers" and digest(folder / "eng.traineddata") != (
+            "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"):
+        raise ValueError("OCR model integrity")
     for binary in ("python.exe", "python312.dll"):
         if digest(folder / binary) != (ROOT / (folder.name+"."+binary+".sha256")).read_text("ascii"):
             raise ValueError("runtime integrity")

@@ -113,7 +113,8 @@ async function examine(d:MatchState,gesture:Gesture) {
   s.timer=window.setTimeout(cancel,30000);
   notice(reply.status==="warn"?"Review before sharing":"Sharing blocked",
     reply.status.toUpperCase()+" · "+location.origin+" · Complete · "+reply.categories.map(k=>labels[k]||"sensitive data").join(", ")+
-    ". "+reply.explanation+" Send paused. Plain text redaction may leave secrets. The site may autosave edits.",
+    ". "+reply.explanation+" Send paused. "+(replacement?"Only selected spans checked. Secrets may remain. ":"No replacement approved. ")+
+    "The site may autosave edits.",
     cancel,replacement?redact:undefined,false,"Cancel or redact · [hidden] · "+reply.sources.join(", "),
     reply.status==="warn"?()=>permit(true):undefined,true);
   void receipt(id,"warned",ticket);

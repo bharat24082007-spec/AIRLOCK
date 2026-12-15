@@ -15,7 +15,7 @@ def series(values):
     return dict(n=len(values),**{str(q):sorted(values)[ceil(len(values)*q/100)-1] for q in (50,95,99)})
 
 
-def run(root: Path, dest: Path, sample=False):
+def run(root: Path, dest: Path, sample=False, shard="0/1"):
     dest.mkdir()
     inspector=Inspector(dest/"lab.sqlite")
     rows=json.loads((root/"purify.json").read_text())
@@ -23,11 +23,15 @@ def run(root: Path, dest: Path, sample=False):
     failures=defaultdict(list)
     timings=defaultdict(list)
     selected={0,5,7,11,100,125,140,141,142,143,144,145,185,186,187,206,207,242,246,254}
-    total=len(selected) if sample else len(rows)
+    index, parts = map(int, shard.split("/"))
+    if not 0 <= index < parts <= 4:
+        raise ValueError("invalid shard")
+    selected = {i for i in range(len(rows)) if (not sample or i in selected) and i % parts == index}
+    total = len(selected)
     start=time.monotonic()
     try:
         for i,row in enumerate(rows):
-            if sample and i not in selected:
+            if i not in selected:
                 continue
             path=root/row["name"]
             assert path.resolve().parent==root.resolve() and path.stem==f"{i:03d}"
@@ -100,4 +104,5 @@ def run(root: Path, dest: Path, sample=False):
 
 
 if __name__=="__main__":
-    print(json.dumps(run(Path(sys.argv[1]),Path(sys.argv[2]),"--sample" in sys.argv[3:]),indent=2))
+    shard = sys.argv[sys.argv.index("--shard")+1] if "--shard" in sys.argv else "0/1"
+    print(json.dumps(run(Path(sys.argv[1]),Path(sys.argv[2]),"--sample" in sys.argv[3:],shard),indent=2))

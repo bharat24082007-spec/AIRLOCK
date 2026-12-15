@@ -1,5 +1,6 @@
 """Install new per-role read-only worker images. No user documents or shared profile grants."""
 import ctypes as c
+import json
 import os
 from pathlib import Path
 import shutil
@@ -10,7 +11,25 @@ import uuid
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "engine"))
-from container_win import A, K, U, ROOT, FILE_MODULES, identity, require, digest
+from container_win import A, K, U, ROOT, FILE_MODULES, identity, require, digest, installation
+
+
+def inventory(folder: Path) -> dict[str, str]:
+    result = {}
+    for item in folder.rglob("*"):
+        if item.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise PermissionError("redirected image entry")
+        if item.is_file():
+            result[item.relative_to(folder).as_posix()] = digest(item)
+    return result
+
+
+def audit(folder: Path) -> None:
+    manifest = ROOT / (folder.name + ".inventory.json")
+    expected = json.loads(manifest.read_bytes())
+    if not expected or inventory(folder) != expected:
+        raise ValueError("worker image drift")
+    print(folder.name.split("-")[0], len(expected), "files checked")
 
 
 def copy(source: Path, dest: Path) -> None:
@@ -80,6 +99,10 @@ def populate(folder: Path, kind: str) -> None:
             for module in FILE_MODULES:
                 copy(BASE / "xray" / module, folder / module)
             copy(ROOT / "eng.traineddata", folder / "eng.traineddata")
+    manifest = ROOT / (folder.name + ".inventory.json")
+    with manifest.open("x", encoding="ascii") as stream:
+        json.dump(inventory(folder), stream, sort_keys=True)
+    audit(folder)
     marker = ROOT / (folder.name + ".tmp")
     marker.write_text(folder.name, "ascii")
     marker.replace(ROOT / (kind + ".current"))
@@ -87,4 +110,8 @@ def populate(folder: Path, kind: str) -> None:
 
 
 if __name__ == "__main__":
-    stage(sys.argv[1])
+    if sys.argv[1:] == ["--audit"]:
+        for name in ("bridge", "cli", "nlp", "parsers"):
+            audit(installation(name))
+    else:
+        stage(sys.argv[1])

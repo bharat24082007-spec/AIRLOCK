@@ -67,7 +67,7 @@ function eventCard(node:HTMLElement,item:EventView) {
   } else if (!popup) {
     add(card,"p",(item.warned?"Warning shown · ":"")+(item.health==="ok" || item.health==="insertion_error"?"Scan complete":"Unverified")+" · "+(item.enforcement==="released"?"Gesture released, delivery unknown · ":"")+item.detector.replaceAll(",",", "));
     add(card,"small",item.latency_ms.toFixed(1)+" ms · "+label(item.health)+" · Redaction "+
-      label(item.verification || "not recorded")+(item.enforcement==="intercepted"?" · Final receipt pending":""));
+      (item.verification==="verified"?"selected spans only · other secrets may remain":label(item.verification || "not recorded"))+(item.enforcement==="intercepted"?" · Final receipt pending":""));
   }
 }
 function renderEvents(report:ReportView|null) {
