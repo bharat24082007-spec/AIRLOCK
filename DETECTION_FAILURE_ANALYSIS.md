@@ -1,3 +1,26 @@
+# Phase 9 diagnosis of Phase 8
+
+The [trace](evidence/phase9/trace.json) indexes the original 1-based rows with overlapping failure tags, one observed stage per annotated span in order, and rule IDs. [Reproduction code](benchmarks/audit9.py) checks health before attribution. All 340 sensitive allows, 12 predictions with no correct overlap, 26 credential-negative blocks, one warning, 22 incomplete multi-value cases and 11 residual outputs are included. See [all residual explanations](VERIFICATION_SAFETY_REPORT.md).
+
+|Earliest observable issue|Spans|Interpretation|
+|---|---:|---|
+|No matched label or linked candidate|173|Unfamiliar terminology, implicit context or different syntax|
+|Label somewhere but no linked candidate|207|An unrecognized relation, argument order, inflection or distant value can break association|
+|Clipped overlap|5|Value boundary extraction failed|
+|Broad interval already present|30|Containment hides extra material|
+|Exact raw interval broadened during overlap merging|2|Correlation lost precision|
+|Exact|109|No boundary mismatch|
+
+The first three rows account for all 385 uncovered spans. The label test uses substring matching anywhere. It can count incidental words or miss labels known to another detector. These are reproducible diagnostic strata, not proof of a unique causal stage. No uncovered target was first lost solely in the observed candidate-filter or interpretation branch. The vocabulary and fixed connector rules expect a nearby, often following, value. Blind8 rows 1, 5, 8 and 10 illustrate reversed instructions, coordination, indirect support authentication and a second value with an omitted label. Replacing one marker per phrase cannot model those relationships. Only 29/300 natural positives overlapped.
+
+## Evaluation audit
+
+Replays of [Phase 7](evidence/phase9/p7.json) and [frozen Phase 8](evidence/phase9/freeze.json) matched every historical JSON field except timing. On the same 500 positives Phase 7 had 100 cases with any credential prediction and 96 overlaps. Phase 8 had 154 and 142, a 2.4 point recall cost from scoring location. Phase 8 precision is 142/175, recall 142/500, coverage 141/526, exact 109/526 and all values 135/500. The older 600-case set still gives 295/300 hits under both definitions on the retained detector. Composition and phrasing dominate this discrepancy. Difficulty and translation effects cannot be isolated from these samples.
+
+There was one duplicate masked four-gram shape beyond the first occurrence. Related translations and generic vocabulary recur. Lines 195, 214, 332 and 655 contain email information despite credential-negative labels. Blocking them need not be erroneous under the broader privacy policy. Lines 105, 209, 830 and 931 depend on context or placeholder conventions. No difficult cases were removed or original labels edited. No independent linguistic certification, translation correction or personal-information quality claim. Preserve original counts. [New data limitations](DATASET_CARD.md).
+
+## Historical reports
+
 # Root causes of missed credentials
 
 ## Phase 7 replay and Phase 8 failure analysis

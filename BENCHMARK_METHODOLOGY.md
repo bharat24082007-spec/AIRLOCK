@@ -1,3 +1,13 @@
+# Phase 9 · frozen evaluation
+
+The [scorer](benchmarks/score9.py), [lab experiments](benchmarks/sentinel9.py), [shadow comparison](benchmarks/shadow9.py), tokenizer and policy were frozen in `f5f88812cf446032752f8da4b39af1cb58262d10` before revealing the [separate-session challenge](DATASET_CARD.md). Phase 8 used `cc254d365945d44c2aee7213bf47e232e93fc5a6`. Default engine policy SHA-256 `3d7369005c0dce89ea7ddd1805f4de78e60eaad500d098854c7c949b1816a9f2`. Same Gitleaks 8.30.1 and Presidio 2.2.366. Frozen model and tokenizer identifiers are in the [card](MODEL_CARD.md). A later probe import correction, trusted paste test and [post hoc control](benchmarks/recheck9.py) leave the scored sources unchanged.
+
+Score all 196 messages, including abstentions. Use Phase 8 code-point overlap, containment, exact and every-value metrics. An overlap hit can coexist with wrong extra spans. Warnings and inability to verify count as abstentions. A blocked message can still lack correct credential evidence. Candidate generation is reconstructed by calling the same pure generator on eligible first-pass findings, before subsequent rejection. An offered output requires the real pipeline to return it. Report exact gold replay and whole-value recurrence separately. Release to a site is never inferred.
+
+Apply the earlier four-gram screen, including Phase 8, and an exact case-folded Phase 8 target check. No fresh groups flagged. The explicit subset combines assignment, config and structural. Resample all 28 groups with replacement 2,000 times with seed 808 and report empirical percentile intervals, excluding undefined draws for that ratio. These intervals measure synthetic group variation only. Models use the development groups in [DATASET_CARD](DATASET_CARD.md). No threshold changes or rescoring to select a winner on the final set. See [commands](TESTING.md).
+
+## Historical reports
+
 # Benchmark design
 
 ## Phase 8 frozen challenge

@@ -1,3 +1,9 @@
+# Phase 9 delta
+
+The verifier examines only the operation text, selected intervals and proposed output. The designation helper uses caller-supplied values in memory. No saved-password access, value store, new event payloads or remote inference. Python and browser buffers are not securely erased. Worker package state can persist between launches. Keep private content out of the synthetic lab. Dependency acquisition and advisory tools contact upstream services separately. Only synthetic cases, aggregate results and filtered evidence are intended for publication.
+
+## Earlier notes
+
 # Privacy and removal
 
 ## Phase 8

@@ -1,5 +1,12 @@
 # Change log
 
+## 0.9.0-dev · 15 December 2026 · SENTINEL research checkpoint
+
+* Added independent full-mask replay, selected-value and fragment checks, restricted output forms and clearer clipboard and Shield notices. All 11 historical residuals are refused. Reduced replacement availability is deliberate.
+* Added a separate-session multilingual challenge, grouped sparse and quantized MiniLM experiments and a [failed detection gate](ACCURACY_REPORT.md). No new runtime model or permission.
+* Added staged file inventories, OCR integrity checks, a drift test and bounded probes for all seven identities. Shared memory and package-state gaps remain.
+* Repeated controlled browser and file checks. [Recorded failures and reruns](evidence/phase9/README.md). No new live application coverage or production release.
+
 ## 0.8.0-dev · 15 December 2026 · incomplete experimental checkpoint
 
 * Introduced [AEGIS](AEGIS.md) candidate generation, source intervals, contextual classes and narrow business-ID handling. Kept the existing local, Gitleaks and Presidio engines.

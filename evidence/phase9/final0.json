@@ -1,0 +1,133 @@
+{
+  "cases": 86,
+  "elapsed_seconds": 244.8,
+  "groups": {
+    "cancel": {
+      "CANCELLED": 1,
+      "cases": 1,
+      "unchanged": 1
+    },
+    "image": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 8,
+      "cases": 8,
+      "exports": 8,
+      "unchanged": 8
+    },
+    "metadata": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 5,
+      "cases": 5,
+      "exports": 5,
+      "unchanged": 5
+    },
+    "pdf": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 12,
+      "cases": 12,
+      "exports": 12,
+      "unchanged": 12
+    },
+    "refuse": {
+      "UNSUPPORTED": 4,
+      "cases": 4,
+      "unchanged": 4
+    },
+    "text": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 34,
+      "cases": 34,
+      "exports": 34,
+      "unchanged": 34
+    },
+    "xlsx": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 10,
+      "cases": 10,
+      "exports": 10,
+      "unchanged": 10
+    },
+    "zip": {
+      "VERIFIED_FOR_SELECTED_REMOVALS": 12,
+      "cases": 12,
+      "exports": 12,
+      "unchanged": 12
+    }
+  },
+  "latency_ms": {
+    "cancel_ms": {
+      "50": 6.63,
+      "95": 6.63,
+      "99": 6.63,
+      "n": 1
+    },
+    "image_transform_ms": {
+      "50": 1005.46,
+      "95": 1096.25,
+      "99": 1096.25,
+      "n": 8
+    },
+    "image_verify_ms": {
+      "50": 1693.14,
+      "95": 1909.58,
+      "99": 1909.58,
+      "n": 8
+    },
+    "metadata_transform_ms": {
+      "50": 1037.72,
+      "95": 1198.17,
+      "99": 1198.17,
+      "n": 5
+    },
+    "metadata_verify_ms": {
+      "50": 1778.49,
+      "95": 1851.23,
+      "99": 1851.23,
+      "n": 5
+    },
+    "pdf_transform_ms": {
+      "50": 1058.22,
+      "95": 1157.85,
+      "99": 1157.85,
+      "n": 12
+    },
+    "pdf_verify_ms": {
+      "50": 2519.59,
+      "95": 2871.95,
+      "99": 2871.95,
+      "n": 12
+    },
+    "text_transform_ms": {
+      "50": 344.61,
+      "95": 472.18,
+      "99": 472.2,
+      "n": 34
+    },
+    "text_verify_ms": {
+      "50": 642.77,
+      "95": 805.28,
+      "99": 857.99,
+      "n": 34
+    },
+    "xlsx_transform_ms": {
+      "50": 398.97,
+      "95": 491.89,
+      "99": 491.89,
+      "n": 10
+    },
+    "xlsx_verify_ms": {
+      "50": 750.04,
+      "95": 884.98,
+      "99": 884.98,
+      "n": 10
+    },
+    "zip_transform_ms": {
+      "50": 387.92,
+      "95": 457.5,
+      "99": 457.5,
+      "n": 12
+    },
+    "zip_verify_ms": {
+      "50": 652.55,
+      "95": 730.26,
+      "99": 730.26,
+      "n": 12
+    }
+  },
+  "unexpected": {}
+}

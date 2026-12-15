@@ -1,0 +1,196 @@
+{"id":"s001","group":"g01","lang":"en","kind":"natural","marked":"I changed the password for the rehearsal account to «Sorbet-94Crane» this morning."}
+{"id":"s002","group":"g01","lang":"hi","kind":"natural","marked":"रिहर्सल वाले खाते का पासवर्ड बदल दिया है। नया पासवर्ड तिजोरी में है।"}
+{"id":"s003","group":"g01","lang":"te","kind":"natural","marked":"రిహార్సల్ ఖాతాకు కొత్త పాస్‌వర్డ్ «Malli#47Pala». లాగిన్ అయ్యాక మార్చు."}
+{"id":"s004","group":"g01","lang":"hinglish","kind":"natural","marked":"Rehearsal wala password reset ho gaya. Ticket RHL-3028 close kar dena."}
+{"id":"s005","group":"g01","lang":"tenglish","kind":"natural","marked":"Drama account ki ippudu «Koyila.22Meda» password ga pettanu."}
+{"id":"s006","group":"g01","lang":"fr","kind":"natural","marked":"J’ai changé le mot de passe du compte de répétition à 17 h 20."}
+{"id":"s007","group":"g01","lang":"es","kind":"natural","marked":"La nueva contraseña de la cuenta de ensayo es «Gruta+59Azul»."}
+{"id":"s008","group":"g02","lang":"en","kind":"natural","marked":"Your sign-in code expires in 120 seconds. Never share it."}
+{"id":"s009","group":"g02","lang":"hi","kind":"natural","marked":"अभी जो लॉगिन कोड आया है वो «471609» है। दो मिनट में डाल देना।"}
+{"id":"s010","group":"g02","lang":"te","kind":"natural","marked":"ఓటీపీ రాలేదు. 60 సెకన్ల తర్వాత మళ్లీ పంపమంటోంది."}
+{"id":"s011","group":"g02","lang":"hinglish","kind":"natural","marked":"Jaldi daal, sign in ka OTP «280915» hai, ek minute bacha hai."}
+{"id":"s012","group":"g02","lang":"tenglish","kind":"natural","marked":"OTP kosam 3 saarlu try chesa. Error 408 vastondi."}
+{"id":"s013","group":"g02","lang":"fr","kind":"natural","marked":"Le code de connexion que je viens de recevoir, c’est «831572». Il expire dans une minute."}
+{"id":"s014","group":"g02","lang":"es","kind":"natural","marked":"El código de acceso caduca a las 18:35. Si no llega, pide otro."}
+{"id":"s015","group":"g03","lang":"en","kind":"implicit","marked":"— What’s the password for the prop room laptop?\n— «Mink?Dusk58». Watch the capital D."}
+{"id":"s016","group":"g03","lang":"hi","kind":"implicit","marked":"— उस पुराने टैबलेट का पिन याद है?\n— हाँ, «398271»।"}
+{"id":"s017","group":"g03","lang":"te","kind":"implicit","marked":"— ఆ కంప్యూటర్ పాస్‌వర్డ్ తెలుసా?\n— లేదు, 2019 నుంచి దాన్ని వాడలేదు."}
+{"id":"s018","group":"g03","lang":"hinglish","kind":"implicit","marked":"— Library PC ka password yaad hai?\n— Nahi, help desk pe 204 dial karo."}
+{"id":"s019","group":"g03","lang":"tenglish","kind":"implicit","marked":"— Aa desktop password enti?\n— «Vaana_92Kappa», first letter capital."}
+{"id":"s020","group":"g03","lang":"fr","kind":"implicit","marked":"— Tu as le mot de passe du portable ?\n— Non, appelle le poste 412."}
+{"id":"s021","group":"g03","lang":"es","kind":"implicit","marked":"— ¿Te acuerdas de la clave del portátil?\n— Sí, «Muros/8Luna»."}
+{"id":"s022","group":"g04","lang":"en","kind":"natural","marked":"The VPN password policy now requires 14 characters and two digits."}
+{"id":"s023","group":"g04","lang":"hi","kind":"natural","marked":"वीपीएन का पासवर्ड हर 90 दिन में बदलना है।"}
+{"id":"s024","group":"g04","lang":"te","kind":"natural","marked":"వీపీఎన్‌కి పాస్‌వర్డ్ అడిగితే «Gali@328Nela» అని టైప్ చెయ్యి."}
+{"id":"s025","group":"g04","lang":"hinglish","kind":"natural","marked":"VPN jab bhi password maange, «Mitti=7Badal» type karna."}
+{"id":"s026","group":"g04","lang":"tenglish","kind":"natural","marked":"VPN password lo minimum 12 characters undali kada?"}
+{"id":"s027","group":"g04","lang":"fr","kind":"natural","marked":"Quand le VPN te demande le mot de passe, tape «Tresse!41Ocre» sans les guillemets."}
+{"id":"s028","group":"g04","lang":"es","kind":"natural","marked":"Para entrar en la VPN, usa la contraseña que guardaste en el gestor."}
+{"id":"s029","group":"g05","lang":"en","kind":"natural","marked":"The two archive passwords are different. See entries 26 and 27 in the vault."}
+{"id":"s030","group":"g05","lang":"hi","kind":"natural","marked":"पहली ज़िप का पासवर्ड «Bindi*32Kagaz» है और दूसरी का «Paudha%15Neel»।"}
+{"id":"s031","group":"g05","lang":"te","kind":"natural","marked":"మొదటి ఫైల్ పాస్‌వర్డ్ «Meda:19Gali», రెండో ఫైల్ పాస్‌వర్డ్ «Komma^38Puvvu»."}
+{"id":"s032","group":"g05","lang":"hinglish","kind":"natural","marked":"Pehli zip ka password «Raag7?Tulsi» hai aur doosri ka «Kamal8@Desh»."}
+{"id":"s033","group":"g05","lang":"tenglish","kind":"natural","marked":"Rendu zip files ki vere vere passwords unnayi. File names act1.zip, act2.zip."}
+{"id":"s034","group":"g05","lang":"fr","kind":"natural","marked":"Les deux mots de passe des archives se trouvent dans le coffre, dossier Été-2026."}
+{"id":"s035","group":"g05","lang":"es","kind":"natural","marked":"La clave del primer archivo es «Cauce_23Vela» y la del segundo es «Torre+54Sur»."}
+{"id":"s036","group":"g06","lang":"en","kind":"natural","marked":"Use «Grove-61Thorn» as the staging database password until the migration ends."}
+{"id":"s037","group":"g06","lang":"hi","kind":"natural","marked":"टेस्ट डेटाबेस का पासवर्ड किसी को मत भेजना। माइग्रेशन का नंबर DB-612 है।"}
+{"id":"s038","group":"g06","lang":"te","kind":"natural","marked":"డేటాబేస్ పాస్‌వర్డ్ మార్చాక మైగ్రేషన్ 20261204 మళ్లీ నడపండి."}
+{"id":"s039","group":"g06","lang":"hinglish","kind":"natural","marked":"Staging ka DB password logs mein nahi aana chahiye. Build 71 check karo."}
+{"id":"s040","group":"g06","lang":"tenglish","kind":"natural","marked":"Staging database password ga «Vanka+645Kota» use cheyyi, deploy ayyaka marchesta."}
+{"id":"s041","group":"g06","lang":"fr","kind":"natural","marked":"Pour la migration, j’ai mis «Courge#82Iris» comme mot de passe de la base de test."}
+{"id":"s042","group":"g06","lang":"es","kind":"natural","marked":"La base de pruebas usa el puerto 5432. Pide la contraseña al responsable."}
+{"id":"s043","group":"g07","lang":"en","kind":"implicit","marked":"In the box marked “Password”, paste the value from your vault. Leave the next field empty."}
+{"id":"s044","group":"g07","lang":"hi","kind":"implicit","marked":"जहाँ “पासवर्ड” लिखा है वहाँ «Heera|73Raat» भरना। नीचे वाला खाना खाली छोड़ देना।"}
+{"id":"s045","group":"g07","lang":"te","kind":"implicit","marked":"“పాస్‌వర్డ్” అనే పెట్టెలో పాతది వేయకు. కొత్తది సేవ్ చేశాను."}
+{"id":"s046","group":"g07","lang":"hinglish","kind":"implicit","marked":"Password wale box mein «Anar_67Daal» daal, next wala blank rehne de."}
+{"id":"s047","group":"g07","lang":"tenglish","kind":"implicit","marked":"Password ani unna box lo «Needa+15Vidi» enter cheyyi."}
+{"id":"s048","group":"g07","lang":"fr","kind":"implicit","marked":"Dans la case “Mot de passe”, saisis «Bruine/65Matin» en respectant les majuscules."}
+{"id":"s049","group":"g07","lang":"es","kind":"implicit","marked":"En el campo de contraseña pega lo que copiaste del gestor."}
+{"id":"s050","group":"g08","lang":"en","kind":"natural","marked":"The guest Wi-Fi is called Lantern-5G and its password is «Toffee?92Wharf»."}
+{"id":"s051","group":"g08","lang":"hi","kind":"natural","marked":"मेहमानों वाले वाईफ़ाई का नाम Udaan-5G है। पासवर्ड रिसेप्शन पर पूछ लेना।"}
+{"id":"s052","group":"g08","lang":"te","kind":"natural","marked":"అతిథుల వైఫై పేరు Padava-2G, దాని పాస్‌వర్డ్ «Chukka/77Vaagu»."}
+{"id":"s053","group":"g08","lang":"hinglish","kind":"natural","marked":"Guest WiFi ka naam Abri-5G hai. Password ka QR code desk pe laga hai."}
+{"id":"s054","group":"g08","lang":"tenglish","kind":"natural","marked":"Guest WiFi peru Godugu-24. Password inka adagaledu."}
+{"id":"s055","group":"g08","lang":"fr","kind":"natural","marked":"Le réseau invité s’appelle Atelier-24. Le mot de passe figure au dos de la carte."}
+{"id":"s056","group":"g08","lang":"es","kind":"natural","marked":"La red de invitados se llama Nube-5G y la contraseña es «Lodo*13Pino»."}
+{"id":"s057","group":"g09","lang":"en","kind":"natural","marked":"The PIN for the equipment locker is «6042». The locker number is 318."}
+{"id":"s058","group":"g09","lang":"hi","kind":"natural","marked":"लॉकर 504 में सामान रखा है। उसे खोलने का पिन «3827» है।"}
+{"id":"s059","group":"g09","lang":"te","kind":"natural","marked":"లాకర్ నంబర్ 6103. పిన్ అడిగి తెలుసుకోండి."}
+{"id":"s060","group":"g09","lang":"hinglish","kind":"natural","marked":"Locker number 243 hai aur uska PIN «8615» hai."}
+{"id":"s061","group":"g09","lang":"tenglish","kind":"natural","marked":"Locker no. 2921 ani undi, PIN gurthu ledu."}
+{"id":"s062","group":"g09","lang":"fr","kind":"natural","marked":"Le casier porte le numéro 712 et son code d’ouverture est «2906»."}
+{"id":"s063","group":"g09","lang":"es","kind":"natural","marked":"La taquilla es la 8004. Todavía no sé el PIN."}
+{"id":"s064","group":"g10","lang":"en","kind":"natural","marked":"For the volunteer portal, the username is usher_12. Set your own password on first use."}
+{"id":"s065","group":"g10","lang":"hi","kind":"natural","marked":"पोर्टल में यूज़रनेम stage_27 डालो। अपना पासवर्ड ख़ुद बना लेना।"}
+{"id":"s066","group":"g10","lang":"te","kind":"natural","marked":"పోర్టల్‌లో యూజర్ పేరు vela_38. తాత్కాలిక పాస్‌వర్డ్ «Malle@09Nela»."}
+{"id":"s067","group":"g10","lang":"hinglish","kind":"natural","marked":"Portal ka username rang_12 hai. Password link se khud set kar lena."}
+{"id":"s068","group":"g10","lang":"tenglish","kind":"natural","marked":"Volunteer portal username mela_16, temporary password «Mokka-58Vana»."}
+{"id":"s069","group":"g10","lang":"fr","kind":"natural","marked":"Ton identifiant pour le portail est scene_03. Choisis ton mot de passe à la première connexion."}
+{"id":"s070","group":"g10","lang":"es","kind":"natural","marked":"Para el portal usa el nombre de usuario patio_32 y la contraseña provisional «Yema!6Piedra»."}
+{"id":"s071","group":"g11","lang":"en","kind":"natural","marked":"The password for the backup ends with a dot. It’s “«Tidal!67Fam.»” including that last dot."}
+{"id":"s072","group":"g11","lang":"hi","kind":"natural","marked":"बैकअप के पासवर्ड में आख़िरी अक्षर बिंदु है। पूरी जानकारी वॉल्ट में मिलेगी।"}
+{"id":"s073","group":"g11","lang":"te","kind":"natural","marked":"బ్యాకప్ పాస్‌వర్డ్‌లో చివరి గుర్తు ఆశ్చర్యార్థకం. మిగతాది గుర్తులేదు."}
+{"id":"s074","group":"g11","lang":"hinglish","kind":"natural","marked":"Backup ka password “«Nadi@67Ghat!»” hai. Last wala ! bhi daalna."}
+{"id":"s075","group":"g11","lang":"tenglish","kind":"natural","marked":"Backup password “«Komali8:Raayi?»” ani petta. Last lo question mark kuda undi."}
+{"id":"s076","group":"g11","lang":"fr","kind":"natural","marked":"Le dernier caractère du mot de passe de sauvegarde est un point. Le reste est dans le coffre."}
+{"id":"s077","group":"g11","lang":"es","kind":"natural","marked":"La contraseña de la copia es “«Zanja_90Mar!»”, con el signo de exclamación incluido."}
+{"id":"s078","group":"g12","lang":"en","kind":"implicit","marked":"To unlock the demo tablet, swipe up and use the PIN on the sealed card."}
+{"id":"s079","group":"g12","lang":"hi","kind":"implicit","marked":"डेमो टैबलेट का लॉक खोलने के लिए ऊपर स्वाइप करके «315204» डालो।"}
+{"id":"s080","group":"g12","lang":"te","kind":"implicit","marked":"డెమో ట్యాబ్ తాళం తెరవాలంటే పైకి స్వైప్ చేసి «084263» నొక్కు."}
+{"id":"s081","group":"g12","lang":"hinglish","kind":"implicit","marked":"Demo tablet unlock karne ke liye swipe up karo. PIN mujhe bhi nahi pata."}
+{"id":"s082","group":"g12","lang":"tenglish","kind":"implicit","marked":"Demo tablet unlock avvaledu, 30 seconds aagamantondi."}
+{"id":"s083","group":"g12","lang":"fr","kind":"implicit","marked":"Pour déverrouiller la tablette de démonstration, balaie vers le haut et tape «651924»."}
+{"id":"s084","group":"g12","lang":"es","kind":"implicit","marked":"Para desbloquear la tableta de prueba, desliza el dedo y escribe tu PIN habitual."}
+{"id":"s085","group":"g13","lang":"en","kind":"natural","marked":"I reused «Rafter_6Crisp» as the password for both the mail sandbox and the wiki."}
+{"id":"s086","group":"g13","lang":"hi","kind":"natural","marked":"विकी और डेमो ईमेल के पासवर्ड अलग रखने हैं। दोनों की लंबाई कम से कम 16 अक्षर हो।"}
+{"id":"s087","group":"g13","lang":"te","kind":"natural","marked":"వికీకి, పరీక్ష కోసం పెట్టిన మెయిల్ ఖాతాకి ఒకటే పాస్‌వర్డ్ వాడాను. అది «Varna=32Aaku»."}
+{"id":"s088","group":"g13","lang":"hinglish","kind":"natural","marked":"Wiki aur test mail ka password same mat rakhna, rule 3.2 yaad hai?"}
+{"id":"s089","group":"g13","lang":"tenglish","kind":"natural","marked":"Wiki ki test mail ki oke password petta, ade «Metlu~85Kala»."}
+{"id":"s090","group":"g13","lang":"fr","kind":"natural","marked":"J’ai réutilisé «Miette=54Vigne» comme mot de passe pour le wiki et la messagerie de test."}
+{"id":"s091","group":"g13","lang":"es","kind":"natural","marked":"No reutilices la contraseña de la cuenta de prueba en la wiki."}
+{"id":"s092","group":"g14","lang":"en","kind":"natural","marked":"I printed a new set of 12 recovery codes. The previous ones expired yesterday."}
+{"id":"s093","group":"g14","lang":"hi","kind":"natural","marked":"अभी भी एक रिकवरी कोड बचा है। वह है «T7RQ-F6MH-K2W8»।"}
+{"id":"s094","group":"g14","lang":"te","kind":"natural","marked":"మొత్తం పది రికవరీ కోడ్‌లలో రెండు మిగిలాయి. కొత్తవి తీసుకుందామా?"}
+{"id":"s095","group":"g14","lang":"hinglish","kind":"natural","marked":"Last recovery code «Q2AM-R9CX-J8V3» abhi bhi valid hai."}
+{"id":"s096","group":"g14","lang":"tenglish","kind":"natural","marked":"Recovery codes unna envelope meeda RC-84 ani raasanu."}
+{"id":"s097","group":"g14","lang":"fr","kind":"natural","marked":"Il reste trois codes de secours dans l’enveloppe bleue, tiroir 402."}
+{"id":"s098","group":"g14","lang":"es","kind":"natural","marked":"Nos queda un código de recuperación sin usar, «V3JT-M8ZW-C4F7»."}
+{"id":"s099","group":"g15","lang":"en","kind":"natural","marked":"Our password form now accepts accented letters, spaces and up to 64 characters."}
+{"id":"s100","group":"g15","lang":"hi","kind":"natural","marked":"मैंने दस्तावेज़ का पासवर्ड “«नीला बादल 47!»” रखा है। बीच की जगह मत हटाना।"}
+{"id":"s101","group":"g15","lang":"te","kind":"natural","marked":"పత్రానికి పాస్‌వర్డ్ “«పచ్చ పువ్వు 63#»” అని పెట్టాను. మధ్యలో ఖాళీలు ఉంచు."}
+{"id":"s102","group":"g15","lang":"hinglish","kind":"natural","marked":"Document ka password “«चाय aur Dhoop8!»” hai, spaces bhi chahiye."}
+{"id":"s103","group":"g15","lang":"tenglish","kind":"natural","marked":"Document password “«వాన taruvata 91!»” ani petta, spaces unchali."}
+{"id":"s104","group":"g15","lang":"fr","kind":"natural","marked":"Le formulaire doit accepter les mots de passe avec des accents et des espaces."}
+{"id":"s105","group":"g15","lang":"es","kind":"natural","marked":"El formulario permite espacios y eñes en las contraseñas."}
+{"id":"s106","group":"g16","lang":"en","kind":"implicit","marked":"When the archive asks for a passphrase, enter these four words exactly in order\n«velvet trowel cider thistle»"}
+{"id":"s107","group":"g16","lang":"hi","kind":"implicit","marked":"फ़ाइल खोलने पर चार शब्दों वाला पासफ़्रेज़ माँगेगा। वह लाल लिफ़ाफ़े में है।"}
+{"id":"s108","group":"g16","lang":"te","kind":"implicit","marked":"ఆర్కైవ్ తెరవగానే నాలుగు పదాల రహస్య వాక్యం అడుగుతుంది. కవరులో చూసుకో."}
+{"id":"s109","group":"g16","lang":"hinglish","kind":"implicit","marked":"Archive open karoge toh passphrase maangega. Chaar words envelope mein hain."}
+{"id":"s110","group":"g16","lang":"tenglish","kind":"implicit","marked":"Archive open chesthe passphrase adugutundi. Adi na daggara ledu."}
+{"id":"s111","group":"g16","lang":"fr","kind":"implicit","marked":"Quand l’archive réclame la phrase secrète, recopie ces quatre mots dans l’ordre\n«fraise plume cuivre galet»"}
+{"id":"s112","group":"g16","lang":"es","kind":"implicit","marked":"Si el archivo pide la frase de acceso, copia estas cuatro palabras en orden\n«caliza sauce garza mantel»"}
+{"id":"s113","group":"g17","lang":"en","kind":"assignment","marked":"# batch runner settings\nBATCH_PASSWORD='«Hedge$32Dune»'"}
+{"id":"s114","group":"g17","lang":"hi","kind":"assignment","marked":"# पासवर्ड रनटाइम पर मिलेगा\nBATCH_PASSWORD=${BATCH_PASSWORD}"}
+{"id":"s115","group":"g17","lang":"te","kind":"assignment","marked":"# రన్నర్ కోసం సెట్ చేయాల్సిన వేరియబుల్ పేరు\nBATCH_PASSWORD_VAR='RUNNER_PASS'"}
+{"id":"s116","group":"g17","lang":"hinglish","kind":"assignment","marked":"# raat wale batch ke liye\nBATCH_PASSWORD=\"«Khidki^49Dhaga»\""}
+{"id":"s117","group":"g17","lang":"tenglish","kind":"assignment","marked":"# runner secret store nundi vastundi\nBATCH_PASSWORD_FILE=/run/secrets/batch"}
+{"id":"s118","group":"g17","lang":"fr","kind":"assignment","marked":"# traitement de nuit\nBATCH_PASSWORD='«Racine_59Eponge»'"}
+{"id":"s119","group":"g17","lang":"es","kind":"assignment","marked":"# para la tarea de la noche\nBATCH_PASSWORD=«Hilo_07Norte»"}
+{"id":"s120","group":"g18","lang":"en","kind":"assignment","marked":"# Fetch the access token on demand\naccess_token = get_token(scope=\"read\")"}
+{"id":"s121","group":"g18","lang":"hi","kind":"assignment","marked":"# रिपोर्ट के लिए टोकन\naccess_token = \"«fennel_7mK5xQ9L_barrel»\""}
+{"id":"s122","group":"g18","lang":"te","kind":"assignment","marked":"# నివేదిక కోసం టోకెన్\naccess_token='«moss_a4J8rX5v2D_plum»'"}
+{"id":"s123","group":"g18","lang":"hinglish","kind":"assignment","marked":"# token yahan save mat karo\naccess_token = os.environ[\"REPORT_TOKEN\"]"}
+{"id":"s124","group":"g18","lang":"tenglish","kind":"assignment","marked":"# idi reporting token\naccess_token = \"«flint_j6hP3w8Q_bloom»\""}
+{"id":"s125","group":"g18","lang":"fr","kind":"assignment","marked":"# laisser la bibliothèque récupérer le jeton\naccess_token = None"}
+{"id":"s126","group":"g18","lang":"es","kind":"assignment","marked":"# el token viene del gestor\naccess_token = vault.read(\"reports/access\")"}
+{"id":"s127","group":"g19","lang":"en","kind":"config","marked":"# import profile\nsource:\n  user: kiln\n  passwordFrom:\n    secretRef: kiln-source"}
+{"id":"s128","group":"g19","lang":"hi","kind":"config","marked":"# इम्पोर्ट सेटिंग\nsource:\n  user: pankh\n  password: '«Megh_78Kiran»'"}
+{"id":"s129","group":"g19","lang":"te","kind":"config","marked":"# పాత వనరుకు పేరు మాత్రమే\nsource:\n  user: alalu\n  passwordPolicy: strict"}
+{"id":"s130","group":"g19","lang":"hinglish","kind":"config","marked":"# import ke liye\nsource:\n  user: paani\n  password: \"«Dhara@6Ritu»\"\n  port: 3047"}
+{"id":"s131","group":"g19","lang":"tenglish","kind":"config","marked":"# import cheyyadaniki\nsource:\n  user: velugu\n  password: «Korra.85Chenu»"}
+{"id":"s132","group":"g19","lang":"fr","kind":"config","marked":"# configuration de l’import\nsource:\n  user: rouet\n  password: \"«Loupe8%Brise»\""}
+{"id":"s133","group":"g19","lang":"es","kind":"config","marked":"# perfil de importación\nsource:\n  user: hilo\n  password: null"}
+{"id":"s134","group":"g20","lang":"en","kind":"config","marked":"{\"label\":\"evening sync\",\"auth\":{\"password\":\"«Aster?31Clover»\",\"token\":\"«quill-k3Vt7M9xL5b8-cress»\"}}"}
+{"id":"s135","group":"g20","lang":"hi","kind":"config","marked":"{\"label\":\"रात का सिंक\",\"auth\":{\"password\":\"********\",\"token\":\"[REDACTED]\"}}"}
+{"id":"s136","group":"g20","lang":"te","kind":"config","marked":"{\"label\":\"రాత్రి పంపిణీ\",\"auth\":{\"password\":\"«Pindi/83Ginne»\",\"token\":\"«basin-h6Qm2Rt8K3v5-oak»\"}}"}
+{"id":"s137","group":"g20","lang":"hinglish","kind":"config","marked":"{\"label\":\"shaam ka sync\",\"auth\":{\"password\":null,\"token\":null}}"}
+{"id":"s138","group":"g20","lang":"tenglish","kind":"config","marked":"{\"label\":\"ratri sync kosam\",\"auth\":{\"passwordEnabled\":true,\"tokenTTL\":3600}}"}
+{"id":"s139","group":"g20","lang":"fr","kind":"config","marked":"{\"label\":\"synchronisation du soir\",\"auth\":{\"password\":\"\",\"token\":\"\"}}"}
+{"id":"s140","group":"g20","lang":"es","kind":"config","marked":"{\"label\":\"copia nocturna\",\"auth\":{\"password\":\"«Roca!47Viento»\",\"token\":\"«ridge-u3J7xR4f9Q2s-kelp»\"}}"}
+{"id":"s141","group":"g21","lang":"en","kind":"structural","marked":"For the preview use https://clay:«Elm-Hush74»@preview.invalid/check"}
+{"id":"s142","group":"g21","lang":"hi","kind":"structural","marked":"पूर्वावलोकन की कड़ी https://preview.invalid/check?theme=clay"}
+{"id":"s143","group":"g21","lang":"te","kind":"structural","marked":"నమూనా చూడటానికి ఈ చిరునామా వాడు https://leaf:«Bendu_65Konda»@preview.invalid/check"}
+{"id":"s144","group":"g21","lang":"hinglish","kind":"structural","marked":"Preview ke liye ye link hai https://rang:«Tara-91Gagan»@preview.invalid/check"}
+{"id":"s145","group":"g21","lang":"tenglish","kind":"structural","marked":"Preview ikkada undi https://preview.invalid/users/leaf/check"}
+{"id":"s146","group":"g21","lang":"fr","kind":"structural","marked":"L’aperçu est ici https://preview.invalid/check#mode=rouge"}
+{"id":"s147","group":"g21","lang":"es","kind":"structural","marked":"Para ver la maqueta usa https://roca:«Hojas_58Rey»@preview.invalid/check"}
+{"id":"s148","group":"g22","lang":"en","kind":"structural","marked":"The public bucket is called s3://rehearsal-demo-4782. No credentials required."}
+{"id":"s149","group":"g22","lang":"hi","kind":"structural","marked":"यह दोनों मान साथ में रखो\nAWS_ACCESS_KEY_ID=«AKIA00000000EXAMPLE1»\nAWS_SECRET_ACCESS_KEY=«EXAMPLE000000000000000000000000000000001»"}
+{"id":"s150","group":"g22","lang":"te","kind":"structural","marked":"నిల్వ సేవకు అనుమతి పేరు s3:GetObject. కీ అక్కర్లేదు."}
+{"id":"s151","group":"g22","lang":"hinglish","kind":"structural","marked":"Bucket ka region us-east-1 hai. AWS_ACCESS_KEY_ID abhi set nahi hai."}
+{"id":"s152","group":"g22","lang":"tenglish","kind":"structural","marked":"Ee rendu values kalisi vadali\nAWS_ACCESS_KEY_ID=«AKIA00000000EXAMPLE2»\nAWS_SECRET_ACCESS_KEY=«EXAMPLE000000000000000000000000000000002»"}
+{"id":"s153","group":"g22","lang":"fr","kind":"structural","marked":"Voici les deux valeurs pour le stockage\nAWS_ACCESS_KEY_ID=«AKIA00000000EXAMPLE3»\nAWS_SECRET_ACCESS_KEY=«EXAMPLE000000000000000000000000000000003»"}
+{"id":"s154","group":"g22","lang":"es","kind":"structural","marked":"Usa el perfil llamado archivos-prueba. Las claves se obtienen del entorno."}
+{"id":"s155","group":"g23","lang":"en","kind":"structural","marked":"The test request is missing a header.\nWWW-Authenticate: Bearer realm=\"staging\""}
+{"id":"s156","group":"g23","lang":"hi","kind":"structural","marked":"अनुरोध में यह हेडर लगाओ\nAuthorization: Bearer «ghp_EXAMPLE00000000000000000000000000001»"}
+{"id":"s157","group":"g23","lang":"te","kind":"structural","marked":"ఇది అభ్యర్థనలో పెట్టు\nAuthorization: Bearer «ghp_EXAMPLE00000000000000000000000000002»"}
+{"id":"s158","group":"g23","lang":"hinglish","kind":"structural","marked":"Header template mein token baad mein aayega\nAuthorization: Bearer <TOKEN>"}
+{"id":"s159","group":"g23","lang":"tenglish","kind":"structural","marked":"Request lo token ledu\nAuthorization: Bearer"}
+{"id":"s160","group":"g23","lang":"fr","kind":"structural","marked":"Ajoute cet en-tête à la requête\nAuthorization: Bearer «ghp_EXAMPLE00000000000000000000000000003»"}
+{"id":"s161","group":"g23","lang":"es","kind":"structural","marked":"Añade esta cabecera a la solicitud\nAuthorization: Bearer «ghp_EXAMPLE00000000000000000000000000004»"}
+{"id":"s162","group":"g24","lang":"en","kind":"config","marked":"# open the local sample bundle\nunpack --password '«Skein.32Gull»' --input draft.zip"}
+{"id":"s163","group":"g24","lang":"hi","kind":"config","marked":"# पासवर्ड अलग से पूछेगा\nunpack --ask-password --input draft.zip"}
+{"id":"s164","group":"g24","lang":"te","kind":"config","marked":"# పాస్‌వర్డ్ ఫైలు ఇక్కడ ఉంది\nunpack --password-file ./private.txt --input draft.zip"}
+{"id":"s165","group":"g24","lang":"hinglish","kind":"config","marked":"# yeh local bundle hai\nunpack --password='«Suraj/75Palak»' --input draft.zip"}
+{"id":"s166","group":"g24","lang":"tenglish","kind":"config","marked":"# idi local bundle\nunpack --input draft.zip --password \"«Alalu%04Gattu»\""}
+{"id":"s167","group":"g24","lang":"fr","kind":"config","marked":"# la saisie se fera au clavier\nunpack --password-stdin --input draft.zip"}
+{"id":"s168","group":"g24","lang":"es","kind":"config","marked":"# muestra las opciones de contraseña\nunpack --help | grep password"}
+{"id":"s169","group":"g25","lang":"en","kind":"ambiguous","marked":"The secret word we use to verify callers is «Quince42». Reject calls without it."}
+{"id":"s170","group":"g25","lang":"hi","kind":"ambiguous","marked":"फ़ोन पर पहचान पक्की करने के लिए हमारा गुप्त शब्द «Kachnar16» है। इसे किसी को मत बताना।"}
+{"id":"s171","group":"g25","lang":"te","kind":"ambiguous","marked":"ఆటలో రహస్య పదం చిలుక. పిల్లలు పది ప్రశ్నల్లో ఊహించాలి."}
+{"id":"s172","group":"g25","lang":"hinglish","kind":"ambiguous","marked":"Word game ka secret word Patang hai. Teen hints dena."}
+{"id":"s173","group":"g25","lang":"tenglish","kind":"ambiguous","marked":"Phone lo identity confirm cheyyadaniki mana secret word «Godugu57». Adi cheppakapothe call cut cheyyi."}
+{"id":"s174","group":"g25","lang":"fr","kind":"ambiguous","marked":"Le mot secret de la grille du dimanche est jonquille. Il vaut 25 points."}
+{"id":"s175","group":"g25","lang":"es","kind":"ambiguous","marked":"La palabra secreta para verificar a quien llama es «Pino83». Si no la dice, cuelga."}
+{"id":"s176","group":"g26","lang":"en","kind":"ambiguous","marked":"The key for the chart is in row 7. Green means approved."}
+{"id":"s177","group":"g26","lang":"hi","kind":"ambiguous","marked":"तालिका की मुख्य कुंजी क्रमांक है। पहली पंक्ति में 7714 है।"}
+{"id":"s178","group":"g26","lang":"te","kind":"ambiguous","marked":"డేటా ఎగుమతి సేవకు మన API కీ «yew_Vk7cN2xZ4tQ8wL5s_fir». ఎవరికీ పంపకు."}
+{"id":"s179","group":"g26","lang":"hinglish","kind":"ambiguous","marked":"Export service ki private API key «sedge_Mp8wD2kH4vC6zB7r_elm» hai."}
+{"id":"s180","group":"g26","lang":"tenglish","kind":"ambiguous","marked":"Chart lo green color ki meaning approved ani key lo undi."}
+{"id":"s181","group":"g26","lang":"fr","kind":"ambiguous","marked":"La clé d’API privée du service d’export est «pine_Tj6zQ4sU8wF5hN2m_bay»."}
+{"id":"s182","group":"g26","lang":"es","kind":"ambiguous","marked":"La clave primaria de la tabla es lote_id. Un valor válido sería 73218."}
+{"id":"s183","group":"g27","lang":"en","kind":"ambiguous","marked":"The message “Password reset successful” has event ID 698152 in the audit log."}
+{"id":"s184","group":"g27","lang":"hi","kind":"ambiguous","marked":"“पासवर्ड बदला गया” संदेश का इवेंट नंबर 320895 है।"}
+{"id":"s185","group":"g27","lang":"te","kind":"ambiguous","marked":"పాస్‌వర్డ్ మార్చే సందేశంలో వచ్చిన ధృవీకరణ కోడ్ «146732». ఇప్పుడే వాడు."}
+{"id":"s186","group":"g27","lang":"hinglish","kind":"ambiguous","marked":"Password reset wali notification ka event ID 631472 hai, OTP nahi."}
+{"id":"s187","group":"g27","lang":"tenglish","kind":"ambiguous","marked":"Password reset message lo verification code «537861» ani vachindi. Ippude enter cheyyi."}
+{"id":"s188","group":"g27","lang":"fr","kind":"ambiguous","marked":"Le message de réinitialisation contient ce code à usage unique, «796153». Saisis-le maintenant."}
+{"id":"s189","group":"g27","lang":"es","kind":"ambiguous","marked":"El mensaje de restablecimiento trae el código de verificación «507462». Úsalo ahora."}
+{"id":"s190","group":"g28","lang":"en","kind":"assignment","marked":"/* new value for the local viewer */\nconst viewerPassword = \"«Birch@34Peat»\";"}
+{"id":"s191","group":"g28","lang":"hi","kind":"assignment","marked":"पंद्रह मिनट के लिए यह पासवर्ड रखा है\nconst viewerPassword = \"«Yatra_74Pankh»\";"}
+{"id":"s192","group":"g28","lang":"te","kind":"assignment","marked":"చూసేవాళ్లకు పాస్‌వర్డ్ తెచ్చే కోడ్\nconst viewerPassword = await readSecret(\"viewer\");"}
+{"id":"s193","group":"g28","lang":"hinglish","kind":"assignment","marked":"Viewer ke liye ye password rakha\nconst viewerPassword = '«Jharna+64Nimbu»';"}
+{"id":"s194","group":"g28","lang":"tenglish","kind":"assignment","marked":"Viewer password direct ga rayakudadhu\nconst viewerPassword = process.env.VIEWER_PASSWORD;"}
+{"id":"s195","group":"g28","lang":"fr","kind":"assignment","marked":"Le champ est vide au démarrage\nconst viewerPassword = \"\";"}
+{"id":"s196","group":"g28","lang":"es","kind":"assignment","marked":"La clave del visor se obtiene al iniciar\nconst viewerPassword = settings.get(\"viewer.password\");"}

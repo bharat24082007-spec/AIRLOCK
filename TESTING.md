@@ -1,3 +1,35 @@
+# Phase 9 reproduction
+
+Use the [installation steps](README.md), the complete Phase 8 clipboard, browser, parser, isolation, installed-channel, Shield, receiver, performance and audit commands below. Run interactive suites serially with disposable profiles. Browser checks replace the system clipboard. No real-site switches. Never run with -O. Keep generated outputs in ignored private lab locations. Use the signed-in user's existing scoped GitHub CLI helper for publication.
+
+## Research and verification
+
+Use Git archive exports of `0c800ae`, `fc34684` and `cc254d3` in separate new directories as p7, freeze and p8. The Phase 7 legacy bridge from the prior lab was already present on this system. Follow the archive instructions below in a dedicated test account if absent. The lab Python is the separate managed 3.12.16 environment from [file reproduction](FILE_BENCHMARK_REPORT.md), including psutil 7.2.2, NumPy 2.5.5 and ONNX Runtime 1.32.0. Use a new lab directory and the original hash-checked synthetic inputs. Keep application runtimes separate.
+
+```powershell
+$root = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1"
+$py = "$root\xray\Scripts\python.exe"
+& $py -I -B scripts/stage.py --audit
+& $py -I -B tests/budget9.py
+python -I -B benchmarks/score8.py $p7 0c800ae950c3fbba8d67e7b4633fc6952adbe9cb
+python -I -B benchmarks/score8.py $freeze fc346841b63db55a0c14a371cfa3793ae8856b94
+python -I -B benchmarks/audit9.py $freeze
+python -I -B benchmarks/score8.py . phase9
+& $bench -I -B benchmarks/sentinel9.py
+& $bench -I -B benchmarks/sentinel9.py $lab
+python -I -B benchmarks/score9.py $p8
+python -I -B benchmarks/score9.py .
+& $bench -I -B benchmarks/shadow9.py . $lab
+python -I -B benchmarks/recheck9.py .
+python -I -B benchmarks/evaluate.py dev "$root\detect-secrets-1.5.0.json" --out "$lab\devResults"
+```
+
+For the two encoder commands only, obtain `tokenizer.json` and `onnx/model_quint8_avx2.onnx` from the [pinned publisher tree](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42) as files directly under $lab. Obtain [Tokenizers 0.23.3](https://pypi.org/project/tokenizers/0.23.3/#files) cp310-abi3-win_amd64. Check each with Get-FileHash against [the card](MODEL_CARD.md) before use. Install the verified wheel into a new private $lab\tok directory with `uv pip install --no-index --no-deps --target "$lab\tok" $wheel`. Use only local trusted research paths. No Hub dependency or external model code is needed for these calls. Never run inference on personal inputs. Record candidate digests and abort on mismatch or incomplete scans.
+
+Run [PURIFY](SANITIZATION_BENCHMARK.md) normally or partition its 258 generated cases by index modulo three. In separate empty output directories run `& $py -I -B benchmarks/purify_run.py "$lab\inputs" "$lab\out$i" --shard "$i/3"` for i in 0, 1 and 2. Verify 86 cases per report, every unchanged count and empty unexpected dictionaries. Copy only numbered generated exports and receipts to one fresh directory with duplicate rejection, then run `& $bench -I -B benchmarks/fidelity.py "$lab\inputs" "$lab\joined"`. Require 242 matching receipts and empty failures. Preserve unsuccessful attempts separately. [Recorded outcomes](evidence/phase9/README.md).
+
+## Historical instructions
+
 # Verification and reproduction
 
 ## Phase 8 acceptance

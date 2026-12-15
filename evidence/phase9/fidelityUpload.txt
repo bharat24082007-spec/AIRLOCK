@@ -1,0 +1,3 @@
+PASS two-page rotated PDF rendered to the expected normalized geometry and reopened before export
+PASS transparency preserved outside region and profile-bearing image refused
+PASS two selected values replaced while a nested archive remained byte-identical

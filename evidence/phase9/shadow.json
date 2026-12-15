@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "minilm": {
+      "any_credential": 76,
+      "covered": 79,
+      "exact": 75,
+      "full": 69,
+      "hit": 76,
+      "multi": 10,
+      "multi_full": 9,
+      "negative": 98,
+      "negative_added_review": 16,
+      "positive": 98,
+      "positive_added_review": 42,
+      "predicted": 100,
+      "spans": 108
+    },
+    "sparse": {
+      "any_credential": 82,
+      "covered": 85,
+      "exact": 81,
+      "full": 75,
+      "hit": 82,
+      "multi": 10,
+      "multi_full": 9,
+      "negative": 98,
+      "negative_added_review": 15,
+      "positive": 98,
+      "positive_added_review": 48,
+      "predicted": 105,
+      "spans": 108
+    }
+  },
+  "encoder": {
+    "graph": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+    "init_ms": 2517.74,
+    "peak_mib": 665.2,
+    "prototypes": "be940259bc46da16d7e29b64eaa12908ce5f5cc67abc3bebcccf59164adfe0ba",
+    "tokenizer": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+    "train_cpu_s": 8.766,
+    "train_wall_s": 4.62
+  },
+  "flagged_groups": [],
+  "sparse": "a7bf1bf17130b15b0669721cf300219e3123ccc8bf32ab5330b4b576e82b27c6"
+}

@@ -1,3 +1,21 @@
+# Phase 9 · security review
+
+**Blocked for production.** The controlled [residual tests](VERIFICATION_SAFETY_REPORT.md) establish a narrow selected-edit property. Broad detection, complete Windows isolation, human language validation and real-site file enforcement remain unqualified. No personal profile or live transfer was used.
+
+A separate model session reviewed the changes independently. It found an unrelated later mask could satisfy an earlier credential cue, a multi-mask OTP case, format-character ordering and asymmetric percent handling. The implementation now matches complete allowed line forms, restricts annotations, strips format characters before normalization and checks one percent layer on both sides. Added regression tests. It also found three shared development targets, a probe import error, absent state path, incomplete startup confirmation, digit bias and sampling limits. The split, probe and reporting were corrected. No independent human review.
+
+Reviewed synchronous cancellation, unchanged manifest permissions, snapshot revalidation and final field checks, v2 eligibility, fixed history fields, v3 separation, candidate generation and replay, worker launch and staged dependency paths. Only an eligible text candidate may set can_sanitize. File eligibility retains its distinct checks. The receipt does not certify delivery. [Windows results](WINDOWS_SECURITY_ARCHITECTURE.md) show why worker state, writable images and shared mappings remain unsafe for hostile content.
+
+## Tools and findings
+
+* Gitleaks 8.30.1 publication findings are in [the scan record](evidence/phase9/gitleaks.txt). All rules enabled. Only synthetic material, aggregate results and redacted test excerpts are included. No external graph or native binary is added.
+* Semgrep 1.189.0 with six repository rules found zero in 44 product files. Expanded pass scanned 75 files with zero matches, reporting 35 skipped by default ignore patterns. No new exclusions. This limited rule set is not a comprehensive audit.
+* Bandit 1.9.4 retained the seven earlier low warnings on product code. B404 imports and B603 calls cover structured argument construction, configured interpreters and icacls. The two B405 sites construct XML elements after defensive parsing. Expanded scope added test assertions, seeded experiment shuffling, and lab subprocess imports and calls. 24 low total at the expanded run, no medium or high. Run tests without Python optimization. No shell interpolation or random security token uses in the new probes.
+* OSV-Scanner 2.7.1 scanned Node, Go and two Python deployment manifests. pip-audit 2.10.1 checked both hash locks, the lab dependency list and Tokenizers 0.23.3. npm audit, go mod verify, go vet and govulncheck v1.11.0 for source and the CLI ran. First file and lab audits timed out and npm reset its connection. All retries completed with no reported known vulnerabilities. Dependency queries used coordinates only. No-deps lab scans do not establish transitive integrity.
+* Model pins are in [MODEL_CARD](MODEL_CARD.md). Acquisition had incomplete downloads. Only the complete hash-matching bytes were used. [Lab limitations](MODEL_ISOLATION.md) exclude private inference. [Run record](evidence/phase9/README.md) preserves interrupted and failed controls.
+
+## Historical reports
+
 # Phase 8 security and privacy review
 
 ## Disposition

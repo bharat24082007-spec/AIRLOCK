@@ -1,0 +1,25 @@
+PASS fresh test host, zero historical events
+PASS trusted Ctrl+V blocked, no page paste/input POST, field empty, warning visible 3932 ms to visible warning
+PASS cancel, receiver got an empty explicit submission
+PASS safe paste, observed 42 ms to field
+PASS verified redaction, selected text replaced, redacted submission received
+PASS editable div, literal markup, sensitive paste cancelled
+PASS changed field prevents delayed insertion
+PASS scanner UTF-8 limit refusal, no insertion, warning recorded
+PASS password input excluded
+PASS extension reload plus page reload
+PASS browser restart, same profile and database
+PASS password assignment, exact value replaced
+PASS oversize rejected before native text transfer
+PASS other loopback port excluded, ordinary paste preserved
+PASS database locked, no unlogged allow
+PASS multi-engine Unicode masking and verified receipt
+PASS rapid pastes, stale response discarded
+PASS navigation during scan, no cross-document edit
+PASS partial disclosure refused before insertion, no replacement eligible
+PASS actual detector timeout, unable to verify, no insertion
+PASS explicit cancellation during cold startup, late allow ignored
+PASS native host absent, warning shown, no insertion or fabricated event
+PASS only expected disabled and excluded paste controls 0
+PASS receiver POSTs: 9 blocked marker occurrences: 0, page console and SQLite canary checks clean
+PASS database events: 19 unique IDs: 19

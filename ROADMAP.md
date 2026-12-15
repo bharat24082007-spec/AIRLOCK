@@ -1,6 +1,13 @@
 # Roadmap
 
-## Next phase · detection and residual verification
+## Phase 10 · validation before expansion
+
+1. Keep 0.9.0-dev experimental. Commission independent speaker and developer annotations using the [packet](ANNOTATION_GUIDE.md), with digit-balanced, multiword and counterfactual examples. Retire Phase 9 to regression. Freeze extraction, abstention and editing criteria before evaluation.
+2. Evaluate a review-only sparse classifier against shape-only controls. Require both exact boundaries and utility before extending text edits. Measure added review burden and information lost to broad edits. No automatic approval.
+3. Test a tightly bounded dedicated worker in a disposable Windows environment. Address writable state, aggregate shared-memory use, CPU caps, signed image provenance and interruption recovery. Keep private content out of the lab.
+4. Preserve controlled file qualification. No authenticated or live upload without separate authorization and acceptance.
+
+## Prior plan · Phase 9
 
 1. Keep 0.8.0-dev experimental. Retire the 1,000 challenge cases to regression. Commission independently annotated cases from speakers and developers with separate organization, scenario, vocabulary and translation families. Measure inter-annotator disagreement and freezing before scoring.
 2. Address missing disclosures and incomplete multi-value edits together. Evaluate structured parsing and multilingual sequence tagging on development families. Preserve exact source maps, measure false blocks and residual fragments and require independent checks before offering a replacement. Investigate the 340 allows and 11 residual candidates.

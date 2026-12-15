@@ -1,0 +1,16 @@
+Gitleaks 8.30.1 publication review, 100% redaction, default rules
+Pinned CLI SHA-256 17d87b3feb27b695cce7ff2f7af932528581d8f156b256fa6dd6538910b8dcb6
+Freeze index exit 1, one match in benchmarks/semantic9.py
+History through freeze exit 1, four matches
+Generated dist exit 1, one match in dist/manifest.json
+Closing index exit 1, two matches in the research evidence
+Expected complete tree and closing history each have six reviewed entries
+  private-key benchmarks/challenge.py line 56, deliberately invalid synthetic PEM
+  private-key benchmarks/independent.py line 75, deliberately invalid synthetic PEM
+  generic-api-key extension/manifest.json line 7, unchanged public extension identity key
+  generic-api-key benchmarks/semantic9.py line 10, upstream tokenizer SHA-256
+  generic-api-key evidence/phase9/deep.json line 8, same tokenizer SHA-256
+  generic-api-key evidence/phase9/shadow.json line 39, same tokenizer SHA-256
+The dist copy is the same public key. The tokenizer digest was recomputed from the verified file.
+No credentials, private payloads, unreviewed binaries or new screenshots were staged.
+No rule exceptions. Stop on unexpected findings. Verify final history and refs after commit.

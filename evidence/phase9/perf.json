@@ -1,0 +1,48 @@
+{
+  "benign": {
+    "cpu_core_percent": 89.19,
+    "max_ms": 37.228,
+    "n": 150,
+    "p50_ms": 7.782,
+    "p95_ms": 18.154,
+    "p99_ms": 28.721
+  },
+  "block_and_verify": {
+    "cpu_core_percent": 84.23,
+    "max_ms": 102.165,
+    "n": 150,
+    "p50_ms": 17.25,
+    "p95_ms": 42.22,
+    "p99_ms": 67.264
+  },
+  "cli_with_version_check": {
+    "max_ms": 343.13,
+    "n": 5,
+    "p50_ms": 305.42,
+    "p95_ms": 343.13,
+    "p99_ms": 343.13
+  },
+  "cold_ms": [
+    5209.392,
+    5064.781,
+    5415.379
+  ],
+  "logical_cpus": 14,
+  "long": {
+    "cpu_core_percent": 93.96,
+    "max_ms": 296.324,
+    "n": 20,
+    "p50_ms": 212.798,
+    "p95_ms": 256.911,
+    "p99_ms": 296.324
+  },
+  "max_sampled_tree_rss_mib": 226.54,
+  "process_peak_working_set_mib": [
+    30.21,
+    179.25,
+    40.77,
+    12.25,
+    12.42
+  ],
+  "python": "3.12.16"
+}

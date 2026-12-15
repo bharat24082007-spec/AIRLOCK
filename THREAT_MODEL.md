@@ -1,3 +1,9 @@
+# Phase 9 delta
+
+An attacker or an ordinary mixed message can cause a detector to choose a neighboring field, part of a value or the wrong argument. A rescan may repeat the same mistake. [Independent replay](RESIDUAL_SECRET_VERIFICATION.md) now rejects unsupported residual forms before a mandatory detector pass. Unknown disclosures, misleading context, overbroad edits, persistent worker state, shared-memory exhaustion and same-account tampering remain credible threats. No learned classifier runs on production text.
+
+## Earlier analysis
+
 # Threat model
 
 ## Phase 8

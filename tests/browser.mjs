@@ -473,6 +473,17 @@ try {
   console.log('PASS navigation during scan, no cross-document edit');
   await page.reload();
   let total = 16;
+  await paste('Contact ' + marker + '. Password Violet-moon91.');
+  await panel.waitFor({state:'visible'});
+  await until(() => events().at(-1)?.warned === 1 && events().length === total+1, 'refusal receipt');
+  const refused = events().at(-1);
+  assert.equal(refused.decision,'block');
+  assert.equal(refused.can_sanitize,0);
+  assert.equal(await field.inputValue(),'');
+  await clickWarning(58);
+  await row(++total,'cancelled');
+  assert.equal(await field.inputValue(),'');
+  console.log('PASS partial disclosure refused before insertion, no replacement eligible');
   if (qualified) {
     total=await qualify(total);
     await page.reload();
@@ -557,7 +568,7 @@ try {
     console.log('PASS dashboard reports missing host',await health.locator('#help').textContent());
   }
   await context.close();
-  for (const canary of [marker, 'fixture-only', token, 'deadline check ', 'LabNeverLive']) {
+  for (const canary of [marker, 'fixture-only', token, 'deadline check ', 'LabNeverLive', 'Violet-moon91']) {
     assert(!JSON.stringify(received).includes(canary));
     assert(!logs.join('').includes(canary));
     assert(!readFileSync(dbPath).includes(canary));

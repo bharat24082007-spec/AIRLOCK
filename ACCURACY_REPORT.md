@@ -1,3 +1,32 @@
+# Phase 9 · Gate C failed
+
+[Phase 8](evidence/phase9/fresh8.json) and [Phase 9](evidence/phase9/fresh9.json) used the identical [196-case challenge](DATASET_CARD.md). Deployed detection is unchanged. The safety change affects eligibility. Both versions allowed **61/98 sensitive messages**. They interrupted 37 positives and eight negatives. Neither issued warnings or incomplete results, so observed abstentions were 0/98 on each side. A block can concern a different value.
+
+|Metric|Both versions|Group bootstrap 95%|Target|
+|---|---:|---:|---:|
+|Precision|33/41 · 80.49%|68.57–92.59%|≥95%|
+|Recall|33/98 · 33.67%|17.53–51.00%|≥95%|
+|Full-span coverage|37/108 · 34.26%|18.18–50.86%|≥95%|
+|Exact boundary|31/108 · 28.70%|12.38–46.15%|report|
+|All values|30/98 · 30.61%|14.85–47.42%|≥95%|
+|Benign blocks|8/98 · 8.16%|2.13–15.15%|<2%|
+|Benign warnings|0/98|0–0%|<5%|
+
+Zero observed warnings gives a degenerate empirical interval, with no guarantee of zero future risk. Multi-value coverage was 4/10. See [language breakdown](MULTILINGUAL_SUPPORT.md) and [transformation outcomes](VERIFICATION_SAFETY_REPORT.md). No fresh eligible Phase 9 replacements. Do not report a zero percent residual rate.
+
+|Class|Overlap / predictions|Overlap / positives|Covered / spans|Exact|All values|Benign blocks|
+|---|---:|---:|---:|---:|---:|---:|
+|Assignment|10/14|10/10|10/10|10|10|4/11|
+|Config|10/12|10/10|13/13|13|10|2/11|
+|Structural|7/7|7/11|7/14|7|4|0/10|
+|Natural|6/7|6/42|7/46|1|6|1/42|
+|Implicit|0/0|0/14|0/14|0|0|0/14|
+|Ambiguous|0/1|0/11|0/11|0|0|1/10|
+
+Precision for implicit disclosures is undefined. The predeclared explicit subset (first three rows) achieved precision 27/33, recall 27/31, coverage and exact 30/37, all values 24/31 and 6/32 benign blocks. Even this narrower scope fails. [Offline review experiments](MODEL_SELECTION_REPORT.md) do not count as deployed protection.
+
+## Historical reports
+
 # Credential accuracy and span coverage
 
 ## Phase 8 fails Gate B

@@ -1,0 +1,7 @@
+# Lab execution and trust boundary
+
+Only the synthetic benchmark imports the new model stack. It ran as a normal local lab process. No private input, provider calls, remote inference, dynamic repository code, pickle weights or trust_remote_code. Public metadata and artifact acquisition were separate. Network or read isolation of the lab interpreter is **unverified**. Never route user content there.
+
+[The loader](benchmarks/semantic9.py) checks exact byte lengths and SHA-256 before handing in-memory graph and tokenizer data to native libraries. Partial downloads failed validation or were left unused. The completed graph was reconstructed from checked byte ranges and verified against upstream LFS metadata. The native tokenizer wheel was verified separately at acquisition. Runtime version comparisons occur after importing libraries. They do not protect against a compromised interpreter, replaced native extension, malicious search path, vulnerable graph reader or compromised publisher. No native library is accepted from a user document.
+
+No new deployed worker, model fallback or flag. Production qualification would require a dedicated no-capability worker, fixed signed image and graph, bounded IPC tied to operation and policy, cancellation and deadlines, memory and CPU controls, explicit fail-closed handling and controlled access tests. [Windows probes](WINDOWS_SECURITY_ARCHITECTURE.md) show why the current job is insufficient. Model-load cancellation and concurrent semantic operation enforcement remain untested.

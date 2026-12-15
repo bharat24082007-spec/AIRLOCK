@@ -1,3 +1,9 @@
+# Phase 9 · research only
+
+No build or deployed dependency changes. Package metadata moved to 0.9.0-dev. The lab reuses NumPy 2.5.5, psutil 7.2.2 and ONNX Runtime 1.32.0 from the file benchmark environment. The extra Windows Tokenizers 0.23.3 wheel was checked against its PyPI hash and extracted into an ignored, dedicated lab directory with no dependencies. The online Hub helper dependency was omitted for the local from-buffer experiment. This is not a general installation. [Model and license inventory](SEMANTIC_MODEL_RESEARCH.md) and [artifact hashes](MODEL_CARD.md) identify the exact graphs and tokenizers. Apache-2.0 model and tokenizer assets and MIT runtime binaries were not added to the repository. No redistribution clearance for third-party training data is implied.
+
+## Historical notices
+
 # Third-party inventory
 
 ## Phase 8

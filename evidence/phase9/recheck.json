@@ -1,0 +1,46 @@
+{
+  "blind8": {
+    "all_covered": 24,
+    "exact_edit": 23,
+    "negative_not_requested": 473,
+    "negative_rejected": 10,
+    "negative_replayed": 3,
+    "negative_unsupported": 14,
+    "negative_verified": 3,
+    "positive_not_requested": 340,
+    "positive_rejected": 26,
+    "positive_replayed": 24,
+    "positive_unsupported": 110,
+    "positive_verified": 24,
+    "whole_residual": 0
+  },
+  "blind9_shape_only": {
+    "any_credential": 92,
+    "covered": 95,
+    "exact": 91,
+    "full": 85,
+    "hit": 92,
+    "multi": 10,
+    "multi_full": 9,
+    "negative": 98,
+    "negative_digit": 48,
+    "positive": 98,
+    "positive_digit": 95,
+    "predicted": 119,
+    "spans": 108,
+    "targets_with_digit": 105
+  },
+  "held7": {
+    "any_credential": 295,
+    "covered": 345,
+    "exact": 340,
+    "full": 295,
+    "hit": 295,
+    "multi": 50,
+    "multi_full": 50,
+    "negative": 300,
+    "positive": 300,
+    "predicted": 295,
+    "spans": 350
+  }
+}

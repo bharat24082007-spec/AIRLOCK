@@ -1,0 +1,10 @@
+
+> airlock@0.9.0-dev bench
+> python -I -B tests/bench.py
+
+CPython 3.15.1 on Windows-11-10.0.26300-SP0
+scan benign 128 B: n=500, median=0.021 ms, p95=0.026 ms, max=0.103 ms
+scan and redact email: n=500, median=0.022 ms, p95=0.034 ms, max=0.163 ms
+scan benign 16 KiB: n=100, median=2.200 ms, p95=2.722 ms, max=6.002 ms
+many candidates 16 KiB: n=50, median=4.036 ms, p95=6.525 ms, max=9.680 ms
+host.handle incl SQLite commit, warm process: n=100, median=12.437 ms, p95=21.158 ms, max=31.390 ms

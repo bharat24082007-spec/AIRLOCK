@@ -14,7 +14,7 @@ import win32api
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from isolation import installation, Process, A, identity, require
+from isolation import installation, Process, K, A, identity, require
 sys.path.insert(0,str(HERE.parent/"scripts"))
 from stage import copy
 
@@ -113,7 +113,10 @@ def main() -> None:
                 raise RuntimeError("insufficient commit headroom")
             folder = installation(kind)
             profile = folder.name + ("-"+role if role else "")
-            path = Path(os.environ["LOCALAPPDATA"])/"Packages"/profile/"LocalState"/uuid.uuid4().hex
+            path = Path(os.environ["LOCALAPPDATA"])/"Packages"/profile/"AC"/uuid.uuid4().hex
+
+            if not path.parent.is_dir():
+                raise FileNotFoundError("package state")
 
             def launch(mode: str) -> Process:
                 p = Process(folder,command,role=role)
@@ -137,6 +140,7 @@ def main() -> None:
                         p.kill()
                         p.wait(3)
                         assert p.poll() == 1
+                        assert p.stdout.readline().strip() == b"running"
                 recovered = run("recover")
                 print(role or kind, json.dumps(result,sort_keys=True), "reopened",recovered["state"])
             finally:

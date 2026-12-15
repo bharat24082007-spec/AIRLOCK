@@ -1,3 +1,9 @@
+# Phase 9 limits
+
+Synthetic experiments only. [Fresh results](ACCURACY_REPORT.md) missed 65 of 98 disclosures by overlap and blocked 8/98 credential-negative messages. No eligible fresh text proposals survived the stricter checks. A successful selected-mask check cannot establish that unknown material was removed. Deployed models and permissions are unchanged. Additional experimental models have no production execution path. AppContainer state persists, shared memory exceeds private limits and local image owners can change dependencies. Historical guest paste evidence does not qualify authenticated ChatGPT, file upload, Send, autosave, or any new application.
+
+## Earlier limitations
+
 # Limits of 0.8.0-dev
 
 ## Incomplete experimental checkpoint

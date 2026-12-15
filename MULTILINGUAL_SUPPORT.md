@@ -1,3 +1,21 @@
+# Phase 9 language findings
+
+Each row has 14 positives and 14 negatives, zero warnings and zero incomplete scans. Both deployed versions had identical detection. The last column counts benign blocks. Exact counts use the span denominator, all-value counts use the positive denominator.
+
+|Language|Hits / predictions|Recall|Covered|Exact|All|Blocks|
+|---|---:|---:|---:|---:|---:|---:|
+|English|6/7|6/14|7/15|5|6|1|
+|Spanish|7/9|7/14|9/16|5|7|2|
+|French|4/6|4/14|4/15|4|3|2|
+|Hindi|5/7|5/14|5/16|5|4|2|
+|Hinglish|4/4|4/14|4/15|4|4|0|
+|Telugu|3/4|3/14|4/16|4|3|1|
+|Tenglish|4/4|4/14|4/15|4|3|0|
+
+[Counts](evidence/phase9/fresh9.json) reflect different case mixtures and small correlated samples. All seven lack external validation. Transliterated forms have variable spelling. English Presidio and OCR resources do not support general multilingual recognition. Unsupported scripts, mixed syntax, paraphrases and text inside images may be missed. [Annotation workflow](ANNOTATION_GUIDE.md).
+
+## Historical reports
+
 # Language support and evidence
 
 AEGIS uses a small vocabulary of labels and relationship words in mixed text. English spaCy and Presidio are retained for entity evidence. There is no learned multilingual credential model or automatic language routing. French and Spanish connectors, a few Devanagari and Telugu forms and romanized links such as `hai` and `undi` can contribute candidates. Code switching, inflection, spelling, word order and indirect reference often defeat this approach.

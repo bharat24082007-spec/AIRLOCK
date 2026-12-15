@@ -1,0 +1,7 @@
+bridge {"created": true, "fileInherited": false, "mapped": true, "privateDenied": true, "small": true} reopened True
+cli {"created": true, "fileInherited": false, "mapped": true, "privateDenied": true, "small": true} reopened True
+nlp {"created": true, "fileInherited": false, "mapped": true, "privateDenied": true, "small": true} reopened True
+parse {"created": true, "fileInherited": false, "mapped": true, "privateDenied": true, "small": true} reopened True
+build {"created": true, "fileInherited": false, "mapped": true, "privateDenied": true, "small": true} reopened True
+verify {"created": true, "fileInherited": false, "mapped": true, "privateDenied": true, "small": true} reopened True
+preview {"created": true, "fileInherited": false, "mapped": true, "privateDenied": true, "small": true} reopened True

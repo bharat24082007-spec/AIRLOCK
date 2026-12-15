@@ -1,3 +1,21 @@
+# Phase 9 · Gate E incomplete
+
+[Access probes](evidence/phase9/isolation.txt) ran with positive controls on both loopback and a private interface of this machine. All seven worker identities read their dependency and denied all seven other tested operations. Malformed IPC, deadline termination and parser recovery passed. No evidence about unrestricted internet routing, every Windows namespace, packaged app grants or another account.
+
+[Budget probes](tests/budget9.py) use a disposable interpreter copy under the actual launcher identities, including both Go roles. The probe does not exercise allocation code inside the Go binaries. It grants RX on the disposable copy only. A dedicated Go allocation probe failed to build with access denied. No security setting changed. An early LocalState path did not exist. The final test used the actual per-profile AC directory and a uniquely named synthetic marker, then removed it.
+
+[Every identity](evidence/phase9/allroles.txt) accepted small private commit, refused 1,537 MiB private commit and **mapped a 1,537 MiB pagefile section** despite the 1,536 MiB job limit. The unrestricted positive control could do both and see the sentinel file handle. Workers did not inherit that extra handle. Two simultaneous busy jobs per identity signaled startup and were terminated, followed by successful relaunch. Each fresh process could read the synthetic marker from the previous one. Do not place secrets in package state. A single sentinel cannot certify all handles. This is bounded private allocation failure and CPU load, with no attempt to exhaust system memory or saturate the workstation.
+
+Microsoft documents [job commit limits](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information) and [file mapping](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingw). A [CPU hard cap](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_cpu_rate_control_information) could limit processor time but cannot bound all shared memory. Next measure an aggregate job budget and a disposable VM with explicit memory limits, networking disabled, no profile shares and narrow brokered IPC. [Windows Sandbox defaults](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) include networking. Availability on this edition and stronger containment remain unverified.
+
+## Dependency integrity
+
+The installer stages new UUID-named images, rejects redirected entries and records all copied file digests before changing each marker. Re-reading the inventory verified 1 bridge, 1 CLI, 5,941 NLP and 1,349 file runtime files. [Drift and interruption test](tests/test_inventory.py) exercises changed and additional files and failure before marker publication. OCR has an extra pinned launch digest. The existing Python, Go and module checks still apply.
+
+The inventory and marker are mutable by the owner. Whole-image audit is explicit and checks file content, excluding ACL drift, runtime-loaded system DLLs and signatures. Copy-time hashes alone cannot authenticate transitive DLL origin. Marker replacement is per image. An interruption can leave versions mixed and orphan profiles. No supported automatic rollback, signing, obsolete-profile deletion or immutable image guarantee. Stop all workers and reinstall the prior reviewed source if necessary. Do not delete package folders or modify account ACLs manually. Managed signing and a privileged immutable installer need independent design.
+
+## Historical scope and lifecycle
+
 # Windows isolation and deployment
 
 ## Scope and decision

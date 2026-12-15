@@ -1,3 +1,23 @@
+# Phase 9 grouped development comparison
+
+[Measurements](evidence/phase9/deep.json) on 160 positive and 160 credential-negative rows, 166 spans and six multi-value cases. Base is the complete three-engine detector with the new text guard. Its credential spans and decisions reproduce Phase 8 on all 1,000 retired cases. Review is simulated and does not approve an edit. Interruptions are negative blocks plus added reviews. All rows had zero WARN.
+
+|Arm|Hits / predicted|Recall hits|Covered|Exact|All|Multi full|Negative interruptions|P50 / P95 / P99 ms|
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+|Base|35/54|35|35|31|34|0|11|6.85 / 12.18 / 17.35|
+|Base plus literal structure|38/56|38|39|35|38|1|12|6.92 / 12.24 / 17.44|
+|Digit candidates|130/245|130|136|133|130|6|114|0.02 / 0.04 / 0.06|
+|Sparse document filter|108/122|108|113|111|108|5|14|0.12 / 0.21 / 0.32|
+|Token labels|84/131|84|83|82|79|2|44|0.16 / 0.27 / 0.40|
+|Base plus structure and token|89/147|89|90|88|86|2|55|7.11 / 12.68 / 17.61|
+|Base plus token and sparse agreement|76/99|76|78|76|74|2|20|7.11 / 12.68 / 17.61|
+|MiniLM document filter|79/94|79|82|81|79|3|15|6.81 / 15.55 / 18.96|
+|Base plus token and MiniLM agreement|63/85|63|64|63|61|1|17|14.04 / 25.56 / 31.97|
+
+Standalone timings exclude production detection. Hybrid timings include the shared feature and structural work even when an arm does not consume all results. Cold detector start is included in the sample, reported separately in [performance](PERFORMANCE_REPORT.md). Only 139/166 gold spans are exactly representable as one candidate token on this split. There is no learned reconstruction for missing boundaries. The [selection report](MODEL_SELECTION_REPORT.md) explains the fresh comparisons.
+
+## Historical reports
+
 # Detector contribution and alternatives
 
 ## Same 1,000 cases, same overlap and containment rules

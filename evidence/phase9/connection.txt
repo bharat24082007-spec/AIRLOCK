@@ -1,0 +1,8 @@
+{"connectAndHistory":264,"probe":2906,"ready":3170,"passed":true}
+{"connectAndHistory":218,"probe":2856,"ready":3075,"passed":true}
+{"connectAndHistory":197,"probe":3304,"ready":3501,"passed":true}
+{"connectAndHistory":223,"probe":3353,"ready":3576,"passed":true}
+{"connectAndHistory":314,"probe":3980,"ready":4294,"passed":true}
+Total events: 0
+decision enforcement health warned count
+Stop requested from isolated manager. New worker true dashboard ready

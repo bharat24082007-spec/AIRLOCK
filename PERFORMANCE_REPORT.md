@@ -1,3 +1,26 @@
+# Phase 9 · measured on Windows 11 x64 build 26300
+
+Intel Core Ultra 5 225H, 14 logical processors, Intel Arc 130T reported. No GPU used. Approximately 15.5 GiB visible RAM, 3.55 GiB free at first measurement and 295 GiB free on C. Workstation load varied. Some runs overlapped parser and browser work. Timing discontinuities during interruptions invalidate whole-session throughput estimates.
+
+|Warm operation|n|P50 / P95 / P99 milliseconds|
+|---|---:|---:|
+|[Detector allow](evidence/phase9/perf.json)|150|7.78 / 18.15 / 28.72|
+|Detector block and verify|150|17.25 / 42.22 / 67.26|
+|Long detector path|20|212.80 / 256.91 / 296.32|
+|[Trusted paste to insertion](evidence/phase9/qualified.txt)|160|25 / 31 / 40|
+|Trusted paste to warning|160|41 / 50 / 100|
+|[Shield short allow](evidence/phase9/shieldLast.txt)|100|37 / 44 / 46|
+|Shield short block|100|35 / 44 / 47|
+|Shield 15,600 character allow|20|206 / 310 / 310|
+
+The observed short paste paths met 150/200 ms P99. Long and cold paths exceed those thresholds. Cold pipeline first allow took 5,209 / 5,065 / 5,415 ms. Sampled detector tree peak 226.54 MiB. Short allow and block consumed 89.19% and 84.23% of one logical core. [Startup breakdown](evidence/phase9/startup.json) and [IPC](evidence/phase9/ipc.json) use separate trials. Idle recovery took 5,160 ms and two forced host restarts took 5,401 and 5,412 ms. [X-Ray cancellation](evidence/phase9/parser.txt) took 73.3 ms. [PURIFY cancellation](evidence/phase9/safety.txt) took 8 ms, reinspection recovery 1,869 ms.
+
+[MiniLM](evidence/phase9/deep.json) initialization including imports, hash checks and session creation took 2,360 ms. Centroid fitting took 4.311 s wall and 8.391 CPU seconds, about 1.95 cores. Peak process working set through fitting was 664.14 MiB. Standalone classifier plus candidates P99 was 18.96 ms. Measured serial deep hybrid P99 was 31.97 ms. A [separate sparse-only process](evidence/phase9/study2.json) peaked at 39.08 MiB through fitting and took 170 ms to fit and serialize. No browser integration of either model. Browser and lab workloads overlapped, without a controlled paired browser slowdown estimate. No claim about protected deep scan latency or cancellation.
+
+[Controlled uploads](evidence/phase9/uploads.json) with concurrent file activity, nearest rank, 25 chooser batches and 18 releases per browser. Chrome chooser 9,042 / 10,608 / 10,673 ms and release 129 / 2,138 / 2,138 ms. Edge chooser 8,105 / 10,178 / 10,596 ms and release 126 / 2,105 / 2,105 ms. Excludes earlier unsuccessful runs.
+
+## Historical reports
+
 # Performance and recovery
 
 ## Phase 8 · Windows 11, 14 logical CPUs

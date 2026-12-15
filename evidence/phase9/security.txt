@@ -1,0 +1,12 @@
+15 December 2026, sanitized security tool summary
+Semgrep 1.189.0, six local rules, 44 product targets then 75 expanded targets, zero matches.
+Final expanded pass listed 35 default pattern skips.
+Bandit 1.9.4, seven product low findings. Expanded run 24 low, zero medium or high, zero files skipped.
+Expanded findings B101 x13, B311 x1, B404 x4, B405 x2, B603 x4. See SECURITY_REVIEW.md.
+pip-audit 2.10.1, two hash locks, benchmark list and Tokenizers, no known findings on completed scans.
+File and lab audits first timed out. npm audit first reset, final audit found zero vulnerabilities.
+OSV-Scanner 2.7.1 checked four manifests, no reported issues.
+Go 1.27.5 module verify, vet, govulncheck v1.11.0 source and CLI binary checks passed.
+Gitleaks 8.30.1 returned reviewed matches. See gitleaks.txt.
+Image inventory audit matched 5941 NLP, 1349 parser, one bridge and one CLI file.
+No inference assets or native runtimes distributed. No live transfers.

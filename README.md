@@ -1,10 +1,10 @@
 # AIRLOCK
 
-**0.8.0-dev · AEGIS · Incomplete experimental checkpoint for Windows x64**
+**0.9.0-dev · SENTINEL · Incomplete experimental checkpoint for Windows x64**
 
 AIRLOCK checks supported browser pastes and inspects files you choose. File X-Ray and PURIFY support local review and verified copies. GATEKEEPER adds protected selection from the browser extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
-**Synthetic testing only. Do not use with real secrets.** On 1,000 fresh synthetic cases AIRLOCK allowed 340 of 500 sensitive inputs. Eleven of 136 proposed sensitive edits left a complete labelled value behind. [Accuracy and residuals](ACCURACY_REPORT.md) · [Acceptance gates](AEGIS.md)
+**Use synthetic inputs only. Production deployment is blocked.** AIRLOCK allowed 61 of 98 disclosures on a new 196-message test. Independent checks refused all 11 earlier unsafe text proposals. No text proposal on the new evaluation was eligible for insertion. Other sensitive material may remain even after a selected edit. [Phase 9 gates](SENTINEL.md) · [Accuracy](ACCURACY_REPORT.md) · [Verification safety](VERIFICATION_SAFETY_REPORT.md)
 
 [AppContainer probes](WINDOWS_SECURITY_ARCHITECTURE.md) denied the tested unauthorized access in seven roles. Shared memory and other isolation gaps remain. Verified copies cover only the selected checks. Read the [security review](SECURITY_REVIEW.md) and [limitations](LIMITATIONS.md).
 
@@ -19,9 +19,12 @@ npm.cmd ci --ignore-scripts
 npm.cmd run build
 .\scripts\setup.ps1
 .\scripts\setup-xray.ps1
+& "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe" -I -B scripts/stage.py --audit
 python -I -B scripts/airlock.py status
 .\scripts\xray.ps1
 ```
+
+On upgrade, rebuild and reload the extension and reinstall both native registrations as described below. Check every setup and audit result. The research models are separate and unnecessary for installation.
 
 Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report and choose **PURIFY selected**. Review the changes, approve verification, compare both sides and export to an unused filename. [PURIFY guide](PURIFY.md) covers limits, approvals, OCR suggestions and receipts.
 
@@ -36,7 +39,7 @@ Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report an
 
 Browser use is optional. Follow the [dedicated profile and native host instructions](MANUAL_VERIFICATION.md) and upgrade both components together. The default build targets ChatGPT. Website scripts and autosave can receive a typed draft before the [submission shield](PRE_SUBMISSION_SHIELD.md) acts.
 
-Open **Protected file selection** from the AIRLOCK popup on the configured tab. The production workflow checks selected bytes locally and offers an explicit save for manual sharing. Direct site selection, drops and file pastes are outside that coverage. [GATEKEEPER guide](GATEKEEPER.md) · [Enforcement boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md) · [254-file benchmark](UPLOAD_BENCHMARK_REPORT.md)
+Open **Protected file selection** from the AIRLOCK popup on the configured tab. The experimental workflow checks selected bytes locally and offers an explicit save for manual sharing. Direct site selection, drops and file pastes are outside that coverage. [GATEKEEPER guide](GATEKEEPER.md) · [Enforcement boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md) · [254-file benchmark](UPLOAD_BENCHMARK_REPORT.md)
 
 ## Evidence and scope
 
