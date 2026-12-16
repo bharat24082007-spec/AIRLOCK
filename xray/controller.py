@@ -21,15 +21,18 @@ import pywintypes
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"engine"))
 from container_win import Process, FILE_MODULES, checked
-from pipeline import Pipeline
+from pipeline import DEFAULT, Pipeline
 from dispatch import detect
 from wire import response, validate_analysis
 from host import initialize, history, retention, trim
+from install_paths import DATA
 from model import VERSION, CATEGORIES
+from publish import locked
+from clean_types import Refuse
 
 MIB=1024*1024
 MAX_SOURCE=16*MIB
-DEFAULT_DB=Path(os.environ["LOCALAPPDATA"])/"AIRLOCK"/"events.sqlite"
+DEFAULT_DB=DATA/"events.sqlite"
 STATES={"complete","partial","unsupported","corrupt","encrypted","limit","cancelled","parser_failure"}
 
 
@@ -109,8 +112,10 @@ class Child:
         if self.job is not None:
             self.job.Close()
             self.job=None
-            self.proc.wait(timeout=4)
-            self.proc.close()
+            try:
+                self.proc.wait(timeout=4)
+            finally:
+                self.proc.close()
 
 
 def ensure_store(database:Path):
@@ -158,37 +163,41 @@ def record(database:Path,report:dict,started=False):
         return bool(updated.rowcount)
 
 
-def snapshot(path:Path,cancel:threading.Event,deadline:float,retain=True):
-    if (not path.is_absolute() or path.drive.startswith("\\") or ":" in str(path)[2:]
-            or win32file.GetDriveType(path.anchor)!=3):
-        raise OSError
-    for p in (path,*path.parents):
-        if p.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-            raise OSError
-    if not path.is_file():
-        raise OSError
-    with path.open("rb") as source:
-        info=os.fstat(source.fileno())
-        sha=hashlib.sha256()
-        chunks=[]
-        size=0
-        while True:
-            checkpoint(cancel,deadline)
-            chunk=source.read(MIB)
-            if not chunk:
-                break
-            sha.update(chunk)
-            size+=len(chunk)
-            if retain and size<=MAX_SOURCE:
-                chunks.append(chunk)
-        if info.st_size!=size:
-            raise OSError
-    return (size,sha.hexdigest(),info.st_dev,info.st_ino,info.st_mtime_ns),b"".join(chunks)
+def snapshot(path:Path,cancel:threading.Event,deadline:float,retain=True,*,protected:tuple[Path,...]=()):
+    try:
+        with locked(path, source=True) as source:
+            if protected:
+                resolved = path.resolve()
+                if any(resolved == internal.resolve() or (internal.exists() and path.samefile(internal))
+                       for internal in protected):
+                    raise OSError("protected_source")
+            info = win32file.GetFileInformationByHandle(source)
+            size = (info[5] << 32) | info[6]
+            sha = hashlib.sha256()
+            chunks = []
+            remaining = size
+            while remaining:
+                checkpoint(cancel, deadline)
+                _, chunk = win32file.ReadFile(source, min(MIB, remaining))
+                if not chunk:
+                    raise OSError("source_changed")
+                sha.update(chunk)
+                remaining -= len(chunk)
+                if retain and size <= MAX_SOURCE:
+                    chunks.append(chunk)
+            final = win32file.GetFileInformationByHandle(source)
+            if final[3:] != info[3:]:
+                raise OSError("source_changed")
+            file_id = (info[8] << 32) | info[9]
+            return (size, sha.hexdigest(), info[4], file_id, info[3].isoformat()), b"".join(chunks)
+    except (Refuse, pywintypes.error) as exc:
+        raise OSError("source_unavailable") from exc
 
 
 class Inspector:
-    def __init__(self,database:Path=DEFAULT_DB):
+    def __init__(self,database:Path=DEFAULT_DB,policy:Path=DEFAULT):
         self.db=database
+        self.policy=policy
         self.detector=None
         self.lock=threading.Lock()
 
@@ -196,6 +205,11 @@ class Inspector:
         if self.detector:
             self.detector.close()
             self.detector=None
+
+    def scanner(self) -> Pipeline:
+        if self.detector is None:
+            self.detector = Pipeline(self.policy)
+        return self.detector
 
     def inspect(self,path:Path,cancel=None,progress=None,timeout=60.0) -> dict:
         if not self.lock.acquire(False):
@@ -215,12 +229,9 @@ class Inspector:
         source=None
         try:
             progress(5,"Reading and hashing")
-            source,data=snapshot(path,cancel,deadline)
+            protected=tuple(Path(str(self.db)+suffix) for suffix in ("","-shm","-wal","-journal"))
+            source,data=snapshot(path,cancel,deadline,protected=protected)
             report.update(size=source[0],sha256=source[1],identity=source[2:])
-            for suffix in ("","-shm","-wal","-journal"):
-                internal=Path(str(self.db)+suffix)
-                if path.resolve()==internal.resolve() or (internal.exists() and path.samefile(internal)):
-                    raise OSError
             record(self.db,report,True)
             report["activity"]="started"
             if source[0]>MAX_SOURCE:
@@ -282,10 +293,8 @@ class Inspector:
             progress(65,"Checking extracted content locally")
             checkpoint(cancel,deadline)
             t=time.perf_counter()
-            if not self.detector:
-                self.detector=Pipeline()
             try:
-                found=detect(self.detector, parts, lambda: checkpoint(cancel, deadline))
+                found=detect(self.scanner(), parts, lambda: checkpoint(cancel, deadline))
                 validate_analysis(found, "detect")
             except Exception:
                 self.close()

@@ -1,3 +1,21 @@
+# APEX persistence review
+
+Installer activity, runtime audit and synthetic browser logs are private workstation evidence. The ordinary ledger uses fixed events and opaque IDs. The APEX controlled clipboard run inspected receiver requests, console observations and its test SQLite file for blocked markers. Lab profiles and installation data stay outside the public source. Clipboard and explicitly exported bytes cross the local approval boundary. Physical memory, platform state and possible later recipients have separate privacy limits. [APEX evidence](FINAL_TEST_REPORT.md)
+
+# Phase 13 research privacy
+
+LAB and CONTROL load a tracked, synthetic aggregate record from the checkout. Research tools write outside the production activity path. The offline annotation form uses packet text in tab memory, exports on explicit action and requests only a study code, competence band and consent confirmation. Keep private custody scripts, individual submissions, runtime databases, raw logs and browser profiles out of Git. Publish only reviewed aggregates and synthetic fixtures. The study organizer retains responsibility for consent, storage and withdrawal.
+
+# Phase 12 privacy changes
+
+The browser connection proof uses per-port challenge state and a volatile local Windows object. It adds no browser-history or payload persistence. Worker admission creates empty role-slot files under the AIRLOCK tool directory. Runtime inventories identify installed dependencies. These changes carry the same-user trust boundary and the existing limits around package state, crash dumps and paging. [Privacy verification](PRIVACY_VERIFICATION_REPORT.md)
+
+# Phase 11 desktop
+
+The desktop uses the same local activity store. The controller keeps file reports, input snapshots, selected targets and reviewed bytes in operation memory. Explicit file, receipt and clipboard handoffs can be retained by Windows or another application. Diagnostics export fixed health metadata without selected filenames, paths, origins or contents. LAB uses separate synthetic control state. See [boundaries](DESKTOP_SECURITY.md) and [activity semantics](RADAR_ACTIVITY_MODEL.md).
+
+## Earlier notes
+
 # Phase 10 Secure Composer
 
 Drafts, required values and candidate bytes stay in the editor or native connection memory until an intentional local handoff. SQLite records fixed stage names and opaque events under existing retention. No draft recovery or browser/cloud storage. The clipboard, download history, browser memory and system paging remain platform-controlled. See [local draft privacy](LOCAL_DRAFT_PRIVACY.md).
@@ -74,3 +92,9 @@ On fresh installs, the host requests a private directory. See [ACL review](SECUR
 Run `python -I -B scripts/register.py counts` for totals grouped by decision, enforcement, health and warning flag. One event can be both warned and sanitized. Counts are current retained rows, not a lifetime total.
 
 Remove the extension from every profile and close affected tabs. Run `python -I -B scripts/register.py unregister --browser chrome` and the corresponding Edge command if installed. The browser may use a fallback Chrome registration, so remove both if retiring the host. After the host exits, verify the exact LocalAppData directory. Delete the database and its associated SQLite sidecars to reset history, or remove the dedicated AIRLOCK folder to retire all host files. This does not guarantee removal from backups or forensic recovery media. The optional `AIRLOCK-Phase0-lab` folder is separate. The `AIRLOCK-Tools-v1` directory contains the compiler, runtime, CLI, bridge and optional baseline environment. After all host processes stop and the product is retired, that dedicated tool directory can also be removed. Shared development caches may remain.
+# PRISM presentation privacy
+
+Desktop themes and command state live in the current Tk session. Expo runs fixed synthetic materials through its own local controller. Its temporary ledger receives ordinary fixed stage labels scoped to that session. Restart and normal exit close that controller and remove its synthetic files and ledger. They leave the regular history intact. The Expo user interface exposes no arbitrary input files, clipboard release or browser delivery. [Expo Mode](EXPO_MODE.md)
+# LAUNCHPAD installation privacy
+
+The installed product stores local policy and fixed activity fields under the account's AIRLOCK-Launchpad data directory. Expo uses separate temporary ledgers. Installer logs may contain local paths and should remain private. Optional browser setup writes only the AIRLOCK native-host entries and manifests. The uninstaller preserves policy and history unless removal is selected. Exports retain their user-selected locations. [Installer layout](INSTALLER_ARCHITECTURE.md)

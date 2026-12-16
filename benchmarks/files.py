@@ -6,7 +6,9 @@ from pathlib import Path
 import sys
 import tempfile
 from collections import Counter,defaultdict
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"xray"))
+release = Path(sys.base_prefix).parent
+root = release if release.parent.name == "releases" else Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / "xray"))
 from controller import Inspector,history
 
 

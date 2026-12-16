@@ -1,3 +1,11 @@
+# Phase 13 public challenge and independent evaluation plan
+
+The [public challenge](research/proving_cases.py) is 21 model-authored same-value counterfactual pairs (42 texts, 22 labeled credential spans). It groups variants by pair and uses digit-free, mixed, digit-heavy, multiword, Unicode, placeholder, long, short and multiple-value cases across English, Hindi, Telugu, Hinglish and Tenglish. Each synthetic type is equally represented across sensitive and ordinary contexts within its pair. Language, length and scenario differences across pair families remain confounded. English has nine pairs and each other track has three. Credential presence and exact spans were authored with the fixtures. The invalid private-key illustration is deliberately unusable.
+
+The scorer, scenario source, policy and lock digests are embedded in [the result](evidence/phase13/detection.json). The entire set is public practice or internal challenge material. A post-score string check compared it against the 1,196 Phase 8 and 9 texts. It found zero exact normalized matches and zero near matches at word-bigram Jaccard ≥0.55 with at least four shared bigrams after NFKC, case folding and label-marker removal. This check covers that limited comparison. A custodian still needs to assess semantic overlap, translations and earlier sets for a new held-out evaluation. [Methodology](RESEARCH_METHODOLOGY.md)
+
+## Historical documentation
+
 # Phase 10 annotation pilot
 
 [56 synthetic examples](research/ANNOTATION10_PILOT.md), 14 related groups, seven language varieties, 28 positives and 28 credential negatives. Each digit-presence × outcome × cue cell has seven examples. Groups include the same candidate under sensitive and benign context. Code-point boundaries include accents, emoji and a newline. The separate author and initial annotator were one model session with no detector or historical dataset access. Independent second annotation and human review are pending. No model tuning or scoring was done. The pilot is a review packet, with two credential categories and limited sample size.

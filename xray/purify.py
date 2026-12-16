@@ -195,11 +195,12 @@ class Operation:
         except Exception:
             self.reason="activity_unavailable"
 
-    def export(self,destination:Path) -> bool:
+    def export(self,destination:Path,authorize=lambda:None) -> bool:
         check(self.source_bytes is None)
         check(self.state==VERIFIED and not self.receipt["exported"])
         self.state="publishing"
         try:
+            authorize()
             check(digest(self.blob)==self.verified_sha and digest(json.dumps(self.plan,sort_keys=True).encode())==self.binding)
             self.event("export_requested")
             with locked(self.path,source=True):
@@ -209,6 +210,7 @@ class Operation:
                     self.verify(src,actual)
                     self.read()
                     checkpoint(self.cancel,float("inf"))
+                    authorize()
                 publish(destination,self.blob,output_ext(self.plan),recheck)
             self.state=VERIFIED
             self.receipt.update(exported=True,published=now(),disk_reverified=True)
@@ -221,10 +223,10 @@ class Operation:
             self.reason="published_activity_unavailable"
         return True
 
-    def save_receipt(self,path:Path):
+    def save_receipt(self,path:Path,authorize=lambda:None):
         check(self.receipt.get("exported") and self.state==VERIFIED)
         ext=path.suffix.lower()
         need(ext in (".json",".txt"))
         text=json.dumps(self.receipt,indent=2) if ext==".json" else "\n".join(
             f"{k.replace('_',' ').title()}    {v}" for k,v in self.receipt.items())
-        publish(path,text.encode(),ext[1:],lambda _:None)
+        publish(path,text.encode(),ext[1:],lambda _:authorize())

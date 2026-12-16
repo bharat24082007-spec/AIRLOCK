@@ -1,0 +1,5 @@
+# Upgrade and rollback
+
+Close AIRLOCK and any AIRLOCK browser extension connections. Run the new compatible installer into the registered program directory. Setup verifies the candidate payload, stages and validates the FORTRESS generation, and repeats operational readiness. The top-level selection is replaced atomically after the checks. The existing release remains available for a compatible rollback. Policy and activity use the separate per-user data directory, and pending approvals disappear with their owning processes.
+
+The Start Menu entry invokes the selected release. To request a rollback, invoke `AIRLOCK.exe --rollback` from the installed directory and approve the dialog. The previous release must pass its inventory, worker generation and readiness checks before the pointer switches. This experiment supports the same application version across reviewed package revisions. It rejects incompatible installed versions. Historical database migration and crash or power-loss durability retain separate qualification requirements.

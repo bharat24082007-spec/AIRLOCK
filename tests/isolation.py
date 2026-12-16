@@ -144,10 +144,16 @@ except OSError:
 
 
 def main() -> None:
-    import win32api
-    if win32api.GlobalMemoryStatusEx()["AvailPageFile"] < (4 << 30):
-        raise RuntimeError("insufficient spare commit for the memory control")
-    memory_control()
+    args = sys.argv[1:]
+    access_only = "--access-only" in args
+    addresses = [arg for arg in args if arg != "--access-only"]
+    if len(addresses) > 1:
+        raise ValueError("expected one controlled interface address")
+    if not access_only:
+        import win32api
+        if win32api.GlobalMemoryStatusEx()["AvailPageFile"] < (4 << 30):
+            raise RuntimeError("insufficient spare commit for the memory control")
+        memory_control()
     protocol()
     failed = []
     with ExitStack() as stack:
@@ -160,8 +166,8 @@ def main() -> None:
                         str(HERE/"probe_windows.go")], check=True)
         local = endpoint(stack, "127.0.0.1")
         interface = ""
-        if len(sys.argv) == 2:
-            addr = ipaddress.IPv4Address(sys.argv[1])
+        if addresses:
+            addr = ipaddress.IPv4Address(addresses[0])
             assert not addr.is_loopback and addr.is_private and not addr.is_unspecified
             # bind must succeed on this same computer. No remote listener or data.
             interface = endpoint(stack, str(addr))

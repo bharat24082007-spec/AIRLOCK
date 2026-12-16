@@ -1,3 +1,13 @@
+# Phase 16 APEX package
+
+The local package retains the Phase 15 hash-locked distributions and packaged notices. The CycloneDX inventory adds individually hashed native payload files, with a wheel owner or Windows FileVersion resource where available. Wheel ownership identifies the package carrying a binary. Statically linked components still require their upstream build provenance and terms. Keep the setup program, launcher and payload private until [distribution clearance](DISTRIBUTION_CLEARANCE.md) is resolved.
+
+# Phase 11 desktop
+
+CONTROL adds no packages to the deployment locks. It uses the existing CPython and Tcl/Tk runtime, tkinterdnd2 and tkdnd integration, pywin32, Pillow and installed parser runtimes. The existing package rights and notices apply. Tauri, React, Rust and WebView2 are framework candidates only. See [framework comparison](FRAMEWORK_SELECTION.md) and the file runtime inventory below.
+
+## Earlier notices
+
 # Phase 9 · research only
 
 No build or deployed dependency changes. Package metadata moved to 0.9.0-dev. The lab reuses NumPy 2.5.5, psutil 7.2.2 and ONNX Runtime 1.32.0 from the file benchmark environment. The extra Windows Tokenizers 0.23.3 wheel was checked against its PyPI hash and extracted into an ignored, dedicated lab directory with no dependencies. The online Hub helper dependency was omitted for the local from-buffer experiment. This is not a general installation. [Model and license inventory](SEMANTIC_MODEL_RESEARCH.md) and [artifact hashes](MODEL_CARD.md) identify the exact graphs and tokenizers. Apache-2.0 model and tokenizer assets and MIT runtime binaries were not added to the repository. No redistribution clearance for third-party training data is implied.
@@ -87,3 +97,6 @@ The [Python runtime lock](requirements.lock) contains artifact hashes for 54 res
 * [Technology review](RESEARCH.md) records licenses and concerns for evaluated alternatives, including copyleft PDF tooling and separately licensed analysis rules. OWASP guidance is linked as reference material. No vendor rule collection is bundled.
 
 No license for AIRLOCK itself is selected by this inventory.
+# Phase 15 LAUNCHPAD package
+
+The local package includes the CPython and Tcl/Tk distribution notices, pinned wheel metadata and license files, upstream Go module notices where provided, and the Inno Setup and Gitleaks notices. The packaged SBOM records actual wheel archives and Go build inputs. The compiled native libraries inside wheels, upstream support binaries and redistribution terms still need artifact-by-artifact review before a public binary release. [Runtime distribution](RUNTIME_DISTRIBUTION.md) · [Packaged SBOM](SOFTWARE_BILL_OF_MATERIALS.md)

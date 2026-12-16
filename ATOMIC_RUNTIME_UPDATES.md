@@ -1,0 +1,11 @@
+# Atomic worker runtime updates
+
+Run both setup scripts with AIRLOCK workers and browser native hosts closed. The first script prepares detector prerequisites. The second verifies file packages and OCR, stages four independent images, checks each inventory, validates worker-code and pinned dependency digests, checks the Python launcher sidecars and activates the complete compatible selection using one same-directory pointer replacement.
+
+Interrupted staging can leave unused image folders and associated AppContainer profiles. Keep the prior pointer and its images until the new generation passes validation. The pointer change is atomic for readers under normal filesystem operation. Power-loss durability and transactional activation across Python venv, registry and UI launcher surfaces remain unqualified.
+
+Use `scripts/stage.py --audit` from the managed file Python for the active generation. Use `--list` to see selected, retained and unavailable generations and counts of image names outside compatible manifests. To restore a specific retained generation of this build, stop AIRLOCK processes and run `scripts/stage.py --rollback GENERATION`. Rollback validates the manifest and images again. Keep a separately reviewed retirement inventory for any abandoned profiles, then restart the owned AIRLOCK processes to pick up the selection.
+
+Synthetic interruption tests cover staged pointer replacement failure while the previous pointer remains intact. A second test drives activation and rollback with retained fixtures. A missing Python DLL digest sidecar prevents candidate activation, the repaired candidate can activate, and the old generation passes revalidation before rollback. A disposable-machine test is still needed for crash and power-loss recovery and old-version prerequisite coexistence.
+
+On the development workstation, both setup commands staged a second compatible generation. The actual rollback command restored the earlier generation, and the same command reactivated the new one. Both selections passed the on-disk inventory checks and real local detector and CLI controls. The new generation is active. The read-only inventory showed one retained generation and earlier image names outside compatible manifests. No profile retirement was performed.

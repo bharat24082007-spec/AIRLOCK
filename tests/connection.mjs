@@ -12,6 +12,18 @@ const dir=join(process.env.LOCALAPPDATA,'AIRLOCK-test-'+id);
 assert(!existsSync(dir));
 const port=47291;
 const register=op=>execFileSync('python',['-I','-B','scripts/register.py',op,'--fixture',id,'--port',String(port)],{stdio:'inherit'});
+const observed=()=>JSON.parse(execFileSync('python',['-I','-B','-c',
+  'from pathlib import Path; import json,sys; sys.path.insert(0,"engine"); from browser_link import BROWSERS,active; from model import VERSION; print(json.dumps([b for b in BROWSERS if active(Path(sys.argv[1]),VERSION,b)]))',
+  dir],{encoding:'utf8'}));
+async function expectPort(expected) {
+  const deadline=performance.now()+8000;
+  while (performance.now()<deadline) {
+    const seen=observed();
+    if (Boolean(seen.length)===expected) return seen;
+    await delay(150);
+  }
+  assert.fail(expected?'verified native link was absent':'verified native link remained after disconnect');
+}
 let context;
 try {
   register('install');
@@ -48,6 +60,15 @@ try {
     assert(sample.passed);
     await delay(400);
   }
+  assert.deepEqual(observed(),[]);
+  assert((await worker.evaluate(()=>check())).passed);
+  console.log('PASS worker verified a clipboard link', (await expectPort(true)).join(', '));
+  execFileSync(join(process.env.LOCALAPPDATA,'AIRLOCK-Tools-v1','runtime','Scripts','python.exe'),
+    ['-I','-B','tests/observe.py',String(process.pid),id,'stop']);
+  await expectPort(false);
+  assert((await worker.evaluate(()=>check())).passed);
+  await expectPort(true);
+  console.log('PASS owned native host termination cleared the indicator and a new port restored it');
   register('counts');
   const page=context.pages()[0];
   await page.goto('chrome://serviceworker-internals/');
@@ -64,7 +85,12 @@ try {
     const restarted=await active.evaluate(()=>!globalThis.alive);
     console.log('Stop requested from isolated manager. New worker',restarted,'dashboard ready');
     assert(restarted);
+    await expectPort(true);
   } else console.log('PENDING service worker Stop unavailable');
+  await context.close();
+  context=undefined;
+  await expectPort(false);
+  console.log('PASS browser closure released the volatile connection indicator');
 } finally {
   await context?.close();
   register('unregister');

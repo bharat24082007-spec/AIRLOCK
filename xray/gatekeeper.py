@@ -47,7 +47,22 @@ def sha(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def audit(db, operation, origin, stage, state, start):
+def decision_for(report: dict, mode: str) -> str:
+    if report["status"] != "complete":
+        return "UNABLE_TO_VERIFY"
+    if mode == "deny":
+        return "BLOCK"
+    found = report["findings"]
+    if any(f["category"] in SECRET for f in found) or any(
+            n["category"] in METADATA or n["sensitivity"] == "high" for n in report["metadata"]):
+        return "SANITIZE_REQUIRED"
+    if found or report["metadata"]:
+        return "BLOCK" if mode == "strict" else "WARN"
+    return "ALLOW"
+
+
+def audit(db, operation, origin, stage, state, start, *, action="upload"):
+    require(action in ("upload", "desktop_share"))
     ensure_store(db)
     with closing(sqlite3.connect(db,timeout=.5)) as store,store:
         store.execute("PRAGMA trusted_schema=OFF")
@@ -58,8 +73,8 @@ def audit(db, operation, origin, stage, state, start):
         trim(store,retention(store)-1)
         store.execute("""INSERT INTO events
             (id,timestamp,origin,action,category,detector,decision,latency_ms,enforcement,health)
-            VALUES(?,?,?,'upload','none','gatekeeper',?,?,?,?)""",
-            (operation+"-"+stage,now(),origin,state,round((time.monotonic()-start)*1000,2),stage,
+            VALUES(?,?,?,?,'none','gatekeeper',?,?,?,?)""",
+            (operation+"-"+stage,now(),origin,action,state,round((time.monotonic()-start)*1000,2),stage,
              "incomplete" if state in ("UNABLE_TO_VERIFY","failed") else "ok"))
 
 
@@ -207,17 +222,9 @@ class Session:
 
     def decision(self,report):
         stamp,mode=self.policy_stamp()
-        if stamp!=self.policy_id or report["status"]!="complete":
+        if stamp!=self.policy_id:
             return "UNABLE_TO_VERIFY"
-        if mode=="deny":
-            return "BLOCK"
-        found=report["findings"]
-        if any(f["category"] in SECRET for f in found) or any(
-                n["category"] in METADATA or n["sensitivity"]=="high" for n in report["metadata"]):
-            return "SANITIZE_REQUIRED"
-        if found or report["metadata"]:
-            return "BLOCK" if mode=="strict" else "WARN"
-        return "ALLOW"
+        return decision_for(report,mode)
 
     def public(self,r,result,digest):
         return dict(format=r["format"],status=r["status"],policy=result,sha=digest,

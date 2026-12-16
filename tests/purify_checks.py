@@ -105,6 +105,10 @@ class Safety(unittest.TestCase):
         for p in (path,link,Path(str(path)+":x.txt"),self.folder/"NUL.txt",self.folder/".."/"outside.txt"):
             self.assertRaises(Refuse,publish,p,b"unsafe","txt",lambda _:None)
         self.assertEqual(path.read_bytes(),b"existing")
+        for alias in (path, link):
+            with self.assertRaisesRegex(Refuse, "multiple_links"), locked(alias, source=True):
+                self.fail("multiply linked original opened")
+        link.unlink()
         with locked(path,True):
             self.assertRaises(OSError,path.write_bytes,b"external")
 

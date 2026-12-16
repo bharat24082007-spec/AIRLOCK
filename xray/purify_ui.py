@@ -19,14 +19,21 @@ def summary(report):
 
 
 class Workspace:
-    def __init__(self,parent,inspector,path,report):
+    def __init__(self,parent,inspector,path,report,*,operation_factory=None,sharing=False,design=None,initial_page=1,
+                 stage_callback=None):
         self.q=Queue()
-        self.op=Operation(inspector,path,report,lambda s:self.q.put(("progress",s)))
+        self.sharing=sharing
+        self.design=design
+        self.stage=stage_callback or (lambda _label:None)
+        progress=lambda s:self.q.put(("progress",s))
+        self.op=(operation_factory(report,sharing,progress) if operation_factory else
+                 Operation(inspector,path,report,progress))
         self.p=copy.deepcopy(self.op.plan)
         self.kind=self.p["kind"]
         self.visual=self.kind in ("image","pdf")
         self.busy=False
-        self.page=self.pages=1
+        self.page=initial_page
+        self.pages=1
         self.zoom=1
         self.views=[]
         self.photos=[]
@@ -35,23 +42,25 @@ class Workspace:
         self.drag=None
         self.win=w=tk.Toplevel(parent)
         self.win.bind("<Control-Return>",lambda e:self.approve())
-        w.title("AIRLOCK   /   PURIFY")
-        w.geometry("1170x790")
-        w.minsize(960,650)
+        w.title("AIRLOCK   /   GATEKEEPER" if sharing else "AIRLOCK   /   PURIFY")
+        w.geometry(f"{min(1170,parent.winfo_screenwidth()-35)}x{min(760,parent.winfo_screenheight()-100)}")
+        w.minsize(900,560)
         w.transient(parent)
         w.grab_set()
         w.protocol("WM_DELETE_WINDOW",self.close)
         w.bind("<Escape>",lambda e:self.close())
-        header=tk.Frame(w,bg="#153538",padx=18,pady=12)
+        header=ttk.Frame(w,padding=(16,8),style="Card.TFrame" if design else "TFrame")
         header.pack(fill="x")
-        tk.Label(header,text="PURIFY    /    "+report["format"].upper()+"    →    "+output_ext(self.p).upper(),
-                 font=("Segoe UI Semibold",16),bg="#153538",fg="white").pack(side="left")
-        tk.Label(header,text=f"{report['size']:,} bytes    •    {len(report['findings'])} detector hits    •    Original {report['integrity']}",
-                 bg="#153538",fg="#b1f4e8").pack(side="right")
+        title="GATEKEEPER  /  Manual copy" if sharing else "PURIFY  /  Comparison studio"
+        ttk.Label(header,text=title,style="CardAccent.TLabel" if design else "TLabel").pack(side="left")
+        ttk.Label(header,text=f"{report['format'].upper()} → {output_ext(self.p).upper()}   ·   "
+                 f"{report['size']:,} bytes   ·   Original {report['integrity']}",
+                 style="Card.TLabel" if design else "TLabel").pack(side="right")
         self.status=tk.StringVar(value="Choose only the removals you want. Review the whole output before export.")
         body=ttk.Frame(w,padding=12)
         body.pack(fill="both",expand=True)
-        ttk.Label(body,text=WARN[self.kind],wraplength=920,foreground="#854018").pack(anchor="w")
+        ttk.Label(body,text=WARN[self.kind],wraplength=850,
+                  style="Warn.TLabel" if design else "TLabel").pack(anchor="w")
         bar=ttk.Frame(body)
         bar.pack(fill="x",pady=7)
         def button(frame,text,command):
@@ -65,6 +74,7 @@ class Workspace:
             button(bar,"›",lambda:self.move(1))
             button(bar,"Zoom +",lambda:self.resize(1.3))
             button(bar,"Zoom −",lambda:self.resize(1/1.3))
+            button(bar,"Fit",self.fit)
             button(bar,"OCR suggestions",self.suggest)
             button(bar,"Undo",self.undo)
             w.bind("<Control-z>",lambda e:self.undo())
@@ -77,6 +87,7 @@ class Workspace:
         actions=ttk.Frame(bottom)
         actions.pack(fill="x")
         self.generate=button(actions,"Review plan & verify",self.approve)
+        self.generate.configure(style="Start.TButton")
         self.export=button(actions,"Export verified copy…",self.save)
         self.receipt=button(actions,"Save receipt…",self.save_receipt)
         button(actions,"Cancel / close",self.close)
@@ -90,9 +101,12 @@ class Workspace:
         left.grid(row=0,column=0,sticky="nsw",padx=(0,9))
         left.grid_propagate(False)
         ttk.Label(left,text="Selected removals",font=("Segoe UI Semibold",11)).pack(anchor="w")
+        groups=", ".join(self.p["groups"])
+        if groups:
+            ttk.Label(left,text="Plan includes "+groups,wraplength=235).pack(anchor="w",pady=(2,0))
         ttk.Label(left,text="Drag over the original or enter pixel bounds. OCR lists words for review." if self.visual else
                   "Select rows individually. Member numbers follow source order.",wraplength=242).pack(anchor="w",pady=4)
-        self.select=tk.Listbox(left,selectmode="extended" if self.visual else "multiple",exportselection=False,height=8,
+        self.select=tk.Listbox(left,selectmode="extended" if self.visual else "multiple",exportselection=False,height=5,
                                activestyle="dotbox",selectbackground="#08675e",font=("Segoe UI",10))
         self.select.pack(fill="both",expand=True)
         scrollbar=ttk.Scrollbar(left,orient="horizontal",command=self.select.xview)
@@ -141,7 +155,7 @@ class Workspace:
             label=ttk.Label(frame,text=title,font=("Segoe UI Semibold",12))
             self.heading.append(label)
             label.pack(anchor="w")
-            note=tk.Text(frame,height=6,width=18,wrap="word",font=("Segoe UI",10),relief="flat",padx=8,pady=6)
+            note=tk.Text(frame,height=4,width=18,wrap="word",font=("Segoe UI",10),relief="flat",padx=8,pady=6)
             note.pack(side="bottom",fill="x",pady=(8,0))
             self.notes.append(note)
             note.insert("end",summary(report) if not index else "No candidate generated.")
@@ -151,13 +165,15 @@ class Workspace:
             widget=tk.Canvas(pane,bg="#dcebe7",width=10,height=10,takefocus=True) if self.visual else tk.Text(
                 pane,width=20,height=10,wrap="word",font=("Consolas",10),state="disabled")
             self.widgets.append(widget)
-            sy=ttk.Scrollbar(pane,command=widget.yview)
+            sy=ttk.Scrollbar(pane,command=(lambda *args:self.pan("y",*args)) if self.visual else widget.yview)
             sy.pack(side="right",fill="y")
             widget.configure(yscrollcommand=sy.set)
             if self.visual:
-                sx=ttk.Scrollbar(pane,orient="horizontal",command=widget.xview)
+                sx=ttk.Scrollbar(pane,orient="horizontal",command=lambda *args:self.pan("x",*args))
                 sx.pack(side="bottom",fill="x")
                 widget.configure(xscrollcommand=sx.set)
+                widget.bind("<MouseWheel>",lambda event:self.pan("y","scroll", -1 if event.delta>0 else 1,"units"))
+                widget.bind("<Shift-MouseWheel>",lambda event:self.pan("x","scroll", -1 if event.delta>0 else 1,"units"))
             widget.pack(fill="both",expand=True)
         w.after(60,self.poll)
         if self.visual:
@@ -165,6 +181,8 @@ class Workspace:
             self.widgets[0].bind("<B1-Motion>",self.motion)
             self.widgets[0].bind("<ButtonRelease-1>",self.release)
             w.after(100,self.load)
+        if self.design:
+            self.design.recolor(w)
 
     def launch(self,fn,callback):
         if self.busy:
@@ -188,6 +206,7 @@ class Workspace:
                 self.busy=False
                 if tag=="error":
                     self.status.set(value.replace("_"," "))
+                    self.stage("Review failed")
                 else:
                     callback,result=value
                     callback(result)
@@ -201,12 +220,16 @@ class Workspace:
             self.op.cancel.set()
             self.status.set("Cancellation requested. Waiting for the current stage.")
             return
-        if self.op.state=="new":
+        if hasattr(self.op,"close"):
+            self.op.close()
+        elif self.op.state=="new":
             try:
                 self.op.event("cancelled")
             except Exception:
                 self.status.set("Activity unavailable")
         self.op.blob=b""
+        if self.op.state=="new":
+            self.stage("Review closed")
         self.win.destroy()
 
     def load(self):
@@ -226,7 +249,7 @@ class Workspace:
                 area.delete("1.0","end")
                 area.insert("end",view["excerpt"] or "No readable excerpt")
                 area.configure(state="disabled")
-        if len(views)==2 and not self.op.receipt.get("exported"):
+        if len(views)==2 and not self.op.receipt.get("exported") and getattr(self.op,"eligible",True):
             self.export.configure(state="normal")
         self.status.set(self.op.state.replace("_"," ")+"   •   Review all selected changes." if self.op.blob else
                         "Preview ready. Check the source and select removals.")
@@ -241,8 +264,19 @@ class Workspace:
             self.load()
 
     def resize(self,factor):
-        self.zoom=min(6,max(.5,self.zoom*factor))
+        self.zoom=min(4,max(.5,self.zoom*factor))
         self.draw()
+
+    def fit(self):
+        self.zoom=1
+        self.draw()
+        self.pan("x","moveto",0)
+        self.pan("y","moveto",0)
+
+    def pan(self,axis,*args):
+        for widget in self.widgets:
+            (widget.xview if axis=="x" else widget.yview)(*args)
+        return "break"
 
     def draw(self):
         if not self.views:
@@ -251,7 +285,9 @@ class Workspace:
         for i,(widget,view) in enumerate(zip(self.widgets,self.views)):
             widget.delete("all")
             im=Image.frombytes("RGB",tuple(view["preview"]),view["rgb"])
-            scale=min(1.0,max(250,widget.winfo_width()-5)/im.width)*self.zoom
+            width=min(widget.winfo_width() for widget in self.widgets)-5
+            height=min(widget.winfo_height() for widget in self.widgets)-5
+            scale=min(1.0,max(1,width)/im.width,max(1,height)/im.height)*self.zoom
             size=(max(1,int(scale*im.width)),max(1,int(scale*im.height)))
             photo=ImageTk.PhotoImage(im.resize(size))
             self.photos.append(photo)
@@ -345,7 +381,11 @@ class Workspace:
             dialog.destroy()
             self.win.grab_set()
         dialog.protocol("WM_DELETE_WINDOW",lambda:finish(False))
+        dialog.bind("<Escape>",lambda _:finish(False))
         ttk.Button(dialog,text="Add selected boxes",command=lambda:finish(True)).pack(pady=8)
+        if self.design:
+            self.design.recolor(dialog)
+        lb.focus_set()
 
     def approve(self):
         if self.busy or self.op.state!="new":
@@ -372,6 +412,7 @@ class Workspace:
         self.generate.configure(state="disabled")
         self.select.configure(state="disabled")
         self.target.configure(state="disabled")
+        self.stage("Verifying")
         self.launch(lambda:self.op.run(plan),self.finished)
 
     def finished(self,state):
@@ -384,24 +425,38 @@ class Workspace:
             note.configure(state="disabled")
             self.heading[1].configure(text=f"Candidate    {self.op.receipt.get('output_bytes',0):,} bytes")
         if state==VERIFIED:
+            if not getattr(self.op,"eligible",True):
+                self.stage("Policy refused")
+                self.status.set("Selected removals verified. Sharing policy still refuses this copy.")
+                return
+            self.stage("Verified")
             if self.visual:
                 self.load()
             else:
                 self.status.set("Verified for selected removals. Choose Reveal local excerpts for private comparison before export.")
+        else:
+            self.stage("Verification failed")
 
     def save(self):
-        if self.busy or self.op.state!=VERIFIED or len(self.views)!=2:
-            return
-        if not messagebox.askyesno("Approve export","Have you reviewed the candidate, all pages and remaining findings? Only selected removals were checked. Export a new copy?",parent=self.win,default="no"):
+        if self.busy or self.op.state!=VERIFIED or len(self.views)!=2 or not getattr(self.op,"eligible",True):
             return
         ext=output_ext(self.op.plan)
         path=filedialog.asksaveasfilename(parent=self.win,defaultextension="."+ext,initialfile="Purified."+ext)
-        if path:
-            self.export.configure(state="disabled")
-            self.launch(lambda:self.op.export(Path(path)),self.saved)
+        if not path:
+            return
+        description=("Have you reviewed the candidate, all pages and remaining findings? "
+                     f"Only selected removals were checked.\n\nCreate a new local file here?\n{path}")
+        if self.sharing:
+            description+="\n\nManual sharing copy SHA-256\n"+self.op.receipt["output_sha256"]
+        if not messagebox.askyesno("Approve export",description,parent=self.win,default="no"):
+            return
+        self.export.configure(state="disabled")
+        self.stage("Publishing")
+        self.launch(lambda:self.op.export(Path(path)),self.saved)
 
     def saved(self,ok):
         self.status.set(("Verified copy exported. " if ok else "No copy exported. ")+self.op.reason.replace("_"," "))
+        self.stage("Local export" if ok else "Export refused")
         if ok:
             self.receipt.configure(state="normal")
 

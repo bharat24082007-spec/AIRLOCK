@@ -1,0 +1,215 @@
+{
+  "cases": 10,
+  "passed_checks": {
+    "format": 10,
+    "state": 9,
+    "target_category": 10,
+    "original_preserved": 10,
+    "target_location": 3,
+    "location_metadata": 1
+  },
+  "details": {
+    "text-unicode.txt": {
+      "sha256": "d9d20b54dcab9fab49caf84e562b758b4f4bd4fe1cea7ced85ac2ddea6b71bbf",
+      "format": "text",
+      "state": "complete",
+      "issues": [],
+      "categories": [
+        "password"
+      ],
+      "detector_locations": 1,
+      "recognized_items": 1,
+      "ocr_characters": 0,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true
+      }
+    },
+    "text-reference.txt": {
+      "sha256": "7fb55015dd03cad96782922cd86455c114736e7d6e5e0163fffc82b536a60552",
+      "format": "text",
+      "state": "complete",
+      "issues": [],
+      "categories": [],
+      "detector_locations": 0,
+      "recognized_items": 1,
+      "ocr_characters": 0,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true
+      }
+    },
+    "layer.pdf": {
+      "sha256": "f8586f5b2d45d44016e92433ebdb1cc427887efecced5995a62d194d71e80325",
+      "format": "pdf",
+      "state": "complete",
+      "issues": [],
+      "categories": [
+        "password"
+      ],
+      "detector_locations": 2,
+      "recognized_items": 1,
+      "ocr_characters": 44,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true,
+        "target_location": true
+      }
+    },
+    "image-note.png": {
+      "sha256": "03cf378f000f166e759c3b309fff5bb2667e7c90f345055256eab82b67a71039",
+      "format": "png",
+      "state": "complete",
+      "issues": [],
+      "categories": [],
+      "detector_locations": 0,
+      "recognized_items": 1,
+      "ocr_characters": 22,
+      "metadata": [
+        "comment",
+        "gps",
+        "xmp"
+      ],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true,
+        "location_metadata": true
+      }
+    },
+    "image-print.png": {
+      "sha256": "69fcf0ab98aabdcf6aa740f9321fcdd0518843bf19466ff810bbc7e53b71ec3b",
+      "format": "png",
+      "state": "complete",
+      "issues": [],
+      "categories": [
+        "password"
+      ],
+      "detector_locations": 1,
+      "recognized_items": 1,
+      "ocr_characters": 46,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true
+      }
+    },
+    "table.docx": {
+      "sha256": "c0b38ea8d5701c8a275e4a3b30ab918e424a2966e9d7bcd8839f4c929f8f24f6",
+      "format": "docx",
+      "state": "partial",
+      "issues": [
+        "no_ocr_text"
+      ],
+      "categories": [
+        "password"
+      ],
+      "detector_locations": 1,
+      "recognized_items": 2,
+      "ocr_characters": 0,
+      "metadata": [
+        "document_properties",
+        "embedded_object",
+        "exif"
+      ],
+      "checks": {
+        "format": true,
+        "state": false,
+        "target_category": true,
+        "original_preserved": true
+      }
+    },
+    "nested.zip": {
+      "sha256": "233c0486bec8bbc91d48409c2b5e7f9d98d0d32ae19c1218676130853ef46740",
+      "format": "zip",
+      "state": "complete",
+      "issues": [],
+      "categories": [
+        "password"
+      ],
+      "detector_locations": 1,
+      "recognized_items": 4,
+      "ocr_characters": 0,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true,
+        "target_location": true
+      }
+    },
+    "partial.zip": {
+      "sha256": "85a6aa8a5d1dbfc6034352e0a4aa4d4e9f7548d2bb291cff421e5a92a5abfbf3",
+      "format": "zip",
+      "state": "partial",
+      "issues": [
+        "unsupported"
+      ],
+      "categories": [
+        "password"
+      ],
+      "detector_locations": 1,
+      "recognized_items": 3,
+      "ocr_characters": 0,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true,
+        "target_location": true
+      }
+    },
+    "damaged.pdf": {
+      "sha256": "0546b45a8c73eafac3acdaa4e44a783daec92eead60c8c997af247d1ff8baa37",
+      "format": "pdf",
+      "state": "corrupt",
+      "issues": [
+        "corrupt"
+      ],
+      "categories": [],
+      "detector_locations": 0,
+      "recognized_items": 1,
+      "ocr_characters": 0,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true
+      }
+    },
+    "unsupported.bin": {
+      "sha256": "486f22e8d12e68311351cc1806d8f56affa251920c5431180bf52d5afbd9539d",
+      "format": "unsupported",
+      "state": "unsupported",
+      "issues": [
+        "unsupported"
+      ],
+      "categories": [],
+      "detector_locations": 0,
+      "recognized_items": 1,
+      "ocr_characters": 0,
+      "metadata": [],
+      "checks": {
+        "format": true,
+        "state": true,
+        "target_category": true,
+        "original_preserved": true
+      }
+    }
+  }
+}

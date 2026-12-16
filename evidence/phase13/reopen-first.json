@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "matching_receipts": 241,
+    "text": 100,
+    "orientation_changed": 2,
+    "with_alpha": 0,
+    "decoded_pixels": 9504000,
+    "metadata": 16,
+    "image": 24,
+    "revision_sources": 6,
+    "pdf": 36,
+    "docx": 9,
+    "xlsx": 10,
+    "pptx": 10,
+    "comments_removed": 2,
+    "nested_intact": 18,
+    "zip": 36,
+    "exiftool_clean": 40
+  },
+  "failures": {
+    "missing_export": [
+      188
+    ]
+  },
+  "poppler_footer_mean_abs_error_max": 2.4632
+}

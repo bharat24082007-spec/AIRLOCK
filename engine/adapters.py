@@ -13,7 +13,7 @@ from container_win import Process, checked, installation
 from vendor_ids import RULES
 from model import Hit, validate_text, MAX_HITS
 
-TOOLS = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
+from install_paths import RESOURCES as TOOLS
 GITLEAKS = "8.30.1"
 CLI_HASH = "17d87b3feb27b695cce7ff2f7af932528581d8f156b256fa6dd6538910b8dcb6"
 BRIDGE_HASH = "6e85c901282588ba62a60a9cdebbd4b04ca56fdfe98dab2bf45840ba4af93275"
@@ -123,6 +123,7 @@ class Health:
     model: str | None = None
     stages_ms: dict | None = None
     isolated: bool = False
+    failure_stage: str | None = None
 
 
 class Worker:
@@ -137,10 +138,12 @@ class Worker:
         self.state.initialized = False
         self.state.isolated = False
         if p is not None:
-            if p.poll() is None:
-                p.kill()
-            p.wait(timeout=3)
-            p.close()
+            try:
+                if p.poll() is None:
+                    p.kill()
+                p.wait(timeout=3)
+            finally:
+                p.close()
 
     def exchange(self, data, seconds):
         p = self.child
@@ -206,12 +209,16 @@ class Worker:
 
     def scan(self, text):
         t = time.perf_counter()
+        stage = "input_validation"
         try:
             validate_text(text)
             if self.child is None:
+                stage = "worker_startup"
                 self.start()
+            stage = "detector_exchange"
             nonce = os.urandom(16).hex()
             reply = self.exchange({"ID": nonce, "Text": text}, self.cfg["timeout_ms"]/1000)
+            stage = "detector_response"
             if type(reply) is not dict or set(reply) != {"ID", "Hits"} or reply["ID"] != nonce:
                 raise ValueError("stale response")
             rows = reply["Hits"]
@@ -243,9 +250,11 @@ class Worker:
                 hits.append(hit)
             self.state.result = "findings" if hits else "clean"
             self.state.available = True
+            self.state.failure_stage = None
             return hits
         except Exception as error:
             self.state.result = "timeout" if isinstance(error, TimeoutError) else "error"
+            self.state.failure_stage = "worker_admission" if isinstance(error, BlockingIOError) else stage
             self.state.available = False
             self.state.failures += 1
             self.close()

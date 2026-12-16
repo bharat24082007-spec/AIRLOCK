@@ -1,0 +1,7 @@
+# Project abstract
+
+AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. People preparing text or documents for sharing often have few ways to inspect embedded metadata, verify a specific removal or see where an approval takes effect. AIRLOCK brings local clipboard checks, file inspection, explicit transformations, independent verification and a local activity ledger into a Windows desktop and browser-extension prototype.
+
+The implementation combines a Python and Tk desktop, isolated Windows workers, standard local document parsers, Gitleaks, Microsoft Presidio, a Manifest V3 extension and versioned Native Messaging. The supported file workflows use selected snapshots and separately approved copies. The browser and desktop retain limited stage metadata and can exercise their controls with synthetic material. The five-step Expo demonstrates the actual engines and independently checked outputs.
+
+Targeted verification checks designated data or metadata in a specific representation of a candidate. Automatic credential detection infers what might be sensitive before a user has identified it. The Phase 13 challenge correctly matched 5 of 22 labeled values. That result bounds the project to experimental assistance and supports further independent research, rather than a production deployment claim. [Architecture](PROJECT_REPORT.md) · [Release decision](FINAL_RELEASE_DECISION.md)

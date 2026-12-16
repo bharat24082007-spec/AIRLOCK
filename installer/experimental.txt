@@ -1,0 +1,5 @@
+AIRLOCK 0.16.0-dev is an unsigned experimental build for controlled synthetic demonstrations.
+
+Use synthetic files and text only. Automatic detection can miss protected information. Review selected removals and exported copies independently. Windows resource containment, package-state isolation, human validation and production deployment remain unqualified.
+
+Setup installs the private runtime offline and runs local readiness checks before selecting the release. Browser integration is optional. If selected, setup registers a native host for the selected browser. Loading the unpacked extension is a separate manual action.

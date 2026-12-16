@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from model import MAX_BYTES, VERSION, policy_file
+from install_paths import BUNDLE, DATA, INSTALLED
+from browser_link import PortProof
 from pipeline import DEFAULT, get_service, scan
 from contextual import interpret
 from model import correlate, validate_text
@@ -230,13 +232,20 @@ def history(database, op, limit=None):
                 "total": db.execute("SELECT COUNT(*) FROM events").fetchone()[0]}
 
 
-def registrations():
+def registrations(root=ROOT):
     import winreg
-    manifest = ROOT / "manifest.json"
-    data = json.loads(manifest.read_text(encoding="utf8"))
+    if INSTALLED:
+        root = DATA
+    manifest = root / "manifest.json"
+    launcher = BUNDLE.parent.parent / "AIRLOCK-Paste.exe" if INSTALLED else root / "start.cmd"
+    if not manifest.is_file():
+        return []
+    with manifest.open("rb") as stream:
+        data = json.loads(stream.read(8193)) if manifest.stat().st_size <= 8192 else {}
     found = []
-    if (data.get("allowed_origins") != [CALLER] or data.get("type") != "stdio" or
-            data.get("path") != str(ROOT / "start.cmd") or not (ROOT/"start.cmd").is_file()):
+    if (type(data) is not dict or data.get("allowed_origins") != [CALLER] or data.get("type") != "stdio" or
+            not re.fullmatch(r"org\.airlock\.paste(?:\.test_[a-f0-9]{16})?", str(data.get("name")))
+            or data.get("path") != str(launcher) or not launcher.is_file()):
         return found
     for name, vendor in [("Chrome", "Google\\Chrome"), ("Edge", "Microsoft\\Edge"), ("Chromium", "Chromium")]:
         key = "Software\\" + vendor + "\\NativeMessagingHosts\\" + data["name"]
@@ -288,7 +297,7 @@ def dashboard(req, origin, database):
     return info
 
 
-def dispatch(packet, origin, database):
+def dispatch(packet, origin, database, proof: PortProof | None = None):
     if (type(packet) is not dict or set(packet) != {"v", "request", "body"} or
             type(packet["v"]) is not int or packet["v"] != PROTOCOL or
             type(packet["request"]) is not str or not ID.fullmatch(packet["request"])):
@@ -299,7 +308,9 @@ def dispatch(packet, origin, database):
         return ERROR
     outer = {"request": packet["request"], "v": PROTOCOL}
     try:
-        if req["op"] in ("check", "history", "retain", "clear"):
+        if proof is not None and req["op"] in ("link_probe", "link_confirm"):
+            answer = proof.handle_request(req)
+        elif req["op"] in ("check", "history", "retain", "clear"):
             fields = {"op", "origin", "id"}
             if req["op"] == "retain":
                 fields.add("limit")
@@ -320,8 +331,9 @@ def dispatch(packet, origin, database):
 def main():
     if sys.argv[1:2] != [CALLER]:
         return 1
+    state = DATA if INSTALLED else ROOT
     try:
-        with (ROOT/"origin.txt").open("rb") as config:
+        with (state/"origin.txt").open("rb") as config:
             origin = config.read(257).decode("ascii")
         if len(origin) > 256:
             return 1
@@ -333,14 +345,15 @@ def main():
             re.fullmatch(r"AIRLOCK-test-[0-9a-f]{16}", ROOT.name)
             and re.fullmatch(r"http://127\.0\.0\.1:\d{4,5}", origin)):
         return 1
-    serve(sys.stdin.buffer, sys.stdout.buffer, origin, ROOT / "events.sqlite")
+    serve(sys.stdin.buffer, sys.stdout.buffer, origin, state / "events.sqlite")
     return 0
 
 
-def vault_scan(text: str) -> list[dict]:
+def vault_scan(text: str, service=None, config=DEFAULT) -> list[dict]:
     validate_text(text)
-    service = get_service()
-    if service.cfg != policy_file(DEFAULT):
+    if service is None:
+        service = get_service()
+    if service.cfg != policy_file(config):
         raise Refusal("policy_changed")
     results = service.detect(text)
     if any(results.get(name) is None for name in ENGINES):
@@ -385,6 +398,11 @@ def vault_dispatch(session: Session, request: dict) -> dict:
 
 
 def serve(incoming, outgoing, origin: str, database: Path) -> None:
+    with contextlib.closing(PortProof(database.parent, VERSION)) as proof:
+        serve_port(incoming, outgoing, origin, database, proof)
+
+
+def serve_port(incoming, outgoing, origin: str, database: Path, proof: PortProof) -> None:
     connection = Connection()
     lane = None
     vault = None
@@ -407,7 +425,7 @@ def serve(incoming, outgoing, origin: str, database: Path) -> None:
                         return
                     response = vault_dispatch(vault, request)
                 else:
-                    response = dispatch(request, origin, database)
+                    response = dispatch(request, origin, database, proof if lane == 2 else None)
             else:
                 if lane == 4:
                     return

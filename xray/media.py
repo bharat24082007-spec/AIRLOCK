@@ -29,9 +29,11 @@ def recognize(scan,im,at):
     import tesserocr
     if scan.api is None:
         folder=Path(__file__).resolve().parent
-        if hashlib.sha256((folder/"eng.traineddata").read_bytes()).hexdigest()!=MODEL:
+        # CreateProcessW pins the worker's current directory. Tesseract's
+        # narrow Windows path cannot open a Unicode absolute model path.
+        if Path.cwd().resolve() != folder or hashlib.sha256((folder/"eng.traineddata").read_bytes()).hexdigest()!=MODEL:
             raise RuntimeError("model unavailable")
-        scan.api=tesserocr.PyTessBaseAPI(path=str(folder),lang="eng",psm=tesserocr.PSM.AUTO)
+        scan.api=tesserocr.PyTessBaseAPI(path=".",lang="eng",psm=tesserocr.PSM.AUTO)
         scan.versions["tesseract"]=tesserocr.tesseract_version().splitlines()[0]
     api=scan.api
     api.SetImage(im.convert("RGB"))

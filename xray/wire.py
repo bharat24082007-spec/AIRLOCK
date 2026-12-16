@@ -3,13 +3,14 @@ import base64
 import json
 import re
 from clean_types import CHECKS, MAX, check, count, digest, Refuse
+from dispatch import DETECTOR_STAGES
 
 REASONS = set("unsupported_structure unsafe_member single_frame_only color_profile signature pixel_limit invalid_selection output_limit no_properties active_or_signed_package external_relationship simple_mapping_only overlap_or_multiline archive_limit encrypted_or_compression empty_archive unverifiable_member verification_failed".split())
 FORMATS = set("text xml pdf zip docx xlsx pptx legacy unsupported jpeg png tiff webp unknown".split())
 STATES = set("complete partial corrupt unsupported limit parser_failure encrypted".split())
 ISSUES = STATES | set("""encoding low_ocr no_ocr_text invalid_gps_directory thumbnail_unread older_revisions_unread
 attachment_unread pdf_warnings render_discrepancy unreadable_page missing_sheet binary_part unsafe_member
-unsupported_compression finding_limit segmented_text incomplete_detection""".split())
+unsupported_compression finding_limit segmented_text incomplete_detection""".split()) | DETECTOR_STAGES
 NOTES = set("""camera_make camera_model software timestamp artist description comment device_serial lens_serial
 lens_model owner copyright gps xmp iptc author creation_time title text_metadata exif embedded_thumbnail
 possible_incremental_update pdf_properties form annotation embedded_image pdf_attachment form_field bookmark

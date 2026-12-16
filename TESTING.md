@@ -1,3 +1,47 @@
+# Phase 14 PRISM checks
+
+Use the managed file runtime after both setup scripts. Keep the desktop and browser interaction harnesses serial. Each run writes into a new private output directory.
+
+```powershell
+$py = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe"
+& $py -I -B tests/prism_e2e.py .local/prism14-visual-attempt-1
+& $py -I -B tests/desktop_e2e.py .local/prism14-desktop-attempt-1
+```
+
+Repeat the inherited core, file, controlled receiver and bounded isolation checks from [PROVING GROUND reproduction](REPRODUCIBILITY_GUIDE.md). Review the two affirmative Expo decisions separately. Keep corrected attempts and measured Windows review findings in the [PRISM result](UI_REGRESSION_REPORT.md).
+
+# Phase 13 PROVING GROUND checks
+
+Start with the [reproduction guide](REPRODUCIBILITY_GUIDE.md) and use a distinct output directory for each first attempt and retry. The consolidated runner executes the current build, controlled browser, desktop, protocol, file and resource scenarios. Keep the frozen detection challenge and all human study material separate from production activity. Read the actual result dictionaries and test scope in addition to exit codes.
+
+# Phase 12 FORTRESS checks
+
+Run the Phase 11 desktop IPC and Windows harness and the core and file workflows below. Use the Phase 12 setup scripts in order, and keep browser and interactive desktop tests serial outside deliberate overlap measurements. Scope all fixtures and profiles to AIRLOCK test resources.
+
+```powershell
+$root = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1"
+$py = "$root\xray\Scripts\python.exe"
+& $py -I -B scripts/stage.py --audit
+& $py -I -B tests/desktop_ipc.py
+& $py -I -B tests/desktop_e2e.py .local/fortress-desktop
+node tests/connection.mjs
+python -I -B tests/protocol.py
+npm.cmd test
+npm.cmd run test:browser
+npm.cmd run bench
+npm.cmd audit
+npm.cmd sbom --sbom-format cyclonedx --package-lock-only
+git diff --check
+```
+
+Use `tests/isolation.py --access-only` with the authorized same-computer private IPv4 described below. This runs selected access denials and bounded framing and recovery checks. Use an approved disposable environment for high-commit and package-state tests. See the [actual runs](RELIABILITY_REPORT.md).
+
+For intentional overlap, use the file benchmark environment with psutil and a fresh output path under `.local`. Run `benchmarks/fortress_overlap.py` with the managed file Python path, output directory and either `clipboard` or `files`. The latter uses the controlled Chromium upload harness. Keep private profiles out of the schedule. [Concurrency measurements](CONCURRENCY_REPORT.md)
+
+# Phase 11 CONTROL checks
+
+Run the existing acceptance and isolation commands below. Use the fixed managed file runtime for desktop IPC and GUI checks. [Desktop commands and results](DESKTOP_TEST_REPORT.md)
+
 # Phase 10 VAULT checks
 
 Use the standard Windows setup, then run the Phase 9 and core acceptance commands below. Use disposable profiles and synthetic content. UI tests write synthetic data to the system clipboard. Run browser suites serially.

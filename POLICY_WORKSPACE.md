@@ -1,0 +1,5 @@
+# POLICY
+
+The backend validates effective policy via the existing policy validator. The workspace shows the configured browser origin, destination rules, risk thresholds, category overrides, approved warning rules and scanner timeout where present. **Edit policy** opens the effective JSON. Applying a change or restoring defaults requires confirmation and the exact loaded policy revision. The backend validates and atomically replaces the fixed local configuration. New destination entries are limited to the configured browser origin and previously known policy origins. Extension site grants have their own registration process. Restart the browser host after changing local policy. The desktop compares policy state before protected operations and invalidates prior approvals and report eligibility when it changes. Policy activity records fixed update and reset stages. [Policy semantics](POLICY_ENGINE.md)
+
+Choose 100, 1,000 or 10,000 retained rows and confirm to update shared SQLite retention. A lower cap can delete older rows. Set 10,000 to restore the default cap. Existing override semantics and required incomplete-scan refusal continue to apply.

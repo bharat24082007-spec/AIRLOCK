@@ -269,6 +269,7 @@ find("gate-approve").addEventListener("click",async e=>{
       finished=true;
       display("Released to the controlled page");
       find("delivery").textContent="The page can read the approved bytes. This workspace cannot confirm delivery.";
+      wire.disconnect();
     } else {
       objectURL=URL.createObjectURL(new Blob([approved[0].bytes],{type:"application/octet-stream"}));
       setTimeout(()=>{cleanURL();save.hidden=true;},120000);

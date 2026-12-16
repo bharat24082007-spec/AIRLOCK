@@ -5,6 +5,9 @@ $root=Join-Path $env:LOCALAPPDATA 'AIRLOCK-Tools-v1'
 $uv="$root\bootstrap\Scripts\uv.exe"
 $py="$root\xray\Scripts\python.exe"
 if (!(Test-Path -LiteralPath $uv)) { throw 'Run .\scripts\setup.ps1 first.' }
+if ((Get-Item -LiteralPath $root -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+    throw 'AIRLOCK tool directory is redirected.'
+}
 if (!(Test-Path -LiteralPath $py)) {
     & $uv venv --python 3.12.16 --managed-python "$root\xray"
     if ($LASTEXITCODE) {throw 'Cannot create the file runtime'}
@@ -20,6 +23,6 @@ if (!(Test-Path -LiteralPath $model)) {
 if ((Get-FileHash -LiteralPath $model).Hash -ne '7D4322BD2A7749724879683FC3912CB542F19906C83BCC1A52132556427170B2') {throw 'English model checksum failed'}
 & $py -I -B -c "import tkinterdnd2,win32job,pikepdf,defusedxml,PIL,pypdfium2,tesserocr;print(tesserocr.tesseract_version())"
 if ($LASTEXITCODE) {throw 'Parser import failed'}
-& $py -I -B "$repo\scripts\stage.py" parsers
-if ($LASTEXITCODE) {throw 'Cannot stage worker dependencies'}
+& $py -I -B "$repo\scripts\stage.py" --activate-all
+if ($LASTEXITCODE) {throw 'Cannot verify and activate the complete worker generation'}
 Write-Output 'Ready to launch with .\scripts\xray.ps1'
