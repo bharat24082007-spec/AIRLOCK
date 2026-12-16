@@ -1,8 +1,8 @@
 # AIRLOCK
 
-**0.15.0-dev · LAUNCHPAD · Experimental Windows x64 build**
+**0.16.0-dev · APEX · Experimental Windows x64 checkpoint**
 
-LAUNCHPAD adds a per-user Windows installer for controlled synthetic demonstrations. The local experimental package includes the private runtime and the existing desktop and Expo workflows. [Installation guide](INSTALLATION_GUIDE.md) · [Qualification](LAUNCHPAD.md)
+APEX audits the existing workflows and qualifies the per-user Windows prototype for controlled synthetic demonstrations. The local package includes the private runtime and Expo. Public binary distribution and production deployment are blocked. [Installation guide](INSTALLATION_GUIDE.md) · [APEX qualification](APEX.md) · [College project report](PROJECT_REPORT.md)
 
 AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. The desktop provides file workflows, Secure Composer, activity and runtime diagnostics. Browser protection uses the separate extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
@@ -10,13 +10,15 @@ AIRLOCK is an experimental local-first privacy inspection, targeted sanitization
 
 [AppContainer probes](WINDOWS_SECURITY_ARCHITECTURE.md) denied the tested unauthorized access in seven roles. Shared memory and other isolation gaps remain. Verified copies cover only the selected checks. Read the [security review](SECURITY_REVIEW.md) and [limitations](LIMITATIONS.md).
 
-![PRISM Overview with the local runtime and an empty synthetic activity ledger](evidence/phase14/dark-overview.png)
+![APEX Overview with the installed runtime and an empty synthetic activity ledger](evidence/phase16/overview.png)
 
-![Expo PURIFY comparing the fictional original and the independently verified candidate](evidence/phase14/expo-purify.png)
+![APEX Expo PURIFY with the fictional original and the independently verified candidate](evidence/phase16/expo-purify.png)
 
 Open **Expo** from the desktop toolbar for five guided demonstrations using AIRLOCK's real engines and a dedicated synthetic session. Press **Ctrl+K** for workspace commands. [PRISM](PRISM.md) · [Expo Mode](EXPO_MODE.md) · [Dark, light and high-contrast screenshots](SCREENSHOT_REVIEW.md)
 
 ## Install and launch
+
+Use the [local package instructions](INSTALLATION_GUIDE.md) for the controlled Windows demonstration. The development setup below builds the source checkout.
 
 Use a standard Windows x64 account, PowerShell 7, 64-bit CPython 3.13+ with SQLite and Node 24 with npm. From the repository root, allow internet access and several GiB for setup. Inspection runs locally. Close the desktop and AIRLOCK browser test sessions before setup or updates. The first setup script prepares dependencies. The second stages and activates the complete compatible worker generation. [Updates and rollback](ATOMIC_RUNTIME_UPDATES.md)
 

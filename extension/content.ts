@@ -73,12 +73,21 @@ function snapshot(field: Field) {
       const range = selection.getRangeAt(0);
       if (range.startContainer !== a || range.endContainer !== b ||
           range.startOffset !== i || range.endOffset !== j || !field.contains(a) || !field.contains(b)) return "stale";
+      const prefix = document.createRange();
+      prefix.selectNodeContents(field);
+      prefix.setEnd(a, i);
+      const suffix = document.createRange();
+      suffix.selectNodeContents(field);
+      suffix.setStart(b, j);
+      const expected = prefix.toString() + text + suffix.toString();
       const node = document.createTextNode(text);
       range.deleteContents();
       range.insertNode(node);
       selection.collapse(node, text.length);
       field.dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertText", data: text}));
-      return field.contains(node) && node.data === text ? "inserted" : "insert_failed";
+      return document.activeElement === field && field.contains(node) && node.data === text &&
+        field.textContent === expected && selection.isCollapsed && selection.anchorNode === node &&
+        selection.anchorOffset === text.length ? "inserted" : "insert_failed";
     };
   }
   const {selectionStart: start, selectionEnd: end, value} = field;

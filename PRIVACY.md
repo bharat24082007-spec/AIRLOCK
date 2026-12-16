@@ -1,3 +1,7 @@
+# APEX persistence review
+
+Installer activity, runtime audit and synthetic browser logs are private workstation evidence. The ordinary ledger uses fixed events and opaque IDs. The APEX controlled clipboard run inspected receiver requests, console observations and its test SQLite file for blocked markers. Lab profiles and installation data stay outside the public source. Clipboard and explicitly exported bytes cross the local approval boundary. Physical memory, platform state and possible later recipients have separate privacy limits. [APEX evidence](FINAL_TEST_REPORT.md)
+
 # Phase 13 research privacy
 
 LAB and CONTROL load a tracked, synthetic aggregate record from the checkout. Research tools write outside the production activity path. The offline annotation form uses packet text in tab memory, exports on explicit action and requests only a study code, competence band and consent confirmation. Keep private custody scripts, individual submissions, runtime databases, raw logs and browser profiles out of Git. Publish only reviewed aggregates and synthetic fixtures. The study organizer retains responsibility for consent, storage and withdrawal.

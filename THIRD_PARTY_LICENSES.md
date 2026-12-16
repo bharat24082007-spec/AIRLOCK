@@ -1,3 +1,7 @@
+# Phase 16 APEX package
+
+The local package retains the Phase 15 hash-locked distributions and packaged notices. The CycloneDX inventory adds individually hashed native payload files, with a wheel owner or Windows FileVersion resource where available. Wheel ownership identifies the package carrying a binary. Statically linked components still require their upstream build provenance and terms. Keep the setup program, launcher and payload private until [distribution clearance](DISTRIBUTION_CLEARANCE.md) is resolved.
+
 # Phase 11 desktop
 
 CONTROL adds no packages to the deployment locks. It uses the existing CPython and Tcl/Tk runtime, tkinterdnd2 and tkdnd integration, pywin32, Pillow and installed parser runtimes. The existing package rights and notices apply. Tauri, React, Rust and WebView2 are framework candidates only. See [framework comparison](FRAMEWORK_SELECTION.md) and the file runtime inventory below.

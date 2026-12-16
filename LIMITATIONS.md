@@ -1,3 +1,9 @@
+# APEX experimental release limitations
+
+Packaged GATEKEEPER ends at an explicit local export. Controlled attachment and receiver tests exercise the separate test adapter. AIRLOCK cannot recall an export or clipboard copy after it crosses the local approval boundary. An unpacked extension can outlive a runtime upgrade. Reload the extension from the selected release and verify each native connection after a version change.
+
+The launcher and Setup inventory checks detect local drift. Windows publisher authentication, closed-network operation, independent Standard User installation, hard aggregate resource limits, persistent AppContainer state and human accessibility remain separate qualifications. [Final qualification](FINAL_QUALIFICATION_REPORT.md)
+
 # PROVING GROUND development limitations
 
 The 0.13.0-dev challenge missed 17 of 22 labeled credential values. That synthetic result and the earlier regressions support only best-effort automatic detection. A passed selected transformation verifies its scoped target and output. Additional visible, hidden or undesignated content can remain. Historical guest-editor evidence is limited to the recorded paste workflow. Current real-site upload and authenticated submission prevention remain unsupported.

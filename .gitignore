@@ -55,6 +55,8 @@ playwright-report/
 !evidence/phase15/setup-welcome.png
 !evidence/phase15/setup-finish.png
 !evidence/phase15/expo-purify.png
+!evidence/phase16/overview.png
+!evidence/phase16/expo-purify.png
 *.receipt.json
 *.receipt.txt
 Purified.*

@@ -1,0 +1,25 @@
+# APEX functional test report
+
+The Phase 15 baseline, APEX source and installed APEX runs are separate scopes. All test inputs were synthetic. Raw output, exact native registrations and workstation paths stay in the local qualification directories.
+
+| Scope | Initial attempt and follow-up |
+| --- | --- |
+| Phase 15 checkout | 65 unit tests passed. The controlled browser stale-field case, native link proof and browser VAULT run failed on the first reproduction. The stale-field harness was changed to wait for an explicit redaction decision before editing the field. |
+| APEX source | Locked npm install, strict TypeScript build, 65 unit tests, original benchmark and npm audit passed. Desktop IPC, Native Messaging protocol and connection, browser VAULT, focused X-RAY, PURIFY and file gateway, and focused UI checks passed. |
+| Qualified source clipboard | First revised stale-field case stopped because the click helper waited for a warning to disappear while a replacement warning appeared. The corrected run passed with 376 unique decision IDs, 213 receiver POSTs, zero blocked canaries in those requests, clean checked SQLite and console markers, detector timeout, cancellation, missing host and live native process restart. |
+| Controlled file receiver | Chrome 158 and Edge 159 each passed 127 inspections and exact delivery of 50 approved files. Each produced 18 protected requests and zero blocked markers. Separate positive controls produced four baseline requests per browser. This used the source fixture adapter and development runtime. |
+| VAULT benchmark | All 224 scenarios executed on the baseline, with 96 eligible edits, 48 stale refusals, zero unauthorized approvals and 64 eligible outputs that retained a deliberately undesignated value. The full unit suite includes the eleven historical residual-secret regressions. |
+| AppContainer access | All seven bounded source access roles passed using loopback and a same-workstation private virtual interface, with unrestricted positive controls. No high-commit or cross-package stress was attempted. |
+| Installed desktop | The installed interpreter, app modules and isolated workers exercised ten workspaces, focus restoration, image and PDF, independent output reopen, VAULT, fixed activity, retention and controller recovery. |
+| Installed PRISM and Expo | The first maintenance attempt reached all five steps, then failed its fullscreen state assertion. The maintenance retry passed. The first delivery attempt stopped at the initial fullscreen state. A focused retry checked the actual Tk window state and both F11 transitions in addition to the complete workflow. Delivery passed three themes, ten routes, focus and palette, all five steps, independent reopens, isolated restart, cancellation and F11 exit. Automatic initial fullscreen had inconsistent observations. |
+| Installed browser | The first Chrome for Testing and Edge attempts stopped at the not-yet-created SQLite schema. A subsequent trial timed out waiting for the extension worker. The maintenance and delivery retries opened the packaged extension UI and passed trusted safe paste, committed block and cancellation, scanner failure refusal and reconnect after a browser close and reopen. On delivery Chrome for Testing 160 and Edge 159 each had two positive loopback requests and zero blocked markers. The package independently reopened one exact GATEKEEPER local export per browser and sent zero file requests. SQLite and browser storage checks passed. |
+| Generated file corpus | The earlier APEX installed candidate completed 211 X-RAY cases with zero misses and 258 PURIFY cases with 242 verified exports, 12 expected refusals, four cancellations and all 258 originals unchanged. Independent readers reopened all 242 exports with zero failures. The delivery package also passed a six-case image, PDF, DOCX, PPTX, XLSX and ZIP smoke test with zero misses. |
+| Runtime generation | Audited a complete new compatible development generation, restored and audited the previous generation, then reactivated and audited the new generation. The installed bundle selection and rollback are separate results. |
+
+## Security tools
+
+- npm audit, pip-audit on both locks, OSV-Scanner on 137 npm, Python and Go entries and Go vulnerability checks reported no known vulnerabilities against their recorded inputs. These tool results cover their own advisory feeds and scopes.
+- Semgrep flagged the existing explicit-click VAULT clipboard handoff. That user-authorized export is a documented product boundary. Bandit low findings concern expected subprocess and XML imports, fixed process launches and intentionally narrow exception paths. Review scanner output without suppressing categories.
+- The initial APEX payload scan flagged 130 matches. The final delivery payload scan flagged 131, comprising 127 manifest digests, the public Chrome extension key and three upstream binding constants. No rules were disabled. [Workflow](GITHUB_WORKFLOW.md)
+
+[Performance](FINAL_PERFORMANCE_REPORT.md) · [Scope and acceptance](FINAL_QUALIFICATION_REPORT.md)

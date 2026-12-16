@@ -102,11 +102,11 @@ async function paste(text, target = field) {
   await page.keyboard.press('Control+v');
   return started;
 }
-async function clickWarning(offset) {
+async function clickWarning(offset, replaced = false) {
   await panel.waitFor({state:'visible'});
   const box = await panel.boundingBox();
   await page.mouse.click(box.x + offset, box.y + box.height - 36);
-  await panel.waitFor({state:'detached'});
+  if (!replaced) await panel.waitFor({state:'detached'});
 }
 const marker = 'sample-private-38@example.invalid';
 const token = 'ghp_' + 'a1B2c3D4e5F6g7H8i9'.repeat(2);
@@ -360,12 +360,14 @@ try {
   assert.equal(await rich.textContent(), 'Plain <b>text</b>');
   console.log('PASS editable div, literal markup, sensitive paste cancelled');
   const line = page.locator('#line');
-  await paste('benign race', line);
+  await paste('Contact ' + marker, line);
+  await panel.waitFor({state:'visible'});
   await line.evaluate(el => { el.value = 'changed'; });
+  await clickWarning(78, true);
   await row(6,'stale');
   assert.equal(await line.inputValue(), 'changed');
   await clickWarning(58);
-  console.log('PASS changed field prevents delayed insertion');
+  console.log('PASS changed field prevents approved redaction from inserting into stale text');
 
   await paste('🧪'.repeat(4200));
   await until(() => events()[6]?.warned === 1, 'scanner refusal');

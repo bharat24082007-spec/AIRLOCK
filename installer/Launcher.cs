@@ -10,8 +10,8 @@ using System.Threading.Tasks;
 
 [assembly: AssemblyTitle("AIRLOCK LAUNCHPAD")]
 [assembly: AssemblyDescription("AIRLOCK experimental desktop launcher")]
-[assembly: AssemblyVersion("0.15.0.0")]
-[assembly: AssemblyFileVersion("0.15.0.0")]
+[assembly: AssemblyVersion("0.16.0.0")]
+[assembly: AssemblyFileVersion("0.16.0.0")]
 
 internal static class Launcher
 {

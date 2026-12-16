@@ -1,3 +1,7 @@
+# APEX qualification boundary
+
+An installed release and its compatible predecessor share the same account-scoped application data. Setup checks the new payload and isolated readiness before selecting it. Removal checks verified retained release paths and refuses unavailable binaries before cleanup. Worker cleanup follows local ownership records. Local inventory trust remains scoped to the account and installer bytes. Website script, later browser save gestures, same-user software and anything already exported remain outside the targeted verification boundary. [APEX findings](FINAL_SECURITY_AUDIT.md)
+
 # Phase 13 research boundary
 
 The desktop qualification display trusts the recorded repository artifact and offers no runtime attestation. The independent local annotation page accepts synthetic unmarked files and uses a restrictive content security policy. Selected values are shown in offline tab memory and exposed to the user-selected review export. The custodian checks the packet digest and holds review and family mappings privately. The form does not authenticate the reviewer or establish independence by itself. [Human validation protocol](HUMAN_VALIDATION_PROTOCOL.md)

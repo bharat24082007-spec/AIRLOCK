@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.15.0-dev` on LAUNCHPAD. Preserve PRISM, PROVING GROUND, FORTRESS and CONTROL development history at `0.14.0-dev`, `0.13.0-dev`, `0.12.0-dev` and `0.11.0-dev`.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.16.0-dev` on APEX. Preserve LAUNCHPAD, PRISM, PROVING GROUND, FORTRESS and CONTROL development history at `0.15.0-dev`, `0.14.0-dev`, `0.13.0-dev`, `0.12.0-dev` and `0.11.0-dev`.
 
 ## Development
 
@@ -28,6 +28,8 @@ Keep transformations opt-in, snapshot-based and separate from verification. Do n
 Keep selected originals inside the extension-owned document until the exact approved snapshot is released. Pin the origin, browser tab, document, policy revision, membership, digests and valid operation state. Treat attachment and network delivery as distinct events. Qualify each adapter on a real controlled receiver before claiming coverage. Deploy real-site release only within the independently tested scope. Require specific authorization for live transfer. Keep v3 file traffic separate from the v2 clipboard connection. Persist stage labels and opaque IDs only.
 
 ## Acceptance
+
+For APEX, qualify the actual installed package with synthetic inputs and distinguish installed, source-fixture and independent clean-host evidence. Preserve the previous compatible release and user data through updates and failed readiness. Coordinate maintenance through AIRLOCK's own process and file records. Report exact locked resources and refuse unowned cleanup. Keep unsigned binaries private while publisher authentication or redistribution obligations remain unresolved. Report the college demonstration, binary distribution and production dispositions independently. [APEX scope](APEX.md)
 
 For LAUNCHPAD, build and exercise the per-user installer and installed entry points with synthetic data. Verify the full candidate inventory and worker readiness before selecting the release. Preserve policy, activity and exports across upgrades. Keep browser registration optional and scoped to AIRLOCK-owned entries. Record workstation installation, independent clean-host evidence, offline operation, accessibility and publisher authentication as separate gates. [LAUNCHPAD scope](LAUNCHPAD.md)
 

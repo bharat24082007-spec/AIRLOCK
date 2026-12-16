@@ -5,7 +5,7 @@ $repo = Split-Path $PSScriptRoot -Parent
 $tools = Join-Path $env:LOCALAPPDATA 'AIRLOCK-Tools-v1'
 $cache = Join-Path $repo '.local\launchpad-tools'
 $out = Join-Path $repo ".local\$Build"
-$version = '0.15.0-dev'
+$version = '0.16.0-dev'
 $pythonUri = 'https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz'
 $pythonHash = 'b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81'
 $innoUri = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
@@ -93,8 +93,27 @@ $model = "$tools\en_core_web_sm-3.8.0-py3-none-any.whl"
 Confirm-Digest $model $modelHash
 Copy-Item -LiteralPath $model -Destination $wheelhouse
 Invoke-Checked $uv @('pip','install','--python',$py,'--target',$nlp,'--link-mode','copy','--no-deps',$model)
-Get-ChildItem -LiteralPath $nlp -Recurse -File -Filter direct_url.json | Remove-Item -Force
 foreach ($packageRoot in @($site, $nlp)) {
+    # Launched code imports the wheels directly. uv's generated command wrappers can embed the build path.
+    $commands = Join-Path $packageRoot 'bin'
+    if (Test-Path -LiteralPath $commands) {
+        $entry = Get-Item -LiteralPath $commands -Force
+        if (!$entry.PSIsContainer -or ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            !$entry.FullName.StartsWith("$packageRoot\", [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Unexpected generated command directory.'
+        }
+        foreach ($command in (Get-ChildItem -LiteralPath $entry.FullName -Force)) {
+            if ($command.PSIsContainer -or ($command.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                $command.Extension -notin @('.exe', '.py')) { throw 'Unexpected generated command entry.' }
+            Remove-Item -LiteralPath $command.FullName -Force
+        }
+        Remove-Item -LiteralPath $entry.FullName
+    }
+    $buildMetadata = Get-ChildItem -LiteralPath $packageRoot -Recurse -File |
+        Where-Object { $_.Directory.Name.EndsWith('.dist-info') -and $_.Name -in @('direct_url.json', 'uv_cache.json') }
+    foreach ($metadata in $buildMetadata) {
+        Remove-Item -LiteralPath $metadata.FullName -Force
+    }
     $testDirectories = Get-ChildItem -LiteralPath $packageRoot -Directory -Recurse -Force |
         Where-Object Name -in @('test', 'tests', '__pycache__') | Sort-Object FullName -Descending
     foreach ($testDirectory in $testDirectories) {

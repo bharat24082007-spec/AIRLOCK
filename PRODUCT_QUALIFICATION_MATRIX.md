@@ -1,5 +1,7 @@
 # AIRLOCK product qualification
 
+APEX is the final planned experimental development checkpoint. The final results track the installed package, source controls and unresolved external qualification independently. [APEX gates](FINAL_QUALIFICATION_REPORT.md) · [Release decisions](FINAL_RELEASE_DECISION.md)
+
 PRISM adds desktop presentation and a synthetic Expo controller. Expo exercises scoped X-RAY, PURIFY, VAULT, strict GATEKEEPER manual-copy publication, RADAR and CONTROL operations. It uses a separate temporary ledger and fixed local outputs. Browser delivery, the failed automatic-detection release gate and human qualification retain their prior scopes. [Phase 14 gates](UI_REGRESSION_REPORT.md)
 
 AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. Use synthetic material on the development checkpoint. LAB and CONTROL show historical measurements. The Overview and CONTROL checks report the locally installed runtime.
@@ -14,7 +16,7 @@ AIRLOCK is an experimental local-first privacy inspection, targeted sanitization
 | PURIFY / transform, verifier and publisher | Implemented and controlled-tested | Explicit selected edits, independent content check, original identity and exclusive output on covered formats. Image-only PDF reduces functionality and separate visible content can remain. |
 | VAULT / desktop and extension composer | Implemented and controlled-tested | Exact designated equality, selected ranges, independent replay, complete rescan and one-use approval. Clipboard and exports cross the local application boundary at user action. |
 | GATEKEEPER desktop | Implemented and controlled-tested | Exact verified candidate and manual save; the user controls subsequent sharing. |
-| GATEKEEPER browser / file protocol | Implemented with limited qualification | Controlled picker adapter, explicit release and verified loopback receipt. Attachment and delivery have separate evidence. |
+| GATEKEEPER browser / file protocol | Implemented with limited qualification | Packaged browser flow ends at local save. A separate test build exercises controlled attachment and loopback receipt. Attachment and delivery have separate evidence. |
 | RADAR / event ledger | Implemented and controlled-tested | Fixed local stage fields, filters and retention. Synthetic research output remains outside ordinary activity. |
 | POLICY / configuration | Implemented and controlled-tested | Confirmed local updates and tested invalidation for pending operations. |
 | LAB / research evidence | Implemented and controlled-tested | Versioned static scope and reproducible local controls, with zero aggregate product score. |

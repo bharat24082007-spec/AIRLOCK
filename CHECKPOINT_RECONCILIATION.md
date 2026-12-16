@@ -1,3 +1,18 @@
+# APEX experimental integration proposal
+
+GitHub preflight confirmed the public `bharat24082007-spec/AIRLOCK` repository, its owner's invocation-scoped admin access, the default `main` and the unchanged open draft PR #1. Git and GitHub returned the following source refs on 2026-12-16. Local and remote historical annotated tag objects and peeled commits agreed.
+
+| Ref | Verified revision |
+| --- | --- |
+| `main` · VAULT | `46c4dfe9896ae12213b5da28edeebc02901b2894` |
+| Phase 11 · CONTROL | `a90fa17df42f16f15d7acfb313ffa383e733d9c6` |
+| Phase 12 · FORTRESS | `fe4bbf47faf74d7b0bc3a09725ed2781b1394768` |
+| Phase 13 · PROVING GROUND | `8f1e2de9fa6c4b54d65fa442f1f55f4ec0c9ad07` |
+| Phase 14 · PRISM | `f2ca1e76b84aa06329529b7f84321696cf66c5f5` |
+| Phase 15 · LAUNCHPAD | `2ed6651b0b7bdbc0d74480901fe258be7bd45589` |
+
+Review a new APEX draft from `codex/phase-16-apex` into `main` after the source checkpoint passes publication checks. It carries the original Phase 11–15 ancestry and documents the installed and experimental scope. PR #1 remains an open historical Phase 13 proposal. A maintainer may mark it superseded after reviewing the new proposal. Preserve the earlier refs and experiment tags, including the pending Phase 11 and 12 completion dispositions. A source merge would make the latest experimental README discoverable on `main`. Distribution and production approvals stay separate. [Existing draft PR #1](https://github.com/bharat24082007-spec/AIRLOCK/pull/1)
+
 # Phase 11 and 12 checkpoint reconciliation
 
 Verified Git and GitHub state on 2026-12-16 using GitHub CLI 2.103.2 and the repository owner's invocation-scoped credential. The repository is public and the owner credential reported admin access. Earlier tags 0–10 agreed with the local annotated objects and peeled commits. The active development ancestor was FORTRESS. Neither Phase 11 nor Phase 12 had a completion tag.

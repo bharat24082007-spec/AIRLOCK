@@ -1,9 +1,6 @@
-# Phase 16 · final audit and distribution qualification
+# Phase 16 · APEX experimental handoff
 
-1. Establish authorized publisher signing and a verified release channel. Complete the embedded native dependency, license and source-offer review.
-2. Qualify installation as a Standard User on independent Windows guests, including offline operation, servicing failures, recovery and uninstallation.
-3. Run independent keyboard, Narrator, contrast, scaling and usability checks across supported configurations.
-4. Track automatic detection, independent human validation, Windows containment and each live-site release gate independently.
+APEX is the final planned development checkpoint. It records source, installed-workflow and experimental release results. Remaining signing, dependency rights, clean-host, offline, human usability, detection, isolation and site-specific requirements are future qualification and research items. [APEX](APEX.md) · [Remaining blockers](REMAINING_BLOCKERS.md)
 
 # Phase 15 · LAUNCHPAD experimental installer
 

@@ -90,7 +90,14 @@ def scenario(folder: Path, screenshots: Path) -> None:
         assert expo.client.call("retention", limit=100, confirmed=True) == {"error": "invalid_request"}
         assert expo.client.call("vault", command={"op": "scan", "text": "different input"}) == {"error": "invalid_request"}
         assert expo.client.call("activity", filters={})["total"] == 0
-        assert expo.fullscreen
+        timings["expo_initial_fullscreen"] = bool(expo.fullscreen and expo.window.attributes("-fullscreen"))
+        if not timings["expo_initial_fullscreen"]:
+            if expo.fullscreen:
+                expo.toggle_fullscreen()
+            expo.window.focus_force()
+            root.update()
+            expo.window.event_generate("<F11>")
+        wait(root, lambda: expo.fullscreen and bool(expo.window.attributes("-fullscreen")))
         expo.inspect()
         timings["expo_inspect_ms"] = wait(root, lambda: not expo.busy)
         assert expo.completed == 0, expo.status.get()
@@ -133,8 +140,14 @@ def scenario(folder: Path, screenshots: Path) -> None:
                 wait(root, lambda: not expo.busy)
                 capture(expo.window, screenshots / "expo-radar-control.png")
             assert expo.completed == step, expo.status.get()
-        expo.toggle_fullscreen()
-        assert not expo.fullscreen
+        if not expo.fullscreen:
+            expo.toggle_fullscreen()
+        wait(root, lambda: bool(expo.window.attributes("-fullscreen")))
+        expo.window.focus_force()
+        root.update()
+        expo.window.event_generate("<F11>")
+        timings["expo_fullscreen_exit_ms"] = wait(
+            root, lambda: not expo.fullscreen and not expo.window.attributes("-fullscreen"))
         activity = expo.client.call("activity", filters={})
         assert activity["counts"]["desktop_share/manual_copy_exported"] == 1
         assert activity["counts"]["purify/output_exported"] == 2

@@ -1,3 +1,11 @@
+# Phase 16 · 0.16.0-dev · APEX experimental checkpoint
+
+* Admitted the verified 0.15.0-dev predecessor for Windows upgrade and rollback. Added retention validation without changing earlier checkpoints.
+* Added locked-binary maintenance checks and inventory-scoped worker removal, including recorded admission slots.
+* Tightened rich-text paste confirmation to check the complete field text, focus and insertion caret after the editor's input handlers.
+* Added payload-native SHA-256 records to the CycloneDX SBOM, pruned unused generated wrappers and build metadata, and kept unsigned binaries local.
+* Added installed-package, security audit, release and college handoff records. [APEX](APEX.md)
+
 # Phase 15 · 0.15.0-dev · LAUNCHPAD experimental development
 
 * Added a per-user Inno Setup package, native Windows entry points, optional Chrome and Edge registration, shortcuts and uninstall.

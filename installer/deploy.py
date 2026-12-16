@@ -3,7 +3,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import sqlite3
 import subprocess
 import sys
@@ -16,9 +15,9 @@ sys.path[:0] = [str(BASE / name) for name in ("engine", "desktop", "scripts")]
 from client import Client
 from install_paths import DATA, INSTALLED, TOOLS
 from model import VERSION, policy_file
-from runtime_images import active_generation, digest, inventory, plain, read_json, write_json
+from runtime_images import KINDS, active_generation, digest, inventory, plain, read_json, write_json
 from stage import activate, stage_generation, verify_generation
-from container_win import current_images
+from container_win import ADMISSION, current_images
 
 APP = BASE.parents[1]
 ID = re.compile(r"r-[a-f0-9]{24}")
@@ -31,9 +30,13 @@ HOSTS = (("org.airlock.paste", "manifest.json", "AIRLOCK-Paste.exe"),
 REGISTRY = winreg.HKEY_CURRENT_USER
 VIEW = winreg.KEY_WOW64_32KEY
 DATA_OWNER = {"schema": 1, "product": "AIRLOCK LAUNCHPAD"}
+COMPATIBLE_RELEASES = {"0.15.0-dev", VERSION}
+IMAGE = re.compile(rf"(?:{'|'.join(KINDS)})-[a-f0-9]{{32}}")
+GENERATION_FILE = re.compile(r"runtime-[a-f0-9]{32}\.json")
+ADMISSION_SLOTS = {f"{kind}-{number}.slot" for kind, count in ADMISSION.items() for number in range(count)}
 
 
-def verify_payload(folder: Path, expected: str | None = None) -> None:
+def payload_index(folder: Path, expected: str | None, versions: set[str]) -> dict:
     plain(folder, directory=True)
     manifest = folder / "payload.json"
     value = digest(manifest)
@@ -42,8 +45,15 @@ def verify_payload(folder: Path, expected: str | None = None) -> None:
     if folder.name != "r-" + value[:24]:
         raise ValueError("package identity failed")
     payload = read_json(manifest, 16 << 20)
-    if type(payload) is not dict or payload.get("version") != VERSION or set(payload) != {"version", "files"}:
+    if (type(payload) is not dict or type(payload.get("version")) is not str
+            or payload["version"] not in versions or set(payload) != {"version", "files"}
+            or type(payload["files"]) is not dict or not payload["files"]):
         raise ValueError("package version mismatch")
+    return payload["files"]
+
+
+def verify_payload(folder: Path, expected: str | None = None, *, previous: bool = False) -> None:
+    files = payload_index(folder, expected, COMPATIBLE_RELEASES if previous else {VERSION})
     entries = {}
     for item in folder.iterdir():
         if item.name in ("payload.json", "workers"):
@@ -53,7 +63,7 @@ def verify_payload(folder: Path, expected: str | None = None) -> None:
             entries.update({item.name + "/" + key: value for key, value in inventory(item).items()})
         else:
             entries[item.name] = digest(item)
-    if entries != payload["files"]:
+    if entries != files:
         raise ValueError("package contents differ from the verified inventory")
 
 
@@ -183,6 +193,9 @@ def ready() -> None:
 def prepare(expected: str, browsers: list[str]) -> None:
     old, previous = selected()
     verify_payload(BASE, expected)
+    retained = previous if old == BASE.name else old
+    if retained != "-":
+        payload_index(BASE.parent / retained, None, COMPATIBLE_RELEASES)
     data_directory()
     TOOLS.mkdir(exist_ok=True)
     plain(TOOLS, directory=True)
@@ -195,7 +208,7 @@ def prepare(expected: str, browsers: list[str]) -> None:
     try:
         if browsers:
             register(browsers, added)
-        select(BASE.name, previous if old == BASE.name else old)
+        select(BASE.name, retained)
     except Exception:
         for key, marker in reversed(added):
             remove_registration(key, marker)
@@ -207,11 +220,71 @@ def rollback() -> None:
     if active != BASE.name or previous == "-":
         raise ValueError("no previous release selected")
     folder = BASE.parent / previous
-    verify_payload(folder)
+    verify_payload(folder, previous=True)
     executable = folder / "python" / "python.exe"
     command = [str(executable), "-I", "-B", str(folder / "installer" / "deploy.py"), "check"]
     subprocess.run(command, check=True, cwd=folder, timeout=150, creationflags=subprocess.CREATE_NO_WINDOW)
     select(previous, active)
+
+
+def owned_worker_entries() -> tuple[list[Path], list[Path], list[Path], list[Path]]:
+    files: list[Path] = []
+    ownership_records: list[Path] = []
+    directories: list[Path] = []
+    roots: list[Path] = []
+    for folder in BASE.parent.iterdir():
+        if not ID.fullmatch(folder.name):
+            continue
+        plain(folder, directory=True)
+        workers = folder / "workers"
+        if not os.path.lexists(workers):
+            continue
+        payload_index(folder, None, COMPATIBLE_RELEASES)
+        plain(workers, directory=True)
+        roots.append(workers)
+        records = {entry.name.removesuffix(".inventory.json"): entry for entry in workers.iterdir()
+                   if entry.name.endswith(".inventory.json")
+                   and IMAGE.fullmatch(entry.name.removesuffix(".inventory.json"))}
+        known = set()
+        for name, record in records.items():
+            expected = read_json(record, 16 << 20)
+            if type(expected) is not dict or not expected:
+                raise ValueError(f"invalid worker ownership record: {record}")
+            known.update((name, record.name))
+            ownership_records.append(record)
+            for suffix in (".python.exe.sha256", ".python312.dll.sha256"):
+                marker = workers / (name + suffix)
+                if os.path.lexists(marker):
+                    plain(marker, single=True)
+                    known.add(marker.name)
+                    files.append(marker)
+            image = workers / name
+            if not os.path.lexists(image):
+                continue
+            actual = inventory(image)
+            if any(relative not in expected or expected[relative] != checksum
+                   for relative, checksum in actual.items()):
+                raise ValueError(f"unverified worker inventory: {image}")
+            directories.append(image)
+            for relative, checksum in actual.items():
+                (directories if checksum is None else files).append(image / relative)
+        for entry in workers.iterdir():
+            if entry.name in known:
+                continue
+            if entry.name == "runtime.current.json" or GENERATION_FILE.fullmatch(entry.name):
+                plain(entry, single=True)
+                files.append(entry)
+            elif entry.name == "worker-admission":
+                plain(entry, directory=True)
+                directories.append(entry)
+                for slot in entry.iterdir():
+                    plain(slot, single=True)
+                    if slot.name not in ADMISSION_SLOTS or slot.stat().st_size != 0:
+                        raise ValueError(f"unowned admission resource left in place: {slot}")
+                    files.append(slot)
+            else:
+                raise ValueError(f"unowned worker resource left in place: {entry}")
+    return files, sorted(directories, key=lambda path: len(path.parts), reverse=True), ownership_records, roots
 
 
 def uninstall(remove_data: bool) -> None:
@@ -219,6 +292,16 @@ def uninstall(remove_data: bool) -> None:
         plain(DATA, directory=True)
         if read_json(DATA / "layout.json", 256) != DATA_OWNER:
             raise ValueError("unexpected application data directory")
+    files, directories, ownership_records, roots = owned_worker_entries()
+    for path in files:
+        path.unlink()
+    for path in directories:
+        path.rmdir()
+    for path in ownership_records:
+        path.unlink()
+    for path in roots:
+        path.rmdir()
+    if DATA.exists():
         for vendor in KEYS.values():
             for name, filename, _ in HOSTS:
                 remove_registration(vendor + "\\NativeMessagingHosts\\" + name, DATA / filename)
@@ -228,16 +311,6 @@ def uninstall(remove_data: bool) -> None:
             for name in ("policy.json", "events.sqlite", "events.sqlite-wal", "events.sqlite-shm",
                          "events.sqlite-journal"):
                 (DATA / name).unlink(missing_ok=True)
-    # Only remove worker trees under content-addressed release folders.
-    for folder in BASE.parent.iterdir():
-        if ID.fullmatch(folder.name):
-            plain(folder, directory=True)
-            if not (folder / "payload.json").exists():
-                continue
-            workers = folder / "workers"
-            if workers.exists():
-                plain(workers, directory=True)
-                shutil.rmtree(workers)
     (APP / SELECTION).unlink(missing_ok=True)
 
 

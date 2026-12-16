@@ -1,5 +1,9 @@
 # Desktop accessibility
 
+## Phase 16 APEX
+
+The installed Tk harness exercised ten workspaces, three themes, larger text, the collapsed navigation rail, the command palette and focus restoration. It used real widgets and scripted affirmative dialog answers. The first PRISM run reached every Expo step, then failed its fullscreen check. The delivery retry verified F11 exit and Escape. Inno's delivery wizard exposed visible named controls to Windows UI Automation, including Next and Cancel. The earlier generic-pane observation remains the evidence for individual Tk accessibility names. Native Windows picker and save dialog traversal, system-scale combinations, human Narrator use and accessibility conformance remain pending. [APEX test record](FINAL_TEST_REPORT.md)
+
 ## Phase 14 PRISM
 
 The Windows harness exercised command search entry, Escape and earlier Alt+Left/Right navigation through actual Tk events. It recorded focus restoration after palette dismissal and used Expo's fullscreen and keyboard bindings. Windows key injection opened and closed the palette with Ctrl+K and Escape. UI Automation exposed the top-level window title and generic panes for representative shell and focus elements. Individual control names and roles were absent from this observation. [Screenshots](SCREENSHOT_REVIEW.md)
