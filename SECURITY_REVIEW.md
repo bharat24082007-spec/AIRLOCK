@@ -1,3 +1,9 @@
+# Phase 12 separate model-session review
+
+A separate read-only review examined the runtime pointer, integrity cache, connection proof, worker admission, Windows path broker, IPC and audit boundaries. The implementation requires an active generation, rechecks local inventory on CONTROL health, validates rollback launcher prerequisites, closes a failed IPC transport, and frees the file-worker slot through the shutdown error path. The snapshot broker reads through its checked object, and the desktop refreshes connection observations while LIVE is visible.
+
+Remaining findings include mutable shared setup prerequisites, same-user trust, output/audit ordering across platform APIs, AppContainer package state, shared sections and browser picker terminal-delivery uncertainty. The reviewed Semgrep clipboard rule stays enabled. Independent human security and accessibility reviews remain pending. [Findings](SECURITY_FINDINGS.md) · [Scanner evidence](RELIABILITY_REPORT.md)
+
 # Phase 11 CONTROL security review
 
 The native Tk application uses fixed inherited pipes and has no WebView permissions. Reviewed the trusted dialog boundary, per-operation input, bounded response and identity, cancellation, current policy binding, private preview, handoff authorization, publisher checks, conditionally retained receipts and shared SQLite use. The separate model review identified the need for independent cancellation receipt handling, fixed operation identity, separate manual sharing stages and read-only parameterized queries. The private pipe and local dependency checks remain same-user boundaries. [Design](DESKTOP_SECURITY.md) · [IPC](DESKTOP_IPC.md)

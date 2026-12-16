@@ -1,3 +1,27 @@
+# Phase 12 FORTRESS checks
+
+Run the Phase 11 desktop IPC and Windows harness and the core and file workflows below. Use the Phase 12 setup scripts in order, and keep browser and interactive desktop tests serial outside deliberate overlap measurements. Scope all fixtures and profiles to AIRLOCK test resources.
+
+```powershell
+$root = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1"
+$py = "$root\xray\Scripts\python.exe"
+& $py -I -B scripts/stage.py --audit
+& $py -I -B tests/desktop_ipc.py
+& $py -I -B tests/desktop_e2e.py .local/fortress-desktop
+node tests/connection.mjs
+python -I -B tests/protocol.py
+npm.cmd test
+npm.cmd run test:browser
+npm.cmd run bench
+npm.cmd audit
+npm.cmd sbom --sbom-format cyclonedx --package-lock-only
+git diff --check
+```
+
+Use `tests/isolation.py --access-only` with the authorized same-computer private IPv4 described below. This runs selected access denials and bounded framing and recovery checks. Use an approved disposable environment for high-commit and package-state tests. See the [actual runs](RELIABILITY_REPORT.md).
+
+For intentional overlap, use the file benchmark environment with psutil and a fresh output path under `.local`. Run `benchmarks/fortress_overlap.py` with the managed file Python path, output directory and either `clipboard` or `files`. The latter uses the controlled Chromium upload harness. Keep private profiles out of the schedule. [Concurrency measurements](CONCURRENCY_REPORT.md)
+
 # Phase 11 CONTROL checks
 
 Run the existing acceptance and isolation commands below. Use the fixed managed file runtime for desktop IPC and GUI checks. [Desktop commands and results](DESKTOP_TEST_REPORT.md)

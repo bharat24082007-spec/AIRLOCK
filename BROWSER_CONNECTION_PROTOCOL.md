@@ -1,0 +1,7 @@
+# Browser clipboard connection observation
+
+The installed browser binary and registered native host are distinct from an observed extension connection. After an ordinary valid reply on the v2 clipboard port, the extension attempts a lightweight browser-label probe. A current-version reply supplies a short-lived random challenge. The extension echoes it on the same port. The native process holds a session-local Windows event when the proof succeeds. Port EOF, browser closure and process termination release the handle. The existing 45-second idle disconnect also applies.
+
+LIVE reads the fixed labels Chrome, Edge and Chromium, with a browser label supplied by Chromium's client hints. An active event establishes an observed compatible v2 round trip and an open host-side handle at sampling time. A lost event can be described as recently observed for 60 seconds after the desktop last saw it. Opening the browser extension popup triggers a normal connection check. Scope includes the local Windows session and AIRLOCK installation.
+
+The proof permits no filesystem, scanner or audit operation. It uses no URL in the new fields and creates no persistent health record, per-tab history or profile inspection. An older build, client-hints restrictions or a failed proof can leave the observation unavailable. Same-user Windows processes share the existing trust boundary. A successful proof does not qualify the detector, any page adapter or v3/v4 port. [Native Messaging lifecycle](https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle/)

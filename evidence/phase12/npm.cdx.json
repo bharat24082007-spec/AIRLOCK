@@ -1,0 +1,238 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:2652af02-0f4c-42b6-9224-793767ea7a50",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T06:43:38.658Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "11.19.1"
+      }
+    ],
+    "component": {
+      "bom-ref": "airlock@0.12.0-dev",
+      "type": "library",
+      "name": "AIRLOCK",
+      "version": "0.12.0-dev",
+      "scope": "required",
+      "purl": "pkg:npm/airlock@0.12.0-dev",
+      "properties": [
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@types/chrome@0.3.10",
+      "type": "library",
+      "name": "@types/chrome",
+      "version": "0.3.10",
+      "scope": "optional",
+      "purl": "pkg:npm/%40types/chrome@0.3.10",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/chrome/-/chrome-0.3.10.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8436d2644192e4cf3d9b63625258993588da2c4f5fd9c2ae2678e5937815330b6f4cdbcf037c66dcaf2dd0f6ba5795fdc6caefa89cf7039946a9475a71ca2c97"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/har-format@1.2.16",
+      "type": "library",
+      "name": "@types/har-format",
+      "version": "1.2.16",
+      "scope": "optional",
+      "purl": "pkg:npm/%40types/har-format@1.2.16",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/har-format/-/har-format-1.2.16.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7e5bb1772eebc83dcc57a87ca537d3629cbfc50cc2142ee6f3d9ce1fdcbde1c36a2759832033eeb7b32744723717aa919a1fdc4f67d48c6d4c2dd08d6f8844f4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "playwright@1.66.0",
+      "type": "library",
+      "name": "playwright",
+      "version": "1.66.0",
+      "scope": "optional",
+      "purl": "pkg:npm/playwright@1.66.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/playwright/-/playwright-1.66.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "186d7d8dfb6679e7d08b5e1efa8befe3140ff99499b9ba95ed931cb33bcfdbbbc4f4a7b6497fd1970993a07beaf885824d99e2747b845a0746de3f2daa0c137e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "playwright-core@1.66.0",
+      "type": "library",
+      "name": "playwright-core",
+      "version": "1.66.0",
+      "scope": "optional",
+      "purl": "pkg:npm/playwright-core@1.66.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "56302d9afa08d04e6835879ab3b978b153726ebd90d1f5baed82d019d5d0818bc6e185760e2bed48345a2a756e26e45886a13a941b3f31babb0741442eea528c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "typescript@6.0.3",
+      "type": "library",
+      "name": "typescript",
+      "version": "6.0.3",
+      "scope": "optional",
+      "purl": "pkg:npm/typescript@6.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cb64efbb14993c3c906a490544f6472859be28a56a222b1d83dfc26709bd7edbca5cb3fc3515a3dfcfce0e335baf8dd2b285ea36e022b047f519d0b1a9671d07"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "airlock@0.12.0-dev",
+      "dependsOn": [
+        "@types/chrome@0.3.10",
+        "playwright@1.66.0",
+        "typescript@6.0.3"
+      ]
+    },
+    {
+      "ref": "@types/chrome@0.3.10",
+      "dependsOn": [
+        "@types/har-format@1.2.16"
+      ]
+    },
+    {
+      "ref": "@types/har-format@1.2.16",
+      "dependsOn": []
+    },
+    {
+      "ref": "playwright@1.66.0",
+      "dependsOn": [
+        "playwright-core@1.66.0"
+      ]
+    },
+    {
+      "ref": "playwright-core@1.66.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "typescript@6.0.3",
+      "dependsOn": []
+    }
+  ]
+}

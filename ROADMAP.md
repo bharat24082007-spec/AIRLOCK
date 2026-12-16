@@ -1,3 +1,9 @@
+# Phase 13 · independent annotation and remaining qualification
+
+1. Use the independently model-reviewed practice packet to brief consenting reviewers. Freeze a new held-out split and the abstention and exact-span criteria before tuning. Keep Phase 9 and the prior pilots in regression. [Phase 13 packet](research/ANNOTATION13_PACKET.md) · [Annotation guide](ANNOTATION_GUIDE.md)
+2. Measure automatic detection on the fresh set independently of user-designated matching. Continue reporting precision, recall, exact-span and all-value coverage and benign false blocks. External review remains pending.
+3. Complete the pending FORTRESS gates, including disposable-guest containment, reproducible Edge lifecycle behavior, integrated desktop/browser overlap, runtime signing design and human accessibility tests. [FORTRESS](FORTRESS.md)
+
 # Phase 12 · comprehensive hardening
 
 1. Reproduce all controlled file and desktop first-pass failures with per-detector stage codes, bounded test schedules and separate retry evidence.

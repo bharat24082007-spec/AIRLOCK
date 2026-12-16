@@ -1,3 +1,7 @@
+# Phase 12 privacy changes
+
+The browser connection proof uses per-port challenge state and a volatile local Windows object. It adds no browser-history or payload persistence. Worker admission creates empty role-slot files under the AIRLOCK tool directory. Runtime inventories identify installed dependencies. These changes carry the same-user trust boundary and the existing limits around package state, crash dumps and paging. [Privacy verification](PRIVACY_VERIFICATION_REPORT.md)
+
 # Phase 11 desktop
 
 The desktop uses the same local activity store. The controller keeps file reports, input snapshots, selected targets and reviewed bytes in operation memory. Explicit file, receipt and clipboard handoffs can be retained by Windows or another application. Diagnostics export fixed health metadata without selected filenames, paths, origins or contents. LAB uses separate synthetic control state. See [boundaries](DESKTOP_SECURITY.md) and [activity semantics](RADAR_ACTIVITY_MODEL.md).

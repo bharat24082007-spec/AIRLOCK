@@ -23,13 +23,16 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "xray"), str(HERE.parent / "engine")]
 from activity import ledger
 from adapters import cli
+from browser_link import BROWSERS, OBSERVATION_SECONDS, active
 from clean_types import VERIFIED, Refuse
+from container_win import check_python, current_images
 from controller import DEFAULT_DB, Child, Inspector, Stop, ensure_store
 from gatekeeper import audit as file_audit, decision_for, Session as Gatekeeper
 from host import RETENTION, history, initialize, installed_browsers, registrations, retention, trim, vault_event, vault_scan
 from model import VERSION, policy_file, validate_policy
 from pipeline import DEFAULT, Pipeline
 from protocol import APP_VERSION, PROTOCOL, REQUEST_BYTES, RESPONSE_BYTES, PipeError, read, request, write
+from runtime_images import verify_image
 from publish import locked, publish
 from purify import Operation
 from vault import Refusal, Session, digest, policy_digest
@@ -38,7 +41,7 @@ ORIGINS = {"https://chatgpt.com", "https://gemini.google.com", "https://claude.a
            "https://mail.google.com", "https://drive.google.com"}
 TOOLS = DEFAULT_DB.parent.parent / "AIRLOCK-Tools-v1"
 REFUSALS = {"cancelled", "policy_changed", "invalid_path", "stale", "sharing_refused",
-            "invalid_request", "unsupported", "incompatible_backend", "review_required"}
+            "invalid_request", "unsupported", "incompatible_backend", "review_required", "runtime_unavailable"}
 
 
 def source_path(value: object, database: Path) -> Path:
@@ -59,10 +62,10 @@ def source_path(value: object, database: Path) -> Path:
     return path
 
 
-def browser_state() -> dict:
+def browser_state(observed: dict[str, float] | None = None) -> dict:
     root = DEFAULT_DB.parent
     result = {"browsers": installed_browsers(), "registrations": [], "origin": "",
-              "native_version": "unknown", "connection": "unobserved"}
+              "native_version": "unknown", "connections": {}}
     try:
         result["registrations"] = registrations(root)
         with (root / "origin.txt").open("rb") as stream:
@@ -76,6 +79,17 @@ def browser_state() -> dict:
             result["native_version"] = version[1].decode()
     except (OSError, ValueError, KeyError, TypeError):
         pass
+    if observed is not None:
+        now = time.monotonic()
+        for browser in BROWSERS:
+            if active(root, VERSION, browser):
+                observed[browser] = now
+                state = "active"
+            elif now - observed.get(browser, float("-inf")) < OBSERVATION_SECONDS:
+                state = "recent"
+            else:
+                state = "unavailable"
+            result["connections"][browser] = state
     return result
 
 
@@ -86,7 +100,6 @@ class Service:
         self.policy = DEFAULT
         self.stamp = ""
         self.inspector = Inspector(database)
-        self.pipeline: Pipeline | None = None
         self.vault = self.new_vault()
         self.reports: dict[str, tuple[Path, dict, str]] = {}
         self.operation: Operation | None = None
@@ -96,6 +109,8 @@ class Service:
         self.share_clock = 0.0
         self.export_used = False
         self.diagnostics: dict = {}
+        self.browser_observations: dict[str, float] = {}
+        self.runtime_invalid = False
 
     def new_vault(self) -> Session:
         return Session(lambda text: vault_scan(text, self.scanner(), self.policy),
@@ -127,23 +142,35 @@ class Service:
             self.stamp = stamp
 
     def scanner(self) -> Pipeline:
-        if self.pipeline is None:
-            self.pipeline = Pipeline(self.policy)
-        return self.pipeline
+        return self.inspector.scanner()
 
     def close(self) -> None:
         self.reports.clear()
         self.operation = None
         self.vault.reset()
         self.inspector.close()
-        if self.pipeline is not None:
-            self.pipeline.close()
-            self.pipeline = None
 
     def health(self, cancel: threading.Event, progress) -> dict:
         signals = {"python": sys.version.split()[0], "sqlite": sqlite3.sqlite_version,
                    "sqlite_available": False, "detectors": [], "file_roles": {}, "cli": "unavailable",
-                   "positive_control": False}
+                   "positive_control": False, "dependency_integrity": "unavailable"}
+        progress(5, "Checking worker image integrity")
+        try:
+            for kind, folder in current_images().items():
+                if cancel.is_set():
+                    raise Stop
+                verify_image(TOOLS, folder)
+                if kind in ("nlp", "parsers"):
+                    check_python(folder)
+            signals["dependency_integrity"] = "local_worker_inventory_checked"
+        except (OSError, KeyError, TypeError, ValueError):
+            signals["dependency_integrity"] = "worker_inventory_failed"
+            self.runtime_invalid = True
+            self.close()
+            signals["browser"] = browser_state(self.browser_observations)
+            self.diagnostics = signals
+            return signals
+        self.runtime_invalid = False
         try:
             ensure_store(self.database)
             ledger(self.database, {})
@@ -190,7 +217,7 @@ class Service:
                 signals["ocr_result"] = "recognized" if any(row["characters"] for row in report["ocr"]) else "unavailable"
             except (OSError, RuntimeError, ValueError):
                 signals["file_pipeline"] = "unavailable"
-        signals["browser"] = browser_state()
+        signals["browser"] = browser_state(self.browser_observations)
         signals["go_tool_present"] = (TOOLS / "go" / "bin" / "go.exe").is_file()
         signals["installed_packages"] = {}
         for package in ("Pillow", "pikepdf", "pypdfium2", "tesserocr", "tkinterdnd2", "pywin32"):
@@ -204,6 +231,10 @@ class Service:
     def command(self, name: str, args: dict, cancel: threading.Event, progress) -> dict:
         if cancel.is_set():
             raise Stop
+        if name == "browser":
+            return browser_state(self.browser_observations)
+        if self.runtime_invalid and (name in ("lab", "inspect", "vault", "vault_handoff") or name.startswith("purify_")):
+            raise PipeError("runtime_unavailable")
         if name == "activity":
             ensure_store(self.database)
             return ledger(self.database, args["filters"])

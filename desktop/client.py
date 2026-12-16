@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 from queue import Empty, Queue
 import subprocess
+import stat
 import sys
 import threading
 import time
@@ -30,9 +31,16 @@ class Client:
         self.closing = threading.Event()
 
     def launch(self) -> subprocess.Popen:
-        executable = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1" / "xray" / "Scripts" / "python.exe"
-        if not executable.is_file() or not (HERE / "backend.py").is_file():
-            raise PipeError("backend_missing")
+        tools = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
+        executable = tools / "xray" / "Scripts" / "python.exe"
+        try:
+            for component in (tools, tools / "xray", executable.parent, executable):
+                if component.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                    raise PipeError("backend_path_redirected")
+            if not executable.is_file() or not (HERE / "backend.py").is_file():
+                raise PipeError("backend_missing")
+        except OSError as exc:
+            raise PipeError("backend_missing") from exc
         return subprocess.Popen(
             [str(executable), "-I", "-B", str(HERE / "backend.py")],
             cwd=HERE, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -143,7 +151,9 @@ class Client:
         def transmit() -> None:
             try:
                 write(process.stdin, frame, REQUEST_BYTES)
-            except (OSError, ValueError, PipeError) as exc:
+            except (ValueError, TypeError, RecursionError):
+                errors.append(PipeError("invalid_request"))
+            except (OSError, PipeError) as exc:
                 errors.append(exc)
         writer = threading.Thread(target=transmit, daemon=True)
         writer.start()

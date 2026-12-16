@@ -45,6 +45,7 @@ class Desktop:
         self.closing = False
         self.health: dict = {}
         self.policy_view: dict = {}
+        self.live_history = ""
         self.cancel = threading.Event()
         self.status = tk.StringVar(value="Starting desktop controller…")
         self.notice = tk.StringVar()
@@ -102,6 +103,7 @@ class Desktop:
         root.bind("<Alt-Left>", lambda _: self.switch(-1))
         root.bind("<Alt-Right>", lambda _: self.switch(1))
         root.after(45, self.poll)
+        root.after(5000, self.poll_browser)
         self.show("Overview")
         root.after(25, self.start)
 
@@ -122,7 +124,7 @@ class Desktop:
             ("Secure Composer", lambda: self.show("VAULT")), ("Prepare sharing…", lambda: self.file_action("GATEKEEPER")),
             ("Review activity", lambda: self.show("RADAR")), ("Health", self.start),
         ))
-        self.buttons("LIVE", (("Recheck browser registration", self.start),))
+        self.buttons("LIVE", (("Refresh browser connection", self.refresh_browser),))
         self.filters: dict[str, tk.StringVar] = {}
         for index, (key, title) in enumerate((("from", "From (YYYY-MM-DD)"), ("until", "Through (YYYY-MM-DD)"),
                                              ("action", "Operation"), ("origin", "Destination"),
@@ -203,7 +205,8 @@ class Desktop:
         if name in ("Overview", "RADAR"):
             self.refresh()
         if name == "LIVE":
-            self.show_live()
+            self.show_live(activity=False)
+            self.refresh_browser()
         if name == "POLICY":
             self.load_policy()
 
@@ -230,12 +233,14 @@ class Desktop:
     @property
     def file_ready(self) -> bool:
         roles = self.health.get("file_roles", {})
-        return self.ready and self.health.get("file_pipeline") == "complete" and all(
+        return self.ready and self.health.get("dependency_integrity") == "local_worker_inventory_checked" and (
+            self.health.get("file_pipeline") == "complete") and all(
             roles.get(role) == "launched" for role in ("parse", "preview", "build", "verify"))
 
     @property
     def text_ready(self) -> bool:
-        return self.ready and self.health.get("positive_control") is True and self.health.get("sqlite_available") is True
+        return (self.ready and self.health.get("dependency_integrity") == "local_worker_inventory_checked"
+                and self.health.get("positive_control") is True and self.health.get("sqlite_available") is True)
 
     def readiness(self) -> str:
         if not self.ready:
@@ -340,39 +345,64 @@ class Desktop:
             self.present("Overview", "Desktop runtime unavailable. Open CONTROL to review recovery options.")
         else:
             self.present("CONTROL", f"AIRLOCK {APP_VERSION}\n"
-                         "File role status measures a checked AppContainer launch. Review isolation limits in DESKTOP_SECURITY.md.\n\n"
+                         "Worker access isolation: controlled AppContainer role tests are recorded separately.\n"
+                         "Resource containment: per-worker Job Object budgets; shared-section containment pending.\n"
+                         "Package state: Windows may retain worker-created state.\n"
+                         "Automatic detection: release gate failed. Selected removal applies to designated content.\n"
+                         "Application qualification: see LIVE and the controlled-receiver reports.\n\n"
                          + json.dumps(answer, indent=2))
         self.show_live()
         if self.route.get() in ("Overview", "RADAR"):
             self.refresh()
 
-    def show_live(self) -> None:
+    def show_live(self, *, activity: bool = True) -> None:
         stats = self.health.get("browser", {})
         lines = []
-        for browser in ("Chrome", "Edge"):
+        connections = {"active": "active verified clipboard port", "recent": "recently observed, disconnected",
+                       "unavailable": "connection unavailable"}
+        for browser in ("Chrome", "Edge", "Chromium"):
             installed = "installed" if browser in stats.get("browsers", []) else "installation unobserved"
             registered = "native host registered" if browser in stats.get("registrations", []) else "registration unavailable"
-            lines.append(f"{browser}    {installed} · {registered} · live connection unobserved")
+            state = stats.get("connections", {}).get(browser)
+            extension = "compatible extension observed" if state in ("active", "recent") else "extension unobserved"
+            lines.append(f"{browser}    {installed} · {registered} · {extension} · {connections.get(state, 'unobserved')}")
         lines.extend(("", "Configured origin: " + (stats.get("origin") or "unavailable"),
                       "Installed host version: " + stats.get("native_version", "unknown"),
-                      "Loaded extension compatibility and protection readiness are verified in the extension popup.",
+                      "Connection is a snapshot. Open the extension popup to check the current browser and scanner.",
                       "", "Historical qualification covers controlled clipboard, submission and file receivers within their tested scopes.",
                       "See INTEGRATION_MATRIX.md and UPLOAD_RECEIVER_EVIDENCE.md for exact results and pending site qualification.",
                       "This window can close while the browser native hosts continue independently.",
                       "", "Review recorded browser events in RADAR using the paste, submit or upload operation filter."))
         text = "\n".join(lines)
-        self.present("LIVE", text)
-        if self.route.get() == "LIVE" and self.ready and not self.working():
+        self.present("LIVE", text + self.live_history)
+        if activity and self.route.get() == "LIVE" and self.ready and not self.working():
             def browser_events(answer: dict) -> None:
                 if answer.get("error"):
-                    self.present("LIVE", text + "\n\nRecent browser activity unavailable.")
+                    self.live_history = "\n\nRecent browser activity unavailable."
+                    self.show_live(activity=False)
                     return
                 rows = answer["events"][:12]
                 recent = "\n".join(f"{row['timestamp']} · {row['action']} · {row['origin']} · {row['enforcement']}"
                                    for row in rows)
-                self.present("LIVE", text + "\n\n" + (recent or "No browser activity recorded."))
+                self.live_history = "\n\n" + (recent or "No browser activity recorded.")
+                self.show_live(activity=False)
             self.run("Reading browser activity", lambda: self.client.call("activity", filters={"browser": "recent"}),
                      browser_events)
+
+    def refresh_browser(self, *, activity: bool = True) -> None:
+        if self.working() or not self.ready:
+            return
+        def show(answer: dict) -> None:
+            self.health["browser"] = {} if answer.get("error") else answer
+            self.show_live(activity=activity)
+        self.run("Checking browser connection", lambda: self.client.call("browser", timeout=3), show)
+
+    def poll_browser(self) -> None:
+        if self.closing:
+            return
+        if self.route.get() == "LIVE":
+            self.refresh_browser(activity=False)
+        self.root.after(5000, self.poll_browser)
 
     def refresh(self) -> None:
         if self.working() or not self.ready:
@@ -385,10 +415,14 @@ class Desktop:
                 return
             counts = answer["counts"]
             if name == "Overview":
+                connections = self.health.get("browser", {}).get("connections", {})
+                active_browsers = ", ".join(browser for browser, state in connections.items() if state == "active")
+                link = active_browsers or "none observed at last check"
                 text = (f"{self.readiness()} · {answer['total']} retained activity events\n"
+                        f"Worker dependency inventory: {self.health.get('dependency_integrity', 'unavailable')}\n"
                         f"Engine positive control: {self.health.get('positive_control', 'unavailable')}\n"
                         f"File inspection probe: {self.health.get('file_pipeline', 'unavailable')}\n"
-                        "Browser connection: unobserved. See LIVE for installation and registration.\n\n"
+                        f"Clipboard port at last check: {link}. Open LIVE for current browser status.\n\n"
                         f"Completed inspections: {counts.get('inspect/complete', 0)}\n"
                         f"Inspections with only a start event: {counts.get('inspect/started', 0)}\n"
                         f"PURIFY selected removals verified: {counts.get('purify/verification_passed', 0)}\n"

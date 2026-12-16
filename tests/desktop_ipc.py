@@ -13,6 +13,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from desktop_e2e import SyntheticClient, ROOT
+import backend
+from browser_link import OBSERVATION_SECONDS, PortProof
 from client import Client
 from host import SCHEMA
 from protocol import APP_VERSION, PROTOCOL, REQUEST_BYTES, RESPONSE_BYTES, PipeError, read, write
@@ -47,6 +49,23 @@ def verify(directory: Path) -> None:
     database = directory / "synthetic.sqlite"
     config = directory / "policy.json"
     config.write_bytes((ROOT / "engine" / "policy.json").read_bytes())
+    with patch.object(backend, "DEFAULT_DB", database):
+        proof = PortProof(directory, APP_VERSION)
+        accepted = {"op": "link_probe", "id": "synthetic", "browser": "Edge", "origin": "synthetic"}
+        observation: dict[str, float] = {}
+        try:
+            offer = proof.handle_request(accepted)
+            assert proof.handle_request(accepted | {"op": "link_confirm",
+                                                    "challenge": offer["challenge"]})["status"] == "link_verified"
+            with patch.object(backend.time, "monotonic", return_value=100):
+                assert backend.browser_state(observation)["connections"]["Edge"] == "active"
+        finally:
+            proof.close()
+        with patch.object(backend.time, "monotonic", return_value=101):
+            assert backend.browser_state(observation)["connections"]["Edge"] == "recent"
+        with patch.object(backend.time, "monotonic", return_value=100+OBSERVATION_SECONDS):
+            assert backend.browser_state(observation)["connections"]["Edge"] == "unavailable"
+    print("PASS verified browser observation, closure and stale expiration", flush=True)
     reject(database, struct.pack("<I", REQUEST_BYTES + 1))
     reject(database, struct.pack("<I", 8) + b"{}")
     reject(database, frame(b'{"v":1,"v":1,"id":1,"op":"hello","args":{}}'))
@@ -63,6 +82,21 @@ def verify(directory: Path) -> None:
         assert client.call("activity", filters={})["total"] == 0 and not database.exists()
         assert client.call("inspect", path=r"\\example.invalid\private\file.txt").get("error") == "invalid_path"
         assert client.call("inspect", path=str(ROOT / "README.md")).get("error") == "invalid_path"
+        original = directory / "Original.txt"
+        linked = directory / "Aliased.txt"
+        original.write_bytes(b"Harmless synthetic original")
+        linked.hardlink_to(original)
+        report = client.call("inspect", path=str(linked))["report"]
+        assert report["status"] == "parser_failure" and report["sha256"] is None
+        assert original.read_bytes() == b"Harmless synthetic original"
+        try:
+            client.call("activity", filters={"from": "\ud800"})
+        except PipeError as exc:
+            assert str(exc) == "invalid_request"
+        else:
+            raise AssertionError("invalid request encoding accepted")
+        client.start()
+        assert "total" in client.call("activity", filters={})
         assert client.call("retention", limit=True, confirmed=True).get("error") == "invalid_request"
         assert client.call("retention", limit=100, confirmed=False).get("error") == "invalid_request"
         policy = client.call("policy")

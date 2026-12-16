@@ -1,3 +1,9 @@
+# Phase 12 IPC review
+
+The fixed desktop command set includes a read-only `browser` query for registration and volatile port status. It accepts no payload fields. A serialization failure now returns a fixed error and retires the connection so a later command cannot skip a sequence number. The controller continues to own policy, operation identities, candidate approval and release state. The Tk process remains trusted to obtain human input and apply the authorized Windows clipboard write.
+
+The Windows IPC harness covers malformed and duplicate fields, bounds, version, replay, cancellation, same-session reuse, database contention, one-use handoffs and controller recovery. See [run outcomes](RELIABILITY_REPORT.md). The same-user inherited-pipe boundary assumes a trusted desktop process and installation.
+
 # Private desktop IPC
 
 The trusted desktop invokes its fixed managed `python.exe -I -B desktop/backend.py` by absolute paths. Standard input and output are the only protocol transports. No socket, path-discovery service or browser-facing command is registered. Stderr is discarded in the release entry point. The two same-user processes and their local installations are trusted. The transport does not isolate either process from another process running with that user's authority.

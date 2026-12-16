@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from model import MAX_BYTES, VERSION, policy_file
+from browser_link import PortProof
 from pipeline import DEFAULT, get_service, scan
 from contextual import interpret
 from model import correlate, validate_text
@@ -291,7 +292,7 @@ def dashboard(req, origin, database):
     return info
 
 
-def dispatch(packet, origin, database):
+def dispatch(packet, origin, database, proof: PortProof | None = None):
     if (type(packet) is not dict or set(packet) != {"v", "request", "body"} or
             type(packet["v"]) is not int or packet["v"] != PROTOCOL or
             type(packet["request"]) is not str or not ID.fullmatch(packet["request"])):
@@ -302,7 +303,9 @@ def dispatch(packet, origin, database):
         return ERROR
     outer = {"request": packet["request"], "v": PROTOCOL}
     try:
-        if req["op"] in ("check", "history", "retain", "clear"):
+        if proof is not None and req["op"] in ("link_probe", "link_confirm"):
+            answer = proof.handle_request(req)
+        elif req["op"] in ("check", "history", "retain", "clear"):
             fields = {"op", "origin", "id"}
             if req["op"] == "retain":
                 fields.add("limit")
@@ -389,6 +392,11 @@ def vault_dispatch(session: Session, request: dict) -> dict:
 
 
 def serve(incoming, outgoing, origin: str, database: Path) -> None:
+    with contextlib.closing(PortProof(database.parent, VERSION)) as proof:
+        serve_port(incoming, outgoing, origin, database, proof)
+
+
+def serve_port(incoming, outgoing, origin: str, database: Path, proof: PortProof) -> None:
     connection = Connection()
     lane = None
     vault = None
@@ -411,7 +419,7 @@ def serve(incoming, outgoing, origin: str, database: Path) -> None:
                         return
                     response = vault_dispatch(vault, request)
                 else:
-                    response = dispatch(request, origin, database)
+                    response = dispatch(request, origin, database, proof if lane == 2 else None)
             else:
                 if lane == 4:
                     return

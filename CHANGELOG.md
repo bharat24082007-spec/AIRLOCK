@@ -1,3 +1,11 @@
+# Phase 12 · 0.12.0-dev · FORTRESS development
+
+* Added version-bound, volatile v2 clipboard connection reporting in LIVE with separate registration, recent observation and active-port status.
+* Activated the four AppContainer worker images through one reviewed generation pointer and added versioned rollback and explicit local inventory status.
+* Bounded worker admissions by role, added fixed detector failure stages and kept shared-section and package-state limitations visible.
+* Read file snapshots through the checked Windows handle and added output, IPC and upload-harness reliability checks.
+* Retained the production deployment block and pending checkpoint qualification. [FORTRESS](FORTRESS.md) · [Reliability](RELIABILITY_REPORT.md)
+
 # Phase 11 · 0.11.0-dev · CONTROL development
 
 * Added a native Windows window with ten workspaces, fixed local controller IPC, runtime health and an owned-process restart.

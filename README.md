@@ -1,6 +1,6 @@
 # AIRLOCK
 
-**0.11.0-dev · CONTROL · Experimental Windows x64 development build**
+**0.12.0-dev · FORTRESS · Experimental Windows x64 development build**
 
 AIRLOCK brings local file inspection, selected-removal verification, Secure Composer, protected file preparation, activity and runtime diagnostics into one Windows application. Browser protection remains available through the extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
@@ -12,7 +12,7 @@ AIRLOCK brings local file inspection, selected-removal verification, Secure Comp
 
 ## Install and launch
 
-Use a standard Windows x64 account, PowerShell 7, 64-bit CPython 3.13+ with SQLite and Node 24 with npm. From the repository root, allow internet access and several GiB for setup. Setup downloads the pinned detector and document runtimes. Inspection runs locally. Stop all AIRLOCK workers before setup or updates. Both setup scripts must complete. They create per-role AppContainer profiles and versioned dependency images. Review [removal and update limits](WINDOWS_SECURITY_ARCHITECTURE.md#lifecycle).
+Use a standard Windows x64 account, PowerShell 7, 64-bit CPython 3.13+ with SQLite and Node 24 with npm. From the repository root, allow internet access and several GiB for setup. Inspection runs locally. Close the desktop and AIRLOCK browser test sessions before setup or updates. The first setup script prepares dependencies. The second stages and activates the complete compatible worker generation. [Updates and rollback](ATOMIC_RUNTIME_UPDATES.md)
 
 ```powershell
 npm.cmd ci --ignore-scripts
@@ -24,7 +24,7 @@ python -I -B scripts/airlock.py status
 .\scripts\control.ps1
 ```
 
-On upgrade, rebuild and reload the extension and reinstall both native registrations as described below. Check every setup and audit result. The research models are separate and unnecessary for installation.
+On upgrade, run both setup commands, rebuild and reload the extension, and reinstall the native registrations. Phase 12 requires a compatible active worker generation. Check every setup and audit result. Open the extension popup and the desktop LIVE page to check the observed clipboard port. [Connection protocol](BROWSER_CONNECTION_PROTOCOL.md)
 
 Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report and choose **PURIFY selected**. Review the changes, approve verification, compare both sides and export to an unused filename. [PURIFY guide](PURIFY.md) covers limits, approvals, OCR suggestions and receipts.
 
@@ -36,7 +36,8 @@ Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report an
 | Earlier live evidence | [Guest ChatGPT paste in Chrome](LIVE_QUALIFICATION.md) on a Phase 4 textarea. No live Send action |
 | Unqualified | ChatGPT file upload, authenticated editors, Gemini, Claude, Gmail and live submission interception |
 | Implemented | [Local Secure Composer](SECURE_COMPOSER.md) in desktop and extension |
-| Pending | Further isolation work, independent human review, signed installer and active browser connection verification from desktop |
+| Controlled browser observation | Version-compatible clipboard port in a disposable Chromium profile |
+| Pending | Full worker containment, independent human review, signing and further branded browser connection qualification |
 
 Open **VAULT** in the desktop or **Secure Composer** from the AIRLOCK popup. The desktop also opens X-RAY, PURIFY and GATEKEEPER without browser registration. [Desktop launch and workflows](DESKTOP.md) · [Desktop test results](DESKTOP_TEST_REPORT.md)
 
@@ -45,6 +46,8 @@ Browser use is optional. Follow the [dedicated profile and native host instructi
 Open **Protected file selection** from the AIRLOCK popup on the configured tab. The experimental workflow checks selected bytes locally and offers an explicit save for manual sharing. Direct site selection, drops and file pastes are outside that coverage. [GATEKEEPER guide](GATEKEEPER.md) · [Enforcement boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md) · [254-file benchmark](UPLOAD_BENCHMARK_REPORT.md)
 
 ## Evidence and scope
+
+* [FORTRESS gates](FORTRESS.md) · [Security findings](SECURITY_FINDINGS.md) · [Runtime and dependency integrity](RUNTIME_INTEGRITY.md)
 
 * [Sanitization benchmark](SANITIZATION_BENCHMARK.md) · [Fidelity](FIDELITY_REPORT.md) · [Original integrity](ORIGINAL_INTEGRITY_REPORT.md) · [Performance](PERFORMANCE_REPORT.md)
 * [Accuracy](ACCURACY_REPORT.md) · [Reproduction](TESTING.md) · [Browser matrix](INTEGRATION_MATRIX.md) · [File inspection benchmark](FILE_BENCHMARK_REPORT.md)

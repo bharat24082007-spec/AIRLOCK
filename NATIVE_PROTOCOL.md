@@ -1,5 +1,9 @@
 # Native Messaging protocol 2
 
+## Phase 12 connection observation
+
+`link_probe` and `link_confirm` keep the existing v2 envelope and configured origin and carry a fixed browser label. The host issues a short-lived challenge and takes one confirmation on the same port. The extension checks the reply version. The native host holds a volatile local signal until the port closes. These operations run without a scanner or ledger write. [Connection protocol](BROWSER_CONNECTION_PROTOCOL.md)
+
 ## Phase 4 extension to v2
 
 `submit` carries the same required text field and UUID constraints as scan. `reject_submit` has no text. The worker and host allow these only on the selected ChatGPT origin or the isolated fixture. `released` is valid on an intercepted submission and never on paste. The SQLite action column distinguishes them. Only WARN permits `allowed_once`. History now includes the action UUID for linked-tab matching. Diagnostics include browser names found at standard install paths. Use matching extension and host versions.

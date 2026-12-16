@@ -5,12 +5,12 @@ import struct
 from typing import BinaryIO
 
 PROTOCOL = 1
-APP_VERSION = "0.11.0-dev"
+APP_VERSION = "0.12.0-dev"
 REQUEST_BYTES = 256 * 1024
 RESPONSE_BYTES = 8 * 1024 * 1024
 
 FIELDS: dict[str, tuple[str, ...]] = {
-    "hello": ("version",), "health": (), "restart": (), "lab": (), "diagnostics": ("path",),
+    "hello": ("version",), "health": (), "browser": (), "restart": (), "lab": (), "diagnostics": ("path",),
     "activity": ("filters",), "policy": (), "retention": ("limit", "confirmed"),
     "policy_update": ("revision", "config", "confirmed"),
     "inspect": ("path",), "forget": (), "cancel": (),

@@ -1,0 +1,7 @@
+# Trusted file broker
+
+The desktop accepts fixed local drive paths through the controller. The source broker holds directory handles without delete sharing and opens the selected source without write or delete sharing. It examines the opened object and rejects redirection, directories and multiply linked files. The controller hashes bytes through that handle, then compares its size, identity and modification metadata again. The ledger path and aliases are screened before hashing, and the file review is bound to the resulting digest and identity. UNC paths, alternate data streams and reparse locations remain outside the supported path set.
+
+PURIFY holds the protected source while it repeats identity and policy checks. An exclusive same-directory candidate is flushed, independently reopened and checked before a no-overwrite Windows rename. Final activity can still fail after a file or clipboard effect. Some adversarial namespace aliases and filesystem behavior require additional qualification. The controller uses the same-user boundary and assumes trusted local filesystem services.
+
+Browser file picks retain bytes inside the extension-owned picker. The reviewed snapshot and its digest bind approval independently of the later contents of a disk source. Network deliveries stay separately recorded. [Publication design](SANITIZATION_ARCHITECTURE.md) · [Approval model](FILE_APPROVAL_MODEL.md)

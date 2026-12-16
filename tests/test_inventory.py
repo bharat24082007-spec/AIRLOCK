@@ -17,8 +17,8 @@ class InventoryTests(unittest.TestCase):
             folder = Path(td)/"bridge-one"
             folder.mkdir()
             stage.populate(folder, "bridge")
-            marker = Path(td)/"bridge.current"
-            self.assertEqual(marker.read_text(),folder.name)
+            marker = Path(td)/"runtime.current.json"
+            self.assertFalse(marker.exists())
             binary = folder/"bridge.exe"
             binary.write_bytes(b"changed")
             with self.assertRaises(ValueError):
@@ -35,5 +35,5 @@ class InventoryTests(unittest.TestCase):
             with patch.object(stage,"audit",side_effect=OSError("interrupted")):
                 with self.assertRaises(OSError):
                     stage.populate(second,"bridge")
-            self.assertEqual(marker.read_text(),folder.name)
+            self.assertFalse(marker.exists())
             stage.audit(folder)

@@ -1,6 +1,8 @@
 """Trusted routing of bounded extracted strings into the same pipeline as clipboard text."""
 import time
 
+DETECTOR_STAGES = {"worker_admission", "worker_startup", "detector_exchange", "detector_response"}
+
 
 def chunks(text:str):
     offset=0
@@ -36,6 +38,8 @@ def detect(service,parts:list,check) -> dict:
             result=service.scan(fragment,"local://file","local://file","inspect")
             if result.health!="ok":
                 issues.add("incomplete_detection")
+                issues.update(row["failure_stage"] for row in service.status()
+                              if row.get("failure_stage") in DETECTOR_STAGES)
             for f in result.findings:
                 for hit in f.provenance:
                     if hit.evidence == "incomplete":

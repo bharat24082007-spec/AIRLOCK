@@ -1,0 +1,7 @@
+# Trusted runtime integrity
+
+Phase 12 selects the bridge, CLI, NLP and file images using one versioned generation manifest. The selected images are pinned per controller process. New controllers refuse an absent, invalid or incompatible generation pointer. First image use checks its inventory, including unexpected directories, changed bytes and redirected or multiply linked entries. CONTROL also rechecks the selected inventories and the Python executable/DLL sidecar hashes. Runtime role validation checks shipped bridge and CLI binaries, OCR data and Python worker module copies through the applicable paths.
+
+The local manifest and Python digest sidecars live under the current account. They establish consistency with a staged inventory. Authenticity requires a separate trusted publisher signature. Existing processes can retain timely loaded modules or a cached first-use check. Restart affected controllers after a failed health audit and restore a verified generation.
+
+The desktop venv interpreter, Tk and its loaded DLLs, native launchers, shell registration, environment base interpreter, Python packages and system DLL resolution still depend on installation and same-user trust. Setup uses pinned dependency hashes and explicit executables for its applicable paths. Comprehensive launch-time attestation and trusted installer validation remain pending. [Atomic updates](ATOMIC_RUNTIME_UPDATES.md) · [Signing](SIGNING_FEASIBILITY.md)

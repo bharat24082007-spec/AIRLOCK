@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.11.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.12.0-dev` on FORTRESS. Preserve the Phase 11 development history and its `0.11.0-dev` version.
 
 ## Development
 
@@ -30,6 +30,8 @@ Keep selected originals inside the extension-owned document until the exact appr
 ## Acceptance
 
 For CONTROL, run the Windows desktop and IPC checks in [DESKTOP_TEST_REPORT.md](DESKTOP_TEST_REPORT.md). Keep desktop-selected originals and drafts in operation memory. Use only the fixed local controller, preserve independent verification and exclusive publication, and report browser registration, live connection and receiver qualification independently.
+
+For FORTRESS, use a complete compatible worker generation. Report local inventory checks separately from publisher authentication. Retain first-pass and retry evidence separately. Keep high-commit and package-state qualification bounded to approved disposable environments. [FORTRESS scope](FORTRESS.md)
 
 Prepare tools with `.\scripts\setup.ps1` and `.\scripts\setup-xray.ps1`. For PURIFY run [the benchmark](SANITIZATION_BENCHMARK.md), verification, isolation and UI checks. For file changes run the parser, UI and generated file checks in [TESTING.md](TESTING.md) and [FILE_BENCHMARK_REPORT.md](FILE_BENCHMARK_REPORT.md). Run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, `npm.cmd test`, `npm.cmd run test:browser`, `npm.cmd run bench`, `npm.cmd audit` and `git diff --check`. See [TESTING.md](TESTING.md) for prerequisites and optional lab checks. Inspect redacted scanner findings. Never suppress a category to obtain a green check.
 

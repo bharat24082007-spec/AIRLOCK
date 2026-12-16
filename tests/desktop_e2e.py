@@ -135,6 +135,15 @@ def scenario(folder: Path, screenshots: Path | None) -> None:
             assert screen.route.get() == workspace
         timings["workspace_switch_max_ms"] = max(switches)
         print("PASS real desktop readiness, empty ledger and ten workspace routes", flush=True)
+        screen.links["CONTROL"].focus_force()
+        root.update()
+        screen.links["CONTROL"].event_generate("<Alt-Right>")
+        wait(root, lambda: screen.route.get() == "Overview" and not screen.busy)
+        assert root.focus_get() == screen.links["Overview"]
+        screen.links["Overview"].event_generate("<Alt-Left>")
+        wait(root, lambda: screen.route.get() == "CONTROL" and not screen.busy)
+        assert root.focus_get() == screen.links["CONTROL"]
+        print("PASS Tk keyboard route bindings and focus restoration", flush=True)
         screen.show("X-RAY")
         screen.viewer.start((str(sample), str(pdf)))
         timings["image_and_pdf_ms"] = wait(root, lambda: not screen.viewer.active)

@@ -1,3 +1,9 @@
+# FORTRESS development limitations
+
+The clipboard port observation has same-user and session scope. Registration, application qualification and scan health remain separate. The worker image pointer coordinates compatible worker selection, with shared setup prerequisites and launcher registration outside that transaction. Local inventory checks have a different trust boundary from publisher signing.
+
+Worker Job and launch limits have narrower coverage than full shared-memory or package-state containment. Windows Sandbox is unsupported on the tested Home edition. Stronger isolation needs a separate disposable guest. Automatic detection remains a failed release gate. Independent human and assistive-technology review, authenticated or live site transfer qualification and a signed release installer remain pending. [FORTRESS gates](FORTRESS.md)
+
 # Phase 11 desktop limitations
 
 CONTROL is a reproducible Windows development build. Installation remains per-user from a reviewed checkout. System tray, desktop-origin browser connection monitoring, signed packaging and complete assistive-technology testing are pending. Browser origin permissions continue to use the separate extension registration workflow. The desktop GATEKEEPER path prepares one independently verified copy at a time for deliberate local export.
