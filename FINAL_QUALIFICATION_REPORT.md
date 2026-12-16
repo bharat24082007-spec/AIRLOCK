@@ -17,7 +17,7 @@ Scope is the experimental 0.16.0-dev checkpoint and controlled synthetic qualifi
 | H3 · Package state | Pending | Independent transient package-state and retirement tests require a disposable guest. |
 | I · Human validation and accessibility | Pending | Toolkit, theme and focus checks cover selected flows. Windows UI Automation details, scaling, Narrator and independent people remain separate. |
 | J · Expo | Passed | Initial and exit fullscreen assertions failed on earlier attempts. The delivery retry passed all five steps, both independent output reopens, isolated restart, cancellation and the F11 exit. |
-| K · GitHub publication | Pending | Preflight verified the historical refs, owner access and open draft PR #1. A qualifying experimental checkpoint requires final privacy and publication verification. |
+| K · GitHub publication | Passed for reviewed source | Git and the GitHub API verified the published implementation checkpoint. The experiment tag and final report commit are verified separately after this evidence is committed. [Checkpoint record](CHECKPOINT_RECONCILIATION.md) |
 | L · College handoff | Passed | Architecture, limitations, installation, demonstration, viva and release records assembled with the evidence available. |
 
 [Release decisions](FINAL_RELEASE_DECISION.md) · [Remaining qualification](REMAINING_BLOCKERS.md)
