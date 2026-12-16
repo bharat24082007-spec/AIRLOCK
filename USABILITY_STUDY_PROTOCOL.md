@@ -19,3 +19,14 @@ Recruit consenting speakers and developers separately from the programming team.
 Use synthetic drafts. Ask participants to identify what the detector found, designate a missed value, include every exact occurrence, review remaining findings, run verification and save one approved copy. Include a Unicode variant, an intentional residual refusal, a deliberately undesignated value and a benign digit-only case. After each task, ask what the verification establishes and whether they would send the result elsewhere. Never actually transfer the draft.
 
 With consent, record task completion, time, missed designations, incorrect interpretations, attempts to use stale approval and recovery. Use opaque participant codes and aggregate results. Keep optional notes private and allow withdrawal. Recruitment and human validation are pending.
+# PRISM independent usability session
+
+Recruit consenting participants who have not built this interface. Give each participant a new synthetic workspace and the bundled Expo draft and file. Capture only consented, de-identified task observations. Ask participants to narrate the meaning of each status before explaining it.
+
+1. Identify local runtime readiness, the browser connection and the current product release status in Overview and LIVE.
+2. Open X-RAY through Ctrl+K. Use the native picker with the keyboard, then expand a masked finding. Record whether focus, file identity and limitations are discoverable.
+3. Open PURIFY, choose a supported change and review the candidate. Decline the first export decision. Repeat to a new synthetic filename and describe what was verified.
+4. Use VAULT to designate the supplied fictional value, select matching ranges and verify the candidate. Edit the draft and explain the effect on approval.
+5. Open Expo, use fullscreen, proceed through the five steps, then restart and exit. Ask whether manually exporting the GATEKEEPER copy delivered it to any receiver.
+
+Record completion, help required, misunderstandings about what was verified, keyboard focus order, and observed UI Automation names and roles. Repeat representative tasks with participants who use Narrator and at 100%, 125%, 150% and 200% Windows display scaling where supported. Keep personal profiles, drafts and credentials out of the session. This packet is ready for independent recruitment. Human results remain pending. [PRISM accessibility](ACCESSIBILITY_REPORT.md)

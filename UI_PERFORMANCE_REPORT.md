@@ -15,8 +15,10 @@ These timings come from the native Tk application, the managed Windows controlle
 | Idle GUI / controller working set, MiB | 62.57 / 46.41 | 66.86 / 46.16 |
 | Active GUI / controller sample, MiB | 72.33 / 46.04 | 74.23 / 46.77 |
 
-The accepted Expo retry measured initial paint at 473 ms, runtime readiness at 8,320 ms, palette opening at 22 ms and theme changes at 21–40 ms. Inspecting the synthetic image took 818 ms. PURIFY and GATEKEEPER verification including both previews took 5,752 and 5,941 ms. Their independent export checks took 1,346 and 1,227 ms. Cancelling one synthetic inspection reached a controller response in 44 ms.
+The final fullscreen Expo pass measured initial paint at 264 ms, runtime readiness at 7,831 ms, palette opening at 71 ms and theme changes at 37–61 ms. Inspecting the synthetic image took 816 ms. PURIFY and GATEKEEPER verification including both previews took 5,759 and 6,716 ms. Their independent export checks took 1,396 and 1,340 ms. Cancelling a synthetic inspection reached a controller response in 37 ms.
 
-In the controlled Chromium sample, 160 warmed allow events produced a 32 ms P99 and 160 warmed block events produced a 90 ms P99 against 150/200 ms targets. The first blocked paste after starting the test took 5,410 ms to a visible warning. These warmed and cold measurements have different operating conditions. [Regression scope](UI_REGRESSION_REPORT.md)
+In the controlled Chromium 160.0.8195.19 sample, 160 warmed allow events produced a 32 ms P99 and 160 warmed block events produced a 90 ms P99 against 150/200 ms targets. The first blocked paste after starting the test took 5,410 ms to a visible warning.
 
-PRISM startup and the measured slowest workspace switch took longer than the baseline on this host. Runtime readiness, preview behavior and memory depend on worker startup, file type and load. Peak aggregate memory and all scaling conditions require additional qualification.
+During the separate desktop/browser overlap, 100 allows and 100 blocks produced 44 ms and 99 ms P99. Both processes passed. Peak sampled test process-tree working set was 1,553.9 MiB and private memory was 1,091.9 MiB across 226 simultaneous samples. [Regression scope](UI_REGRESSION_REPORT.md)
+
+PRISM window creation and the measured slowest workspace switch took longer than the baseline in the desktop-to-desktop run. Runtime readiness, preview behavior and memory depend on worker startup, file type and load. Higher-load aggregate resource containment and the Windows scaling matrix require additional qualification.
