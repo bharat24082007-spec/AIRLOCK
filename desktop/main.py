@@ -30,7 +30,7 @@ HEADINGS = {
     "GATEKEEPER": "Prepare files for manual sharing",
     "RADAR": "Local activity",
     "POLICY": "Effective configuration",
-    "LAB": "Synthetic tests",
+    "LAB": "Research qualification",
     "CONTROL": "Runtime diagnostics",
 }
 
@@ -151,14 +151,14 @@ class Desktop:
         ttk.Button(line, text="Edit policy…", command=self.edit_policy).pack(side="left", padx=6)
         ttk.Button(line, text="Reset rules…", command=lambda: self.save_policy(None)).pack(side="left")
         ttk.Button(line, text="Refresh policy", command=self.load_policy).pack(side="right")
-        self.buttons("LAB", (("Run synthetic controls", self.lab),
+        self.buttons("LAB", (("Benchmark results", lambda: self.qualification("LAB")),
+                             ("Run synthetic controls", self.lab),
                              ("Test commands", lambda: self.reference("LAB", "TESTING.md")),
-                             ("File benchmark", lambda: self.reference("LAB", "FILE_BENCHMARK_REPORT.md")),
-                             ("Upload benchmark", lambda: self.reference("LAB", "UPLOAD_BENCHMARK_REPORT.md"))))
-        self.buttons("CONTROL", (("Retry initialization / recheck", self.start),
+                             ("Capability matrix", lambda: self.reference("LAB", "PRODUCT_QUALIFICATION_MATRIX.md"))))
+        self.buttons("CONTROL", (("Check runtime", self.start),
                                  ("Restart owned controller", lambda: self.start(restart=True)),
                                  ("Export diagnostics…", self.diagnostics),
-                                 ("Isolation limits", lambda: self.reference("CONTROL", "DESKTOP_SECURITY.md"))))
+                                 ("Qualification record", lambda: self.qualification("CONTROL"))))
         ttk.Checkbutton(self.pages["CONTROL"], text="Show in-app completion notifications",
                         variable=self.notifications).pack(anchor="w", pady=6)
         for name in ("Overview", "LIVE", "RADAR", "POLICY", "LAB", "CONTROL"):
@@ -176,8 +176,7 @@ class Desktop:
             area.configure(yscrollcommand=scroll.set)
             area.pack(fill="both", expand=True)
             self.views[name] = area
-        self.present("LAB", "Run local controls without writing laboratory events to shared history.\n"
-                     "See LAB_WORKSPACE.md and TESTING.md for browser, receiver, benchmark and isolation commands.")
+        self.qualification("LAB")
         self.present("Overview", "Starting local runtime. Activity appears after the controller connects.")
 
     def buttons(self, name: str, actions) -> None:
@@ -221,6 +220,14 @@ class Desktop:
     def reference(self, workspace: str, document: str) -> None:
         with (HERE.parent / document).open("r", encoding="utf-8") as report:
             self.present(workspace, report.read(160_000))
+
+    def qualification(self, workspace: str) -> None:
+        report = HERE.parent / "evidence" / "phase13" / "QUALIFICATION.txt"
+        try:
+            content = report.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            content = "Qualification record unavailable. See PROVING_GROUND.md in the repository."
+        self.present(workspace, "Recorded research results · use CONTROL to check current runtime health.\n\n" + content)
 
     def callback_failed(self, *_args) -> None:
         self.notice.set("The current action could not be completed.")

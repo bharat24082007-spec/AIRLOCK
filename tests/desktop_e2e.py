@@ -265,6 +265,9 @@ def scenario(folder: Path, screenshots: Path | None) -> None:
         assert json.loads(policy.read_bytes())["timeout_ms"] == changed["timeout_ms"]
         assert b"Apricot" not in database.read_bytes() and str(folder).encode() not in database.read_bytes()
         screen.show("LAB")
+        screen.qualification("LAB")
+        record = screen.views["LAB"].get("1.0", "end")
+        assert "use CONTROL to check current runtime health" in record and "Test commit" in record
         screen.reference("LAB", "TESTING.md")
         assert "Phase 11 CONTROL checks" in screen.views["LAB"].get("1.0", "end")
         screen.lab()
@@ -282,6 +285,8 @@ def scenario(folder: Path, screenshots: Path | None) -> None:
         finally:
             worker.Close()
         screen.show("CONTROL")
+        screen.qualification("CONTROL")
+        assert screen.views["CONTROL"].get("1.0", "end") == record
         screen.start(restart=True)
         timings["worker_recovery_ms"] = wait(root, lambda: not screen.busy and screen.health.get("positive_control"))
         assert client.process.pid != process.pid

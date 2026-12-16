@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>AIRLOCK offline annotation</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin-block: .6rem; }
+  textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+  button, input, select { font: inherit; }
+  button { margin: .4rem .4rem .4rem 0; }
+  :focus-visible { outline: solid 3px; outline-offset: 3px; }
+</style>
+<h1>AIRLOCK offline annotation</h1>
+<p>Open one synthetic, unmarked JSONL packet. Select each value directly in the text, then choose its category and add the span. Use Shift and the arrow keys to select with the keyboard. Record context without copying the value.</p>
+<label>Packet <input type="file" id="packet" accept=".jsonl"></label>
+<label>Study-assigned reviewer code <input id="reviewer" maxlength="32" autocomplete="off"></label>
+<label>Working competence in the packet language
+  <select id="competence"><option value="">Choose</option><option>Fluent daily use</option><option>Professional reading fluency</option><option>Learning or unsure</option></select>
+</label>
+<label><input type="checkbox" id="consent"> I consent under the study instructions and will review synthetic material only.</label>
+<section id="work" hidden>
+  <h2 id="position"></h2>
+  <label>Case text <textarea id="source" readonly rows="5" spellcheck="false"></textarea></label>
+  <label>Credential presence
+    <select id="presence"><option value="">Choose</option><option value="present">Present</option><option value="absent">Absent</option><option value="ambiguous">Ambiguous</option><option value="uncertain">Unable to judge</option></select>
+  </label>
+  <label>Confidence
+    <select id="confidence"><option value="">Choose</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+  </label>
+  <label>Evidence or reason for uncertainty <textarea id="evidence" maxlength="500" rows="2"></textarea></label>
+  <label>Selected span category <select id="category">
+    <option value="format">Recognizable provider format</option><option value="assignment">Explicit assignment</option>
+    <option value="config">Structured configuration</option><option value="natural">Natural-language disclosure</option>
+    <option value="implicit">Implicit credential</option><option value="ambiguous">Ambiguous sensitivity</option>
+    <option value="personal">Personal information</option><option value="designated">User-designated value</option>
+    <option value="manual">Manually selected span</option>
+  </select></label>
+  <button id="add" type="button">Add selected span</button>
+  <ul id="spans" aria-label="Selected spans"></ul>
+  <button id="previous" type="button">Previous</button>
+  <button id="next" type="button">Save and next</button>
+  <button id="download" type="button">Save and export submission</button>
+</section>
+<p id="status" role="status"></p>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const value = id => byId(id).value;
+const status = message => { byId("status").textContent = message; };
+const answers = new Map();
+let packet = [], index = 0, spans = [], digest = "";
+const fields = ["presence", "confidence", "evidence"];
+function drawSpans() {
+  byId("spans").replaceChildren();
+  for (const [position, {start, end, category}] of spans.entries()) {
+    const item = document.createElement("li");
+    item.textContent = start + "–" + end + " " + category + " ";
+    const remove = document.createElement("button");
+    remove.textContent = "Remove span " + (position + 1);
+    remove.onclick = () => { spans.splice(position, 1); drawSpans(); byId("add").focus(); };
+    item.append(remove);
+    byId("spans").append(item);
+  }
+}
+function show() {
+  const row = packet[index];
+  const saved = answers.get(row.id);
+  spans = [...(saved?.spans ?? [])];
+  byId("position").textContent = "Case " + (index + 1) + " of " + packet.length + " (" + row.language + ")";
+  byId("source").value = row.text;
+  byId("source").setSelectionRange(0, 0);
+  for (const field of fields) byId(field).value = saved?.[field] ?? "";
+  byId("previous").disabled = index === 0;
+  drawSpans();
+  byId("source").focus();
+}
+byId("packet").onchange = async () => {
+  if (answers.size && !confirm("Discard the current review and open another packet?")) return;
+  const file = byId("packet").files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1000000) throw Error("Packet exceeds 1 MB.");
+    const bytes = await file.arrayBuffer();
+    const rows = new TextDecoder("utf-8", {fatal: true}).decode(bytes).trimEnd().split("\n").map(line => JSON.parse(line));
+    if (!rows.length || rows.length > 1000 || !rows.every(row =>
+        row && Object.keys(row).sort().join(",") === "id,language,text" &&
+        typeof row.id === "string" && /^[a-zA-Z0-9-]{1,64}$/.test(row.id) &&
+        typeof row.language === "string" && /^[a-zA-Z-]{2,16}$/.test(row.language) &&
+        typeof row.text === "string" && row.text.length > 0 && !row.text.includes("\r") &&
+        row.language === rows[0].language) || new Set(rows.map(row => row.id)).size !== rows.length) {
+      throw Error("Use an unmarked single-language packet with unique IDs and LF line breaks.");
+    }
+    digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), byte => byte.toString(16).padStart(2, "0")).join("");
+    packet = rows;
+    index = 0;
+    answers.clear();
+    byId("work").hidden = false;
+    status("Packet opened. Answers stay in this tab until export.");
+    show();
+  } catch (error) { status("Could not open packet. " + error.message); }
+};
+byId("add").onclick = () => {
+  const source = byId("source");
+  const offsets = [source.selectionStart, source.selectionEnd];
+  if (offsets[0] === offsets[1] || offsets.some(i => /[\uDC00-\uDFFF]/.test(source.value.charAt(i)))) {
+    status("Select one or more complete characters in the case text.");
+    return;
+  }
+  const [start, end] = offsets.map(i => [...source.value.slice(0, i)].length);
+  if (spans.some(span => span.end > start && span.start < end)) {
+    status("Use one category per span and add distinct, non-overlapping spans.");
+    return;
+  }
+  spans.push({start, end, category: value("category")});
+  spans.sort((a, b) => a.start - b.start);
+  drawSpans();
+  status("Span added.");
+};
+function save(requireComplete) {
+  const row = packet[index];
+  const answer = {id: row.id, spans: [...spans]};
+  for (const field of fields) answer[field] = value(field).trim();
+  const credential = spans.some(span => ["format", "assignment", "config", "natural", "implicit"].includes(span.category));
+  if (requireComplete && (!fields.every(field => answer[field]) ||
+      (answer.presence === "absent" && credential))) {
+    status("Choose presence and confidence and record evidence. Absent cases cannot contain credential spans.");
+    return false;
+  }
+  answers.set(row.id, answer);
+  return true;
+}
+byId("previous").onclick = () => { save(false); index--; show(); };
+byId("next").onclick = () => {
+  if (!save(true)) return;
+  if (index + 1 < packet.length) { index++; show(); }
+  else status("Last case saved. Export your submission when ready.");
+};
+byId("download").onclick = () => {
+  if (!save(true)) return;
+  const reviewer = value("reviewer").trim();
+  if (!/^[a-zA-Z0-9-]{1,32}$/.test(reviewer) || !value("competence") || !byId("consent").checked) {
+    status("Enter your assigned code, report competence, and record consent.");
+    return;
+  }
+  const complete = packet.map(row => answers.get(row.id));
+  if (!complete.every(row => row && fields.every(field => row[field]) &&
+      !(row.presence === "absent" && row.spans.some(span => ["format", "assignment", "config", "natural", "implicit"].includes(span.category))))) {
+    status("Review each case and complete all required fields before exporting.");
+    return;
+  }
+  const data = {schema: 1, packet_sha256: digest, language: packet[0].language, reviewer,
+    competence: value("competence"), consent: true, answers: complete};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + "\n"], {type: "application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "annotation-" + reviewer + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status("Submission exported. Hand it to the custodian separately.");
+};
+</script>
+</html>

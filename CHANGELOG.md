@@ -1,3 +1,9 @@
+# Phase 13 · 0.13.0-dev · PROVING GROUND experimental development
+
+* Added an offline annotation workflow and a frozen, public challenge for the deployed detector.
+* Added qualification records to LAB and CONTROL, with current runtime checks retained separately.
+* Added a Windows qualification runner for controlled synthetic regressions.
+
 # Phase 12 · 0.12.0-dev · FORTRESS development
 
 * Added version-bound, volatile v2 clipboard connection reporting in LIVE with separate registration, recent observation and active-port status.

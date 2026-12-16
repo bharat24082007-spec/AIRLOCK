@@ -1,0 +1,9 @@
+Phase 12 baseline replay
+Evaluation date    2026-12-16
+Test commit        fe4bbf47faf74d7b0bc3a09725ed2781b1394768
+Dataset scope      Synthetic unit, Chromium loopback, disposable desktop and IPC controls
+Actual result      65 unit tests passed. Chromium loopback, desktop, native framing and connection checks passed.
+Acceptance        Controlled baseline, within the documented harness scope
+Limitations       Disposable profiles, one workstation, simulated desktop approvals
+Reproduction      npm.cmd test; npm.cmd run test:browser
+                  Desktop and Native Messaging commands in REPRODUCIBILITY_GUIDE.md
