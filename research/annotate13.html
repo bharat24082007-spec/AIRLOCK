@@ -50,8 +50,9 @@ const byId = id => document.getElementById(id);
 const value = id => byId(id).value;
 const status = message => { byId("status").textContent = message; };
 const answers = new Map();
-let packet = [], index = 0, spans = [], digest = "";
+let packet = [], index = 0, spans = [], digest = "", revision = 0, dirty = false;
 const fields = ["presence", "confidence", "evidence"];
+for (const field of fields) byId(field).addEventListener("input", () => { dirty = true; });
 function drawSpans() {
   byId("spans").replaceChildren();
   for (const [position, {start, end, category}] of spans.entries()) {
@@ -59,7 +60,7 @@ function drawSpans() {
     item.textContent = start + "–" + end + " " + category + " ";
     const remove = document.createElement("button");
     remove.textContent = "Remove span " + (position + 1);
-    remove.onclick = () => { spans.splice(position, 1); drawSpans(); byId("add").focus(); };
+    remove.onclick = () => { spans.splice(position, 1); dirty = true; drawSpans(); byId("add").focus(); };
     item.append(remove);
     byId("spans").append(item);
   }
@@ -73,13 +74,20 @@ function show() {
   byId("source").setSelectionRange(0, 0);
   for (const field of fields) byId(field).value = saved?.[field] ?? "";
   byId("previous").disabled = index === 0;
+  dirty = false;
   drawSpans();
   byId("source").focus();
 }
 byId("packet").onchange = async () => {
-  if (answers.size && !confirm("Discard the current review and open another packet?")) return;
+  const requested = ++revision;
+  byId("work").inert = false;
+  if ((dirty || answers.size) && !confirm("Discard the current review and open another packet?")) {
+    byId("packet").value = "";
+    return;
+  }
   const file = byId("packet").files[0];
   if (!file) return;
+  byId("work").inert = true;
   try {
     if (file.size > 1000000) throw Error("Packet exceeds 1 MB.");
     const bytes = await file.arrayBuffer();
@@ -92,14 +100,20 @@ byId("packet").onchange = async () => {
         row.language === rows[0].language) || new Set(rows.map(row => row.id)).size !== rows.length) {
       throw Error("Use an unmarked single-language packet with unique IDs and LF line breaks.");
     }
-    digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), byte => byte.toString(16).padStart(2, "0")).join("");
+    const packetDigest = await crypto.subtle.digest("SHA-256", bytes);
+    if (requested !== revision) return;
+    digest = Array.from(new Uint8Array(packetDigest), byte => byte.toString(16).padStart(2, "0")).join("");
     packet = rows;
     index = 0;
     answers.clear();
     byId("work").hidden = false;
     status("Packet opened. Answers stay in this tab until export.");
     show();
-  } catch (error) { status("Could not open packet. " + error.message); }
+  } catch (error) {
+    if (requested === revision) status("Could not open packet. " + error.message);
+  } finally {
+    if (requested === revision) byId("work").inert = false;
+  }
 };
 byId("add").onclick = () => {
   const source = byId("source");
@@ -114,6 +128,7 @@ byId("add").onclick = () => {
     return;
   }
   spans.push({start, end, category: value("category")});
+  dirty = true;
   spans.sort((a, b) => a.start - b.start);
   drawSpans();
   status("Span added.");
@@ -129,6 +144,7 @@ function save(requireComplete) {
     return false;
   }
   answers.set(row.id, answer);
+  dirty = false;
   return true;
 }
 byId("previous").onclick = () => { save(false); index--; show(); };

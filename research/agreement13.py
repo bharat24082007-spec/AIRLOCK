@@ -15,7 +15,7 @@ COMPETENCE = {"Fluent daily use", "Professional reading fluency", "Learning or u
 
 def load(packet: Path, submissions: list[Path]):
     content = packet.read_bytes()
-    records = [json.loads(line) for line in content.decode("utf-8").splitlines()]
+    records = [json.loads(line) for line in content.decode("utf-8-sig").rstrip().split("\n")]
     if not records or any(set(row) != {"id", "language", "text"} for row in records):
         raise ValueError("Expected unmarked packet")
     language = records[0]["language"]

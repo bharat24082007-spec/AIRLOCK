@@ -21,14 +21,23 @@ if ($Group -eq 'isolation' -and !$InterfaceAddress) {
 New-Item -ItemType Directory -Path $target | Out-Null
 $results = [System.Collections.Generic.List[object]]::new()
 
-function Invoke-Check([string]$Name, [string]$Program, [string[]]$Arguments) {
+function Invoke-Check([string]$Name, [string]$Program, [string[]]$Arguments, [scriptblock]$Validate) {
     $timer = [System.Diagnostics.Stopwatch]::StartNew()
-    & $Program @Arguments 1> (Join-Path $target "$Name.out.txt") 2> (Join-Path $target "$Name.err.txt")
+    $stdout = Join-Path $target "$Name.out.txt"
+    & $Program @Arguments 1> $stdout 2> (Join-Path $target "$Name.err.txt")
     $code = $LASTEXITCODE
-    $results.Add([ordered]@{ check = $Name; seconds = [Math]::Round($timer.Elapsed.TotalSeconds, 3); exit = $code })
+    $assessment = if ($code) { 'process-failed' } else { 'passed' }
+    if (!$code -and $Validate) {
+        try {
+            $report = Get-Content -LiteralPath $stdout -Raw | ConvertFrom-Json -AsHashtable
+            if (!(& $Validate $report)) { $assessment = 'benchmark-failed' }
+        } catch { $assessment = 'invalid-metrics' }
+    }
+    $results.Add([ordered]@{ check = $Name; seconds = [Math]::Round($timer.Elapsed.TotalSeconds, 3)
+        exit = $code; assessment = $assessment })
     $results.ToArray() | ConvertTo-Json -AsArray | Set-Content -Encoding utf8 (Join-Path $target 'attempt.json')
-    Write-Output "$Name exit=$code"
-    if ($code) { Write-Warning "$Name failed. See this attempt's retained output." }
+    Write-Output "$Name exit=$code assessment=$assessment"
+    if ($assessment -ne 'passed') { Write-Warning "$Name failed. See this attempt's retained output." }
 }
 
 Push-Location $repo
@@ -58,10 +67,19 @@ try {
             $sources = Join-Path $target 'purify'
             $exports = Join-Path $target 'exports'
             Invoke-Check 'generate-xray' $BenchPython @('-I','-B','benchmarks/file_cases.py',$corpus)
-            Invoke-Check 'xray' $managed @('-I','-B','benchmarks/files.py',$corpus)
+            Invoke-Check 'xray' $managed @('-I','-B','benchmarks/files.py',$corpus) {
+                param($report)
+                $report.total -eq 211 -and $null -ne $report.misses -and !$report.misses.Count
+            }
             Invoke-Check 'generate-purify' $BenchPython @('-I','-B','benchmarks/purify_cases.py',$sources)
-            Invoke-Check 'purify' $managed @('-I','-B','benchmarks/purify_run.py',$sources,$exports)
-            Invoke-Check 'reopen' $BenchPython @('-I','-B','benchmarks/fidelity.py',$sources,$exports)
+            Invoke-Check 'purify' $managed @('-I','-B','benchmarks/purify_run.py',$sources,$exports) {
+                param($report)
+                $report.cases -eq 258 -and $null -ne $report.unexpected -and !$report.unexpected.Count
+            }
+            Invoke-Check 'reopen' $BenchPython @('-I','-B','benchmarks/fidelity.py',$sources,$exports) {
+                param($report)
+                $report.checks.matching_receipts -eq 242 -and $null -ne $report.failures -and !$report.failures.Count
+            }
         }
         'receivers' {
             $corpus = Join-Path $target 'corpus'
@@ -85,4 +103,4 @@ try {
 } finally {
     Pop-Location
 }
-if ($results.Where({ $_.exit -ne 0 }).Count) { exit 1 }
+if ($results.Where({ $_.assessment -ne 'passed' }).Count) { exit 1 }
