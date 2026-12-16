@@ -1,3 +1,11 @@
+# Phase 11 desktop limitations
+
+CONTROL is a reproducible Windows development build. Installation remains per-user from a reviewed checkout. System tray, desktop-origin browser connection monitoring, signed packaging and complete assistive-technology testing are pending. Browser origin permissions continue to use the separate extension registration workflow. The desktop GATEKEEPER path prepares one independently verified copy at a time for deliberate local export.
+
+A standard desktop health check covers the observed runtime and synthetic work. It does not establish reliable detection, broad upload interception, or complete document safety. Production remains blocked on automatic detection, isolation and outstanding desktop qualification. [Desktop qualification](DESKTOP_TEST_REPORT.md)
+
+## Earlier limitations
+
 # Phase 10 limitations
 
 VAULT supports synthetic local preparation and verified selected edits. An eligible output may still contain undesignated marked text. Exact occurrence matching is case-sensitive. NFC equivalence can refuse output, while encoded or fragmented presentations are outside its scope. Ordinary website editing can autosave before the Send control. Clipboard success and browser save requests do not measure delivery. Memory references may survive page cleanup through platform mechanisms. Full Windows resource containment and the automatic detection quality gate remain release blockers.

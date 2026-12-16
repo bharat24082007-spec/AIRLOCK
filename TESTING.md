@@ -1,3 +1,7 @@
+# Phase 11 CONTROL checks
+
+Run the existing acceptance and isolation commands below. Use the fixed managed file runtime for desktop IPC and GUI checks. [Desktop commands and results](DESKTOP_TEST_REPORT.md)
+
 # Phase 10 VAULT checks
 
 Use the standard Windows setup, then run the Phase 9 and core acceptance commands below. Use disposable profiles and synthetic content. UI tests write synthetic data to the system clipboard. Run browser suites serially.

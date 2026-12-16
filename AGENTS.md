@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.10.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.11.0-dev` for this checkpoint.
 
 ## Development
 
@@ -28,6 +28,8 @@ Keep transformations opt-in, snapshot-based and separate from verification. Do n
 Keep selected originals inside the extension-owned document until the exact approved snapshot is released. Pin the origin, browser tab, document, policy revision, membership, digests and valid operation state. Treat attachment and network delivery as distinct events. Qualify each adapter on a real controlled receiver before claiming coverage. Deploy real-site release only within the independently tested scope. Require specific authorization for live transfer. Keep v3 file traffic separate from the v2 clipboard connection. Persist stage labels and opaque IDs only.
 
 ## Acceptance
+
+For CONTROL, run the Windows desktop and IPC checks in [DESKTOP_TEST_REPORT.md](DESKTOP_TEST_REPORT.md). Keep desktop-selected originals and drafts in operation memory. Use only the fixed local controller, preserve independent verification and exclusive publication, and report browser registration, live connection and receiver qualification independently.
 
 Prepare tools with `.\scripts\setup.ps1` and `.\scripts\setup-xray.ps1`. For PURIFY run [the benchmark](SANITIZATION_BENCHMARK.md), verification, isolation and UI checks. For file changes run the parser, UI and generated file checks in [TESTING.md](TESTING.md) and [FILE_BENCHMARK_REPORT.md](FILE_BENCHMARK_REPORT.md). Run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, `npm.cmd test`, `npm.cmd run test:browser`, `npm.cmd run bench`, `npm.cmd audit` and `git diff --check`. See [TESTING.md](TESTING.md) for prerequisites and optional lab checks. Inspect redacted scanner findings. Never suppress a category to obtain a green check.
 

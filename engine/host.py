@@ -230,13 +230,16 @@ def history(database, op, limit=None):
                 "total": db.execute("SELECT COUNT(*) FROM events").fetchone()[0]}
 
 
-def registrations():
+def registrations(root=ROOT):
     import winreg
-    manifest = ROOT / "manifest.json"
-    data = json.loads(manifest.read_text(encoding="utf8"))
+    manifest = root / "manifest.json"
+    with manifest.open("rb") as stream:
+        data = json.loads(stream.read(8193)) if manifest.stat().st_size <= 8192 else {}
     found = []
-    if (data.get("allowed_origins") != [CALLER] or data.get("type") != "stdio" or
-            data.get("path") != str(ROOT / "start.cmd") or not (ROOT/"start.cmd").is_file()):
+    if (type(data) is not dict or data.get("allowed_origins") != [CALLER] or data.get("type") != "stdio" or
+            not re.fullmatch(r"org\.airlock\.paste(?:\.test_[a-f0-9]{16})?", str(data.get("name")))
+            or data.get("path") != str(root / "start.cmd")
+            or not (root/"start.cmd").is_file()):
         return found
     for name, vendor in [("Chrome", "Google\\Chrome"), ("Edge", "Microsoft\\Edge"), ("Chromium", "Chromium")]:
         key = "Software\\" + vendor + "\\NativeMessagingHosts\\" + data["name"]
@@ -337,10 +340,11 @@ def main():
     return 0
 
 
-def vault_scan(text: str) -> list[dict]:
+def vault_scan(text: str, service=None, config=DEFAULT) -> list[dict]:
     validate_text(text)
-    service = get_service()
-    if service.cfg != policy_file(DEFAULT):
+    if service is None:
+        service = get_service()
+    if service.cfg != policy_file(config):
         raise Refusal("policy_changed")
     results = service.detect(text)
     if any(results.get(name) is None for name in ENGINES):

@@ -1,3 +1,9 @@
+# Phase 11 desktop
+
+The desktop uses the same local activity store. The controller keeps file reports, input snapshots, selected targets and reviewed bytes in operation memory. Explicit file, receipt and clipboard handoffs can be retained by Windows or another application. Diagnostics export fixed health metadata without selected filenames, paths, origins or contents. LAB uses separate synthetic control state. See [boundaries](DESKTOP_SECURITY.md) and [activity semantics](RADAR_ACTIVITY_MODEL.md).
+
+## Earlier notes
+
 # Phase 10 Secure Composer
 
 Drafts, required values and candidate bytes stay in the editor or native connection memory until an intentional local handoff. SQLite records fixed stage names and opaque events under existing retention. No draft recovery or browser/cloud storage. The clipboard, download history, browser memory and system paging remain platform-controlled. See [local draft privacy](LOCAL_DRAFT_PRIVACY.md).

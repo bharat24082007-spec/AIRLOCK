@@ -19,9 +19,12 @@ def summary(report):
 
 
 class Workspace:
-    def __init__(self,parent,inspector,path,report):
+    def __init__(self,parent,inspector,path,report,*,operation_factory=None,sharing=False):
         self.q=Queue()
-        self.op=Operation(inspector,path,report,lambda s:self.q.put(("progress",s)))
+        self.sharing=sharing
+        progress=lambda s:self.q.put(("progress",s))
+        self.op=(operation_factory(report,sharing,progress) if operation_factory else
+                 Operation(inspector,path,report,progress))
         self.p=copy.deepcopy(self.op.plan)
         self.kind=self.p["kind"]
         self.visual=self.kind in ("image","pdf")
@@ -35,7 +38,7 @@ class Workspace:
         self.drag=None
         self.win=w=tk.Toplevel(parent)
         self.win.bind("<Control-Return>",lambda e:self.approve())
-        w.title("AIRLOCK   /   PURIFY")
+        w.title("AIRLOCK   /   GATEKEEPER" if sharing else "AIRLOCK   /   PURIFY")
         w.geometry("1170x790")
         w.minsize(960,650)
         w.transient(parent)
@@ -201,7 +204,9 @@ class Workspace:
             self.op.cancel.set()
             self.status.set("Cancellation requested. Waiting for the current stage.")
             return
-        if self.op.state=="new":
+        if hasattr(self.op,"close"):
+            self.op.close()
+        elif self.op.state=="new":
             try:
                 self.op.event("cancelled")
             except Exception:
@@ -226,7 +231,7 @@ class Workspace:
                 area.delete("1.0","end")
                 area.insert("end",view["excerpt"] or "No readable excerpt")
                 area.configure(state="disabled")
-        if len(views)==2 and not self.op.receipt.get("exported"):
+        if len(views)==2 and not self.op.receipt.get("exported") and getattr(self.op,"eligible",True):
             self.export.configure(state="normal")
         self.status.set(self.op.state.replace("_"," ")+"   •   Review all selected changes." if self.op.blob else
                         "Preview ready. Check the source and select removals.")
@@ -384,15 +389,22 @@ class Workspace:
             note.configure(state="disabled")
             self.heading[1].configure(text=f"Candidate    {self.op.receipt.get('output_bytes',0):,} bytes")
         if state==VERIFIED:
+            if not getattr(self.op,"eligible",True):
+                self.status.set("Selected removals verified. Sharing policy still refuses this copy.")
+                return
             if self.visual:
                 self.load()
             else:
                 self.status.set("Verified for selected removals. Choose Reveal local excerpts for private comparison before export.")
 
     def save(self):
-        if self.busy or self.op.state!=VERIFIED or len(self.views)!=2:
+        if self.busy or self.op.state!=VERIFIED or len(self.views)!=2 or not getattr(self.op,"eligible",True):
             return
-        if not messagebox.askyesno("Approve export","Have you reviewed the candidate, all pages and remaining findings? Only selected removals were checked. Export a new copy?",parent=self.win,default="no"):
+        description=("Have you reviewed the candidate, all pages and remaining findings? "
+                     "Only selected removals were checked. Export a new copy?")
+        if self.sharing:
+            description+="\n\nManual sharing copy SHA-256\n"+self.op.receipt["output_sha256"]
+        if not messagebox.askyesno("Approve export",description,parent=self.win,default="no"):
             return
         ext=output_ext(self.op.plan)
         path=filedialog.asksaveasfilename(parent=self.win,defaultextension="."+ext,initialfile="Purified."+ext)

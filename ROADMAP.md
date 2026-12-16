@@ -1,3 +1,12 @@
+# Phase 12 · comprehensive hardening
+
+1. Reproduce all controlled file and desktop first-pass failures with per-detector stage codes, bounded test schedules and separate retry evidence.
+2. In a separately authorized disposable Windows lab, measure cross-role aggregate memory, CPU and state. Evaluate a VM with a fixed memory budget, network disabled and no personal filesystem shares. Repeat all seven role probes.
+3. Review controller startup integrity, the trusted path broker, atomic runtime installation, signed distribution and interrupted publication recovery. Audit automatic detection separately with held-out human annotations.
+4. Qualify desktop keyboard and assistive-technology use, live integration reporting and concurrent browser/desktop performance. Require separate controlled and destination-specific authorization and evidence for any new delivery path.
+
+## Earlier roadmap
+
 # Phase 11 · qualification priorities
 
 1. Use consenting independent speakers and developers to adjudicate new digit-balanced examples before a frozen automatic detection evaluation. Keep Phase 9 and the Phase 10 pilot out of final tuning.

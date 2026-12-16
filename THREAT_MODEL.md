@@ -1,3 +1,9 @@
+# Phase 11 native desktop
+
+The native presentation, fixed interpreter, controller and current account are trusted. Malicious files go only to the existing isolated parsing roles after authorized local selection. The private pipe constrains operations and detects stale or malformed frames. Same-user compromise of runtime files, inherited process access, clipboard, UI automation and Windows memory remains outside this boundary. Local approval binds the VAULT or PURIFY review and output; browser-origin and document binding stay in the extension. [Desktop security](DESKTOP_SECURITY.md)
+
+## Earlier threat analysis
+
 # Phase 10 Secure Composer
 
 The editor's extension document and its dedicated native connection hold the draft. A website cannot participate in this review protocol through AIRLOCK. Native caller identity relies on the accepted extension, and private content can still be exposed by a compromised extension or local system. Clipboard writes and download requests occur only after a matching approval. SQLite errors before authorization withhold it. Errors after a platform side effect cannot undo it. Known selected values and exact text preservation are checked separately from the automatic rescan. [Approval model](COMPOSER_APPROVAL_MODEL.md) · [Local boundary](COMPOSER_ENFORCEMENT_BOUNDARIES.md)

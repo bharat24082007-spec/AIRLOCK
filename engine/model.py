@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import uuid
 
-VERSION = "0.10.0-dev"
+VERSION = "0.11.0-dev"
 MAX_BYTES = 16_384
 MAX_HITS = 256
 SECRET = {"api_key", "access_token", "password", "database", "private_key", "configuration"}
@@ -65,7 +65,10 @@ def policy_file(path: Path):
         data = stream.read(65537)
     if len(data) > 65536:
         raise ValueError("policy length")
-    cfg = json.loads(data.decode("utf-8"), object_pairs_hook=unique)
+    return validate_policy(json.loads(data.decode("utf-8"), object_pairs_hook=unique))
+
+
+def validate_policy(cfg: dict) -> dict:
     if not isinstance(cfg, dict):
         raise ValueError("policy object")
     cfg.setdefault("destinations", {})

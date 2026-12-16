@@ -1,8 +1,8 @@
 # AIRLOCK
 
-**0.10.0-dev · VAULT · Incomplete experimental checkpoint for Windows x64**
+**0.11.0-dev · CONTROL · Experimental Windows x64 development build**
 
-AIRLOCK checks supported browser pastes and inspects files you choose. File X-Ray and PURIFY support local review and verified copies. GATEKEEPER adds protected selection from the browser extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
+AIRLOCK brings local file inspection, selected-removal verification, Secure Composer, protected file preparation, activity and runtime diagnostics into one Windows application. Browser protection remains available through the extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
 **Use synthetic inputs only. Production deployment remains blocked.** Secure Composer supports a local draft, required confidential values, manual range selection, review of exact masked edits and explicit copy or save. Verified selected removals are scoped to the values and ranges you chose. The automatic detector remains best effort. [Phase 10 capability matrix](VAULT.md)
 
@@ -21,7 +21,7 @@ npm.cmd run build
 .\scripts\setup-xray.ps1
 & "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe" -I -B scripts/stage.py --audit
 python -I -B scripts/airlock.py status
-.\scripts\xray.ps1
+.\scripts\control.ps1
 ```
 
 On upgrade, rebuild and reload the extension and reinstall both native registrations as described below. Check every setup and audit result. The research models are separate and unnecessary for installation.
@@ -35,9 +35,10 @@ Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report an
 | Controlled browser tests | Plain-text paste, experimental pre-submission checks and GATEKEEPER attachment release with an independent receiver |
 | Earlier live evidence | [Guest ChatGPT paste in Chrome](LIVE_QUALIFICATION.md) on a Phase 4 textarea. No live Send action |
 | Unqualified | ChatGPT file upload, authenticated editors, Gemini, Claude, Gmail and live submission interception |
-| Planned | Further isolation work and a [local composer](SECURE_COMPOSER_FEASIBILITY.md) |
+| Implemented | [Local Secure Composer](SECURE_COMPOSER.md) in desktop and extension |
+| Pending | Further isolation work, independent human review, signed installer and active browser connection verification from desktop |
 
-Open **Secure Composer** from the AIRLOCK popup. Use a dedicated browser profile and reload both the rebuilt extension and installed native host when upgrading. Launch X-Ray and PURIFY or open the protected file picker separately for file workflows. [Composer instructions](SECURE_COMPOSER.md)
+Open **VAULT** in the desktop or **Secure Composer** from the AIRLOCK popup. The desktop also opens X-RAY, PURIFY and GATEKEEPER without browser registration. [Desktop launch and workflows](DESKTOP.md) · [Desktop test results](DESKTOP_TEST_REPORT.md)
 
 Browser use is optional. Follow the [dedicated profile and native host instructions](MANUAL_VERIFICATION.md) and upgrade both components together. The default build targets ChatGPT. Website scripts and autosave can receive a typed draft before the [submission shield](PRE_SUBMISSION_SHIELD.md) acts.
 

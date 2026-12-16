@@ -1,3 +1,15 @@
+# Phase 11 CONTROL security review
+
+The native Tk application uses fixed inherited pipes and has no WebView permissions. Reviewed the trusted dialog boundary, per-operation input, bounded response and identity, cancellation, current policy binding, private preview, handoff authorization, publisher checks, conditionally retained receipts and shared SQLite use. The separate model review identified the need for independent cancellation receipt handling, fixed operation identity, separate manual sharing stages and read-only parameterized queries. The private pipe and local dependency checks remain same-user boundaries. [Design](DESKTOP_SECURITY.md) · [IPC](DESKTOP_IPC.md)
+
+Initial Semgrep and Bandit scans flagged dynamically assembled RADAR queries. The application now uses constant current and legacy queries with bound values. The rescan left the historical explicit clipboard finding in `extension/vault-page.ts`. The browser tests exercise that path with exact approved bytes, a stale approval and a controlled write failure. The rule remains enabled. Bandit reported 11 low-severity results with no medium or high findings. The desktop launches a fixed executable and maps protocol reader failure to an unavailable controller. Other findings concern fixed local setup and worker subprocesses and existing XML element construction. Both hash-locked Python deployment audits and npm audit had zero known findings.
+
+The checked Windows role boundaries reproduced dependency access and denial of the tested unrelated read, list, creation, modification, child process and two connection attempts. OSV-Scanner 2.7.1 reported zero issues across the four explicit package and Go/Python manifests. Go module verification, vet and source and binary vulnerability checks passed. Existing trusted-path, process lifetime, AppContainer shared memory and writable package-state limitations remain. Publication and production readiness depend on their respective acceptance records. [Test record](DESKTOP_TEST_REPORT.md)
+
+Gitleaks 8.30.1 scanned the redacted staged diff, exact indexed tree, generated extension and prior reachable history. The staged diff had zero findings. Tree and prior history each retained the six reviewed synthetic or public values in [Phase 10's scanner record](evidence/phase10/gitleaks.txt). The extension build retained its public identity key finding. The current synthetic PNGs contain no PNG metadata fields.
+
+## Earlier reviews
+
 # Phase 10 VAULT security review
 
 VAULT retains the production block. Its editor is a trusted extension document with a page-specific CSP and a dedicated native port. Native approvals are bound to one exact reviewed output. Clipboard and download handling starts with a user gesture and validates the same document, candidate hash and operation state before handing bytes to the respective platform API. Existing file and clipboard paths retain their separate policy and traffic boundaries.

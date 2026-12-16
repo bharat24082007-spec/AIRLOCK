@@ -21,7 +21,7 @@ import pywintypes
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"engine"))
 from container_win import Process, FILE_MODULES, checked
-from pipeline import Pipeline
+from pipeline import DEFAULT, Pipeline
 from dispatch import detect
 from wire import response, validate_analysis
 from host import initialize, history, retention, trim
@@ -187,8 +187,9 @@ def snapshot(path:Path,cancel:threading.Event,deadline:float,retain=True):
 
 
 class Inspector:
-    def __init__(self,database:Path=DEFAULT_DB):
+    def __init__(self,database:Path=DEFAULT_DB,policy:Path=DEFAULT):
         self.db=database
+        self.policy=policy
         self.detector=None
         self.lock=threading.Lock()
 
@@ -283,7 +284,7 @@ class Inspector:
             checkpoint(cancel,deadline)
             t=time.perf_counter()
             if not self.detector:
-                self.detector=Pipeline()
+                self.detector=Pipeline(self.policy)
             try:
                 found=detect(self.detector, parts, lambda: checkpoint(cancel, deadline))
                 validate_analysis(found, "detect")
