@@ -11,8 +11,10 @@ from adapters import Health, Worker
 from model import SECRET, Finding, VERSION, correlate, policy_file, policy, redact, validate_text
 from residual import verify
 from rules import build, recognize
+from install_paths import DATA, INSTALLED
 
-DEFAULT = Path(__file__).with_name("policy.json")
+SHIPPED = Path(__file__).with_name("policy.json")
+DEFAULT = DATA / "policy.json" if INSTALLED else SHIPPED
 
 
 @dataclass(frozen=True)

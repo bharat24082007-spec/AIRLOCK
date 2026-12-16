@@ -23,3 +23,8 @@ For a manual pass, start CONTROL in a synthetic session and traverse the navigat
 Workspace buttons are reachable using Tab. Alt+Left and Alt+Right switch routes and move focus to the selected navigation button. Forms and file inspection use labelled controls, scrollable outputs and visible text for status. The vision workflows retain exact coordinate entry alongside drag redaction. Approval dialogs arrive before transformation and publication.
 
 The desktop automation uses real Tk controls and window routing. A dedicated Narrator or NVDA audit, high-contrast theme verification, magnification and high-DPI review remain pending. No screen-reader conformance level is claimed. PURIFY's existing PDF raster export loses searchable text and may reduce accessibility, with warnings required before approval. [PDF limitations](PDF_REDACTION.md)
+# LAUNCHPAD installer accessibility
+
+The installer uses native Inno Setup wizard controls and the existing Tk desktop and Expo experience. Keyboard, focus visibility, UI Automation names and roles, Windows display scaling, contrast and human screen-reader qualification are separate checks. See the observed results in the [installer test report](INSTALLER_TEST_REPORT.md).
+
+For an independent run, use Tab and Shift+Tab from Welcome through Finish, exercise shortcuts, cancel and recover, and verify each dialog name and action with Narrator. Repeat at supported Windows display scales and with Windows contrast themes. Record screen reader version, focus order, announcements and any keyboard traps. The existing PRISM Tk UI Automation limitations remain open.

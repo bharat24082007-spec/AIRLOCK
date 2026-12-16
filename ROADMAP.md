@@ -1,9 +1,13 @@
-# Phase 15 · signed installer and deployment qualification
+# Phase 16 · final audit and distribution qualification
 
-1. Design an authenticated Standard User Windows installer with complete generation activation, rollback and verified uninstallation. Package the PRISM icon and existing Windows runtime.
-2. Qualify clean install, upgrade, rollback, publisher identity and revocation in disposable guests.
-3. Run the independent keyboard, Narrator and usability protocol across supported resolutions and system display scaling.
-4. Keep the outstanding automatic detection, human review, containment and live website release gates explicit. [PRISM recommendations](PRISM.md#phase-15-installer-recommendations)
+1. Establish authorized publisher signing and a verified release channel. Complete the embedded native dependency, license and source-offer review.
+2. Qualify installation as a Standard User on independent Windows guests, including offline operation, servicing failures, recovery and uninstallation.
+3. Run independent keyboard, Narrator, contrast, scaling and usability checks across supported configurations.
+4. Track automatic detection, independent human validation, Windows containment and each live-site release gate independently.
+
+# Phase 15 · LAUNCHPAD experimental installer
+
+The local installer packages the PRISM desktop and uses the FORTRESS worker generation checks. Qualification, publication and distribution status are recorded in [LAUNCHPAD](LAUNCHPAD.md).
 
 # Phase 14 · desktop workflow and accessibility
 

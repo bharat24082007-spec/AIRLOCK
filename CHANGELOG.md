@@ -1,3 +1,11 @@
+# Phase 15 · 0.15.0-dev · LAUNCHPAD experimental development
+
+* Added a per-user Inno Setup package, native Windows entry points, optional Chrome and Edge registration, shortcuts and uninstall.
+* Packaged the private Python and Tcl/Tk runtime and the locked local detection and file engines. Staged compatible worker images before selecting an installed release.
+* Added same-version package rollback, package and executable digests, an installed-file inventory, and a package-derived CycloneDX SBOM.
+* Resolved the Tesseract model path inside its pinned worker directory so a Unicode installation path can be inspected and verified.
+* Kept authenticated binary distribution and production deployment blocked. [LAUNCHPAD](LAUNCHPAD.md)
+
 # Phase 14 · 0.14.0-dev · PRISM experimental development
 
 * Redesigned the ten-workspace Tk shell with three themes, larger text, collapsible navigation, contextual help, a keyboard command palette and actual operation feedback.

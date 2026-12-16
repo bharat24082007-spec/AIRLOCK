@@ -93,3 +93,6 @@ The [Python runtime lock](requirements.lock) contains artifact hashes for 54 res
 * [Technology review](RESEARCH.md) records licenses and concerns for evaluated alternatives, including copyleft PDF tooling and separately licensed analysis rules. OWASP guidance is linked as reference material. No vendor rule collection is bundled.
 
 No license for AIRLOCK itself is selected by this inventory.
+# Phase 15 LAUNCHPAD package
+
+The local package includes the CPython and Tcl/Tk distribution notices, pinned wheel metadata and license files, upstream Go module notices where provided, and the Inno Setup and Gitleaks notices. The packaged SBOM records actual wheel archives and Go build inputs. The compiled native libraries inside wheels, upstream support binaries and redistribution terms still need artifact-by-artifact review before a public binary release. [Runtime distribution](RUNTIME_DISTRIBUTION.md) · [Packaged SBOM](SOFTWARE_BILL_OF_MATERIALS.md)

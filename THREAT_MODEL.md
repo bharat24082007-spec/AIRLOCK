@@ -97,3 +97,6 @@ Deliberate bypass, hostile device administrators, compromised operating systems 
 # PRISM presentation boundary
 
 Treat desktop labels, summaries, thumbnails and Expo content as presentation. Only the controller can verify and publish a candidate. The shell's local operation status reflects the observed job and does not qualify website delivery or the safety of remaining content. Expo reduces its input and output surface to fixed synthetic material and a separate temporary controller. The existing same-user trust boundary and worker access limitations apply. [UI architecture](UI_ARCHITECTURE.md)
+# LAUNCHPAD installation trust
+
+The per-user program and worker trees assume a trusted installing account and Windows. Payload checks and local generation digests detect inconsistency. They provide no separate trust anchor against an actor who controls the package or the account. Signing and an independently authenticated distribution channel remain release gates. Publishing a verified local copy continues to require the existing independent verification and explicit approval. [Installer security](INSTALLER_SECURITY.md)

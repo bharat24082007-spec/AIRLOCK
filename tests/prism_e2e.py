@@ -33,6 +33,11 @@ def scenario(folder: Path, screenshots: Path) -> None:
     try:
         timings["ready_ms"] = wait(root, lambda: desktop.file_ready and desktop.text_ready and not desktop.busy)
         timings["idle_working_set"] = working_set(client)
+        desktop.reference("LIVE", "UPLOAD_RECEIVER_EVIDENCE.md")
+        desktop.reference("LAB", "TESTING.md")
+        desktop.reference("LAB", "PRODUCT_QUALIFICATION_MATRIX.md")
+        desktop.qualification("LAB")
+        assert "Qualification record unavailable" not in desktop.views["LAB"].get("1.0", "end")
         geography = {"Dark": "1250x620+0+0", "Light": "1320x680+0+0", "High contrast": "1250x620+0+0"}
         for theme in THEMES:
             started = time.perf_counter()

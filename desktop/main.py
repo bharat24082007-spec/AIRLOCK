@@ -13,6 +13,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 HERE = Path(__file__).resolve().parent
+INSTALLED = Path(sys.base_prefix) == HERE.parent / "python"
 sys.path[:0] = [str(HERE), str(HERE.parent / "xray")]
 from client import Client
 from composer import Composer
@@ -543,8 +544,10 @@ class Desktop:
             self.browser_checked = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
         if answer.get("error"):
             self.overview_metrics["Runtime"].set("Unavailable")
-            self.present("CONTROL", "Initialization failed. Run scripts/setup.ps1 and scripts/setup-xray.ps1 "
-                         "from this checkout, close the old desktop session, then retry. See DESKTOP.md.")
+            recovery = ("Close AIRLOCK and run the installer again to repair the private runtime."
+                        if INSTALLED else "Run scripts/setup.ps1 and scripts/setup-xray.ps1 from this checkout "
+                                          "and restart the desktop. See DESKTOP.md.")
+            self.present("CONTROL", "Initialization failed. " + recovery)
             self.present("Overview", "Desktop runtime unavailable. Open CONTROL to review recovery options.")
         else:
             self.present("CONTROL", f"AIRLOCK {APP_VERSION}\n"
@@ -781,14 +784,18 @@ def main() -> None:
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
     kernel.CreateMutexW.restype = ctypes.c_void_p
     kernel.CloseHandle.argtypes = [ctypes.c_void_p]
-    mutex = kernel.CreateMutexW(None, False, "Local\\AIRLOCK.CONTROL.0.11")
+    if sys.argv[1:] not in ([], ["--expo"]):
+        raise SystemExit(2)
+    mutex = kernel.CreateMutexW(None, False, "Local\\AIRLOCK.LAUNCHPAD.TK" if INSTALLED else "Local\\AIRLOCK.CONTROL.0.11")
     if not mutex:
         raise SystemExit(2)
     try:
         if ctypes.get_last_error() == 183:
             return
         root = TkinterDnD.Tk()
-        Desktop(root)
+        desktop = Desktop(root)
+        if sys.argv[1:] == ["--expo"]:
+            root.after_idle(desktop.open_expo)
         root.mainloop()
     finally:
         kernel.CloseHandle(mutex)

@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import uuid
 
-VERSION = "0.14.0-dev"
+VERSION = "0.15.0-dev"
 MAX_BYTES = 16_384
 MAX_HITS = 256
 SECRET = {"api_key", "access_token", "password", "database", "private_key", "configuration"}

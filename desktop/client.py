@@ -32,10 +32,14 @@ class Client:
         self.closing = threading.Event()
 
     def launch(self) -> subprocess.Popen:
-        tools = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
-        executable = tools / "xray" / "Scripts" / "python.exe"
+        base = Path(sys.base_prefix)
+        installed = base == HERE.parent / "python" and HERE.parent.parent.name == "releases"
+        tools = base if installed else Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
+        executable = base / "python.exe" if installed else tools / "xray" / "Scripts" / "python.exe"
         try:
-            for component in (tools, tools / "xray", executable.parent, executable):
+            components = (HERE.parent, tools, executable) if installed else (
+                tools, tools / "xray", executable.parent, executable)
+            for component in components:
                 if component.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
                     raise PipeError("backend_path_redirected")
             if not executable.is_file() or not (HERE / "backend.py").is_file():

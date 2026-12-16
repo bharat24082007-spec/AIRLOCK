@@ -13,6 +13,7 @@ sys.path.insert(0, str(BASE / "engine"))
 from container_win import A, K, U, ROOT, FILE_MODULES, check_python, current_images, identity, require
 from adapters import BRIDGE_HASH, CLI_HASH
 from model import VERSION
+from install_paths import INSTALLED, RESOURCES
 from runtime_images import (ACTIVE, GENERATION, KINDS, active_generation, digest, generation,
                             inventory, plain, verify_image, write_json)
 
@@ -68,18 +69,19 @@ def create_profile(folder: Path, profile: str, kind: str) -> None:
 
 
 def populate(folder: Path, kind: str) -> None:
+    source = RESOURCES if INSTALLED else ROOT
     if kind == "cli":
-        copy(ROOT / "gitleaks-cli.exe", folder / "gitleaks-cli.exe")
+        copy(source / "gitleaks-cli.exe", folder / "gitleaks-cli.exe")
     elif kind == "bridge":
-        copy(ROOT / "bridge8.exe", folder / "bridge.exe")
+        copy(source / "bridge8.exe", folder / "bridge.exe")
     else:
         runtime = Path(sys.base_prefix)
         for item in ["python.exe", "DLLs", "Lib", *[p.name for p in runtime.glob("*.dll")]]:
             copy(runtime / item, folder / item)
         for binary in ("python.exe", "python312.dll"):
             (ROOT / (folder.name+"."+binary+".sha256")).write_text(digest(folder / binary), "ascii")
-        environment = ROOT / "runtime" if kind == "nlp" else Path(sys.prefix)
-        packages = environment / "Lib" / "site-packages"
+        packages = (RESOURCES / "nlp-packages" if INSTALLED and kind == "nlp" else
+                    (ROOT / "runtime" if kind == "nlp" else Path(sys.prefix)) / "Lib" / "site-packages")
         if kind == "nlp":
             copy(packages, folder / "packages")
             copy(BASE / "engine" / "pii.py", folder / "pii.py")
@@ -91,7 +93,7 @@ def populate(folder: Path, kind: str) -> None:
                     copy(item, folder / "packages" / item.name)
             for module in FILE_MODULES:
                 copy(BASE / "xray" / module, folder / module)
-            copy(ROOT / "eng.traineddata", folder / "eng.traineddata")
+            copy(source / "eng.traineddata", folder / "eng.traineddata")
     write_json(ROOT / (folder.name + ".inventory.json"), inventory(folder))
     audit(folder)
     print("Staged", kind)
@@ -119,6 +121,13 @@ def activate(token: str) -> None:
     print("Active runtime generation", token)
 
 
+def stage_generation() -> str:
+    token = uuid.uuid4().hex
+    images = {kind: stage(kind).name for kind in KINDS}
+    write_json(ROOT / ("runtime-" + token + ".json"), {"schema": 1, "version": VERSION, "images": images})
+    return token
+
+
 def list_generations() -> None:
     selected = active_generation(ROOT)
     referenced = set()
@@ -144,10 +153,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--audit"]:
         verify_generation(current_images())
     elif sys.argv[1:] == ["--activate-all"]:
-        token = uuid.uuid4().hex
-        images = {kind: stage(kind).name for kind in KINDS}
-        write_json(ROOT / ("runtime-" + token + ".json"), {"schema": 1, "version": VERSION, "images": images})
-        activate(token)
+        activate(stage_generation())
     elif len(sys.argv) == 3 and sys.argv[1] == "--rollback":
         activate(sys.argv[2])
     elif sys.argv[1:] == ["--list"]:

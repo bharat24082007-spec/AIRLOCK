@@ -13,7 +13,7 @@ from container_win import Process, checked, installation
 from vendor_ids import RULES
 from model import Hit, validate_text, MAX_HITS
 
-TOOLS = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
+from install_paths import RESOURCES as TOOLS
 GITLEAKS = "8.30.1"
 CLI_HASH = "17d87b3feb27b695cce7ff2f7af932528581d8f156b256fa6dd6538910b8dcb6"
 BRIDGE_HASH = "6e85c901282588ba62a60a9cdebbd4b04ca56fdfe98dab2bf45840ba4af93275"

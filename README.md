@@ -1,6 +1,8 @@
 # AIRLOCK
 
-**0.14.0-dev · PRISM · Experimental Windows x64 development build**
+**0.15.0-dev · LAUNCHPAD · Experimental Windows x64 build**
+
+LAUNCHPAD adds a per-user Windows installer for controlled synthetic demonstrations. The local experimental package includes the private runtime and the existing desktop and Expo workflows. [Installation guide](INSTALLATION_GUIDE.md) · [Qualification](LAUNCHPAD.md)
 
 AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. The desktop provides file workflows, Secure Composer, activity and runtime diagnostics. Browser protection uses the separate extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 

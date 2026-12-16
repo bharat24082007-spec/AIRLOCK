@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from model import MAX_BYTES, VERSION, policy_file
+from install_paths import BUNDLE, DATA, INSTALLED
 from browser_link import PortProof
 from pipeline import DEFAULT, get_service, scan
 from contextual import interpret
@@ -233,14 +234,18 @@ def history(database, op, limit=None):
 
 def registrations(root=ROOT):
     import winreg
+    if INSTALLED:
+        root = DATA
     manifest = root / "manifest.json"
+    launcher = BUNDLE.parent.parent / "AIRLOCK-Paste.exe" if INSTALLED else root / "start.cmd"
+    if not manifest.is_file():
+        return []
     with manifest.open("rb") as stream:
         data = json.loads(stream.read(8193)) if manifest.stat().st_size <= 8192 else {}
     found = []
     if (type(data) is not dict or data.get("allowed_origins") != [CALLER] or data.get("type") != "stdio" or
             not re.fullmatch(r"org\.airlock\.paste(?:\.test_[a-f0-9]{16})?", str(data.get("name")))
-            or data.get("path") != str(root / "start.cmd")
-            or not (root/"start.cmd").is_file()):
+            or data.get("path") != str(launcher) or not launcher.is_file()):
         return found
     for name, vendor in [("Chrome", "Google\\Chrome"), ("Edge", "Microsoft\\Edge"), ("Chromium", "Chromium")]:
         key = "Software\\" + vendor + "\\NativeMessagingHosts\\" + data["name"]
@@ -326,8 +331,9 @@ def dispatch(packet, origin, database, proof: PortProof | None = None):
 def main():
     if sys.argv[1:2] != [CALLER]:
         return 1
+    state = DATA if INSTALLED else ROOT
     try:
-        with (ROOT/"origin.txt").open("rb") as config:
+        with (state/"origin.txt").open("rb") as config:
             origin = config.read(257).decode("ascii")
         if len(origin) > 256:
             return 1
@@ -339,7 +345,7 @@ def main():
             re.fullmatch(r"AIRLOCK-test-[0-9a-f]{16}", ROOT.name)
             and re.fullmatch(r"http://127\.0\.0\.1:\d{4,5}", origin)):
         return 1
-    serve(sys.stdin.buffer, sys.stdout.buffer, origin, ROOT / "events.sqlite")
+    serve(sys.stdin.buffer, sys.stdout.buffer, origin, state / "events.sqlite")
     return 0
 
 

@@ -25,13 +25,14 @@ from pipeline import DEFAULT, Pipeline
 from dispatch import detect
 from wire import response, validate_analysis
 from host import initialize, history, retention, trim
+from install_paths import DATA
 from model import VERSION, CATEGORIES
 from publish import locked
 from clean_types import Refuse
 
 MIB=1024*1024
 MAX_SOURCE=16*MIB
-DEFAULT_DB=Path(os.environ["LOCALAPPDATA"])/"AIRLOCK"/"events.sqlite"
+DEFAULT_DB=DATA/"events.sqlite"
 STATES={"complete","partial","unsupported","corrupt","encrypted","limit","cancelled","parser_failure"}
 
 

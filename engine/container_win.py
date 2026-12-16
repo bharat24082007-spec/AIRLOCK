@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import threading
 from runtime_images import active_generation, digest, generation, plain, verify_image
+from install_paths import TOOLS as ROOT
 
 K = c.WinDLL("kernel32", use_last_error=True)
 A = c.WinDLL("advapi32", use_last_error=True)
@@ -20,7 +21,6 @@ K.CreateFileW.restype = P
 K.GetFileInformationByHandleEx.argtypes = [P, c.c_int, P, D]
 K.GetFileInformationByHandleEx.restype = w.BOOL
 INVALID_HANDLE = P(-1).value
-ROOT = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
 LOCK = threading.Lock()
 IMAGE_LOCK = threading.Lock()
 ADMISSION = {"bridge": 6, "cli": 2, "nlp": 4, "parsers": 4}

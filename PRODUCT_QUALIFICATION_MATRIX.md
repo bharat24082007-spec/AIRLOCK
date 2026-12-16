@@ -29,3 +29,6 @@ AIRLOCK is an experimental local-first privacy inspection, targeted sanitization
 | Automatic DLP release, authenticated distribution and enterprise deployment | Blocked for production | Detection, independent validation, isolation, signing and reliability/accessibility gaps remain open. |
 
 [Acceptance gates](PROVING_GROUND.md) · [Security review](SECURITY_REVIEW.md)
+# LAUNCHPAD deployment qualification
+
+See [installer acceptance gates](INSTALLER_TEST_REPORT.md) for the local Windows package. Clean-host Standard User, fully offline operation, trusted publisher signing, independent accessibility and production deployment have separate dispositions.

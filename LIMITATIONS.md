@@ -68,3 +68,6 @@ A verified status applies only to selected transformations. A region is a pixel 
 Expo handles a fixed synthetic image and draft and publishes only into its temporary session. Local file publication has a different outcome from browser attachment or delivery. Restart operates on the current Expo session. An abrupt exit can leave synthetic temporary files. The desktop connection cards show observed clipboard ports and the latest local check. Historical receiver results apply to the test scopes recorded in the evidence.
 
 Tk keyboard events, contrast themes and scripted layout checks cover selected workflows. Independent human usability, full Windows UI Automation coverage, Narrator, physical keyboard-only workflow completion and Windows display scaling require separate evidence. [PRISM accessibility](ACCESSIBILITY_REPORT.md)
+# LAUNCHPAD deployment limitations
+
+The experimental installer is unsigned and intended for local synthetic demonstrations. Independent Standard User guests, disconnected operation, a full native dependency license audit, human assistive-technology validation and power-loss recovery require additional evidence. Same-version package rollback keeps the local data schema. Windows may retain AppContainer package state after application removal. [Installer qualification](INSTALLER_TEST_REPORT.md)

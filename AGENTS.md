@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.14.0-dev` on PRISM. Preserve PROVING GROUND, FORTRESS and CONTROL development history at `0.13.0-dev`, `0.12.0-dev` and `0.11.0-dev`.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.15.0-dev` on LAUNCHPAD. Preserve PRISM, PROVING GROUND, FORTRESS and CONTROL development history at `0.14.0-dev`, `0.13.0-dev`, `0.12.0-dev` and `0.11.0-dev`.
 
 ## Development
 
@@ -28,6 +28,8 @@ Keep transformations opt-in, snapshot-based and separate from verification. Do n
 Keep selected originals inside the extension-owned document until the exact approved snapshot is released. Pin the origin, browser tab, document, policy revision, membership, digests and valid operation state. Treat attachment and network delivery as distinct events. Qualify each adapter on a real controlled receiver before claiming coverage. Deploy real-site release only within the independently tested scope. Require specific authorization for live transfer. Keep v3 file traffic separate from the v2 clipboard connection. Persist stage labels and opaque IDs only.
 
 ## Acceptance
+
+For LAUNCHPAD, build and exercise the per-user installer and installed entry points with synthetic data. Verify the full candidate inventory and worker readiness before selecting the release. Preserve policy, activity and exports across upgrades. Keep browser registration optional and scoped to AIRLOCK-owned entries. Record workstation installation, independent clean-host evidence, offline operation, accessibility and publisher authentication as separate gates. [LAUNCHPAD scope](LAUNCHPAD.md)
 
 For PRISM, exercise the actual desktop shell and all five Expo steps with the managed Windows runtime. Keep Expo in its dedicated temporary controller and ledger, fixed synthetic fixture and fixed output names. Keep transformation approval and export approval separate. Review real, synthetic-only captures before publication. Report keyboard, contrast, display scaling, UI Automation and human screen-reader results independently. [PRISM scope](PRISM.md)
 

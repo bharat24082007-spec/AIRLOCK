@@ -31,8 +31,9 @@ from controller import DEFAULT_DB, Child, Inspector, Stop, ensure_store, snapsho
 from expo_fixture import DRAFT, PHOTO, PURIFIED, REGION, SHARING, VALUE, fixture_png
 from gatekeeper import audit as file_audit, decision_for, Session as Gatekeeper
 from host import RETENTION, history, initialize, installed_browsers, registrations, retention, trim, vault_event, vault_scan
+from install_paths import DATA, INSTALLED, TOOLS
 from model import VERSION, policy_file, validate_policy
-from pipeline import DEFAULT, Pipeline
+from pipeline import DEFAULT, SHIPPED, Pipeline
 from protocol import APP_VERSION, PROTOCOL, REQUEST_BYTES, RESPONSE_BYTES, PipeError, read, request, write
 from runtime_images import active_generation, generation, verify_image
 from publish import locked, publish
@@ -41,7 +42,6 @@ from vault import Refusal, Session, digest, policy_digest
 
 ORIGINS = {"https://chatgpt.com", "https://gemini.google.com", "https://claude.ai",
            "https://mail.google.com", "https://drive.google.com"}
-TOOLS = DEFAULT_DB.parent.parent / "AIRLOCK-Tools-v1"
 REFUSALS = {"cancelled", "policy_changed", "invalid_path", "stale", "sharing_refused",
             "invalid_request", "unsupported", "incompatible_backend", "review_required", "runtime_unavailable"}
 
@@ -74,7 +74,7 @@ def browser_state(observed: dict[str, float] | None = None) -> dict:
             origin = stream.read(257).decode("ascii").strip()
         if origin in ORIGINS:
             result["origin"] = origin
-        with (root / "model.py").open("rb") as stream:
+        with ((HERE.parent / "engine" if INSTALLED else root) / "model.py").open("rb") as stream:
             model = stream.read(8193)
         version = re.search(rb'^VERSION = "([0-9.]{5,12}-dev)"\r?$', model, re.M)
         if version:
@@ -154,6 +154,9 @@ class Service:
 
     def browser_status(self) -> dict:
         return browser_state(self.browser_observations)
+
+    def operation_path(self, value: object) -> Path:
+        return source_path(value, self.database)
 
     def health(self, cancel: threading.Event, progress) -> dict:
         signals = {"python": sys.version.split()[0], "sqlite": sqlite3.sqlite_version,
@@ -286,7 +289,7 @@ class Service:
             self.reports.clear()
             return {"cleared": True}
         if name == "inspect":
-            path = source_path(args["path"], self.database)
+            path = self.operation_path(args["path"])
             report = self.inspector.inspect(path, cancel, progress)
             if self.policy_stamp() != self.stamp:
                 report["status"] = "partial"
@@ -363,7 +366,7 @@ class Service:
                 if self.sharing and (not self.sharing_eligible or
                         decision_for(Gatekeeper.review_verified_copy(operation), "strict") != "ALLOW"):
                     raise Refuse("sharing_refused")
-            destination = source_path(args["path"], self.database)
+            destination = self.operation_path(args["path"])
             if self.sharing:
                 authorize()
                 self.share_event("approved", "review")
@@ -404,7 +407,7 @@ class Service:
         current = policy_file(self.policy)
         replacement = args["config"]
         reset = replacement is None
-        config = policy_file(DEFAULT) if reset else validate_policy(replacement)
+        config = policy_file(SHIPPED) if reset else validate_policy(replacement)
         origin = browser_state()["origin"]
         allow = set(current["destinations"]) | ({origin} if origin else set())
         if not reset and (not set(config["destinations"]) <= allow or
@@ -486,7 +489,7 @@ class ExpoService(Service):
     """An independent controller instance with fixed synthetic inputs and outputs."""
 
     def __init__(self, folder: Path) -> None:
-        super().__init__(folder / "activity.sqlite", DEFAULT)
+        super().__init__(folder / "activity.sqlite", SHIPPED)
         self.source = folder / "Fictional field notes.png"
         fixture = fixture_png()
         with locked(self.source):
@@ -497,6 +500,12 @@ class ExpoService(Service):
 
     def browser_status(self) -> dict:
         return {}
+
+    def operation_path(self, value: object) -> Path:
+        for path in (self.source, *self.destinations.values()):
+            if value == str(path):
+                return path
+        raise PipeError("invalid_path")
 
     def command(self, name: str, args: dict, cancel: threading.Event, progress) -> dict:
         if name not in ("activity", "health", "inspect", "purify_open", "purify_preview", "purify_run",
@@ -614,7 +623,12 @@ if __name__ == "__main__":
     if os.name != "nt" or struct.calcsize("P") != 8 or sys.version_info[:3] != (3, 12, 16):
         sys.exit(2)
     if sys.argv[1:] == ["--expo"]:
-        with tempfile.TemporaryDirectory(prefix="airlock-expo-") as directory:
+        scratch = DATA / "operations" if INSTALLED else None
+        if scratch is not None:
+            scratch.mkdir(exist_ok=True)
+            if scratch.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                sys.exit(2)
+        with tempfile.TemporaryDirectory(prefix="airlock-expo-", dir=scratch) as directory:
             outcome = serve(sys.stdin.buffer, sys.stdout.buffer, ExpoService(Path(directory)))
         sys.exit(outcome)
     sys.exit(serve(sys.stdin.buffer, sys.stdout.buffer, Service()) if len(sys.argv) == 1 else 2)

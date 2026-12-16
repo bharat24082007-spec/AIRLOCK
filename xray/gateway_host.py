@@ -8,6 +8,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent)]
 from gatekeeper import Session, PROTOCOL, KNOWN, require, Rejected, ID
+from install_paths import DATA, INSTALLED
 
 CALLER="chrome-extension://nbdhakpclohjibjoenceeobmlnocbhap/"
 MAX_FRAME=144 << 10
@@ -22,7 +23,7 @@ def unique(pairs):
 def main():
     if sys.argv[1:2]!=[CALLER]:
         return 1
-    root=HERE.parent
+    root=DATA if INSTALLED else HERE.parent
     with (root/"origin.txt").open("rb") as configured:
         origin=configured.read(257).decode("ascii").strip()
     require(len(origin)<=256)

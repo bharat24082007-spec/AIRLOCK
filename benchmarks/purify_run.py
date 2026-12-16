@@ -6,7 +6,9 @@ import sys
 import time
 from collections import Counter, defaultdict
 from math import ceil
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"xray"))
+release = Path(sys.base_prefix).parent
+root = release if release.parent.name == "releases" else Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / "xray"))
 from controller import Inspector
 from purify import Operation, choices, output_ext, VERIFIED, Refuse, digest
 

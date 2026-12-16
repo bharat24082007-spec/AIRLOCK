@@ -91,3 +91,6 @@ Remove the extension from every profile and close affected tabs. Run `python -I 
 # PRISM presentation privacy
 
 Desktop themes and command state live in the current Tk session. Expo runs fixed synthetic materials through its own local controller. Its temporary ledger receives ordinary fixed stage labels scoped to that session. Restart and normal exit close that controller and remove its synthetic files and ledger. They leave the regular history intact. The Expo user interface exposes no arbitrary input files, clipboard release or browser delivery. [Expo Mode](EXPO_MODE.md)
+# LAUNCHPAD installation privacy
+
+The installed product stores local policy and fixed activity fields under the account's AIRLOCK-Launchpad data directory. Expo uses separate temporary ledgers. Installer logs may contain local paths and should remain private. Optional browser setup writes only the AIRLOCK native-host entries and manifests. The uninstaller preserves policy and history unless removal is selected. Exports retain their user-selected locations. [Installer layout](INSTALLER_ARCHITECTURE.md)
