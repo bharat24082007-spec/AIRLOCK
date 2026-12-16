@@ -23,7 +23,8 @@ def runtime_environment() -> dict[str, str]:
 
 
 class Client:
-    def __init__(self) -> None:
+    def __init__(self, *, expo: bool = False) -> None:
+        self.expo = expo
         self.process: subprocess.Popen | None = None
         self.inbox: Queue = Queue(16)
         self.lock = threading.Lock()
@@ -41,8 +42,11 @@ class Client:
                 raise PipeError("backend_missing")
         except OSError as exc:
             raise PipeError("backend_missing") from exc
+        command = [str(executable), "-I", "-B", str(HERE / "backend.py")]
+        if self.expo:
+            command.append("--expo")
         return subprocess.Popen(
-            [str(executable), "-I", "-B", str(HERE / "backend.py")],
+            command,
             cwd=HERE, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             env=runtime_environment(), close_fds=True, creationflags=subprocess.CREATE_NO_WINDOW,
         )

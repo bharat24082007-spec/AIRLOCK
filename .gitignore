@@ -51,6 +51,7 @@ playwright-report/
 !evidence/phase13/xray.png
 !evidence/phase13/purify.png
 !evidence/phase13/vault.png
+!evidence/phase14/*.png
 *.receipt.json
 *.receipt.txt
 Purified.*

@@ -1,6 +1,6 @@
 # AIRLOCK
 
-**0.13.0-dev · PROVING GROUND · Experimental Windows x64 development build**
+**0.14.0-dev · PRISM · Experimental Windows x64 development build**
 
 AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. The desktop provides file workflows, Secure Composer, activity and runtime diagnostics. Browser protection uses the separate extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
@@ -8,7 +8,11 @@ AIRLOCK is an experimental local-first privacy inspection, targeted sanitization
 
 [AppContainer probes](WINDOWS_SECURITY_ARCHITECTURE.md) denied the tested unauthorized access in seven roles. Shared memory and other isolation gaps remain. Verified copies cover only the selected checks. Read the [security review](SECURITY_REVIEW.md) and [limitations](LIMITATIONS.md).
 
-![Actual PURIFY comparison of a synthetic image and the verified copy](evidence/phase6/purify.png)
+![PRISM Overview with the local runtime and an empty synthetic activity ledger](evidence/phase14/dark-overview.png)
+
+![Expo PURIFY comparing the fictional original and the independently verified candidate](evidence/phase14/expo-purify.png)
+
+Open **Expo** from the desktop toolbar for five guided demonstrations using AIRLOCK's real engines and a dedicated synthetic session. Press **Ctrl+K** for workspace commands. [PRISM](PRISM.md) · [Expo Mode](EXPO_MODE.md) · [Dark, light and high-contrast screenshots](SCREENSHOT_REVIEW.md)
 
 ## Install and launch
 
@@ -38,7 +42,7 @@ Open **Protected file selection** from the AIRLOCK popup on the configured tab. 
 
 ## Evidence and scope
 
-* [PROVING GROUND gates](PROVING_GROUND.md) · [Benchmark inventory](BENCHMARK_INVENTORY.md) · [Reproduction](REPRODUCIBILITY_GUIDE.md)
+* [PRISM gates](UI_REGRESSION_REPORT.md) · [PROVING GROUND historical gates](PROVING_GROUND.md) · [Benchmark inventory](BENCHMARK_INVENTORY.md) · [Reproduction](REPRODUCIBILITY_GUIDE.md)
 * [FORTRESS historical gates](FORTRESS.md) · [Security findings](SECURITY_FINDINGS.md) · [Runtime and dependency integrity](RUNTIME_INTEGRITY.md)
 
 * [Sanitization benchmark](SANITIZATION_BENCHMARK.md) · [Fidelity](FIDELITY_REPORT.md) · [Original integrity](ORIGINAL_INTEGRITY_REPORT.md) · [Performance](PERFORMANCE_REPORT.md)

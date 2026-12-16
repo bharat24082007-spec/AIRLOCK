@@ -1,3 +1,15 @@
+# Phase 14 PRISM checks
+
+Use the managed file runtime after both setup scripts. Keep the desktop and browser interaction harnesses serial. Each run writes into a new private output directory.
+
+```powershell
+$py = "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe"
+& $py -I -B tests/prism_e2e.py .local/prism14-visual-attempt-1
+& $py -I -B tests/desktop_e2e.py .local/prism14-desktop-attempt-1
+```
+
+Repeat the inherited core, file, controlled receiver and bounded isolation checks from [PROVING GROUND reproduction](REPRODUCIBILITY_GUIDE.md). Review the two affirmative Expo decisions separately. Keep corrected attempts and measured Windows review findings in the [PRISM result](UI_REGRESSION_REPORT.md).
+
 # Phase 13 PROVING GROUND checks
 
 Start with the [reproduction guide](REPRODUCIBILITY_GUIDE.md) and use a distinct output directory for each first attempt and retry. The consolidated runner executes the current build, controlled browser, desktop, protocol, file and resource scenarios. Keep the frozen detection challenge and all human study material separate from production activity. Read the actual result dictionaries and test scope in addition to exit codes.

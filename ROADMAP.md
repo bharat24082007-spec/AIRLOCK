@@ -1,3 +1,10 @@
+# Phase 15 · signed installer and deployment qualification
+
+1. Design an authenticated Standard User Windows installer with complete generation activation, rollback and verified uninstallation. Package the PRISM icon and existing Windows runtime.
+2. Qualify clean install, upgrade, rollback, publisher identity and revocation in disposable guests.
+3. Run the independent keyboard, Narrator and usability protocol across supported resolutions and system display scaling.
+4. Keep the outstanding automatic detection, human review, containment and live website release gates explicit. [PRISM recommendations](PRISM.md#phase-15-installer-recommendations)
+
 # Phase 14 · desktop workflow and accessibility
 
 1. Make approval scope, retained content, cancellation and refusal recovery clear where decisions are made. Preserve local controllers and verification boundaries.

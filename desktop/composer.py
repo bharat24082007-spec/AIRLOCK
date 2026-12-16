@@ -3,6 +3,8 @@ from hashlib import sha256
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
+from prism import ActionRow
+
 
 def output_id(text: str) -> str:
     return sha256(text.encode()).hexdigest()
@@ -19,19 +21,24 @@ class Composer:
         self.generation = 0
         self.state = ""
         self.message = tk.StringVar(value="Drafts and selections stay in memory.")
+        self.stats = tk.StringVar(value="0 words · 0 characters · 0 UTF-8 bytes")
         self.target = tk.StringVar()
         self.target.trace_add("write", lambda *_: self.invalidate())
+        ttk.Label(frame, text="Local draft   ·   Verify selected removals before a one-use handoff",
+                  style="Muted.TLabel").pack(anchor="w")
+        ttk.Label(frame, textvariable=self.stats, style="Accent.TLabel").pack(anchor="w", pady=(3, 0))
         editors = ttk.Panedwindow(frame, orient="horizontal")
-        editors.pack(fill="both", expand=True, pady=10)
         self.draft = self.editor(editors, "Local draft")
         self.candidate = self.editor(editors, "Candidate preview", readonly=True)
         self.draft.bind("<<Modified>>", self.changed)
         self.draft.bind("<Control-v>", self.paste)
-        self.actions(frame, (
+        controls = ttk.Frame(frame)
+        controls.pack(side="bottom", fill="x")
+        self.actions(controls, (
             ("Paste locally", self.paste), ("Scan draft", self.scan), ("Add highlighted range", self.add_range),
             ("Clear ranges", self.clear_ranges), ("Clear draft", self.clear),
         ))
-        target_row = ttk.Frame(frame)
+        target_row = ttk.Frame(controls)
         target_row.pack(fill="x", pady=(6, 0))
         ttk.Label(target_row, text="Exact confidential value").pack(side="left", padx=(0, 6))
         self.target_entry = ttk.Entry(target_row, textvariable=self.target, show="●")
@@ -39,15 +46,23 @@ class Composer:
         ttk.Button(target_row, text="Designate", command=self.designate).pack(side="left", padx=4)
         ttk.Button(target_row, text="Select exact matches", command=self.matches).pack(side="left", padx=4)
         ttk.Button(target_row, text="Clear values", command=self.clear_targets).pack(side="left")
-        self.actions(frame, (
+        self.review_buttons = self.actions(controls, (
             ("Build preview", self.preview), ("Verify selected removals", self.verify), ("Approve once", self.approve),
             ("Copy", lambda: self.handoff("copy")), ("Save text…", lambda: self.handoff("save")),
             ("Export receipt…", lambda: self.handoff("receipt")),
         ))
-        self.details = tk.Text(frame, height=5, wrap="word", state="disabled", padx=8, pady=5,
+        detail = ttk.Frame(controls)
+        detail.pack(fill="x", pady=(7, 3))
+        self.details = tk.Text(detail, height=4, wrap="word", state="disabled", padx=8, pady=5,
                                font=("Segoe UI", 10), takefocus=True)
-        self.details.pack(fill="x", pady=(8, 4))
-        ttk.Label(frame, textvariable=self.message, wraplength=785).pack(anchor="w")
+        scrollbar = ttk.Scrollbar(detail, command=self.details.yview)
+        scrollbar.pack(side="right", fill="y")
+        self.details.configure(yscrollcommand=scrollbar.set)
+        self.details.pack(fill="x", expand=True)
+        ttk.Label(controls, textvariable=self.message, wraplength=665, style="Muted.TLabel").pack(anchor="w")
+        editors.pack(fill="both", expand=True, pady=(7, 8))
+        self.describe("Designate exact values or select draft ranges. Detector findings may be incomplete.")
+        self.update_review_buttons()
 
     @staticmethod
     def editor(parent, label: str, readonly: bool = False) -> tk.Text:
@@ -62,11 +77,15 @@ class Composer:
         return area
 
     @staticmethod
-    def actions(parent, actions) -> None:
-        row = ttk.Frame(parent)
+    def actions(parent, actions) -> dict:
+        row = ActionRow(parent, actions)
         row.pack(fill="x", pady=(5, 0))
-        for name, command in actions:
-            ttk.Button(row, text=name, command=command).pack(side="left", padx=(0, 5))
+        return row.buttons
+
+    def update_review_buttons(self) -> None:
+        for name, state in (("Verify selected removals", "candidate"), ("Approve once", "verified"),
+                            ("Copy", "approved"), ("Save text…", "approved"), ("Export receipt…", "approved")):
+            self.review_buttons[name].configure(state="normal" if self.state == state else "disabled")
 
     @staticmethod
     def write(area: tk.Text, value: str) -> None:
@@ -84,6 +103,7 @@ class Composer:
         self.state = ""
         self.selection = None
         self.write(self.candidate, "")
+        self.update_review_buttons()
 
     def changed(self, _event=None) -> None:
         if self.draft.edit_modified():
@@ -93,7 +113,23 @@ class Composer:
             self.describe()
 
     def describe(self, text: str = "") -> None:
-        self.write(self.details, f"{len(self.targets)} designated values · {len(self.ranges)} selected ranges\n"
+        draft = self.draft.get("1.0", "end-1c")
+        self.stats.set(f"{len(draft.split()):,} words · {len(draft):,} characters · {len(draft.encode()):,} UTF-8 bytes")
+        self.draft.tag_remove("selected_removal", "1.0", "end")
+        self.draft.tag_configure("selected_removal", underline=True)
+        previous = 0
+        index = "1.0"
+        for start, stop in sorted(self.ranges):
+            # Tcl/Tk indices may count supplementary characters differently from Python.
+            # Count the selected prefix in the active interpreter before applying the decoration.
+            if start < previous:
+                previous, index = 0, "1.0"
+            a = self.draft.tk.call("string", "length", draft[previous:start])
+            b = self.draft.tk.call("string", "length", draft[start:stop])
+            index = self.draft.index(f"{index}+{a}indices")
+            self.draft.tag_add("selected_removal", index, f"{index}+{b}indices")
+            previous = start
+        self.write(self.details, f"{len(self.targets)} designated values (masked) · {len(self.ranges)} selected ranges\n"
                    + ("Selected offsets: " + ", ".join(f"{a}–{b}" for a, b in sorted(self.ranges)) if self.ranges else "")
                    + ("\n" + text if text else ""))
 
@@ -173,6 +209,7 @@ class Composer:
                 self.message.set(response["error"].replace("_", " ").capitalize())
             else:
                 finish(response)
+            self.update_review_buttons()
         self.shell.run(label, execute, done)
 
     def scan(self) -> None:
@@ -270,6 +307,7 @@ class Composer:
         bound = self.selection
         generation = self.generation
         self.state = ""
+        self.update_review_buttons()
         def handed(response: dict) -> None:
             status = response.get("status", "unavailable")
             if method == "copy" and status == "authorized":

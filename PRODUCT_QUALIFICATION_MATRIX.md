@@ -1,5 +1,7 @@
 # AIRLOCK product qualification
 
+PRISM adds desktop presentation and a synthetic Expo controller. Expo exercises scoped X-RAY, PURIFY, VAULT, strict GATEKEEPER manual-copy publication, RADAR and CONTROL operations. It uses a separate temporary ledger and fixed local outputs. Browser delivery, the failed automatic-detection release gate and human qualification retain their prior scopes. [Phase 14 gates](UI_REGRESSION_REPORT.md)
+
 AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. Use synthetic material on the development checkpoint. LAB and CONTROL show historical measurements. The Overview and CONTROL checks report the locally installed runtime.
 
 | Workspace or component | Status | Supported evidence and boundary |

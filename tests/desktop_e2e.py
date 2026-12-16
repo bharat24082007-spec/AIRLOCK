@@ -162,6 +162,12 @@ def scenario(folder: Path, screenshots: Path | None) -> None:
             review = screen.viewer.workspace
             wait(root, lambda: not review.busy and (review.views or "unavailable" in review.status.get()), 40)
             assert review.views, review.status.get()
+            if route == "PURIFY":
+                started_zoom = time.perf_counter()
+                review.resize(1.3)
+                review.fit()
+                root.update_idletasks()
+                timings["compare_zoom_and_fit_ms"] = round(1000 * (time.perf_counter() - started_zoom), 2)
             with patch("tkinter.messagebox.askyesno", return_value=True):
                 review.approve()
             timings["active_working_set"] = working_set(client)

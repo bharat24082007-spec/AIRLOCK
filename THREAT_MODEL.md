@@ -94,3 +94,6 @@ Assets include clipboard text, drafts, credentials, personal data, event metadat
 ## Explicit exclusions
 
 Deliberate bypass, hostile device administrators, compromised operating systems or browsers, malicious extensions, same-account malware, a malicious destination actively acquiring clipboard data, physical access and surveillance-resistant logging are outside the guarantee. AIRLOCK provides neither malware containment nor a network boundary. Treat the [integration matrix](INTEGRATION_MATRIX.md) as the authority for demonstrated coverage.
+# PRISM presentation boundary
+
+Treat desktop labels, summaries, thumbnails and Expo content as presentation. Only the controller can verify and publish a candidate. The shell's local operation status reflects the observed job and does not qualify website delivery or the safety of remaining content. Expo reduces its input and output surface to fixed synthetic material and a separate temporary controller. The existing same-user trust boundary and worker access limitations apply. [UI architecture](UI_ARCHITECTURE.md)

@@ -5,7 +5,7 @@ import struct
 from typing import BinaryIO
 
 PROTOCOL = 1
-APP_VERSION = "0.13.0-dev"
+APP_VERSION = "0.14.0-dev"
 REQUEST_BYTES = 256 * 1024
 RESPONSE_BYTES = 8 * 1024 * 1024
 

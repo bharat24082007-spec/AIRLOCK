@@ -1,5 +1,13 @@
 # Desktop accessibility
 
+## Phase 14 PRISM
+
+The Windows harness exercised command search entry, Escape and earlier Alt+Left/Right navigation through actual Tk events. It recorded focus restoration after palette dismissal and used Expo's fullscreen and keyboard bindings. Windows key injection opened and closed the palette with Ctrl+K and Escape. UI Automation exposed the top-level window title and generic panes for representative shell and focus elements. Individual control names and roles were absent from this observation. [Screenshots](SCREENSHOT_REVIEW.md)
+
+Calculated contrast for the five checked foreground/background pairs ranged from 6.88:1 to 14.36:1 in dark, 5.54:1 to 15.48:1 in light and 12.63:1 to 20.03:1 in high contrast. The harness exercised larger text and checked that the VAULT Copy control fit at a 1075×620 client size. These are token and Tk layout checks. System Contrast themes and accessibility conformance remain unqualified.
+
+Native dialogs remain available from the ordinary workflow. The automated approval/file-picker branches substitute synthetic user decisions and filenames. Physical completion of a native picker, Windows 100%, 125%, 150% and 200% scaling, and human Narrator review require independent evidence. Use the [study protocol](USABILITY_STUDY_PROTOCOL.md) with consenting independent participants and keep raw recordings private.
+
 ## Phase 13 Windows observation
 
 The actual 0.13.0-dev Tk window exercised ten routes, synthetic in-toolkit Alt+Left/Right and focus restoration, long scrollable research text, non-color runtime status text, and failed controller recovery. LAB and CONTROL rendered the same versioned research record; CONTROL rechecked live health separately. Scripted dialog decisions and real Tk widgets provide regression coverage for these actions. Physical keyboard-only task completion, accessible control names via UI Automation, Contrast theme colors, scaling, physical dialog focus and Narrator output remain unqualified. [Synthetic harness](tests/desktop_e2e.py) · [Human protocol](USABILITY_STUDY_PROTOCOL.md)

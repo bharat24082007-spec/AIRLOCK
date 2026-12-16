@@ -1,3 +1,10 @@
+# Phase 14 · 0.14.0-dev · PRISM experimental development
+
+* Redesigned the ten-workspace Tk shell with three themes, larger text, collapsible navigation, contextual help, a keyboard command palette and actual operation feedback.
+* Added readiness cards, structured file findings and archive navigation, paired preview zoom and pan, VAULT draft counts and selected-range marks, and RADAR summaries from filtered SQLite events.
+* Added a dedicated Expo controller with fixed synthetic inputs, independent verification, explicit local publication and its own temporary ledger. The presentation has no browser or receiver actions.
+* Kept production deployment blocked. Automatic detection, independent human use and screen-reader validation, shared-memory and package-state containment, and publisher signing remain unresolved. [PRISM status](PRISM.md)
+
 # Phase 13 · 0.13.0-dev · PROVING GROUND experimental development
 
 * Added an offline annotation workflow and a frozen, public challenge for the deployed detector.

@@ -2,6 +2,7 @@
 import base64
 from contextlib import closing
 from datetime import datetime, timezone
+from hashlib import sha256
 from importlib.metadata import PackageNotFoundError, version
 from io import BytesIO
 import json
@@ -25,14 +26,15 @@ from activity import ledger
 from adapters import cli
 from browser_link import BROWSERS, OBSERVATION_SECONDS, active
 from clean_types import VERIFIED, Refuse
-from container_win import check_python, current_images
-from controller import DEFAULT_DB, Child, Inspector, Stop, ensure_store
+from container_win import check_python
+from controller import DEFAULT_DB, Child, Inspector, Stop, ensure_store, snapshot
+from expo_fixture import DRAFT, PHOTO, PURIFIED, REGION, SHARING, VALUE, fixture_png
 from gatekeeper import audit as file_audit, decision_for, Session as Gatekeeper
 from host import RETENTION, history, initialize, installed_browsers, registrations, retention, trim, vault_event, vault_scan
 from model import VERSION, policy_file, validate_policy
 from pipeline import DEFAULT, Pipeline
 from protocol import APP_VERSION, PROTOCOL, REQUEST_BYTES, RESPONSE_BYTES, PipeError, read, request, write
-from runtime_images import verify_image
+from runtime_images import active_generation, generation, verify_image
 from publish import locked, publish
 from purify import Operation
 from vault import Refusal, Session, digest, policy_digest
@@ -150,24 +152,31 @@ class Service:
         self.vault.reset()
         self.inspector.close()
 
+    def browser_status(self) -> dict:
+        return browser_state(self.browser_observations)
+
     def health(self, cancel: threading.Event, progress) -> dict:
         signals = {"python": sys.version.split()[0], "sqlite": sqlite3.sqlite_version,
                    "sqlite_available": False, "detectors": [], "file_roles": {}, "cli": "unavailable",
                    "positive_control": False, "dependency_integrity": "unavailable"}
         progress(5, "Checking worker image integrity")
         try:
-            for kind, folder in current_images().items():
+            token = active_generation(TOOLS)
+            if token is None:
+                raise OSError("runtime_generation_missing")
+            for kind, folder in generation(TOOLS, token).items():
                 if cancel.is_set():
                     raise Stop
                 verify_image(TOOLS, folder)
                 if kind in ("nlp", "parsers"):
                     check_python(folder)
             signals["dependency_integrity"] = "local_worker_inventory_checked"
+            signals["runtime_generation"] = token
         except (OSError, KeyError, TypeError, ValueError):
             signals["dependency_integrity"] = "worker_inventory_failed"
             self.runtime_invalid = True
             self.close()
-            signals["browser"] = browser_state(self.browser_observations)
+            signals["browser"] = self.browser_status()
             self.diagnostics = signals
             return signals
         self.runtime_invalid = False
@@ -217,7 +226,7 @@ class Service:
                 signals["ocr_result"] = "recognized" if any(row["characters"] for row in report["ocr"]) else "unavailable"
             except (OSError, RuntimeError, ValueError):
                 signals["file_pipeline"] = "unavailable"
-        signals["browser"] = browser_state(self.browser_observations)
+        signals["browser"] = self.browser_status()
         signals["go_tool_present"] = (TOOLS / "go" / "bin" / "go.exe").is_file()
         signals["installed_packages"] = {}
         for package in ("Pillow", "pikepdf", "pypdfium2", "tesserocr", "tkinterdnd2", "pywin32"):
@@ -232,7 +241,7 @@ class Service:
         if cancel.is_set():
             raise Stop
         if name == "browser":
-            return browser_state(self.browser_observations)
+            return self.browser_status()
         if self.runtime_invalid and (name in ("lab", "inspect", "vault", "vault_handoff") or name.startswith("purify_")):
             raise PipeError("runtime_unavailable")
         if name == "activity":
@@ -473,6 +482,67 @@ class Service:
         return {"status": "saved"}
 
 
+class ExpoService(Service):
+    """An independent controller instance with fixed synthetic inputs and outputs."""
+
+    def __init__(self, folder: Path) -> None:
+        super().__init__(folder / "activity.sqlite", DEFAULT)
+        self.source = folder / "Fictional field notes.png"
+        fixture = fixture_png()
+        with locked(self.source):
+            with self.source.open("xb") as stream:
+                stream.write(fixture)
+        self.source_hash = sha256(fixture).hexdigest()
+        self.destinations = {PURIFIED: folder / "Expo purified.png", SHARING: folder / "Expo manual copy.png"}
+
+    def browser_status(self) -> dict:
+        return {}
+
+    def command(self, name: str, args: dict, cancel: threading.Event, progress) -> dict:
+        if name not in ("activity", "health", "inspect", "purify_open", "purify_preview", "purify_run",
+                        "purify_export", "purify_close", "vault"):
+            raise PipeError("invalid_request")
+        if name not in ("activity", "health") and (self.runtime_invalid or
+                self.diagnostics.get("positive_control") is not True or
+                self.diagnostics.get("sqlite_available") is not True or
+                self.diagnostics.get("file_pipeline") != "complete"):
+            raise PipeError("runtime_unavailable")
+        if name == "inspect":
+            if args["path"] != PHOTO:
+                raise PipeError("invalid_path")
+            with locked(self.source, source=True):
+                identity, _ = snapshot(self.source, cancel, time.monotonic() + 3, retain=False)
+                if identity[1] != self.source_hash:
+                    raise PipeError("stale")
+                return super().command(name, {"path": str(self.source)}, cancel, progress)
+        if name == "purify_run":
+            plan = self.operation.plan | {"boxes": [list(REGION)]} if self.operation else {}
+            if args["plan"] != plan:
+                raise PipeError("invalid_request")
+        if name == "purify_export":
+            alias = SHARING if self.sharing else PURIFIED
+            if args["path"] != alias:
+                raise PipeError("invalid_path")
+            args = args | {"path": str(self.destinations[alias])}
+        if name == "vault":
+            body = args["command"]
+            if type(body) is not dict:
+                raise PipeError("invalid_request")
+            op = body.get("op")
+            if op in ("scan", "matches", "preview") and body.get("text") != DRAFT:
+                raise PipeError("invalid_request")
+            if op in ("matches", "preview") and body.get("targets") != [VALUE]:
+                raise PipeError("invalid_request")
+            if op == "preview":
+                start = DRAFT.index(VALUE)
+                if body.get("ranges") != [[start, start + len(VALUE)]]:
+                    raise PipeError("invalid_request")
+            if op not in ("open", "scan", "matches", "preview", "verify", "approve", "clear", "cancel",
+                          "designation", "selection"):
+                raise PipeError("invalid_request")
+        return super().command(name, args, cancel, progress)
+
+
 def serve(incoming: BinaryIO, outgoing: BinaryIO, service: Service) -> int:
     guard = threading.Lock()
     active: tuple[int, threading.Event, threading.Thread] | None = None
@@ -541,6 +611,10 @@ def serve(incoming: BinaryIO, outgoing: BinaryIO, service: Service) -> int:
 
 
 if __name__ == "__main__":
-    if os.name != "nt" or struct.calcsize("P") != 8 or sys.version_info[:3] != (3, 12, 16) or len(sys.argv) != 1:
+    if os.name != "nt" or struct.calcsize("P") != 8 or sys.version_info[:3] != (3, 12, 16):
         sys.exit(2)
-    sys.exit(serve(sys.stdin.buffer, sys.stdout.buffer, Service()))
+    if sys.argv[1:] == ["--expo"]:
+        with tempfile.TemporaryDirectory(prefix="airlock-expo-") as directory:
+            outcome = serve(sys.stdin.buffer, sys.stdout.buffer, ExpoService(Path(directory)))
+        sys.exit(outcome)
+    sys.exit(serve(sys.stdin.buffer, sys.stdout.buffer, Service()) if len(sys.argv) == 1 else 2)
