@@ -79,7 +79,7 @@ foreach ($entry in $remove) {
         Remove-Item -LiteralPath $absolute -Recurse -Force
     }
 }
-Get-ChildItem -LiteralPath $python -File -Filter '*.pdb' | Remove-Item -Force
+Get-ChildItem -LiteralPath $python -Recurse -File -Filter '*.pdb' | Remove-Item -Force
 
 $uv = "$tools\bootstrap\Scripts\uv.exe"
 $site = "$python\Lib\site-packages"
