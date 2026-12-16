@@ -1,3 +1,7 @@
+# Phase 12 Windows scope
+
+FORTRESS retains all seven role identities and adds per-installation admission. One versioned pointer selects all four worker images. The latest access-only run used bounded framing and access probes. The earlier shared-section and package-state findings continue to block full containment. [Worker resource evidence](WORKER_RESOURCE_ISOLATION.md) · [Runtime generation](ATOMIC_RUNTIME_UPDATES.md)
+
 # Phase 10 Windows scope
 
 VAULT uses a separate native connection and process through the installed AIRLOCK host. The same Gitleaks and Presidio workers receive scan text within the existing AppContainer architecture. No unrestricted scanner fallback. Separate connections allow an ordinary paste and a composer scan to proceed independently, with shared audit storage and machine resources. The file-host protocol and four file worker identities remain separate.

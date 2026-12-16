@@ -49,12 +49,34 @@ export async function exerciseUploads({context,page,origin,path,records,folder,b
   }
   async function release(gate,cards,expected) {
     const before=records.length;
-    for(const card of cards) await gate.locator('#gate-files article').nth(card).getByLabel(/Include this/).check();
-    await gate.locator('#confirmed').check();
-    const start=Date.now();
-    await gate.locator('#gate-approve').click();
-    await gate.locator('#gate-state').filter({hasText:'Released to the controlled page'}).waitFor({timeout:15000});
-    await until(()=>records.length>before);
+    let start;
+    let stage="selection_control";
+    try {
+      for(const card of cards) {
+        const include=gate.locator('#gate-files article').nth(card).getByLabel(/Include this/);
+        await include.waitFor({state:"attached",timeout:2000});
+        assert(await include.isEnabled(),"expected_approval_ineligible");
+        await include.check();
+      }
+      stage="approval_control";
+      await gate.locator('#confirmed').check();
+      start=Date.now();
+      await gate.locator('#gate-approve').click();
+      stage="release_receipt";
+      await gate.locator('#gate-state').filter({hasText:'Released to the controlled page'}).waitFor({timeout:15000});
+      stage="receiver_delivery";
+      await until(()=>records.length>before);
+    } catch (error) {
+      const rows=await gate.locator('#gate-files article summary').allTextContents().catch(()=>[]);
+      const outcomes=rows.map(row=>row.split(' · ').slice(1).filter(field=>/^[a-z0-9_]{1,32}$/i.test(field)));
+      const proof=await gate.locator('#gate-files article pre').allTextContents().catch(()=>[]);
+      const coverage=proof.map(row=>[...row.matchAll(/^Coverage · ([a-z_]{1,40})$/gm)].map(match=>match[1]));
+      console.log("PENDING controlled release",JSON.stringify({
+        browser, stage, reviewed:cards, inspected:counts.inspected, previouslyConfirmedFiles:counts.released,
+        newReceiverRequests:records.length-before, outcomes, coverage,
+      }));
+      throw error;
+    }
     assert.equal(records.length,before+1);
     assert.equal(records.at(-1).when>=start,true);
     assert.deepEqual(records.at(-1).files.map(f=>f.sha),expected);

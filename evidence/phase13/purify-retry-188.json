@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "cases": 1,
+    "groups": {
+      "docx": {
+        "cases": 1,
+        "exports": 1,
+        "VERIFIED_FOR_SELECTED_REMOVALS": 1,
+        "unchanged": 1
+      }
+    },
+    "unexpected": {},
+    "latency_ms": {
+      "docx_transform_ms": {
+        "n": 1,
+        "50": 623.96,
+        "95": 623.96,
+        "99": 623.96
+      },
+      "docx_verify_ms": {
+        "n": 1,
+        "50": 952.97,
+        "95": 952.97,
+        "99": 952.97
+      }
+    },
+    "elapsed_seconds": 9.09
+  },
+  "structured_failures": []
+}

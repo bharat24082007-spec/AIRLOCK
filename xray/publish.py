@@ -22,11 +22,15 @@ def locked(path: Path, source=False):
             h=win32file.CreateFile(str(folder),0,3,None,3,0x02200000,None)
             stack.callback(h.Close)
             need(not win32file.GetFileInformationByHandle(h)[0] & stat.FILE_ATTRIBUTE_REPARSE_POINT,"reparse_point")
+        handle = None
         if source:
             h=win32file.CreateFile(str(path),0x80000000,1,None,3,0x00200000,None)
             stack.callback(h.Close)
-            need(not win32file.GetFileInformationByHandle(h)[0] & stat.FILE_ATTRIBUTE_REPARSE_POINT,"reparse_point")
-        yield
+            info = win32file.GetFileInformationByHandle(h)
+            need(not info[0] & (stat.FILE_ATTRIBUTE_REPARSE_POINT | stat.FILE_ATTRIBUTE_DIRECTORY), "unsafe_path")
+            need(info[7] == 1, "multiple_links")
+            handle = h
+        yield handle
 
 
 def set_info(handle,kind:int,data) -> None:

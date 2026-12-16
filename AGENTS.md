@@ -1,6 +1,6 @@
 # AIRLOCK engineering guide
 
-Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.10.0-dev` for this checkpoint.
+Work inside the AIRLOCK repository. Keep personal browser profiles, unrelated projects and user data untouched. Use version `0.13.0-dev` on PROVING GROUND. Preserve the FORTRESS and CONTROL development history at `0.12.0-dev` and `0.11.0-dev`.
 
 ## Development
 
@@ -29,6 +29,10 @@ Keep selected originals inside the extension-owned document until the exact appr
 
 ## Acceptance
 
+For CONTROL, run the Windows desktop and IPC checks in [DESKTOP_TEST_REPORT.md](DESKTOP_TEST_REPORT.md). Keep desktop-selected originals and drafts in operation memory. Use only the fixed local controller, preserve independent verification and exclusive publication, and report browser registration, live connection and receiver qualification independently.
+
+For FORTRESS, use a complete compatible worker generation. Report local inventory checks separately from publisher authentication. Retain first-pass and retry evidence separately. Keep high-commit and package-state qualification bounded to approved disposable environments. [FORTRESS scope](FORTRESS.md)
+
 Prepare tools with `.\scripts\setup.ps1` and `.\scripts\setup-xray.ps1`. For PURIFY run [the benchmark](SANITIZATION_BENCHMARK.md), verification, isolation and UI checks. For file changes run the parser, UI and generated file checks in [TESTING.md](TESTING.md) and [FILE_BENCHMARK_REPORT.md](FILE_BENCHMARK_REPORT.md). Run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, `npm.cmd test`, `npm.cmd run test:browser`, `npm.cmd run bench`, `npm.cmd audit` and `git diff --check`. See [TESTING.md](TESTING.md) for prerequisites and optional lab checks. Inspect redacted scanner findings. Never suppress a category to obtain a green check.
 
 Pin detector versions, verify hashes and review all build and runtime dependency changes. Preserve the Phase 0 matcher as a baseline. Report the effect of rule changes using the development set. Reserve new held-out cases for independent evaluation and record performance and category misses.
@@ -36,6 +40,8 @@ Pin detector versions, verify hashes and review all build and runtime dependency
 For enforcement changes, require a trusted paste through the real extension and host, a committed decision, correct final field state, a positive receiver control, absence of blocked canaries in received requests and tested storage, and an explicit failure-path result. Record versions and measurements from the actual run. If a gate fails, retain the failure and state the scope that remains unverified.
 
 ## Mandatory GitHub publication from Phase 5 onward
+
+For each tested PROVING GROUND stage, record its scope, inspect the exact tree, index and reachable history with the actual Gitleaks CLI and verify the resulting branch reference on GitHub. Record first-pass and retry outcomes separately. Use only the existing public AIRLOCK repository and a repository- or invocation-scoped GitHub CLI credential. Never force-push, rewrite checkpoints or bypass secret scanning. Keep external evaluation and production release dispositions explicit in any experimental checkpoint annotation.
 
 For every completed phase verify the local history and earlier tags, GitHub CLI version, user-controlled authentication, permissions and the existing public repository `bharat24082007-spec/AIRLOCK`. Check remotes, fetch before publishing and reconcile divergence without rewriting history. Scope credential setup to this repository or invocation. Run the full acceptance suite, security review and redacted Gitleaks scans on the tree, index and all history to publish. Review all findings, metadata, binary rights, evidence, logs and screenshots for privacy. Never publish sensitive history or bypass push protection. Stop publication and report blockers if anything is unresolved.
 

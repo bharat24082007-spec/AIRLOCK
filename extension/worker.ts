@@ -6,6 +6,7 @@ type Pending = {job:Pick<Job,"id"|"op">, done:(data:any)=>void, deadline:number}
 const pending = new Map<string,Pending>();
 let port:chrome.runtime.Port|undefined;
 let idle:number|undefined;
+const observed = new WeakSet<chrome.runtime.Port>();
 const pauseKey = "paused@" + CONFIG.origin;
 
 function authorized(sender: chrome.runtime.MessageSender) {
@@ -67,6 +68,13 @@ function reset(connection:chrome.runtime.Port, failed=true) {
 
 function acceptable(job:Pending["job"], reply:any) {
   if (!reply || typeof reply!=="object" || Array.isArray(reply) || reply.id !== job.id) return false;
+  if (job.op === "link_probe" || job.op === "link_confirm") {
+    if (reply.version !== chrome.runtime.getManifest().version_name) return false;
+    return job.op === "link_probe"
+      ? reply.status === "link_challenge" && Object.keys(reply).length === 4 &&
+        typeof reply.challenge === "string" && /^[a-f0-9]{32}$/.test(reply.challenge)
+      : reply.status === "link_verified" && Object.keys(reply).length === 3;
+  }
   if (job.op === "finish") return reply.status === "ack";
   if (["reject","reject_submit"].includes(job.op)) return reply.status === "error";
   if (!["scan","submit"].includes(job.op)) return reply.status === "report" && typeof reply.database === "boolean" &&
@@ -95,18 +103,41 @@ function connect() {
     if (!item) return; // A stale or repeated reply cannot consume another job.
     pending.delete(packet.request);
     clearTimeout(item.deadline);
-    item.done(acceptable(item.job, packet.body) ? packet.body : null);
-    if (!pending.size) idle = self.setTimeout(()=>reset(connection,false),45000);
+    const valid = acceptable(item.job, packet.body);
+    item.done(valid ? packet.body : null);
+    if (!pending.size) {
+      idle = self.setTimeout(()=>reset(connection,false),45000);
+      if (valid && !observed.has(connection)) {
+        observed.add(connection);
+        void observe(connection);
+      }
+    }
   });
   return connection;
 }
-function exchange(job:Job):Promise<any> {
+async function observe(connection:chrome.runtime.Port) {
+  const agent = globalThis.navigator as (Navigator & {userAgentData?: {brands: readonly {brand:string}[]}})|undefined;
+  const brands = agent?.userAgentData?.brands.map(item=>item.brand) ?? [];
+  const browser = brands.includes("Microsoft Edge") ? "Edge" : brands.includes("Google Chrome") ? "Chrome" :
+    brands.includes("Chromium") ? "Chromium" : null;
+  if (!browser || port !== connection) return;
+  const proof = await exchange({op:"link_probe",id:crypto.randomUUID(),browser}, connection);
+  if (proof && port === connection)
+    await exchange({op:"link_confirm",id:crypto.randomUUID(),browser,challenge:proof.challenge}, connection);
+}
+function exchange(job:Job, observation?:chrome.runtime.Port):Promise<any> {
+  if (observation && observation !== port) return Promise.resolve(null);
   if (pending.size >= 8) return Promise.resolve(null);
   return new Promise(resolve=>{
     clearTimeout(idle);
     const request = crypto.randomUUID();
     const channel = port ??= connect();
-    const deadline = self.setTimeout(()=>reset(channel),28000);
+    const deadline = self.setTimeout(()=>{
+      if (!observation) return reset(channel);
+      pending.delete(request);
+      resolve(null);
+      if (!pending.size && port === channel) idle = self.setTimeout(()=>reset(channel,false),45000);
+    },observation ? 2000 : 28000);
     pending.set(request,{job:{id:job.id,op:job.op},done:resolve,deadline});
     try { channel.postMessage({v:2,request,body:{...job,origin:CONFIG.origin}}); }
     catch { reset(channel); }

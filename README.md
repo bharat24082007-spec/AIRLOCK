@@ -1,8 +1,8 @@
 # AIRLOCK
 
-**0.10.0-dev · VAULT · Incomplete experimental checkpoint for Windows x64**
+**0.13.0-dev · PROVING GROUND · Experimental Windows x64 development build**
 
-AIRLOCK checks supported browser pastes and inspects files you choose. File X-Ray and PURIFY support local review and verified copies. GATEKEEPER adds protected selection from the browser extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
+AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. The desktop provides file workflows, Secure Composer, activity and runtime diagnostics. Browser protection uses the separate extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
 **Use synthetic inputs only. Production deployment remains blocked.** Secure Composer supports a local draft, required confidential values, manual range selection, review of exact masked edits and explicit copy or save. Verified selected removals are scoped to the values and ranges you chose. The automatic detector remains best effort. [Phase 10 capability matrix](VAULT.md)
 
@@ -12,7 +12,7 @@ AIRLOCK checks supported browser pastes and inspects files you choose. File X-Ra
 
 ## Install and launch
 
-Use a standard Windows x64 account, PowerShell 7, 64-bit CPython 3.13+ with SQLite and Node 24 with npm. From the repository root, allow internet access and several GiB for setup. Setup downloads the pinned detector and document runtimes. Inspection runs locally. Stop all AIRLOCK workers before setup or updates. Both setup scripts must complete. They create per-role AppContainer profiles and versioned dependency images. Review [removal and update limits](WINDOWS_SECURITY_ARCHITECTURE.md#lifecycle).
+Use a standard Windows x64 account, PowerShell 7, 64-bit CPython 3.13+ with SQLite and Node 24 with npm. From the repository root, allow internet access and several GiB for setup. Inspection runs locally. Close the desktop and AIRLOCK browser test sessions before setup or updates. The first setup script prepares dependencies. The second stages and activates the complete compatible worker generation. [Updates and rollback](ATOMIC_RUNTIME_UPDATES.md)
 
 ```powershell
 npm.cmd ci --ignore-scripts
@@ -21,29 +21,25 @@ npm.cmd run build
 .\scripts\setup-xray.ps1
 & "$env:LOCALAPPDATA\AIRLOCK-Tools-v1\xray\Scripts\python.exe" -I -B scripts/stage.py --audit
 python -I -B scripts/airlock.py status
-.\scripts\xray.ps1
+.\scripts\control.ps1
 ```
 
-On upgrade, rebuild and reload the extension and reinstall both native registrations as described below. Check every setup and audit result. The research models are separate and unnecessary for installation.
+On upgrade, run both setup commands, rebuild and reload the extension, and reinstall the native registrations. The desktop, native host and active worker generation must match this checkout's version. Check every setup and audit result. Open the extension popup and the desktop LIVE page to check the observed clipboard port. Use LAB for research results and CONTROL for current runtime health. [Connection protocol](BROWSER_CONNECTION_PROTOCOL.md)
 
 Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report and choose **PURIFY selected**. Review the changes, approve verification, compare both sides and export to an unused filename. [PURIFY guide](PURIFY.md) covers limits, approvals, OCR suggestions and receipts.
 
-| Status | Capability |
-| --- | --- |
-| Implemented | Local inspection, masked findings, activity history and original SHA-256 checks |
-| Implemented for limited formats | [Image cleaning and pixel removal](IMAGE_SANITIZATION.md), [image-only PDF export](PDF_REDACTION.md), selected text replacements, [Office properties](OFFICE_SANITIZATION.md) and [ZIP rebuilding](ARCHIVE_SANITIZATION.md) |
-| Controlled browser tests | Plain-text paste, experimental pre-submission checks and GATEKEEPER attachment release with an independent receiver |
-| Earlier live evidence | [Guest ChatGPT paste in Chrome](LIVE_QUALIFICATION.md) on a Phase 4 textarea. No live Send action |
-| Unqualified | ChatGPT file upload, authenticated editors, Gemini, Claude, Gmail and live submission interception |
-| Planned | Further isolation work and a [local composer](SECURE_COMPOSER_FEASIBILITY.md) |
+See the [product qualification matrix](PRODUCT_QUALIFICATION_MATRIX.md) for controlled coverage, unsupported workflows and release blockers.
 
-Open **Secure Composer** from the AIRLOCK popup. Use a dedicated browser profile and reload both the rebuilt extension and installed native host when upgrading. Launch X-Ray and PURIFY or open the protected file picker separately for file workflows. [Composer instructions](SECURE_COMPOSER.md)
+Open **VAULT** in the desktop or **Secure Composer** from the AIRLOCK popup. The desktop also opens X-RAY, PURIFY and GATEKEEPER without browser registration. [Desktop launch and workflows](DESKTOP.md) · [Desktop test results](DESKTOP_TEST_REPORT.md)
 
 Browser use is optional. Follow the [dedicated profile and native host instructions](MANUAL_VERIFICATION.md) and upgrade both components together. The default build targets ChatGPT. Website scripts and autosave can receive a typed draft before the [submission shield](PRE_SUBMISSION_SHIELD.md) acts.
 
 Open **Protected file selection** from the AIRLOCK popup on the configured tab. The experimental workflow checks selected bytes locally and offers an explicit save for manual sharing. Direct site selection, drops and file pastes are outside that coverage. [GATEKEEPER guide](GATEKEEPER.md) · [Enforcement boundaries](UPLOAD_ENFORCEMENT_BOUNDARIES.md) · [254-file benchmark](UPLOAD_BENCHMARK_REPORT.md)
 
 ## Evidence and scope
+
+* [PROVING GROUND gates](PROVING_GROUND.md) · [Benchmark inventory](BENCHMARK_INVENTORY.md) · [Reproduction](REPRODUCIBILITY_GUIDE.md)
+* [FORTRESS historical gates](FORTRESS.md) · [Security findings](SECURITY_FINDINGS.md) · [Runtime and dependency integrity](RUNTIME_INTEGRITY.md)
 
 * [Sanitization benchmark](SANITIZATION_BENCHMARK.md) · [Fidelity](FIDELITY_REPORT.md) · [Original integrity](ORIGINAL_INTEGRITY_REPORT.md) · [Performance](PERFORMANCE_REPORT.md)
 * [Accuracy](ACCURACY_REPORT.md) · [Reproduction](TESTING.md) · [Browser matrix](INTEGRATION_MATRIX.md) · [File inspection benchmark](FILE_BENCHMARK_REPORT.md)

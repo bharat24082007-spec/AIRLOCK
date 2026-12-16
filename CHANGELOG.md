@@ -1,3 +1,27 @@
+# Phase 13 · 0.13.0-dev · PROVING GROUND experimental development
+
+* Added an offline annotation workflow and a frozen, public challenge for the deployed detector.
+* Added qualification records to LAB and CONTROL, with current runtime checks retained separately.
+* Added a Windows qualification runner for controlled synthetic regressions.
+* Recorded the failed automatic detection gate, bounded browser and desktop performance, first-pass file exceptions and verified follow-ups. Added a capability matrix and offline human study materials.
+
+# Phase 12 · 0.12.0-dev · FORTRESS development
+
+* Added version-bound, volatile v2 clipboard connection reporting in LIVE with separate registration, recent observation and active-port status.
+* Activated the four AppContainer worker images through one reviewed generation pointer and added versioned rollback and explicit local inventory status.
+* Bounded worker admissions by role, added fixed detector failure stages and kept shared-section and package-state limitations visible.
+* Read file snapshots through the checked Windows handle and added output, IPC and upload-harness reliability checks.
+* Retained the production deployment block and pending checkpoint qualification. [FORTRESS](FORTRESS.md) · [Reliability](RELIABILITY_REPORT.md)
+
+# Phase 11 · 0.11.0-dev · CONTROL development
+
+* Added a native Windows window with ten workspaces, fixed local controller IPC, runtime health and an owned-process restart.
+* Reused AppContainer inspection and PURIFY review, added a verified manual GATEKEEPER export path and brought VAULT's selected-edit session to the desktop.
+* Added read-only activity queries, effective policy inspection, confirmed rule updates and explicit shared retention. Browser protection continues independently.
+* Preserved the production release block. See [desktop qualification](DESKTOP_TEST_REPORT.md) for performed checks and open gates.
+
+## Earlier changes
+
 # Phase 10 · 0.10.0-dev · VAULT
 
 - Added the local Secure Composer, in-memory required values and manual range selection, exact candidate preview, independent verification and one-use approval for copy, save or metadata receipt.

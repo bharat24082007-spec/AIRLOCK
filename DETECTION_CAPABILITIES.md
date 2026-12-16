@@ -1,3 +1,21 @@
+# Phase 13 capability taxonomy
+
+| Capability | Scope under current evidence |
+| --- | --- |
+| Recognizable provider-specific format | Gitleaks and local patterns can identify recognized formats. Format matches express sensitivity evidence. Credential validity and account ownership are outside scope. |
+| Explicit assignment | Supported literals near known labels can be detected. Long qualifiers, indirect references and context can defeat association. |
+| Structured configuration | Supported locations and key/value forms are inspected. Templates, dynamically evaluated configuration and variant schemas have limited evidence. |
+| Natural-language disclosure | Language cues identify some simple direct statements. Broad masking, nearby ordinary values and undetected passphrases remain possible. |
+| Multilingual disclosure | Separate language breakdowns are required. The current small paired challenge found zero credential overlaps in each of Hindi, Telugu, Hinglish and Tenglish. No French or Spanish independent track has been run. |
+| Implicit and ambiguous disclosure | Context may suggest sensitivity when no exact value is observable. Reliable general inference remains unsupported. |
+| Personal information | Presidio and local rules contribute separate findings. Phase 13 reports no standalone fresh PII recall. |
+| User-designated values | Bounded, exact equality within the current VAULT operation, including repeated occurrences within supported overlap rules. |
+| Manually selected ranges | Selected edit verification is tied to the draft, policy, ranges and approved bytes. It measures user-directed utility. |
+
+Separate all-value coverage, exact boundaries and benign interruptions. Credential validity is never tested with providers. User designations and manual selections are excluded from automatic detector precision and recall. [Challenge results](ACCURACY_REPORT.md)
+
+## Historical documentation
+
 # Phase 10 product scope
 
 VAULT lets the user supply required values, inspect all exact occurrences and independently verify selected masks. These user decisions do not use confidence thresholds. Automatic findings remain advisory in the composer. Completion means all three scans returned, and additional findings require acknowledgement before manual handoff. Exact masked edits preserve surrounding content. See the [capability matrix](VAULT.md) and [benchmark limitations](TRANSFORMATION_UTILITY_REPORT.md).

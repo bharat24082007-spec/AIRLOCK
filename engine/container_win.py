@@ -2,22 +2,28 @@
 import contextlib
 import ctypes as c
 from ctypes import wintypes as w
-import hashlib
-import stat
+from functools import lru_cache
 import msvcrt
 import os
 from pathlib import Path
 import subprocess
 import threading
-import uuid
+from runtime_images import active_generation, digest, generation, plain, verify_image
 
 K = c.WinDLL("kernel32", use_last_error=True)
 A = c.WinDLL("advapi32", use_last_error=True)
 U = c.WinDLL("userenv", use_last_error=True)
 P, D, Z = c.c_void_p, w.DWORD, c.c_size_t
 K.CreateJobObjectW.restype = P
+K.CreateFileW.argtypes = [w.LPCWSTR, D, D, P, D, D, P]
+K.CreateFileW.restype = P
+K.GetFileInformationByHandleEx.argtypes = [P, c.c_int, P, D]
+K.GetFileInformationByHandleEx.restype = w.BOOL
+INVALID_HANDLE = P(-1).value
 ROOT = Path(os.environ["LOCALAPPDATA"]) / "AIRLOCK-Tools-v1"
 LOCK = threading.Lock()
+IMAGE_LOCK = threading.Lock()
+ADMISSION = {"bridge": 6, "cli": 2, "nlp": 4, "parsers": 4}
 FILE_MODULES = ("worker.py", "extract.py", "office.py", "media.py", "clean_worker.py",
                 "clean_visual.py", "clean_text.py", "clean_package.py", "clean_types.py", "verify_visual.py")
 
@@ -92,19 +98,35 @@ def create_job() -> P:
         raise
 
 
+@lru_cache(maxsize=1)
+def current_images() -> dict[str, Path]:
+    token = active_generation(ROOT)
+    if token is None:
+        raise OSError("runtime_generation_missing")
+    return generation(ROOT, token)
+
+
+@lru_cache(maxsize=8)
+def check_inventory(folder: Path) -> None:
+    verify_image(ROOT, folder)
+
+
 def installation(kind: str) -> Path:
-    name = (ROOT / (kind + ".current")).read_text("ascii").strip()
-    if name != kind + "-" + uuid.UUID(hex=name[len(kind)+1:]).hex:
-        raise ValueError("installation")
-    folder = ROOT / name
-    if (folder.lstat().st_file_attributes | ROOT.lstat().st_file_attributes) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-        raise PermissionError("redirected worker image")
+    with IMAGE_LOCK:
+        selected = current_images()
+    folder = selected[kind]
+    check_inventory(folder)
     return folder
 
 
-def digest(path: Path) -> str:
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+def check_python(folder: Path) -> None:
+    for binary in ("python.exe", "python312.dll"):
+        marker = folder.parent / (folder.name+"."+binary+".sha256")
+        plain(marker, single=True)
+        with marker.open("r", encoding="ascii") as stream:
+            expected = stream.read(65)
+        if digest(folder / binary) != expected:
+            raise ValueError("runtime integrity")
 
 
 def checked(kind: str, source: Path, modules: tuple[str, ...]) -> Path:
@@ -112,13 +134,32 @@ def checked(kind: str, source: Path, modules: tuple[str, ...]) -> Path:
     if kind == "parsers" and digest(folder / "eng.traineddata") != (
             "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"):
         raise ValueError("OCR model integrity")
-    for binary in ("python.exe", "python312.dll"):
-        if digest(folder / binary) != (ROOT / (folder.name+"."+binary+".sha256")).read_text("ascii"):
-            raise ValueError("runtime integrity")
+    check_python(folder)
     for module in modules:
         if digest(source / module) != digest(folder / module):
             raise ValueError("rerun setup after changing worker code")
     return folder
+
+
+def reserve_worker(kind: str) -> P:
+    plain(ROOT, directory=True)
+    folder = ROOT / "worker-admission"
+    folder.mkdir(exist_ok=True)
+    plain(folder, directory=True)
+    for index in range(ADMISSION[kind]):
+        target = folder / f"{kind}-{index}.slot"
+        handle = P(K.CreateFileW(str(target), 0x80000000, 0, None, 4, 0x00200000, None))
+        if handle.value == INVALID_HANDLE:
+            if c.get_last_error() == 32:  # ERROR_SHARING_VIOLATION
+                continue
+            raise c.WinError(c.get_last_error())
+        attributes = (D * 2)()
+        if (K.GetFileInformationByHandleEx(handle, 9, c.byref(attributes), c.sizeof(attributes))
+                and not attributes[0] & (0x10 | 0x400)):
+            return handle
+        K.CloseHandle(handle)
+        raise OSError("unsafe_worker_slot")
+    raise BlockingIOError("worker_admission_limit")
 
 
 class Process:
@@ -128,8 +169,10 @@ class Process:
             raise ValueError("unsupported worker")
         profile = folder.name + ("-" + role if role else "")
         self.handle = P()
-        self.owned = None if job else create_job()
+        self.owned = self.slot = None
         try:
+            self.slot = reserve_worker(folder.name.split("-", 1)[0])
+            self.owned = None if job else create_job()
             with LOCK, contextlib.ExitStack() as stack, identity(profile) as sid:
                 incoming, write = os.pipe()
                 stack.callback(os.close, incoming)
@@ -185,11 +228,15 @@ class Process:
     def close(self) -> None:
         if self.handle:
             self.kill()
+            K.WaitForSingleObject(self.handle, 1000)
             K.CloseHandle(self.handle)
             self.handle = P()
         if self.owned:
             K.CloseHandle(self.owned)
             self.owned = None
+        if self.slot:
+            K.CloseHandle(self.slot)
+            self.slot = None
         for stream in (getattr(self, "stdin", None), getattr(self, "stdout", None)):
             if stream:
                 with contextlib.suppress(OSError):

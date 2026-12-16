@@ -1,0 +1,9 @@
+# Privacy verification
+
+The desktop IPC regression asserts that synthetic designated text is absent from its temporary database after refusal and failed handoff. The desktop Windows harness checks local activity, receipt and diagnostic behavior with synthetic fixtures. The Chromium receiver checks blocked markers against received requests and tested browser and SQLite state, and includes a positive receiver control. Check the [reliability report](RELIABILITY_REPORT.md) for the revision and observed outcomes.
+
+The connection proof stores no health records. Its challenge lives in the native port and the Windows event contains no payload. Worker admission uses empty fixed-role slot files. Runtime manifest paths refer to AIRLOCK worker images. Source content, document paths and drafts stay outside ordinary activity rows. Receipts and explicit clipboard or file handoffs have separate privacy boundaries.
+
+VAULT reviews and browser GATEKEEPER tickets have a five-minute validity window. Desktop PURIFY and manual sharing use a live operation, current policy, an explicit publication decision and one-use controller state. The local PURIFY operation has no separate wall-clock expiry. Publication, native clipboard application and activity receipts cross separate operating system and SQLite calls. Post-effect audit failure can therefore coexist with a completed local handoff. Broader corruption recovery and audit failure injection are still pending.
+
+Do not extend these observations to Windows paging, crash dumps, arbitrary temporary paths, third-party software or package state created by a compromised worker. Phase 12 does not contain a completed synthetic package-state residency matrix across restart, failure, cancellation and upgrade. [Package state](PACKAGE_STATE_SECURITY.md) · [Privacy policy](PRIVACY.md)

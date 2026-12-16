@@ -1,3 +1,23 @@
+# PROVING GROUND development limitations
+
+The 0.13.0-dev challenge missed 17 of 22 labeled credential values. That synthetic result and the earlier regressions support only best-effort automatic detection. A passed selected transformation verifies its scoped target and output. Additional visible, hidden or undesignated content can remain. Historical guest-editor evidence is limited to the recorded paste workflow. Current real-site upload and authenticated submission prevention remain unsupported.
+
+Current health checks report compatible local components and a point-in-time connection. Historical results in LAB and CONTROL describe specific environments. Consent-based annotation, usability, Narrator, aggregate resource containment, package-state lifecycle and authenticated Windows distribution remain open. [Product scope](PRODUCT_QUALIFICATION_MATRIX.md)
+
+# FORTRESS development limitations
+
+The clipboard port observation has same-user and session scope. Registration, application qualification and scan health remain separate. The worker image pointer coordinates compatible worker selection, with shared setup prerequisites and launcher registration outside that transaction. Local inventory checks have a different trust boundary from publisher signing.
+
+Worker Job and launch limits have narrower coverage than full shared-memory or package-state containment. Windows Sandbox is unsupported on the tested Home edition. Stronger isolation needs a separate disposable guest. Automatic detection remains a failed release gate. Independent human and assistive-technology review, authenticated or live site transfer qualification and a signed release installer remain pending. [FORTRESS gates](FORTRESS.md)
+
+# Phase 11 desktop limitations
+
+CONTROL is a reproducible Windows development build. Installation remains per-user from a reviewed checkout. System tray, desktop-origin browser connection monitoring, signed packaging and complete assistive-technology testing are pending. Browser origin permissions continue to use the separate extension registration workflow. The desktop GATEKEEPER path prepares one independently verified copy at a time for deliberate local export.
+
+A standard desktop health check covers the observed runtime and synthetic work. It does not establish reliable detection, broad upload interception, or complete document safety. Production remains blocked on automatic detection, isolation and outstanding desktop qualification. [Desktop qualification](DESKTOP_TEST_REPORT.md)
+
+## Earlier limitations
+
 # Phase 10 limitations
 
 VAULT supports synthetic local preparation and verified selected edits. An eligible output may still contain undesignated marked text. Exact occurrence matching is case-sensitive. NFC equivalence can refuse output, while encoded or fragmented presentations are outside its scope. Ordinary website editing can autosave before the Send control. Clipboard success and browser save requests do not measure delivery. Memory references may survive page cleanup through platform mechanisms. Full Windows resource containment and the automatic detection quality gate remain release blockers.

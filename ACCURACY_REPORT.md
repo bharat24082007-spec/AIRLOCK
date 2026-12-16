@@ -1,3 +1,28 @@
+# Phase 13 · automatic detection release gate failed
+
+On 2026-12-16, the frozen `50307972d59efad65254d313c9011ddff44b163f` deployed pipeline ran 42 model-authored synthetic cases in 21 complete pairs. Each pair uses the same value and shape in credential and ordinary contexts. The challenge has 21 credential messages with 22 labeled values. It is internal and public. An independently annotated generalization set remains pending.
+
+| Endpoint | Outcome | Threshold |
+| --- | ---: | ---: |
+| Credential range precision | 5/6 (83.3%) | ≥95% |
+| Credential value recall | 5/22 (22.7%) | ≥95% |
+| Full-span coverage | 5/22 (22.7%) | ≥95% |
+| Exact boundaries | 4/22 (18.2%) | Measured |
+| Full coverage of all values | 4/21 (19.0%) | ≥95% |
+| Benign blocks | 1/21 (4.8%) | <2% |
+| Benign warnings | 0/21 | <5% |
+| Abstentions / incomplete | 0/42 | Measured |
+| Review burden | 6/42 blocks or warnings | Measured |
+| Sensitive allowed | 16/21 (76.2%) | Measured |
+
+English had 5 overlaps across 10 labeled values. Hindi, Telugu, Hinglish and Tenglish each had 0/3. One of five fully covering ranges extended beyond the exact labeled boundary. Grouped descriptive intervals and category/shape outcomes are in the evidence. No candidate was offered. A zero observed warning or residual count here gives no assurance about population risk or replacement utility. No detector tuning followed the run. [Aggregate evidence](evidence/phase13/detection.json) · [Scoring and scope](RESEARCH_METHODOLOGY.md)
+
+Phase 1's family and payload reuse across representations favored the familiar shapes. Phases 2–5 exposed incorrect associations in ordinary references, word-order and multilingual misses, then reused those misses as regressions. Phases 6–7 separately measured full and exact spans, with all-value misses even on interrupted drafts. Phases 8–9 required attributable overlap and found much lower coverage on broader contextual cases. Their rates use different units from earlier document flags and this phase's credential ranges. Phases 10–12 concentrated on safer selected operations and qualification. None supplied the independent fresh data required for automatic release.
+
+Earlier errors included ordinary UUID session references and DOM selectors interpreted as credentials, multiword passphrases clipped or missed, and translated copular structures missed when they fell outside the cue vocabulary. Attributing one credential hit to the whole message obscured later value misses. Full containment also allows a broad span to include ordinary neighboring characters, so exact boundaries remain a separate utility endpoint. [Historical errors and definitions](DETECTION_FAILURE_ANALYSIS.md) · [Span behavior](SPAN_EXTRACTION.md)
+
+Phase 9's digit-bearing candidate control recovered 92/98 positives but interrupted 27/98 benign examples. Sparse and MiniLM contextual filters reduced benign interruptions to 23/98 and 24/98 while recovering 82/98 and 76/98. Candidate shape afforded much of the observed recall, and filtering did not demonstrate a security and review burden benefit at the existing targets. Retain all arms offline and preserve the deployed detector. [Historical comparison](MODEL_SELECTION_REPORT.md)
+
 # Phase 10 automatic detection
 
 The deployed rules, Gitleaks and Presidio detection logic stay as measured in Phase 9. The full-scope automatic detection gate remains failed. Keep targets unchanged. Precision, recall, full-span coverage and all-value coverage each require at least 95%. Benign blocks must be below 2% and benign warnings below 5%. The [associated pilot](research/ANNOTATION10_PILOT.md) is preparation for independent annotation. Selected-removal performance in VAULT is a separate measurement.

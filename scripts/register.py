@@ -76,7 +76,7 @@ def configure(args):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     if folder.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
         raise ValueError("Refusing a redirected AIRLOCK host directory")
-    for filename in ["host.py", "detect.py", "model.py", "rules.py", "pipeline.py", "pii.py", "adapters.py", "contextual.py", "container_win.py", "aegis.py", "residual.py", "vendor_ids.py", "vault.py"]:
+    for filename in ["host.py", "detect.py", "model.py", "rules.py", "pipeline.py", "pii.py", "adapters.py", "contextual.py", "container_win.py", "aegis.py", "residual.py", "vendor_ids.py", "vault.py", "browser_link.py", "runtime_images.py"]:
         shutil.copyfile(ENGINE / filename, folder / filename)
     if not (folder / "policy.json").exists():
         shutil.copyfile(args.policy or ENGINE / "policy.json", folder / "policy.json")

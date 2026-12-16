@@ -123,6 +123,7 @@ class Health:
     model: str | None = None
     stages_ms: dict | None = None
     isolated: bool = False
+    failure_stage: str | None = None
 
 
 class Worker:
@@ -137,10 +138,12 @@ class Worker:
         self.state.initialized = False
         self.state.isolated = False
         if p is not None:
-            if p.poll() is None:
-                p.kill()
-            p.wait(timeout=3)
-            p.close()
+            try:
+                if p.poll() is None:
+                    p.kill()
+                p.wait(timeout=3)
+            finally:
+                p.close()
 
     def exchange(self, data, seconds):
         p = self.child
@@ -206,12 +209,16 @@ class Worker:
 
     def scan(self, text):
         t = time.perf_counter()
+        stage = "input_validation"
         try:
             validate_text(text)
             if self.child is None:
+                stage = "worker_startup"
                 self.start()
+            stage = "detector_exchange"
             nonce = os.urandom(16).hex()
             reply = self.exchange({"ID": nonce, "Text": text}, self.cfg["timeout_ms"]/1000)
+            stage = "detector_response"
             if type(reply) is not dict or set(reply) != {"ID", "Hits"} or reply["ID"] != nonce:
                 raise ValueError("stale response")
             rows = reply["Hits"]
@@ -243,9 +250,11 @@ class Worker:
                 hits.append(hit)
             self.state.result = "findings" if hits else "clean"
             self.state.available = True
+            self.state.failure_stage = None
             return hits
         except Exception as error:
             self.state.result = "timeout" if isinstance(error, TimeoutError) else "error"
+            self.state.failure_stage = "worker_admission" if isinstance(error, BlockingIOError) else stage
             self.state.available = False
             self.state.failures += 1
             self.close()

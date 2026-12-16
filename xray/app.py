@@ -25,20 +25,25 @@ def location(where):
 
 
 class Viewer:
-    def __init__(self,root,database=DEFAULT_DB):
+    def __init__(self,root,database=DEFAULT_DB,*,parent=None,inspector=None,operation_factory=None,
+                 activity=None,available=lambda:True):
         self.root=root
-        self.inspector=Inspector(database)
+        self.inspector=inspector if inspector is not None else Inspector(database)
+        self.operation_factory=operation_factory
+        self.available=available
+        self.sharing=False
         self.stop=threading.Event()
         self.messages=Queue(maxsize=256)
         self.reports={}
         self.active=False
         self.workspace=None
         self.closing=False
-        root.title("AIRLOCK   /   File X-Ray")
-        root.geometry("1130x765")
-        root.minsize(900,610)
-        root.configure(bg=PAPER)
-        root.protocol("WM_DELETE_WINDOW",self.close)
+        if parent is None:
+            root.title("AIRLOCK   /   File X-Ray")
+            root.geometry("1130x765")
+            root.minsize(900,610)
+            root.configure(bg=PAPER)
+            root.protocol("WM_DELETE_WINDOW",self.close)
         style=ttk.Style()
         style.theme_use("clam")
         style.configure(".",font=("Segoe UI",10),background=PAPER,foreground=INK)
@@ -50,12 +55,13 @@ class Viewer:
         style.configure("Start.TButton",background=TEAL,foreground="white")
         style.map("Start.TButton",background=[("active","#09584f"),("disabled","#cedddb")])
         style.configure("TProgressbar",background=TEAL,troughcolor="#dfebe8",borderwidth=0)
-        head=tk.Frame(root,bg=INK,padx=24,pady=18)
-        head.pack(fill="x")
-        tk.Label(head,text="AIRLOCK    /    File X-Ray",font=("Segoe UI Semibold",19),bg=INK,fg="white").pack(side="left")
-        tk.Label(head,text=f"LOCAL INSPECTION     •     {VERSION}",bg=INK,fg="#a1ded2",
-                 font=("Segoe UI Semibold",10)).pack(side="right")
-        body=ttk.Frame(root,padding=(22,16))
+        if parent is None:
+            head=tk.Frame(root,bg=INK,padx=24,pady=18)
+            head.pack(fill="x")
+            tk.Label(head,text="AIRLOCK    /    File X-Ray",font=("Segoe UI Semibold",19),bg=INK,fg="white").pack(side="left")
+            tk.Label(head,text=f"LOCAL INSPECTION     •     {VERSION}",bg=INK,fg="#a1ded2",
+                     font=("Segoe UI Semibold",10)).pack(side="right")
+        body=ttk.Frame(parent or root,padding=(22,16) if parent is None else (0,8))
         body.pack(fill="both",expand=True)
         bar=ttk.Frame(body)
         bar.pack(fill="x")
@@ -65,7 +71,7 @@ class Viewer:
         self.purify.pack(side="left",padx=(8,0))
         self.cancel=ttk.Button(bar,text="Cancel scan",command=self.stop.set,state="disabled")
         self.cancel.pack(side="left",padx=8)
-        ttk.Button(bar,text="Local activity",command=self.activity).pack(side="right")
+        ttk.Button(bar,text="Local activity",command=activity or self.activity).pack(side="right")
         self.clear=ttk.Button(bar,text="Clear view",command=self.reset)
         self.clear.pack(side="right",padx=8)
         drop=tk.Label(body,text="Drop up to 20 local files here    ·    16 MiB per file    ·    Originals are read only",
@@ -126,7 +132,7 @@ class Viewer:
         self.start(filedialog.askopenfilenames(parent=self.root,title="Inspect local files"))
 
     def start(self,paths):
-        if not paths or self.active or (self.workspace and self.workspace.win.winfo_exists()):
+        if not paths or not self.available() or self.active or (self.workspace and self.workspace.win.winfo_exists()):
             return
         if len(paths)>20:
             messagebox.showwarning("Limit","Choose at most 20 files.")
@@ -153,8 +159,8 @@ class Viewer:
                     self.messages.put(("progress",i,(pct,stage,len(paths))))
                 result=self.inspector.inspect(path,self.stop,update)
                 self.messages.put(("result",i,result))
-        except Exception:
-            self.messages.put(("error",i,None))
+        except Exception as error:
+            self.messages.put(("error",i,words(error) if self.operation_factory else "Worker error"))
         finally:
             self.messages.put(("done",0,None))
 
@@ -173,7 +179,7 @@ class Viewer:
                     self.list.set(row,"state",words(data["status"]))
                     self.show()
                 elif op=="error":
-                    self.list.set(row,"state","Worker error")
+                    self.list.set(row,"state",data)
                 else:
                     self.active=False
                     for key in self.list.get_children():
@@ -192,11 +198,12 @@ class Viewer:
 
     def clean(self):
         chosen=self.list.selection()
-        if not chosen or self.active or chosen[0] not in self.reports:
+        if not chosen or self.active or not self.available() or chosen[0] not in self.reports:
             return
         from purify_ui import Workspace
         try:
-            self.workspace=Workspace(self.root,self.inspector,self.paths[int(chosen[0])],self.reports[chosen[0]])
+            self.workspace=Workspace(self.root,self.inspector,self.paths[int(chosen[0])],self.reports[chosen[0]],
+                                     operation_factory=self.operation_factory,sharing=self.sharing)
         except Exception as error:
             from clean_types import Refuse
             reason=words(error) if isinstance(error,Refuse) else "Could not start a private operation"

@@ -1,0 +1,58 @@
+{
+  "rollback": {
+    "decision": "ALLOW",
+    "health": "ok",
+    "gitleaks_cli": "clean",
+    "detectors": {
+      "airlock": {
+        "available": true,
+        "result": "clean",
+        "version": "0.13.0-dev"
+      },
+      "gitleaks": {
+        "available": true,
+        "result": "clean",
+        "version": "8.30.1"
+      },
+      "presidio": {
+        "available": true,
+        "result": "clean",
+        "version": "2.2.366"
+      }
+    },
+    "audit_entries": {
+      "bridge": 1,
+      "cli": 1,
+      "nlp": 6652,
+      "parsers": 1493
+    }
+  },
+  "reactivate": {
+    "decision": "ALLOW",
+    "health": "ok",
+    "gitleaks_cli": "clean",
+    "detectors": {
+      "airlock": {
+        "available": true,
+        "result": "clean",
+        "version": "0.13.0-dev"
+      },
+      "gitleaks": {
+        "available": true,
+        "result": "clean",
+        "version": "8.30.1"
+      },
+      "presidio": {
+        "available": true,
+        "result": "clean",
+        "version": "2.2.366"
+      }
+    },
+    "audit_entries": {
+      "bridge": 1,
+      "cli": 1,
+      "nlp": 6652,
+      "parsers": 1493
+    }
+  }
+}

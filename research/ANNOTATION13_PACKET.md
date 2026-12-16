@@ -1,0 +1,13 @@
+# Phase 13 annotation packet
+
+Use the local [annotation form](annotate13.html), [reviewer guide](../ANNOTATION_GUIDE.md) and [custodian protocol](../HUMAN_VALIDATION_PROTOCOL.md). Generate all five public practice tracks using `python -I -B research/practice13.py .local/practice13`. Keep the current challenge, its practice exports and all historical cases outside the final held-out partition. Send reviewers only the form, instructions and unmarked packet.
+
+Use new synthetic contexts and consenting independent reviewers. Preserve Phase 9 and the Phase 10 pilot as regression evidence. Before evaluation, freeze the sampling grid, prompt shown to each reviewer, rejection criteria, span normalization, agreement metrics and the full development/evaluation partition. A separate custodian should hold the fresh evaluation labels and cases until detector decisions are frozen.
+
+[Unmarked English practice cases](annotation13-practice.jsonl) contain 18 synthetic examples. A separate model session reviewed the text without author labels or detector output. It found three examples in each of six bins across credential/benign use and digit-free/mixed/digit-heavy spans. Each of the nine spans appears in both uses. The reviewer found zero ambiguous rows. The practice set is public and has no held-out evaluation role. Give reviewers only the unmarked case file and the blank form. [Blank annotation form](annotation9.json)
+
+Each matched pair should use the same context and task, with assignments balanced across digit-free, mixed and digit-heavy values. Do the same for benign references, code examples, identifiers and ambiguous evidence. Balance lengths and delimiters across sensitive and benign examples so token shape does not proxy for sensitivity. Include repeated values, multiword values, Unicode, punctuation and examples with no exact value. Keep candidate generation scripts and labels out of the deployed host.
+
+Reviewers record presence, exact start/end offsets in source code points, category, context supporting the decision, uncertainty, and whether one or more distinct values appear. Collect answers separately before adjudication. Preserve disagreements and abstentions. Require consent and record actual participation before reporting human agreement.
+
+Use credential precision, recall, exact-span coverage, all-value coverage and benign false-block rate on the held-out evaluation. Record undercoverage and overmasking independently. User-designated edits have a separate endpoint and denominator. External reviewers and a fresh held-out dataset remain pending. [Prior pilot](ANNOTATION10_PILOT.md) · [Annotation guide](../ANNOTATION_GUIDE.md)

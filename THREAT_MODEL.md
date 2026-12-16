@@ -1,3 +1,26 @@
+# Phase 13 research boundary
+
+The desktop qualification display trusts the recorded repository artifact and offers no runtime attestation. The independent local annotation page accepts synthetic unmarked files and uses a restrictive content security policy. Selected values are shown in offline tab memory and exposed to the user-selected review export. The custodian checks the packet digest and holds review and family mappings privately. The form does not authenticate the reviewer or establish independence by itself. [Human validation protocol](HUMAN_VALIDATION_PROTOCOL.md)
+
+# Phase 12 FORTRESS threat model
+
+| Boundary | Assets and trusted parties | Adversarial inputs and residual risk |
+| --- | --- | --- |
+| Site and extension | Trusted browser, extension package and per-origin adapter own supported paste interception and approved snapshot handoff. | Site scripts can mutate DOM, navigate or observe text through paths outside the adapter. Files dropped or pasted outside the protected picker are outside its scope. |
+| Extension and native host | The configured origin, extension caller, lane, request ID and release state bind messages. | Stale, malformed and out-of-order jobs can exhaust bounded capacity. The volatile link proof reports an observed compatible clipboard port within a trusted Windows account/session. |
+| Tk and desktop controller | Fixed executable, inherited pipes, version, single sequence, user dialogs and trusted checkout. Approvals and drafts remain in owned processes. | Same-user code can change the checkout or spoof local trust signals. Tk is trusted to capture the user's native approval and apply the final clipboard action. |
+| Controller and worker | The broker retains selected original identity, policy and approval. Jobs, AppContainer SID, a fixed image and explicit handles restrict workers. | File parsers, OCR and detector libraries consume untrusted payloads. Compromise can still affect package state and shared commit. Worker replies and candidate output require separate validation. |
+| Controller and Windows output | Fixed stages, exact output digest, independent disk reopen and exclusive rename. | A policy edit, cancellation, process failure or audit fault close to publication can race across operating system and SQLite calls. Post-effect failures need visible recovery. |
+| Runtime and publication | Reviewed source, hashed vendor inputs, compatible local image inventory, user-controlled GitHub credential and annotated refs. | Local same-user modification, upstream compromise, unsigned artifacts and build infrastructure remain trust dependencies. Inventory checks cannot authenticate a publisher. |
+
+Secrets include input bytes, selected values, edit proposals, verified candidates, filenames, output paths and the contents of private receipts. AIRLOCK assumes a standard Windows account and a trusted operating system, browser and administrator. Malware with equivalent or greater local access, physical acquisition, live site behavior outside qualified adapters, backups and crash or page files fall outside the supported assurance boundary. [Architecture](SECURITY_ARCHITECTURE.md) · [Demonstrated findings](SECURITY_FINDINGS.md)
+
+# Phase 11 native desktop
+
+The native presentation, fixed interpreter, controller and current account are trusted. Malicious files go only to the existing isolated parsing roles after authorized local selection. The private pipe constrains operations and detects stale or malformed frames. Same-user compromise of runtime files, inherited process access, clipboard, UI automation and Windows memory remains outside this boundary. Local approval binds the VAULT or PURIFY review and output; browser-origin and document binding stay in the extension. [Desktop security](DESKTOP_SECURITY.md)
+
+## Earlier threat analysis
+
 # Phase 10 Secure Composer
 
 The editor's extension document and its dedicated native connection hold the draft. A website cannot participate in this review protocol through AIRLOCK. Native caller identity relies on the accepted extension, and private content can still be exposed by a compromised extension or local system. Clipboard writes and download requests occur only after a matching approval. SQLite errors before authorization withhold it. Errors after a platform side effect cannot undo it. Known selected values and exact text preservation are checked separately from the automatic rescan. [Approval model](COMPOSER_APPROVAL_MODEL.md) · [Local boundary](COMPOSER_ENFORCEMENT_BOUNDARIES.md)

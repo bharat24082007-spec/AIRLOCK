@@ -1,3 +1,17 @@
+# Phase 13 research privacy
+
+LAB and CONTROL load a tracked, synthetic aggregate record from the checkout. Research tools write outside the production activity path. The offline annotation form uses packet text in tab memory, exports on explicit action and requests only a study code, competence band and consent confirmation. Keep private custody scripts, individual submissions, runtime databases, raw logs and browser profiles out of Git. Publish only reviewed aggregates and synthetic fixtures. The study organizer retains responsibility for consent, storage and withdrawal.
+
+# Phase 12 privacy changes
+
+The browser connection proof uses per-port challenge state and a volatile local Windows object. It adds no browser-history or payload persistence. Worker admission creates empty role-slot files under the AIRLOCK tool directory. Runtime inventories identify installed dependencies. These changes carry the same-user trust boundary and the existing limits around package state, crash dumps and paging. [Privacy verification](PRIVACY_VERIFICATION_REPORT.md)
+
+# Phase 11 desktop
+
+The desktop uses the same local activity store. The controller keeps file reports, input snapshots, selected targets and reviewed bytes in operation memory. Explicit file, receipt and clipboard handoffs can be retained by Windows or another application. Diagnostics export fixed health metadata without selected filenames, paths, origins or contents. LAB uses separate synthetic control state. See [boundaries](DESKTOP_SECURITY.md) and [activity semantics](RADAR_ACTIVITY_MODEL.md).
+
+## Earlier notes
+
 # Phase 10 Secure Composer
 
 Drafts, required values and candidate bytes stay in the editor or native connection memory until an intentional local handoff. SQLite records fixed stage names and opaque events under existing retention. No draft recovery or browser/cloud storage. The clipboard, download history, browser memory and system paging remain platform-controlled. See [local draft privacy](LOCAL_DRAFT_PRIVACY.md).

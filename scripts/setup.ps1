@@ -18,6 +18,9 @@ function Get-AirlockArchive([string]$Uri, [string]$Output, [string]$Sha) {
 }
 
 New-Item -ItemType Directory -Force -Path $root | Out-Null
+if ((Get-Item -LiteralPath $root -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+    throw 'AIRLOCK tool directory is redirected.'
+}
 $bootstrap = Join-Path $root 'bootstrap'
 $uv = Join-Path $bootstrap 'Scripts\uv.exe'
 if (-not (Test-Path -LiteralPath $uv)) {
@@ -67,7 +70,4 @@ try {
     $env:GOTOOLCHAIN = $oldToolchain
     Pop-Location
 }
-foreach ($kind in 'bridge','nlp','cli') {
-    Invoke-AirlockTool $py @('-I','-B',"$repo\scripts\stage.py",$kind)
-}
-Invoke-AirlockTool 'python' @('-I','-B',"$repo\scripts\airlock.py",'status')
+Write-Output 'Detector dependencies prepared. Run .\scripts\setup-xray.ps1 to verify and activate all worker images.'

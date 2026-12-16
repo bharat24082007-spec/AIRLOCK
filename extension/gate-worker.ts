@@ -53,6 +53,7 @@ function serveGate(connection:chrome.runtime.Port) {
   let stopped=false;
   let approval:unknown;
   let consumed=false;
+  let terminal:number|undefined;
   const lifetime=self.setTimeout(stop,Math.max(0,ticket.expires-Date.now()));
   function stop() {
     if(stopped)return;
@@ -61,6 +62,7 @@ function serveGate(connection:chrome.runtime.Port) {
     chrome.tabs.onUpdated.removeListener(changed);
     clearTimeout(lifetime);
     clearTimeout(outstanding?.deadline);
+    clearTimeout(terminal);
     outstanding=undefined;
     approval=undefined;
     if(uploadTicket===ticket) uploadTicket=undefined;
@@ -84,7 +86,10 @@ function serveGate(connection:chrome.runtime.Port) {
     chrome.tabs.onUpdated.removeListener(changed);
     stop();
   });
-  native.onDisconnect.addListener(()=>{void chrome.runtime.lastError;stop();});
+  native.onDisconnect.addListener(()=>{
+    void chrome.runtime.lastError;
+    if (terminal===undefined) stop();
+  });
   native.onMessage.addListener(reply=>{
     const item=outstanding;
     if(!item || reply?.v!==3 || reply.request!==item.id || typeof reply.ok!=="boolean" ||
@@ -95,12 +100,15 @@ function serveGate(connection:chrome.runtime.Port) {
         reply.result.version!==chrome.runtime.getManifest().version_name)) return stop();
     if(item.op==="consume" && reply.ok) consumed=true;
     if(item.op==="approve" && reply.ok && reply.result.approved===true) approval=item.grant;
+    if(item.op==="released") {
+      clearTimeout(lifetime);
+      terminal=self.setTimeout(stop,5000);
+    }
     connection.postMessage(reply);
-    if(item.op==="released") stop();
   });
   let busy=false;
   connection.onMessage.addListener(async message=>{
-    if (busy || outstanding || !message || !/^[a-f0-9]{32}$/.test(message.request)) return stop();
+    if (terminal!==undefined || busy || outstanding || !message || !/^[a-f0-9]{32}$/.test(message.request)) return stop();
     busy=true;
     try {
       if(!await current() || stopped) return stop();

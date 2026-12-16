@@ -1,0 +1,77 @@
+[
+  {
+    "check": "build",
+    "seconds": 2.334,
+    "exit": 0
+  },
+  {
+    "check": "units",
+    "seconds": 10.085,
+    "exit": 0
+  },
+  {
+    "check": "clipboard",
+    "seconds": 42.172,
+    "exit": 0
+  },
+  {
+    "check": "bench",
+    "seconds": 6.194,
+    "exit": 0
+  },
+  {
+    "check": "desktop-ipc",
+    "seconds": 17.401,
+    "exit": 0
+  },
+  {
+    "check": "desktop",
+    "seconds": 46.786,
+    "exit": 0
+  },
+  {
+    "check": "native",
+    "seconds": 7.379,
+    "exit": 0
+  },
+  {
+    "check": "connection",
+    "seconds": 48.986,
+    "exit": 0
+  },
+  {
+    "check": "browser-vault",
+    "seconds": 34.69,
+    "exit": 0
+  },
+  {
+    "check": "xray-checks",
+    "seconds": 10.848,
+    "exit": 0
+  },
+  {
+    "check": "purify-checks",
+    "seconds": 30.861,
+    "exit": 0
+  },
+  {
+    "check": "gateway-checks",
+    "seconds": 29.348,
+    "exit": 0
+  },
+  {
+    "check": "xray-ui",
+    "seconds": 6.816,
+    "exit": 0
+  },
+  {
+    "check": "purify-ui",
+    "seconds": 17.394,
+    "exit": 0
+  },
+  {
+    "check": "vault-benchmark",
+    "seconds": 9.552,
+    "exit": 0
+  }
+]
