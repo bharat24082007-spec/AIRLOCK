@@ -1,0 +1,60 @@
+{
+  "browser": "edge",
+  "counts": {
+    "inspected": 127,
+    "blocked": 63,
+    "released": 50,
+    "cancelled": 7,
+    "sanitized": 1,
+    "baseline": 4
+  },
+  "receiverRequests": 22,
+  "protectedRequests": 18,
+  "protectedMarkerOccurrences": 0,
+  "browserVersion": "159.0.4402.55",
+  "wallSeconds": 377.043,
+  "latencyMs": {
+    "release": {
+      "n": 18,
+      "p50": 2124,
+      "p95": 2230,
+      "p99": 2230
+    },
+    "scan": {
+      "n": 25,
+      "p50": 8087,
+      "p95": 10058,
+      "p99": 10132
+    },
+    "parse": {
+      "n": 127,
+      "p50": 442,
+      "p95": 1237,
+      "p99": 1501
+    },
+    "detection": {
+      "n": 83,
+      "p50": 10,
+      "p95": 4802,
+      "p99": 5147
+    },
+    "policy": {
+      "n": 127,
+      "p50": 1,
+      "p95": 1,
+      "p99": 2
+    },
+    "snapshot": {
+      "n": 127,
+      "p50": 2,
+      "p95": 4,
+      "p99": 5
+    },
+    "native_transfer": {
+      "n": 127,
+      "p50": 7,
+      "p95": 20,
+      "p99": 44
+    }
+  }
+}

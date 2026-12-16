@@ -1,0 +1,33 @@
+{
+  "clipboard": {
+    "allow": {
+      "n": 160,
+      "p50_ms": 22,
+      "p95_ms": 26,
+      "p99_ms": 29,
+      "max_ms": 29
+    },
+    "block": {
+      "n": 160,
+      "p50_ms": 36,
+      "p95_ms": 46,
+      "p99_ms": 52,
+      "max_ms": 96
+    },
+    "committed_decisions": 377,
+    "receiver_posts": 214,
+    "blocked_marker_occurrences": 0,
+    "restart_ms": [
+      5350,
+      5570
+    ],
+    "idle_recovery_ms": 4118
+  },
+  "shield": {
+    "event_count": 240,
+    "approved_posts": 4,
+    "autosaves": 49,
+    "no_blocked_marker_at_receivers": true,
+    "no_blocked_draft_in_submissions": true
+  }
+}

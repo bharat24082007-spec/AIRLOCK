@@ -1,3 +1,7 @@
+# Phase 13 PROVING GROUND checks
+
+Start with the [reproduction guide](REPRODUCIBILITY_GUIDE.md) and use a distinct output directory for each first attempt and retry. The consolidated runner executes the current build, controlled browser, desktop, protocol, file and resource scenarios. Keep the frozen detection challenge and all human study material separate from production activity. Read the actual result dictionaries and test scope in addition to exit codes.
+
 # Phase 12 FORTRESS checks
 
 Run the Phase 11 desktop IPC and Windows harness and the core and file workflows below. Use the Phase 12 setup scripts in order, and keep browser and interactive desktop tests serial outside deliberate overlap measurements. Scope all fixtures and profiles to AIRLOCK test resources.

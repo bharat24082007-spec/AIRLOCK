@@ -1,3 +1,7 @@
+# Phase 13 research boundary
+
+The desktop qualification display trusts the recorded repository artifact and offers no runtime attestation. The independent local annotation page accepts synthetic unmarked files and uses a restrictive content security policy. Selected values are shown in offline tab memory and exposed to the user-selected review export. The custodian checks the packet digest and holds review and family mappings privately. The form does not authenticate the reviewer or establish independence by itself. [Human validation protocol](HUMAN_VALIDATION_PROTOCOL.md)
+
 # Phase 12 FORTRESS threat model
 
 | Boundary | Assets and trusted parties | Adversarial inputs and residual risk |

@@ -1,3 +1,15 @@
+# Phase 13 offline review
+
+Open [annotate13.html](research/annotate13.html) as a local file in a current Chromium browser. Load the assigned single-language JSONL packet, using exact records with `id`, `language` and `text` only. Use LF line breaks and preserve the source characters exactly. The form runs without a network connection. It binds the response to the packet's byte digest and uses zero-based, end-exclusive Unicode code points.
+
+Record whether a credential is present, absent, ambiguous or impossible to judge. Use the evidence and confidence fields to explain the contextual cue or the source of uncertainty. Select each value occurrence, using disjoint exact boundaries. Exclude label words and surrounding syntax unless part of the value. For presence without a literal, record the evidence and leave the span list empty. Record personal information and deliberate local selections under their separate categories. In the study taxonomy, multilingual is a reporting dimension for all categories. Mark insufficient context as ambiguous or uncertain.
+
+Complete offline without discussing answers or seeing predictions. Export under a study code, send the file privately to the custodian, and keep answers unpublished. To practice, generate packets with `python -I -B research/practice13.py .local/practice13` or use the 18-case [English practice set](research/annotation13-practice.jsonl). Both are public synthetic practice. The older [blank form](research/annotation9.json) remains available for prior studies.
+
+Run `python -I -B research/agreement13.py <packet.jsonl> <review-a.json> <review-b.json>` after locking both reviews. Adjudicate with a separate export using the same packet and preserve the independent submissions. [Study protocol](HUMAN_VALIDATION_PROTOCOL.md)
+
+## Historical documentation
+
 # Phase 10 preparation
 
 Use the [56-example pilot and schema](research/ANNOTATION10_PILOT.md) to test reviewer instructions. Hide group relationships, known ranges and detector output from the second annotator. Have reviewers slice the original decoded UTF-8 text before normalizing. Include decimal digits across scripts, digit-free multiword values and benign technical references with the same surface shape as positives. Keep the paired families intact across splits. Ask an adjudicator who did not score the detector to record boundary, language and explicitness disagreements. First authorship and first annotation came from one separate model session. Second annotation and consenting human review remain pending.

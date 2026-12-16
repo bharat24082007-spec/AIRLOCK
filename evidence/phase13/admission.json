@@ -1,0 +1,22 @@
+{
+  "bridge": {
+    "admitted": 6,
+    "refused_extra": true,
+    "admitted_after_release": true
+  },
+  "cli": {
+    "admitted": 2,
+    "refused_extra": true,
+    "admitted_after_release": true
+  },
+  "nlp": {
+    "admitted": 4,
+    "refused_extra": true,
+    "admitted_after_release": true
+  },
+  "parsers": {
+    "admitted": 4,
+    "refused_extra": true,
+    "admitted_after_release": true
+  }
+}

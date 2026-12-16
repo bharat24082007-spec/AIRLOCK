@@ -1,8 +1,8 @@
 # AIRLOCK
 
-**0.12.0-dev · FORTRESS · Experimental Windows x64 development build**
+**0.13.0-dev · PROVING GROUND · Experimental Windows x64 development build**
 
-AIRLOCK brings local file inspection, selected-removal verification, Secure Composer, protected file preparation, activity and runtime diagnostics into one Windows application. Browser protection remains available through the extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
+AIRLOCK is an experimental local-first privacy inspection, targeted sanitization and controlled-sharing toolkit with best-effort automatic DLP detection. The desktop provides file workflows, Secure Composer, activity and runtime diagnostics. Browser protection uses the separate extension. Detection runs locally with Gitleaks, Microsoft Presidio and AIRLOCK contextual rules.
 
 **Use synthetic inputs only. Production deployment remains blocked.** Secure Composer supports a local draft, required confidential values, manual range selection, review of exact masked edits and explicit copy or save. Verified selected removals are scoped to the values and ranges you chose. The automatic detector remains best effort. [Phase 10 capability matrix](VAULT.md)
 
@@ -24,20 +24,11 @@ python -I -B scripts/airlock.py status
 .\scripts\control.ps1
 ```
 
-On upgrade, run both setup commands, rebuild and reload the extension, and reinstall the native registrations. Phase 12 requires a compatible active worker generation. Check every setup and audit result. Open the extension popup and the desktop LIVE page to check the observed clipboard port. [Connection protocol](BROWSER_CONNECTION_PROTOCOL.md)
+On upgrade, run both setup commands, rebuild and reload the extension, and reinstall the native registrations. The desktop, native host and active worker generation must match this checkout's version. Check every setup and audit result. Open the extension popup and the desktop LIVE page to check the observed clipboard port. Use LAB for research results and CONTROL for current runtime health. [Connection protocol](BROWSER_CONNECTION_PROTOCOL.md)
 
 Choose or drop files in [File X-Ray](FILE_XRAY.md). Select a completed report and choose **PURIFY selected**. Review the changes, approve verification, compare both sides and export to an unused filename. [PURIFY guide](PURIFY.md) covers limits, approvals, OCR suggestions and receipts.
 
-| Status | Capability |
-| --- | --- |
-| Implemented | Local inspection, masked findings, activity history and original SHA-256 checks |
-| Implemented for limited formats | [Image cleaning and pixel removal](IMAGE_SANITIZATION.md), [image-only PDF export](PDF_REDACTION.md), selected text replacements, [Office properties](OFFICE_SANITIZATION.md) and [ZIP rebuilding](ARCHIVE_SANITIZATION.md) |
-| Controlled browser tests | Plain-text paste, experimental pre-submission checks and GATEKEEPER attachment release with an independent receiver |
-| Earlier live evidence | [Guest ChatGPT paste in Chrome](LIVE_QUALIFICATION.md) on a Phase 4 textarea. No live Send action |
-| Unqualified | ChatGPT file upload, authenticated editors, Gemini, Claude, Gmail and live submission interception |
-| Implemented | [Local Secure Composer](SECURE_COMPOSER.md) in desktop and extension |
-| Controlled browser observation | Version-compatible clipboard port in a disposable Chromium profile |
-| Pending | Full worker containment, independent human review, signing and further branded browser connection qualification |
+See the [product qualification matrix](PRODUCT_QUALIFICATION_MATRIX.md) for controlled coverage, unsupported workflows and release blockers.
 
 Open **VAULT** in the desktop or **Secure Composer** from the AIRLOCK popup. The desktop also opens X-RAY, PURIFY and GATEKEEPER without browser registration. [Desktop launch and workflows](DESKTOP.md) · [Desktop test results](DESKTOP_TEST_REPORT.md)
 
@@ -47,7 +38,8 @@ Open **Protected file selection** from the AIRLOCK popup on the configured tab. 
 
 ## Evidence and scope
 
-* [FORTRESS gates](FORTRESS.md) · [Security findings](SECURITY_FINDINGS.md) · [Runtime and dependency integrity](RUNTIME_INTEGRITY.md)
+* [PROVING GROUND gates](PROVING_GROUND.md) · [Benchmark inventory](BENCHMARK_INVENTORY.md) · [Reproduction](REPRODUCIBILITY_GUIDE.md)
+* [FORTRESS historical gates](FORTRESS.md) · [Security findings](SECURITY_FINDINGS.md) · [Runtime and dependency integrity](RUNTIME_INTEGRITY.md)
 
 * [Sanitization benchmark](SANITIZATION_BENCHMARK.md) · [Fidelity](FIDELITY_REPORT.md) · [Original integrity](ORIGINAL_INTEGRITY_REPORT.md) · [Performance](PERFORMANCE_REPORT.md)
 * [Accuracy](ACCURACY_REPORT.md) · [Reproduction](TESTING.md) · [Browser matrix](INTEGRATION_MATRIX.md) · [File inspection benchmark](FILE_BENCHMARK_REPORT.md)

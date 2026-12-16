@@ -1,3 +1,9 @@
+# PROVING GROUND development limitations
+
+The 0.13.0-dev challenge missed 17 of 22 labeled credential values. That synthetic result and the earlier regressions support only best-effort automatic detection. A passed selected transformation verifies its scoped target and output. Additional visible, hidden or undesignated content can remain. Historical guest-editor evidence is limited to the recorded paste workflow. Current real-site upload and authenticated submission prevention remain unsupported.
+
+Current health checks report compatible local components and a point-in-time connection. Historical results in LAB and CONTROL describe specific environments. Consent-based annotation, usability, Narrator, aggregate resource containment, package-state lifecycle and authenticated Windows distribution remain open. [Product scope](PRODUCT_QUALIFICATION_MATRIX.md)
+
 # FORTRESS development limitations
 
 The clipboard port observation has same-user and session scope. Registration, application qualification and scan health remain separate. The worker image pointer coordinates compatible worker selection, with shared setup prerequisites and launcher registration outside that transaction. Local inventory checks have a different trust boundary from publisher signing.

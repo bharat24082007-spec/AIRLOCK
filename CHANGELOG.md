@@ -3,6 +3,7 @@
 * Added an offline annotation workflow and a frozen, public challenge for the deployed detector.
 * Added qualification records to LAB and CONTROL, with current runtime checks retained separately.
 * Added a Windows qualification runner for controlled synthetic regressions.
+* Recorded the failed automatic detection gate, bounded browser and desktop performance, first-pass file exceptions and verified follow-ups. Added a capability matrix and offline human study materials.
 
 # Phase 12 · 0.12.0-dev · FORTRESS development
 

@@ -1,3 +1,7 @@
+# Phase 13 research privacy
+
+LAB and CONTROL load a tracked, synthetic aggregate record from the checkout. Research tools write outside the production activity path. The offline annotation form uses packet text in tab memory, exports on explicit action and requests only a study code, competence band and consent confirmation. Keep private custody scripts, individual submissions, runtime databases, raw logs and browser profiles out of Git. Publish only reviewed aggregates and synthetic fixtures. The study organizer retains responsibility for consent, storage and withdrawal.
+
 # Phase 12 privacy changes
 
 The browser connection proof uses per-port challenge state and a volatile local Windows object. It adds no browser-history or payload persistence. Worker admission creates empty role-slot files under the AIRLOCK tool directory. Runtime inventories identify installed dependencies. These changes carry the same-user trust boundary and the existing limits around package state, crash dumps and paging. [Privacy verification](PRIVACY_VERIFICATION_REPORT.md)

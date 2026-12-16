@@ -1,5 +1,13 @@
 # Worker resource isolation
 
+## Phase 13 workstation rerun
+
+Windows 11 Home Single Language build 26300 reported 14 logical CPUs, 15.50 GiB visible RAM, 1.59 GiB free at preflight and a present hypervisor. A later sample reported 2.52 GiB free. No authorized disposable Windows guest was available. The seven-role access-only rerun passed in 27.445 s, with dependency access, unrestricted positive controls and seven scoped denials in each role. Framing, worker interruption and recovery passed. The high-commit and package-state workload was excluded. [Access record](evidence/phase13/access-first.txt) · [Microsoft AppContainer scope](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)
+
+An isolated slot test acquired each cooperative pool to its documented limit, verified immediate refusal of the next request and verified readmission after handle release. It exercised actual Windows exclusivity with synthetic reservation handles and no worker memory load. Reproduce with `python -I -B -m unittest discover -s tests -p test_fortress.py -v`. [Admission outcomes](evidence/phase13/admission.json)
+
+For an authorized guest, snapshot a Windows installation with 4 GiB RAM and two vCPUs. Disable network after transferring pinned setup inputs. Disable personal shares, clipboard integration and host path passthrough. Use controlled input and export only aggregate evidence. Start with access-only coverage and measure spare commit before any high-commit experiment. Adjust the **guest** capacity if the existing probe's four-GiB spare-commit prerequisite is unavailable. Record package-state inspection before, during and after reboot in the guest and use approved workload increments and stopping rules. Reset after each attempt. No hypervisor installation, OS setting changes or WSL substitution were performed.
+
 The seven existing identities cover parse, preview, build, verify, Presidio, the Go bridge and the Gitleaks CLI. Jobs cap active process count at one and kill workers on closure. File roles have a 640 MiB job commit limit and 20 seconds of user-mode CPU. Detector and CLI jobs have a 1,536 MiB commit limit. Existing framing and deadline checks bound the normal data path.
 
 FORTRESS allows up to six bridge, four NLP, four file-role and two CLI launches through cooperative per-installation admission. Slots use exclusive Windows file handles and empty, fixed-name files. A full role pool refuses new work immediately. Closing the worker frees the slot. Controller termination releases its handles. These counts bound concurrent admission for participating controllers and can leave capacity idle by role. They do not establish an aggregate memory, working-set or CPU guarantee.

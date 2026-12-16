@@ -5,5 +5,68 @@ Dataset scope      Synthetic unit, Chromium loopback, disposable desktop and IPC
 Actual result      65 unit tests passed. Chromium loopback, desktop, native framing and connection checks passed.
 Acceptance        Controlled baseline, within the documented harness scope
 Limitations       Disposable profiles, one workstation, simulated desktop approvals
-Reproduction      npm.cmd test; npm.cmd run test:browser
+Reproduction      npm.cmd test and npm.cmd run test:browser
                   Desktop and Native Messaging commands in REPRODUCIBILITY_GUIDE.md
+
+Public paired detection challenge
+Evaluation date    2026-12-16
+Test commit        50307972d59efad65254d313c9011ddff44b163f
+Dataset scope      42 synthetic texts, 21 counterfactual pairs, five language tracks
+Actual result      5/22 value overlaps, 5/6 emitted ranges matched, 16/21 sensitive texts allowed
+Acceptance        Automatic detection release gate failed
+Limitations       Public model-authored challenge. Independent human validation pending.
+Reproduction      python -I -B benchmarks/proving_detection.py
+
+X-Ray inspection
+Evaluation date    2026-12-16
+Test commit        50307972d59efad65254d313c9011ddff44b163f
+Dataset scope      211 generated file cases and 134 category expectations
+Actual result      211 original hashes preserved, 134 category expectations met, no benchmark misses
+Acceptance        Controlled regression passed
+Limitations       Category presence, selected metadata and state checks. Exact span recall unmeasured.
+Reproduction      scripts/proving-ground.ps1 -Group files (see REPRODUCIBILITY_GUIDE.md)
+
+Controlled GATEKEEPER receiver
+Evaluation date    2026-12-16
+Test commit        63ebc304b4be5d8b40645b1007eef582621c291c
+Dataset scope      Scripted synthetics on a loopback receiver in disposable Chrome and Edge profiles
+Actual result      254 inspections, 100 approved files in 36 protected requests, zero blocked markers in those requests
+Acceptance        Both branded first passes completed
+Limitations       Scope ends at the controlled receivers. Native attachment and delivery are separate events.
+Reproduction      scripts/proving-ground.ps1 -Group receivers (see REPRODUCIBILITY_GUIDE.md)
+
+VAULT selected edits
+Evaluation date    2026-12-16
+Test commit        50307972d59efad65254d313c9011ddff44b163f
+Dataset scope      224 synthetic scenarios covering 16 families
+Actual result      96 eligible edited texts, 128 correct refusals, 64 eligible texts retained an undesignated value
+Acceptance        Controlled selected verification passed
+Limitations       Additional sensitive values can remain after an approved edit.
+Reproduction      python -I -B benchmarks/vault10.py
+
+PURIFY transformation and disk fidelity
+Evaluation date    2026-12-16
+Test commit        50307972d59efad65254d313c9011ddff44b163f
+Dataset scope      258 generated file inputs with explicit plans, expected refusals and cancellations
+Actual result      First pass preserved 258 originals and independently reopened 241 exports. DOCX case 188 failed during publication.
+Acceptance        Targeted retry passed, and a combined set of 242 output/receipt pairs independently reopened.
+Limitations       Scoped selected checks. A verified metadata edit can leave sensitive visible content.
+Reproduction      scripts/proving-ground.ps1 -Group files (see REPRODUCIBILITY_GUIDE.md)
+
+Windows worker access
+Evaluation date    2026-12-16
+Test commit        50307972d59efad65254d313c9011ddff44b163f
+Dataset scope      Seven AppContainer roles with dependency and local denial controls
+Actual result      Seven positive dependency checks and 49 selected access denials
+Acceptance        Scoped access-only pass
+Limitations       Hard aggregate resource containment, package state and disposable guest pending
+Reproduction      scripts/proving-ground.ps1 -Group isolation (see REPRODUCIBILITY_GUIDE.md)
+
+Desktop and controlled browser overlap
+Evaluation date    2026-12-16
+Test commit        63ebc304b4be5d8b40645b1007eef582621c291c
+Dataset scope      Two separate paired workloads exercising desktop and either clipboard or file receiver
+Actual result      Clipboard allow/block P99 55/96 ms. File pair peaked at 1,772.6 MiB sampled working set.
+Acceptance        Both bounded schedules passed
+Limitations       Process-tree sampling and separate activity stores. Per-operation queue wait is unmeasured.
+Reproduction      scripts/proving-ground.ps1 -Group overlap (see REPRODUCIBILITY_GUIDE.md)

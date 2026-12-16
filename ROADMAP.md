@@ -1,4 +1,13 @@
+# Phase 14 · desktop workflow and accessibility
+
+1. Make approval scope, retained content, cancellation and refusal recovery clear where decisions are made. Preserve local controllers and verification boundaries.
+2. Improve keyboard navigation, focus return, Contrast themes and scalable previews. Test native dialog and screen-reader behavior with consenting participants before selecting larger toolkit changes.
+3. Keep runtime state and qualification records distinct. Show elapsed and stage feedback where measured. Keep controlled demonstrations on synthetic fixtures.
+4. Qualify publisher signing, clean-host install, update and revocation separately in Phase 15.
+
 # Phase 13 · independent annotation and remaining qualification
+
+The research checkpoint keeps external validation and production approval open. [Gate record](PROVING_GROUND.md) · [Product scope](PRODUCT_QUALIFICATION_MATRIX.md)
 
 1. Use the independently model-reviewed practice packet to brief consenting reviewers. Freeze a new held-out split and the abstention and exact-span criteria before tuning. Keep Phase 9 and the prior pilots in regression. [Phase 13 packet](research/ANNOTATION13_PACKET.md) · [Annotation guide](ANNOTATION_GUIDE.md)
 2. Measure automatic detection on the fresh set independently of user-designated matching. Continue reporting precision, recall, exact-span and all-value coverage and benign false blocks. External review remains pending.

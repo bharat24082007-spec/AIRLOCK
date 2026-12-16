@@ -48,6 +48,9 @@ playwright-report/
 !evidence/phase11/xray.png
 !evidence/phase11/purify.png
 !evidence/phase11/vault.png
+!evidence/phase13/xray.png
+!evidence/phase13/purify.png
+!evidence/phase13/vault.png
 *.receipt.json
 *.receipt.txt
 Purified.*

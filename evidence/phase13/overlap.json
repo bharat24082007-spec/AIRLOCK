@@ -1,0 +1,103 @@
+{
+  "clipboard": {
+    "mode": "clipboard",
+    "results": {
+      "desktop": {
+        "exit": 0,
+        "elapsed_s": 53.2
+      },
+      "browser": {
+        "exit": 0,
+        "elapsed_s": 58.08
+      }
+    },
+    "concurrent_samples": 226,
+    "peak_tree_working_set_mib": 1560.8,
+    "peak_tree_private_mib": 1108.3,
+    "observed_tree_cpu_s": 114.86,
+    "desktop_metrics": {
+      "window_ms": 338.86,
+      "backend_ready_ms": 8876.04,
+      "idle_working_set": {
+        "gui_mib": 62.57,
+        "controller_mib": 45.68
+      },
+      "workspace_switch_max_ms": 52.21,
+      "image_and_pdf_ms": 1967.03,
+      "active_working_set": {
+        "gui_mib": 69.87,
+        "controller_mib": 46.2
+      },
+      "purify_verify_ms": 5426.91,
+      "gatekeeper_verify_ms": 8266.03,
+      "composer_verify_ms": 97.12,
+      "worker_recovery_ms": 7862.66,
+      "gui_cpu_seconds": 3.734
+    },
+    "logical_cpu_count": 14,
+    "observed_cpu_percent": 14.13,
+    "allow_latency_ms": {
+      "n": 100,
+      "p50": 26,
+      "p95": 41,
+      "p99": 55
+    },
+    "block_latency_ms": {
+      "n": 100,
+      "p50": 39,
+      "p95": 48,
+      "p99": 96
+    },
+    "receiver_posts": 109,
+    "blocked_marker_occurrences": 0,
+    "events": 219
+  },
+  "files": {
+    "mode": "files",
+    "results": {
+      "browser": {
+        "exit": 0,
+        "elapsed_s": 39.09
+      },
+      "desktop": {
+        "exit": 0,
+        "elapsed_s": 45.64
+      }
+    },
+    "concurrent_samples": 167,
+    "peak_tree_working_set_mib": 1772.6,
+    "peak_tree_private_mib": 1284.1,
+    "observed_tree_cpu_s": 78.41,
+    "desktop_metrics": {
+      "window_ms": 371.58,
+      "backend_ready_ms": 8081.71,
+      "idle_working_set": {
+        "gui_mib": 62.66,
+        "controller_mib": 45.73
+      },
+      "workspace_switch_max_ms": 45.75,
+      "image_and_pdf_ms": 1875.42,
+      "active_working_set": {
+        "gui_mib": 70.04,
+        "controller_mib": 46.21
+      },
+      "purify_verify_ms": 5606.41,
+      "gatekeeper_verify_ms": 5447.88,
+      "composer_verify_ms": 51.16,
+      "worker_recovery_ms": 8482.41,
+      "gui_cpu_seconds": 3.172
+    },
+    "logical_cpu_count": 14,
+    "observed_cpu_percent": 12.27,
+    "counts": {
+      "inspected": 6,
+      "blocked": 3,
+      "released": 1,
+      "cancelled": 3,
+      "sanitized": 0,
+      "baseline": 4
+    },
+    "protectedRequests": 1,
+    "protectedMarkerOccurrences": 0
+  }
+}

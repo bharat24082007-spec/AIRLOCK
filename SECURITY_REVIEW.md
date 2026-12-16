@@ -1,3 +1,21 @@
+# Phase 13 security review
+
+The independent model-session reviewer examined the Phase 12 base `fe4bbf4` read-only. It confirmed that cooperative role slots have a narrower guarantee than total RAM or CPU containment, sampled memory omits or double-counts some shared accounting, runtime inventories rely on same-user installation trust, and external platform effects can precede a SQLite result. It distinguished the earlier Edge/Chrome interruptions and checked the manifest version binding used for the Phase 13 migration.
+
+A second review found that the first runner used process exits for benchmark acceptance, that packet parsing and unsaved review handling disagreed at boundaries, and that the fresh file test needed to assert the broker's full original-identity result. The tooling changes add benchmark semantic checks, test byte-identical UTF-8 packet binding across the form and parser, preserve unsaved answers, and check both file identity and digests. The reviewer visually inspected three synthetic screenshots and found no ancillary PNG chunks. Independent human audit remains pending. [Isolation](WORKER_RESOURCE_ISOLATION.md) · [Historical findings](SECURITY_FINDINGS.md)
+
+| Tool and tested scope | Result |
+| --- | --- |
+| Gitleaks 8.30.1 | Exact freeze export and reachable history had six previously reviewed locations (two inert PEM fixtures, the public extension identity key and three public tokenizer hash references). Staged freeze scan was empty. Generated extension matched its public key. |
+| Semgrep 1.189.0, six repository rules | Existing approved VAULT clipboard call remains a finding. Explicit user-intended platform export is the reviewed boundary. |
+| Bandit 1.9.4, desktop / engine / scripts / X-Ray | Eleven low-level results, no medium or high. Fixed subprocess, XML construction or bounded error handling. Five additional low research-script results cover the local Git version lookup and pseudorandom sampling of public synthetic data. |
+| OSV-Scanner 2.7.1 | No issues in five npm, 69 Go graph, 54 detector and nine file package entries as reported by the tool. |
+| pip-audit 2.10.1 and npm audit | Both hashed Python locks reported no known vulnerabilities. npm reported zero. |
+| Go 1.27.5 and govulncheck 1.11.0 | Module verify, vet and package test command passed. No Go test files. The source and Gitleaks binary vulnerability checks found none. |
+| CycloneDX and worker images | Regenerated npm component map matched its five prior components. Python component names and versions matched both locks exactly (54 and 9), and all those pins matched the installed environments. The detector environment separately includes the hash-checked spaCy model `en-core-web-sm` 3.8.0. Runtime inventory checked 1 bridge, 1 CLI, 6,652 NLP and 1,493 parser entries. |
+
+The active bridge, Gitleaks CLI and managed desktop Python launcher reported `NotSigned` under Authenticode. Phase 15 needs authenticated release provenance, approved publisher signing with protected key custody and timestamp verification, clean-host installation, upgrade/rollback checks and revocation handling. [Signing feasibility](SIGNING_FEASIBILITY.md) · [Exact audit recipes](TESTING.md) · [Checkpoint publication](GITHUB_WORKFLOW.md)
+
 # Phase 12 separate model-session review
 
 A separate read-only review examined the runtime pointer, integrity cache, connection proof, worker admission, Windows path broker, IPC and audit boundaries. The implementation requires an active generation, rechecks local inventory on CONTROL health, validates rollback launcher prerequisites, closes a failed IPC transport, and frees the file-worker slot through the shutdown error path. The snapshot broker reads through its checked object, and the desktop refreshes connection observations while LIVE is visible.

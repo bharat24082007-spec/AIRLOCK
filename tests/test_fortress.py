@@ -21,16 +21,18 @@ import stage
 class FortressTests(unittest.TestCase):
     def test_admission_recovers_after_release(self) -> None:
         with tempfile.TemporaryDirectory() as directory, patch.object(container_win, "ROOT", Path(directory)):
-            handles = []
-            try:
-                handles.extend(container_win.reserve_worker("cli") for _ in range(container_win.ADMISSION["cli"]))
-                with self.assertRaises(BlockingIOError):
-                    container_win.reserve_worker("cli")
-                container_win.K.CloseHandle(handles.pop())
-                handles.append(container_win.reserve_worker("cli"))
-            finally:
-                for handle in handles:
-                    container_win.K.CloseHandle(handle)
+            for kind, limit in container_win.ADMISSION.items():
+                with self.subTest(kind=kind):
+                    handles = []
+                    try:
+                        handles.extend(container_win.reserve_worker(kind) for _ in range(limit))
+                        with self.assertRaises(BlockingIOError):
+                            handles.append(container_win.reserve_worker(kind))
+                        container_win.K.CloseHandle(handles.pop())
+                        handles.append(container_win.reserve_worker(kind))
+                    finally:
+                        for handle in handles:
+                            container_win.K.CloseHandle(handle)
 
     def test_browser_challenge_is_port_bound_and_volatile(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

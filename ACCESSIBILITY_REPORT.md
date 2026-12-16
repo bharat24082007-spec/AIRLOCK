@@ -1,5 +1,11 @@
 # Desktop accessibility
 
+## Phase 13 Windows observation
+
+The actual 0.13.0-dev Tk window exercised ten routes, synthetic in-toolkit Alt+Left/Right and focus restoration, long scrollable research text, non-color runtime status text, and failed controller recovery. LAB and CONTROL rendered the same versioned research record; CONTROL rechecked live health separately. Scripted dialog decisions and real Tk widgets provide regression coverage for these actions. Physical keyboard-only task completion, accessible control names via UI Automation, Contrast theme colors, scaling, physical dialog focus and Narrator output remain unqualified. [Synthetic harness](tests/desktop_e2e.py) · [Human protocol](USABILITY_STUDY_PROTOCOL.md)
+
+Phase 14 should prioritize visible focus at all scales, named native controls and explicit status text before presentation work. Test keyboard-only file pick, dialog dismissal and focus return, then compare UI Automation and Narrator readings on one limited Tk screen before deciding whether to replace toolkit controls. Long findings and previews need text navigation, wrapping and preserved context at magnification.
+
 ## Phase 12 status
 
 LIVE and CONTROL present status text for connection state, worker health and remaining release gates. The Windows harness opens routes and works with real Tk controls. Its keyboard check dispatches toolkit events and observes focus restoration. Physical keyboard navigation, contrast modes, display scaling and screen-reader output need separate manual assessment.
